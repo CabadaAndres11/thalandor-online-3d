@@ -31,6 +31,9 @@ actualizado: 2026-11-26
 - **La capital** (`prologo_4`, 0.14.0, Plan 8.3b): en el mundo compartido, tras *Llegan tarde*. La caravana del Camino de Sumerhold y la emboscada (4 bandidos, 2 arqueros y el cabecilla), la llegada a Sumerhold, la audiencia con el rey, Oriel y lord Maren, la máscara para Oriel y el encargo del rey, que pone la marca `cripta_abierta` y abre la reja de la cripta. 1 nivel, 100 de oro y la marca `prologo_hecho`.
 - Si el acólito del asalto huye antes de su paso, vuelve a su sitio; los sabuesos del alba reaparecen y la defensa tiene 8 cultistas para los 6 que pide: ninguna misión se queda sin enemigos.
 
+## Misiones secundarias **[En curso]**
+- **La mansión zombie** (`mansion_zombie`, 0.18.0, nivel 10): la da Lord Aldric Velmont, herido junto al desvío del bosque, que **muere al darla** (`dies_with`: para quien la tiene o la terminó queda tumbado en un charco de sangre, sin cartel ni diálogo). Pasos: llegar al cementerio; matar 20 zombies y examinar 3 tumbas (los puntos de misión pueden llevar un `text` que se lee al examinarlos); matar a los 2 Heraldos Zombie, que no reaparecen mientras alguien siga en ese paso o en el siguiente; entrar en la mansión (escena `mansion_reina`) y vencer a la Reina. Se completa al momento: un nivel y 300 de oro. Quedan anotados un título y un objeto del set de la Reina (planes 10 y 12); es uno de los requisitos de una clase oculta.
+
 ## Diálogos (0.12.0) **[Implementado]**
 - `data/dialogues/<id>.json`: nodos de líneas y opciones solo donde importan. Una opción puede pedir o impedir marcas, desaparecer tras usarse, poner marcas o lanzar una acción (aceptar, entregar, comerciar, entrenar o una escena). Al volver a un nodo ya visto se salta a sus opciones.
 - **Qué dice cada PNJ** a cada jugador: primero la entrega, luego un objetivo con él, luego una misión que ofrecer, el progreso, sus propias entradas `talk` y, si no hay nada, lo de siempre (tienda, menú de Brann o un saludo).

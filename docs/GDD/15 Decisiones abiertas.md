@@ -13,6 +13,7 @@ actualizado: 2026-11-27
 - **Sabuesos y jabalíes al vóxel fino:** siguen con el vóxel grueso de `BeastRig` mientras los humanoides usan el fino ([[11 Arte y audio]]).
 - **Textos provisionales del prólogo:** la frase de Brann (*Ya has elegido tu camino. Ahora recórrelo.*), la ventana *Elige tu camino* y la máscara del culto (sol negro partido en cinco) quedan por fijar en el guion.
 - **Clases ocultas** (Plan 10): cuántas en la demo, cómo se descubren y si conviven con el cambio de clase.
+- **Clase oculta de «La mansión zombie»** (Plan 10): completar la misión es uno de sus requisitos, no la da por sí sola; faltan el resto de condiciones. La misión anota además un título («Azote de la Reina», plan 10) y un objeto del set de la Reina (plan 12) como recompensas pendientes.
 - **Oficios** (Plan 11): cuáles, cómo se obtienen los materiales y qué parte del equipo se fabrica en vez de caer.
 - Proyección de cámara: perspectiva u ortográfica ([[03 Cámara y controles|§3.1]]), a decidir viendo el resultado.
 
