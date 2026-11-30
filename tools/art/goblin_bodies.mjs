@@ -34,7 +34,7 @@ export const GOBLIN_PALETTE = {
 const MATS = {
   [GS]: [GS, GS_D, GS_L], [TS]: [TS, TS_D, TS_L], [OS]: [OS, OS_D, OS_L], [KS]: [KS, KS_D, KS_L], [LEA]: [LEA, LEA_D, LEA_L],
   [WOOD]: [WOOD, WOOD_D, WOOD], [IRON]: [IRON, IRON_D, IRON_L], [STONE]: [STONE, STONE_D, STONE], [GOLD]: [GOLD, GOLD_D, GOLD],
-  [FUR]: [FUR, FUR_D, FUR], [BEAR]: [BEAR, BEAR_D, BEAR], [BONE]: [BONE, BONE_D, BONE],
+  [FUR]: [FUR, FUR_D, FUR], [BEAR]: [BEAR, BEAR, BEAR], [BONE]: [BONE, BONE_D, BONE],
 };
 export function gpaint(s, seed) {
   const idxs = [], map = {};
@@ -372,11 +372,12 @@ function kHead() {
 function kTorso() {
   const s = new Shape();
   ellipsoid(s, [CX, 20, 0], [17, 12, 11], KS); // the fat chest and shoulders
-  ellipsoid(s, [CX, 3, 9], [20, 17, 19], KS); // the huge belly hanging out in front
-  ellipsoid(s, [CX, 6, 22], [4, 4, 3], KS_D); // the navel
-  ellipsoid(s, [CX, 6, 23], [2, 2, 2], 0); for (const v of [...s.cells.values()]) if (v[3] === 0) s.cells.delete(v[0] + "," + v[1] + "," + v[2]);
+  ellipsoid(s, [CX, 6, 4], [19, 14, 13], KS); // the belly, heavy and wide
+  ellipsoid(s, [CX, -1, 6], [18, 8, 12], KS); // sagging low over the belt
+  ellipsoid(s, [CX, 3, 17], [2.5, 2.5, 2], KS_D); // the navel
+  ellipsoid(s, [CX, 3, 18], [1.4, 1.4, 1.4], 0); for (const v of [...s.cells.values()]) if (v[3] === 0) s.cells.delete(v[0] + "," + v[1] + "," + v[2]);
   capsule(s, [CX, 28, 3], [CX, 33, 4], 9, 9, KS);
-  for (const v of s.cells.values()) if (v[3] === KS && v[1] === 0 && v[2] > 14) v[3] = KS_D; // the fold under the belly
+  for (const v of s.cells.values()) if (v[3] === KS && v[1] === -6 && v[2] > 8) v[3] = KS_D; // the fold under the belly
   // Gold chains with stolen spoons, forks and coins.
   for (const [rad, drop, k] of [[13, 12, 0], [16, 18, 1]]) for (let a = 0; a <= 40; a++) {
     const t = (a / 40) * Math.PI, x = r(CX + Math.cos(t) * rad), y = r(32 - Math.sin(t) * drop);
@@ -385,13 +386,17 @@ function kTorso() {
     if (a % 8 === 4) { if (k) s.box(x, y - 4, z + 1, x, y - 1, z + 1, IRON_L).box(x - 1, y - 6, z + 1, x + 1, y - 5, z + 1, IRON_L); else s.box(x - 1, y - 2, z + 1, x + 1, y, z + 2, GOLD_D); }
   }
   // The bear-fur cape down the back to the ground, the bear's head on the left shoulder.
-  for (let y = -40; y <= 30; y++) for (let x = -20; x <= 19; x++) {
-    let zb = null; for (const [cx, cy, cz] of s.cells.values()) if (cx === x && cy === y && (zb === null || cz < zb)) zb = cz;
-    const z = zb !== null ? zb - 1 : -14 - Math.floor((30 - y) * 0.05);
-    if (y < -40 + h(x, 0, 0, 393) * 4) continue;
-    s.put(x, y, z, h(x >> 1, y >> 1, 0, 394) < 0.3 ? BEAR_D : BEAR);
-    s.put(x, y, z - 1, BEAR_D);
+  // A solid slab behind the back (no gaps where it would follow the body), flaring a little
+  // towards the hem, fur in vertical streaks, the hem ragged.
+  for (let y = -40; y <= 30; y++) {
+    const half = 18 + Math.floor((30 - y) * 0.06), z = -13 - Math.floor((30 - y) * 0.04);
+    for (let x = -half; x <= half - 1; x++) {
+      if (y < -40 + h(x, 0, 0, 393) * 4) continue;
+      const c = (x + 64) % 5 === 0 ? BEAR_D : BEAR;
+      s.put(x, y, z, c).put(x, y, z - 1, BEAR_D);
+    }
   }
+  for (let x = -18; x <= 17; x++) for (let z = -14; z <= -6; z++) s.put(x, 30, z, BEAR); // over the shoulders
   ellipsoid(s, [CX + 15, 33, -6], [6, 5, 6], BEAR); s.put(13, 34, 0, EYE).put(17, 34, 0, EYE);
   return gpaint(s, 395);
 }
