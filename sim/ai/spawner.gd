@@ -55,11 +55,11 @@ func tick(world: SimWorld) -> void:
 				if not bool((points[m.spawn_index] as Dictionary).get("respawn", true)):
 					continue # a dungeon's monster stays dead until the dungeon is over
 				var respawn := float(points[m.spawn_index].get("respawn_s", 30.0))
-				if bool(m.def.get("boss", false)):
-					respawn = world.balance.boss_respawn_s
+				if bool(m.def.get("boss", false)) and not (points[m.spawn_index] as Dictionary).has("respawn_s"):
+					respawn = world.balance.boss_respawn_s # a boss keeps its point's own time (Plan 9)
 				(_due[m.spawn_index] as Array).append(m.died_tick + world.ticks(respawn))
 	for i in points.size():
-		if not _story_open(world, points[i]):
+		if not _story_open(world, points[i]) or _held(world, points[i]):
 			continue # waits for the story (Plan 8.3d: the assault's foes come after the awakening)
 		var due: Array = _due[i]
 		var keep: Array = []
@@ -70,7 +70,7 @@ func tick(world: SimWorld) -> void:
 				keep.append(t)
 		_due[i] = keep
 	for i in hordes.size():
-		if not _story_open(world, hordes[i]):
+		if not _story_open(world, hordes[i]) or _held(world, hordes[i]):
 			continue
 		var hdue: Array = _horde_due[i]
 		var hkeep: Array = []
@@ -80,6 +80,20 @@ func tick(world: SimWorld) -> void:
 			else:
 				hkeep.append(t)
 		_horde_due[i] = hkeep
+
+
+## True while some player here has the "hold" quest active on one of its steps (Plan 9: the
+## zombie mansion's heralds stay dead for whoever already beat them).
+static func _held(world: SimWorld, d: Dictionary) -> bool:
+	var h: Variant = d.get("hold")
+	if not h is Dictionary:
+		return false
+	var steps: Array = (h as Dictionary).get("steps", [])
+	var qid := str((h as Dictionary).get("quest", ""))
+	for p: PlayerState in world.players.values():
+		if p.quests.active.has(qid) and int(p.quests.active[qid].step) in steps:
+			return true
+	return false
 
 
 ## True when a horde or spawn point has no "requires", or some player here has all its flags.
