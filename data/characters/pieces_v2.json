@@ -340,5 +340,117 @@
 		"offset": [-11, -77, -5],
 		"tag": "monster",
 		"hides": []
-	}
+	},
+	"zombie_face": {"file": "res://assets/characters/pieces_v2/zombie_face.vox", "part": "head", "offset": [-8, 3, -3], "tag": "monster", "hides": []},
+	"zombie_shirt": {"file": "res://assets/characters/pieces_v2/zombie_shirt.vox", "part": "torso", "offset": [-13, -10, -8], "tag": "monster", "hides": []},
+	"zombie_sleeve_left": {
+		"file": "res://assets/characters/pieces_v2/zombie_sleeve_left.vox",
+		"part": "arm_left",
+		"offset": [-4, -10, -4],
+		"tag": "monster",
+		"hides": []
+	},
+	"zombie_sleeve_right": {
+		"file": "res://assets/characters/pieces_v2/zombie_sleeve_right.vox",
+		"part": "arm_right",
+		"offset": [-4, -10, -4],
+		"tag": "monster",
+		"hides": []
+	},
+	"zombie_shackle": {
+		"file": "res://assets/characters/pieces_v2/zombie_shackle.vox",
+		"part": "forearm_right",
+		"offset": [-4, -40, -6],
+		"tag": "monster",
+		"hides": []
+	},
+	"herald_skull": {"file": "res://assets/characters/pieces_v2/herald_skull.vox", "part": "head", "offset": [-8, 0, -8], "tag": "monster", "hides": []},
+	"herald_cuirass": {
+		"file": "res://assets/characters/pieces_v2/herald_cuirass.vox",
+		"part": "torso",
+		"offset": [-14, -26, -11],
+		"tag": "monster",
+		"hides": []
+	},
+	"herald_pauldron_left": {
+		"file": "res://assets/characters/pieces_v2/herald_pauldron_left.vox",
+		"part": "arm_left",
+		"offset": [-5, -5, -7],
+		"tag": "monster",
+		"hides": []
+	},
+	"herald_pauldron_right": {
+		"file": "res://assets/characters/pieces_v2/herald_pauldron_right.vox",
+		"part": "arm_right",
+		"offset": [-10, -9, -8],
+		"tag": "monster",
+		"hides": []
+	},
+	"herald_vambrace_left": {
+		"file": "res://assets/characters/pieces_v2/herald_vambrace_left.vox",
+		"part": "forearm_left",
+		"offset": [-5, -18, -4],
+		"tag": "monster",
+		"hides": []
+	},
+	"herald_vambrace_right": {
+		"file": "res://assets/characters/pieces_v2/herald_vambrace_right.vox",
+		"part": "forearm_right",
+		"offset": [-5, -18, -4],
+		"tag": "monster",
+		"hides": []
+	},
+	"herald_greave_left": {
+		"file": "res://assets/characters/pieces_v2/herald_greave_left.vox",
+		"part": "shin_left",
+		"offset": [-5, -26, -4],
+		"tag": "monster",
+		"hides": []
+	},
+	"herald_greave_right": {
+		"file": "res://assets/characters/pieces_v2/herald_greave_right.vox",
+		"part": "shin_right",
+		"offset": [-5, -26, -4],
+		"tag": "monster",
+		"hides": []
+	},
+	"weapon_herald_greatsword": {
+		"file": "res://assets/characters/pieces_v2/weapon_herald_greatsword.vox",
+		"part": "hand_right",
+		"offset": [-2, -15, -11],
+		"tag": "weapon",
+		"hides": []
+	},
+	"queen_mane": {"file": "res://assets/characters/pieces_v2/queen_mane.vox", "part": "head", "offset": [-27, -59, -16], "tag": "monster", "hides": []},
+	"queen_dress": {"file": "res://assets/characters/pieces_v2/queen_dress.vox", "part": "torso", "offset": [-19, -59, -15], "tag": "monster", "hides": []},
+	"queen_sleeve_left": {
+		"file": "res://assets/characters/pieces_v2/queen_sleeve_left.vox",
+		"part": "arm_left",
+		"offset": [-8, -26, -10],
+		"tag": "monster",
+		"hides": []
+	},
+	"queen_sleeve_right": {
+		"file": "res://assets/characters/pieces_v2/queen_sleeve_right.vox",
+		"part": "arm_right",
+		"offset": [-8, -26, -10],
+		"tag": "monster",
+		"hides": []
+	},
+	"queen_book": {"file": "res://assets/characters/pieces_v2/queen_book.vox", "part": "hand_left", "offset": [2, -12, 7], "tag": "monster", "hides": []},
+	"queen_cuff_left": {
+		"file": "res://assets/characters/pieces_v2/queen_cuff_left.vox",
+		"part": "forearm_left",
+		"offset": [-7, -20, -7],
+		"tag": "monster",
+		"hides": []
+	},
+	"queen_cuff_right": {
+		"file": "res://assets/characters/pieces_v2/queen_cuff_right.vox",
+		"part": "forearm_right",
+		"offset": [-7, -20, -6],
+		"tag": "monster",
+		"hides": []
+	},
+	"queen_hips": {"file": "res://assets/characters/pieces_v2/queen_hips.vox", "part": "hips", "offset": [-12, -5, -9], "tag": "monster", "hides": []}
 }

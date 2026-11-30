@@ -38,7 +38,7 @@ func _initialize() -> void:
 	if _name == "boss":
 		_boss_scene()
 		return
-	if _name in ["acolyte", "vaelthar", "nhazar", "inquisitor"]:
+	if _name in ["acolyte", "vaelthar", "nhazar", "inquisitor", "zombie", "undead_herald", "undead_queen"]:
 		_turnaround({"acolyte": "cult_acolyte", "inquisitor": "cult_inquisitor"}.get(_name, _name))
 		return
 	if _name in ["heads", "heads_back"]:

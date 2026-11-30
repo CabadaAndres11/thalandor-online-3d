@@ -14,6 +14,7 @@ import { headLizardV2 } from "./races_v2.mjs";
 import { clothesV2 } from "./clothes_v2.mjs";
 import { weaponsV2 } from "./weapons_v2.mjs";
 import { monstersV2 } from "./monsters_v2.mjs";
+import { undeadV2 } from "./undead_v2.mjs";
 
 const H = TINT_HAIR;
 const HEAD = headV2();
@@ -364,7 +365,7 @@ export function piecesV2() {
   for (const [id, build] of Object.entries({ ...HAIR, ...BEARDS })) {
     out[id] = { shape: strands(build(), seed++), part: "head", palette: PALETTE_V2 };
   }
-  return { ...out, ...plan7PiecesV2(), ...clothesV2(), ...weaponsV2(), ...monstersV2() };
+  return { ...out, ...plan7PiecesV2(), ...clothesV2(), ...weaponsV2(), ...monstersV2(), ...undeadV2() };
 }
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
