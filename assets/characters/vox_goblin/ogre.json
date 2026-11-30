@@ -1,0 +1,185 @@
+{
+	"parts": {
+		"hips": {
+			"file": "res://assets/characters/vox_goblin/ogre_hips.vox",
+			"pivot": [
+				0,
+				46,
+				0
+			],
+			"offset": [
+				-13,
+				-13,
+				-13
+			]
+		},
+		"torso": {
+			"file": "res://assets/characters/vox_goblin/ogre_torso.vox",
+			"pivot": [
+				0,
+				53,
+				0
+			],
+			"offset": [
+				-16,
+				-5,
+				-13
+			],
+			"parent": "hips"
+		},
+		"head": {
+			"file": "res://assets/characters/vox_goblin/ogre_head.vox",
+			"pivot": [
+				0,
+				82,
+				2
+			],
+			"offset": [
+				-12,
+				-3,
+				-8
+			],
+			"parent": "torso"
+		},
+		"arm_left": {
+			"file": "res://assets/characters/vox_goblin/ogre_arm_left.vox",
+			"pivot": [
+				21,
+				76,
+				0
+			],
+			"offset": [
+				-6,
+				-24,
+				-7
+			],
+			"parent": "torso"
+		},
+		"arm_right": {
+			"file": "res://assets/characters/vox_goblin/ogre_arm_right.vox",
+			"pivot": [
+				-22,
+				76,
+				0
+			],
+			"offset": [
+				-6,
+				-24,
+				-5
+			],
+			"parent": "torso"
+		},
+		"forearm_left": {
+			"file": "res://assets/characters/vox_goblin/ogre_forearm_left.vox",
+			"pivot": [
+				21,
+				55,
+				0
+			],
+			"offset": [
+				-6,
+				-22,
+				-6
+			],
+			"parent": "arm_left"
+		},
+		"forearm_right": {
+			"file": "res://assets/characters/vox_goblin/ogre_forearm_right.vox",
+			"pivot": [
+				-22,
+				55,
+				0
+			],
+			"offset": [
+				-6,
+				-22,
+				-6
+			],
+			"parent": "arm_right"
+		},
+		"hand_left": {
+			"file": "res://assets/characters/vox_goblin/ogre_hand_left.vox",
+			"pivot": [
+				21,
+				36,
+				0
+			],
+			"offset": [
+				-5,
+				-10,
+				-4
+			],
+			"parent": "forearm_left"
+		},
+		"hand_right": {
+			"file": "res://assets/characters/vox_goblin/ogre_hand_right.vox",
+			"pivot": [
+				-22,
+				36,
+				0
+			],
+			"offset": [
+				-5,
+				-10,
+				-4
+			],
+			"parent": "forearm_right"
+		},
+		"leg_left": {
+			"file": "res://assets/characters/vox_goblin/ogre_leg_left.vox",
+			"pivot": [
+				8,
+				46,
+				0
+			],
+			"offset": [
+				-6,
+				-24,
+				-6
+			],
+			"parent": "hips"
+		},
+		"leg_right": {
+			"file": "res://assets/characters/vox_goblin/ogre_leg_right.vox",
+			"pivot": [
+				-9,
+				46,
+				0
+			],
+			"offset": [
+				-6,
+				-24,
+				-6
+			],
+			"parent": "hips"
+		},
+		"shin_left": {
+			"file": "res://assets/characters/vox_goblin/ogre_shin_left.vox",
+			"pivot": [
+				8,
+				26,
+				0
+			],
+			"offset": [
+				-6,
+				-26,
+				-5
+			],
+			"parent": "leg_left"
+		},
+		"shin_right": {
+			"file": "res://assets/characters/vox_goblin/ogre_shin_right.vox",
+			"pivot": [
+				-9,
+				26,
+				0
+			],
+			"offset": [
+				-6,
+				-26,
+				-5
+			],
+			"parent": "leg_right"
+		}
+	}
+}

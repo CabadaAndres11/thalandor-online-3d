@@ -1,0 +1,43 @@
+{
+	"id": "aldea_goblin",
+	"name": "QUEST_ALDEA_GOBLIN",
+	"summary": "QUEST_ALDEA_GOBLIN_SUM",
+	"story": false,
+	"auto": false,
+	"giver": "sargento_holt",
+	"turn_in": "sargento_holt",
+	"requires": {"level": 16},
+	"dialogues": {"offer": "aldea_sargento_encargo", "progress": "aldea_sargento_espera", "turn_in": "aldea_sargento_entrega"},
+	"steps": [
+		{"text": "QUEST_AG_S1", "objectives": [{"type": "reach", "zone": "bosque", "point": "aldea_puerta", "label": "QUEST_AG_O_PUERTA"}]},
+		{
+			"text": "QUEST_AG_S2",
+			"objectives": [
+				{"type": "kill", "monster": "goblin", "count": 15, "zone": "bosque"},
+				{"type": "kill", "monster": "trasgo_warrior", "count": 2, "zone": "bosque"},
+				{"type": "kill", "monster": "trasgo_archer", "count": 2, "zone": "bosque"},
+				{"type": "kill", "monster": "trasgo_shaman", "count": 2, "zone": "bosque"},
+				{"type": "kill", "monster": "ogre", "count": 3, "zone": "bosque"}
+			]
+		},
+		{
+			"text": "QUEST_AG_S3",
+			"objectives": [
+				{"type": "interact", "zone": "bosque", "point": "botin_1", "label": "QUEST_AG_O_BOTIN1"},
+				{"type": "interact", "zone": "bosque", "point": "botin_2", "label": "QUEST_AG_O_BOTIN2"},
+				{"type": "interact", "zone": "bosque", "point": "botin_3", "label": "QUEST_AG_O_BOTIN3"}
+			],
+			"on_done": {"scene": "rey_goblin"}
+		},
+		{
+			"text": "QUEST_AG_S4",
+			"objectives": [
+				{"type": "scene", "scene": "rey_goblin"},
+				{"type": "kill", "monster": "goblin_king", "count": 1, "zone": "bosque", "label": "QUEST_AG_O_REY"}
+			],
+			"on_done": {"scene": "rey_goblin_muerte"}
+		},
+		{"text": "QUEST_AG_S5", "objectives": [{"type": "scene", "scene": "rey_goblin_muerte"}]}
+	],
+	"rewards": {"levels": 1, "gold": 500, "title": "TITLE_AZOTE_GOBLINS", "set_item": "rey_goblin"}
+}

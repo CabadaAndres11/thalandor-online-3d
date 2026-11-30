@@ -10,6 +10,7 @@ import { formatJson } from "../json_format.mjs";
 import { fileURLToPath } from "node:url";
 import { write, Shape, GLOW, SHADE, LIGHT, TEX_D, TEX_L, TINT_PRIMARY, TINT_SECONDARY } from "./vox.mjs";
 import { ellipsoid, capsule, cylinder, roundBox, carve, noise3 } from "./sculpt.mjs";
+import { villagePieces } from "./goblin_village.mjs";
 import { armorV2 } from "./gear_armor_v2.mjs";
 import { gearWeaponsV2 } from "./gear_weapons_v2.mjs";
 
@@ -1013,6 +1014,7 @@ export function worldPieces() {
   paint(bank, EARTH, [EARTH, MOSS, STONE_D], 87);
   add("river_bank", bank, { footprint: [[0, 1], [1, 1], [2, 1], [3, 1], [0, 2], [1, 2], [2, 2], [3, 2]] });
   undeadPieces(add);
+  villagePieces(add); // Plan 9.2
   return out;
 }
 

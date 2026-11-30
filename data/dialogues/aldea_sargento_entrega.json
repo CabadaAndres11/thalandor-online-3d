@@ -1,0 +1,4 @@
+{
+	"id": "aldea_sargento_entrega",
+	"nodes": {"start": {"lines": [["player", "DLG_AG_ENTREGA_1"], ["sargento_holt", "DLG_AG_ENTREGA_2"], ["sargento_holt", "DLG_AG_ENTREGA_3"]]}}
+}

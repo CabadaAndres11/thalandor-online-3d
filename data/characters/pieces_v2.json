@@ -379,5 +379,41 @@
 		"tag": "monster",
 		"hides": []
 	},
-	"queen_hips": {"file": "res://assets/characters/pieces_v2/queen_hips.vox", "part": "hips", "offset": [-12, -5, -9], "tag": "monster", "hides": []}
+	"queen_hips": {"file": "res://assets/characters/pieces_v2/queen_hips.vox", "part": "hips", "offset": [-12, -5, -9], "tag": "monster", "hides": []},
+	"weapon_goblin_pick": {
+		"file": "res://assets/characters/pieces_v2/weapon_goblin_pick.vox",
+		"part": "hand_right",
+		"offset": [-1, -16.5, -6],
+		"tag": "weapon",
+		"hides": []
+	},
+	"goblin_pack": {"file": "res://assets/characters/pieces_v2/goblin_pack.vox", "part": "torso", "offset": [-12, 2, -22], "tag": "monster", "hides": []},
+	"weapon_trasgo_axe": {
+		"file": "res://assets/characters/pieces_v2/weapon_trasgo_axe.vox",
+		"part": "hand_right",
+		"offset": [-1, -5, -6],
+		"tag": "weapon",
+		"hides": []
+	},
+	"weapon_trasgo_staff": {
+		"file": "res://assets/characters/pieces_v2/weapon_trasgo_staff.vox",
+		"part": "hand_right",
+		"offset": [-3, -13, -10],
+		"tag": "weapon",
+		"hides": []
+	},
+	"weapon_ogre_club": {
+		"file": "res://assets/characters/pieces_v2/weapon_ogre_club.vox",
+		"part": "hand_right",
+		"offset": [-8, -12, -8],
+		"tag": "weapon",
+		"hides": []
+	},
+	"weapon_king_anchor": {
+		"file": "res://assets/characters/pieces_v2/weapon_king_anchor.vox",
+		"part": "hand_right",
+		"offset": [-2, -20, -14],
+		"tag": "weapon",
+		"hides": []
+	}
 }

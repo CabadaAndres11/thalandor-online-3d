@@ -98,8 +98,20 @@ static func _held(world: SimWorld, d: Dictionary) -> bool:
 
 
 ## True when a horde or spawn point has no "requires", or some player here has all its flags.
+## Plan 9.2: "requires": {"quest": id, "steps": [...]} opens it while some player here is on one
+## of those steps of the quest or has finished it (the Goblin King waits for his scene).
 static func _story_open(world: SimWorld, d: Dictionary) -> bool:
-	var flags: Array = (d.get("requires", {}) as Dictionary).get("flags", []) if d.get("requires") is Dictionary else []
+	var req: Dictionary = d.get("requires", {}) if d.get("requires") is Dictionary else {}
+	if req.has("quest"):
+		var qid := str(req.quest)
+		var steps: Array = (req.get("steps", []) as Array).map(func(v: Variant) -> int: return int(v))
+		var open := false
+		for p: PlayerState in world.players.values():
+			if p.quests.is_done(qid) or (p.quests.active.has(qid) and int(p.quests.active[qid].step) in steps):
+				open = true
+		if not open:
+			return false
+	var flags: Array = req.get("flags", [])
 	if flags.is_empty():
 		return true
 	for p: PlayerState in world.players.values():

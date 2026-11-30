@@ -759,5 +759,187 @@
 				]
 			}
 		]
+	},
+	{
+		"id": "goblin_pick",
+		"monster": "goblin",
+		"name": "AB_GOBLIN_PICK",
+		"desc": "AB_GOBLIN_PICK_DESC",
+		"icon": "brutal",
+		"kind": "active",
+		"level": 1,
+		"cost": 0,
+		"cooldown_s": 1.3,
+		"gcd": false,
+		"range": 1.7,
+		"anim": "melee",
+		"effects": [{"type": "melee_arc", "angle_deg": 70, "range": 1.7, "damage": {"base": 8, "coef": 0, "kind": "physical"}}]
+	},
+	{
+		"id": "trasgo_axe",
+		"monster": "trasgo_warrior",
+		"name": "AB_TRASGO_AXE",
+		"desc": "AB_TRASGO_AXE_DESC",
+		"icon": "brutal",
+		"kind": "active",
+		"level": 1,
+		"cost": 0,
+		"cooldown_s": 1.8,
+		"gcd": false,
+		"range": 2,
+		"anim": "melee",
+		"effects": [
+			{
+				"type": "melee_arc",
+				"angle_deg": 90,
+				"range": 2,
+				"damage": {"base": 14, "coef": 0, "kind": "physical"},
+				"statuses": [{"kind": "bleed", "duration_s": 4, "coef": 0.2, "every_s": 1}]
+			}
+		]
+	},
+	{
+		"id": "trasgo_arrow",
+		"monster": "trasgo_archer",
+		"name": "AB_TRASGO_ARROW",
+		"desc": "AB_TRASGO_ARROW_DESC",
+		"icon": "missile",
+		"kind": "active",
+		"level": 1,
+		"cost": 0,
+		"cooldown_s": 1.8,
+		"gcd": false,
+		"range": 12,
+		"anim": "shoot",
+		"effects": [
+			{
+				"type": "projectile",
+				"speed": 18,
+				"radius": 0.2,
+				"range": 13,
+				"pierce": false,
+				"damage": {"base": 12, "coef": 0, "kind": "physical"}
+			}
+		]
+	},
+	{
+		"id": "trasgo_hex",
+		"monster": "trasgo_shaman",
+		"name": "AB_TRASGO_HEX",
+		"desc": "AB_TRASGO_HEX_DESC",
+		"icon": "contagion",
+		"kind": "active",
+		"level": 1,
+		"cost": 0,
+		"cooldown_s": 2.4,
+		"gcd": false,
+		"range": 10,
+		"anim": "cast",
+		"effects": [
+			{
+				"type": "projectile",
+				"speed": 12,
+				"radius": 0.3,
+				"range": 11,
+				"pierce": false,
+				"damage": {"base": 11, "coef": 0, "kind": "magic", "element": "poison"},
+				"statuses": [{"kind": "weaken", "duration_s": 5, "magnitude": 0.2}]
+			}
+		]
+	},
+	{
+		"id": "ogre_smash",
+		"monster": "ogre",
+		"name": "AB_OGRE_SMASH",
+		"desc": "AB_OGRE_SMASH_DESC",
+		"icon": "brutal",
+		"kind": "active",
+		"level": 1,
+		"cost": 0,
+		"cooldown_s": 2.4,
+		"gcd": false,
+		"range": 2.8,
+		"anim": "heavy",
+		"effects": [{"type": "melee_arc", "angle_deg": 120, "range": 2.8, "damage": {"base": 30, "coef": 0, "kind": "physical"}}]
+	},
+	{
+		"id": "ogre_charge",
+		"monster": "ogre",
+		"name": "AB_OGRE_CHARGE",
+		"desc": "AB_OGRE_CHARGE_DESC",
+		"icon": "charge",
+		"kind": "active",
+		"level": 1,
+		"cost": 0,
+		"cooldown_s": 10,
+		"gcd": false,
+		"range": 8,
+		"anim": "dash",
+		"effects": [{"type": "charge", "distance": 8, "width": 1.8, "windup_s": 1, "speed": 14, "damage": {"base": 34, "coef": 0, "kind": "physical"}}]
+	},
+	{
+		"id": "goblin_king_anchor",
+		"monster": "goblin_king",
+		"name": "AB_GOBLIN_KING_ANCHOR",
+		"desc": "AB_GOBLIN_KING_ANCHOR_DESC",
+		"icon": "brutal",
+		"kind": "active",
+		"level": 1,
+		"cost": 0,
+		"cooldown_s": 2.2,
+		"gcd": false,
+		"range": 3.4,
+		"anim": "heavy",
+		"effects": [{"type": "melee_arc", "angle_deg": 130, "range": 3.4, "damage": {"base": 40, "coef": 0, "kind": "physical"}}]
+	},
+	{
+		"id": "goblin_king_stomp",
+		"monster": "goblin_king",
+		"name": "AB_GOBLIN_KING_STOMP",
+		"desc": "AB_GOBLIN_KING_STOMP_DESC",
+		"icon": "holy_nova",
+		"kind": "active",
+		"level": 1,
+		"cost": 0,
+		"cooldown_s": 14,
+		"gcd": false,
+		"range": 0,
+		"anim": "heavy",
+		"effects": [
+			{
+				"type": "area",
+				"at": "self",
+				"radius": 5,
+				"delay_s": 1.4,
+				"telegraph": true,
+				"damage": {"base": 55, "coef": 0, "kind": "physical"},
+				"statuses": [{"kind": "stun", "duration_s": 1.2}]
+			}
+		]
+	},
+	{
+		"id": "goblin_king_belly",
+		"monster": "goblin_king",
+		"name": "AB_GOBLIN_KING_BELLY",
+		"desc": "AB_GOBLIN_KING_BELLY_DESC",
+		"icon": "charge",
+		"kind": "active",
+		"level": 1,
+		"cost": 0,
+		"cooldown_s": 12,
+		"gcd": false,
+		"range": 10,
+		"anim": "dash",
+		"effects": [
+			{
+				"type": "charge",
+				"distance": 10,
+				"width": 2.6,
+				"windup_s": 1.2,
+				"speed": 13,
+				"damage": {"base": 60, "coef": 0, "kind": "physical"},
+				"statuses": [{"kind": "slow", "duration_s": 2, "magnitude": 0.4}]
+			}
+		]
 	}
 ]

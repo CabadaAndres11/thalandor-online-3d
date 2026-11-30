@@ -1,0 +1,185 @@
+{
+	"parts": {
+		"hips": {
+			"file": "res://assets/characters/vox_goblin/goblin_king_hips.vox",
+			"pivot": [
+				0,
+				34,
+				0
+			],
+			"offset": [
+				-18,
+				-11,
+				-12
+			]
+		},
+		"torso": {
+			"file": "res://assets/characters/vox_goblin/goblin_king_torso.vox",
+			"pivot": [
+				0,
+				42,
+				0
+			],
+			"offset": [
+				-20,
+				-39,
+				-18
+			],
+			"parent": "hips"
+		},
+		"head": {
+			"file": "res://assets/characters/vox_goblin/goblin_king_head.vox",
+			"pivot": [
+				0,
+				76,
+				6
+			],
+			"offset": [
+				-28,
+				-4,
+				-11
+			],
+			"parent": "torso"
+		},
+		"arm_left": {
+			"file": "res://assets/characters/vox_goblin/goblin_king_arm_left.vox",
+			"pivot": [
+				24,
+				68,
+				2
+			],
+			"offset": [
+				-7,
+				-24,
+				-7
+			],
+			"parent": "torso"
+		},
+		"arm_right": {
+			"file": "res://assets/characters/vox_goblin/goblin_king_arm_right.vox",
+			"pivot": [
+				-25,
+				68,
+				2
+			],
+			"offset": [
+				-7,
+				-24,
+				-7
+			],
+			"parent": "torso"
+		},
+		"forearm_left": {
+			"file": "res://assets/characters/vox_goblin/goblin_king_forearm_left.vox",
+			"pivot": [
+				26,
+				51,
+				4
+			],
+			"offset": [
+				-7,
+				-21,
+				-7
+			],
+			"parent": "arm_left"
+		},
+		"forearm_right": {
+			"file": "res://assets/characters/vox_goblin/goblin_king_forearm_right.vox",
+			"pivot": [
+				-27,
+				51,
+				4
+			],
+			"offset": [
+				-7,
+				-21,
+				-7
+			],
+			"parent": "arm_right"
+		},
+		"hand_left": {
+			"file": "res://assets/characters/vox_goblin/goblin_king_hand_left.vox",
+			"pivot": [
+				26,
+				35,
+				4
+			],
+			"offset": [
+				-6,
+				-10,
+				-5
+			],
+			"parent": "forearm_left"
+		},
+		"hand_right": {
+			"file": "res://assets/characters/vox_goblin/goblin_king_hand_right.vox",
+			"pivot": [
+				-27,
+				35,
+				4
+			],
+			"offset": [
+				-6,
+				-10,
+				-5
+			],
+			"parent": "forearm_right"
+		},
+		"leg_left": {
+			"file": "res://assets/characters/vox_goblin/goblin_king_leg_left.vox",
+			"pivot": [
+				10,
+				34,
+				0
+			],
+			"offset": [
+				-8,
+				-20,
+				-8
+			],
+			"parent": "hips"
+		},
+		"leg_right": {
+			"file": "res://assets/characters/vox_goblin/goblin_king_leg_right.vox",
+			"pivot": [
+				-11,
+				34,
+				0
+			],
+			"offset": [
+				-8,
+				-20,
+				-8
+			],
+			"parent": "hips"
+		},
+		"shin_left": {
+			"file": "res://assets/characters/vox_goblin/goblin_king_shin_left.vox",
+			"pivot": [
+				10,
+				19,
+				0
+			],
+			"offset": [
+				-6,
+				-20,
+				-6
+			],
+			"parent": "leg_left"
+		},
+		"shin_right": {
+			"file": "res://assets/characters/vox_goblin/goblin_king_shin_right.vox",
+			"pivot": [
+				-11,
+				19,
+				0
+			],
+			"offset": [
+				-6,
+				-20,
+				-6
+			],
+			"parent": "leg_right"
+		}
+	}
+}

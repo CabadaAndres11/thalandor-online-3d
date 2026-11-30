@@ -1858,5 +1858,93 @@
 		"shadow": "medium",
 		"range": 90
 	},
-	"candelabra": {"vox": "res://assets/world/candelabra.vox", "scale": 0.5, "offset": [2, 0, 8], "footprint": [[0, 0]], "shadow": "medium", "range": 90}
+	"candelabra": {"vox": "res://assets/world/candelabra.vox", "scale": 0.5, "offset": [2, 0, 8], "footprint": [[0, 0]], "shadow": "medium", "range": 90},
+	"palisade": {
+		"vox": "res://assets/world/palisade.vox",
+		"scale": 0.5,
+		"offset": [0, 0, 4],
+		"footprint": [[0, 0], [1, 0], [2, 0]],
+		"shadow": "medium",
+		"range": 90
+	},
+	"goblin_gate": {
+		"vox": "res://assets/world/goblin_gate.vox",
+		"scale": 0.5,
+		"offset": [-2, 0, -2],
+		"footprint": [[0, 0], [1, 0], [0, 1], [1, 1], [4, 0], [5, 0], [4, 1], [5, 1]],
+		"shadow": "medium",
+		"range": 90
+	},
+	"goblin_hut": {
+		"vox": "res://assets/world/goblin_hut.vox",
+		"scale": 0.5,
+		"offset": [2, 0, 2],
+		"footprint": [[0, 0], [0, 1], [0, 2], [1, 0], [1, 2], [2, 0], [2, 1], [2, 2]],
+		"shadow": "medium",
+		"range": 90
+	},
+	"stilt_hut": {
+		"vox": "res://assets/world/stilt_hut.vox",
+		"scale": 0.5,
+		"offset": [0, 0, 0],
+		"footprint": [[0, 0], [2, 0], [0, 2], [2, 2]],
+		"shadow": "medium",
+		"range": 90
+	},
+	"watch_platform": {
+		"vox": "res://assets/world/watch_platform.vox",
+		"scale": 0.5,
+		"offset": [0, 0, 0],
+		"footprint": [[0, 0], [1, 0], [0, 1], [1, 1]],
+		"shadow": "medium",
+		"range": 90
+	},
+	"goblin_campfire": {
+		"vox": "res://assets/world/goblin_campfire.vox",
+		"scale": 0.5,
+		"offset": [0, 0, 0],
+		"footprint": [[0, 0]],
+		"shadow": "medium",
+		"range": 90
+	},
+	"goblin_cage": {
+		"vox": "res://assets/world/goblin_cage.vox",
+		"scale": 0.5,
+		"offset": [0, 0, 0],
+		"footprint": [[0, 0], [0, 1], [1, 0], [1, 1], [2, 1], [2, 2]],
+		"shadow": "medium",
+		"range": 90
+	},
+	"goblin_totem": {
+		"vox": "res://assets/world/goblin_totem.vox",
+		"scale": 0.5,
+		"offset": [-2, 0, 8],
+		"footprint": [[0, 0]],
+		"shadow": "medium",
+		"range": 90
+	},
+	"loot_pile": {
+		"vox": "res://assets/world/loot_pile.vox",
+		"scale": 0.5,
+		"offset": [2, -1, 2],
+		"footprint": [[0, 0], [0, 1], [1, 0], [1, 1], [2, 1]],
+		"shadow": "medium",
+		"range": 90
+	},
+	"overturned_cart": {
+		"vox": "res://assets/world/overturned_cart.vox",
+		"scale": 0.5,
+		"offset": [0, 0, 3],
+		"footprint": [[0, 0], [0, 1], [0, 2], [1, 0], [1, 1], [1, 2], [2, 0], [2, 1], [2, 2], [3, 0]],
+		"shadow": "medium",
+		"range": 90
+	},
+	"scrap_throne": {
+		"vox": "res://assets/world/scrap_throne.vox",
+		"scale": 0.5,
+		"offset": [-1, -1, 0],
+		"footprint": [[0, 0], [0, 1], [0, 2], [1, 0], [1, 1], [1, 2], [2, 0], [2, 1], [2, 2], [3, 1]],
+		"shadow": "medium",
+		"range": 90
+	}
 }

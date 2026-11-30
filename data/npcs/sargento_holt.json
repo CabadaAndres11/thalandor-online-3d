@@ -1,0 +1,14 @@
+{
+	"id": "sargento_holt",
+	"name": "NPC_SARGENTO_HOLT",
+	"role": "villager",
+	"lines": {"greet": "NPC_SARGENTO_HOLT_GREET"},
+	"look": {
+		"class": "warrior",
+		"appearance": {"body": "male", "skin": "skin_3", "eyes": "grey", "hair_style": "short", "hair_color": "grey", "beard": "full"},
+		"primary": "#3a4a6a",
+		"secondary": "#8a8a92",
+		"trousers": "#2a2a33",
+		"weapons": ["weapon_sword"]
+	}
+}

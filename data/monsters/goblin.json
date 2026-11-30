@@ -1,0 +1,28 @@
+{
+	"id": "goblin",
+	"name": "MON_GOBLIN",
+	"model": "humanoid:goblin",
+	"tint": "#7cc44a",
+	"scale": 1.1,
+	"radius": 0.45,
+	"speed": 4.4,
+	"stats": {"max_hp": 60, "armor": 6, "attack_power": 9, "crit_chance": 0.06},
+	"aggro_range": 8,
+	"leash_range": 20,
+	"attack_range": 1.6,
+	"behavior": "melee",
+	"pack": true,
+	"pack_group": "goblins",
+	"pack_radius": 10,
+	"abilities": ["goblin_pick"],
+	"look": {
+		"skin": "#7cc44a",
+		"eyes": "#ff9a2a",
+		"hair": "#3e2716",
+		"primary": "#5a3a24",
+		"secondary": "#e0b83a",
+		"trousers": "#3e2716",
+		"pieces": ["weapon_goblin_pick", "goblin_pack"],
+		"body": "goblin"
+	}
+}

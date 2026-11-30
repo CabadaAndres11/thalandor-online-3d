@@ -1,0 +1,29 @@
+{
+	"id": "ogre",
+	"name": "MON_OGRE",
+	"model": "humanoid:ogre",
+	"tint": "#c9b13c",
+	"scale": 1.9,
+	"radius": 0.9,
+	"speed": 3.4,
+	"stats": {"max_hp": 420, "armor": 26, "attack_power": 20, "crit_chance": 0.05},
+	"aggro_range": 9,
+	"leash_range": 22,
+	"attack_range": 2.8,
+	"behavior": "charger",
+	"charge": {"ability": "ogre_charge", "min_range": 3, "max_range": 8},
+	"pack": true,
+	"pack_group": "goblins",
+	"pack_radius": 10,
+	"abilities": ["ogre_smash"],
+	"look": {
+		"skin": "#c9b13c",
+		"eyes": "#ff9a2a",
+		"hair": "#3e2716",
+		"primary": "#5a3a24",
+		"secondary": "#e0b83a",
+		"trousers": "#3e2716",
+		"pieces": ["weapon_ogre_club"],
+		"body": "ogre"
+	}
+}

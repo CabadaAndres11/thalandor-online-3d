@@ -1,0 +1,185 @@
+{
+	"parts": {
+		"hips": {
+			"file": "res://assets/characters/vox_goblin/trasgo_warrior_hips.vox",
+			"pivot": [
+				0,
+				46,
+				0
+			],
+			"offset": [
+				-9,
+				-11,
+				-9
+			]
+		},
+		"torso": {
+			"file": "res://assets/characters/vox_goblin/trasgo_warrior_torso.vox",
+			"pivot": [
+				0,
+				53,
+				0
+			],
+			"offset": [
+				-16,
+				-6,
+				-6
+			],
+			"parent": "hips"
+		},
+		"head": {
+			"file": "res://assets/characters/vox_goblin/trasgo_warrior_head.vox",
+			"pivot": [
+				0,
+				81,
+				0
+			],
+			"offset": [
+				-19,
+				-2,
+				-8
+			],
+			"parent": "torso"
+		},
+		"arm_left": {
+			"file": "res://assets/characters/vox_goblin/trasgo_warrior_arm_left.vox",
+			"pivot": [
+				14,
+				76,
+				0
+			],
+			"offset": [
+				-4,
+				-22,
+				-4
+			],
+			"parent": "torso"
+		},
+		"arm_right": {
+			"file": "res://assets/characters/vox_goblin/trasgo_warrior_arm_right.vox",
+			"pivot": [
+				-15,
+				76,
+				0
+			],
+			"offset": [
+				-4,
+				-22,
+				-4
+			],
+			"parent": "torso"
+		},
+		"forearm_left": {
+			"file": "res://assets/characters/vox_goblin/trasgo_warrior_forearm_left.vox",
+			"pivot": [
+				14,
+				56,
+				0
+			],
+			"offset": [
+				-4,
+				-20,
+				-4
+			],
+			"parent": "arm_left"
+		},
+		"forearm_right": {
+			"file": "res://assets/characters/vox_goblin/trasgo_warrior_forearm_right.vox",
+			"pivot": [
+				-15,
+				56,
+				0
+			],
+			"offset": [
+				-4,
+				-20,
+				-4
+			],
+			"parent": "arm_right"
+		},
+		"hand_left": {
+			"file": "res://assets/characters/vox_goblin/trasgo_warrior_hand_left.vox",
+			"pivot": [
+				14,
+				38,
+				0
+			],
+			"offset": [
+				-3,
+				-8,
+				-2
+			],
+			"parent": "forearm_left"
+		},
+		"hand_right": {
+			"file": "res://assets/characters/vox_goblin/trasgo_warrior_hand_right.vox",
+			"pivot": [
+				-15,
+				38,
+				0
+			],
+			"offset": [
+				-3,
+				-8,
+				-2
+			],
+			"parent": "forearm_right"
+		},
+		"leg_left": {
+			"file": "res://assets/characters/vox_goblin/trasgo_warrior_leg_left.vox",
+			"pivot": [
+				5,
+				46,
+				0
+			],
+			"offset": [
+				-3,
+				-22,
+				-3
+			],
+			"parent": "hips"
+		},
+		"leg_right": {
+			"file": "res://assets/characters/vox_goblin/trasgo_warrior_leg_right.vox",
+			"pivot": [
+				-6,
+				46,
+				0
+			],
+			"offset": [
+				-3,
+				-22,
+				-3
+			],
+			"parent": "hips"
+		},
+		"shin_left": {
+			"file": "res://assets/characters/vox_goblin/trasgo_warrior_shin_left.vox",
+			"pivot": [
+				5,
+				26,
+				0
+			],
+			"offset": [
+				-4,
+				-26,
+				-4
+			],
+			"parent": "leg_left"
+		},
+		"shin_right": {
+			"file": "res://assets/characters/vox_goblin/trasgo_warrior_shin_right.vox",
+			"pivot": [
+				-6,
+				26,
+				0
+			],
+			"offset": [
+				-4,
+				-26,
+				-4
+			],
+			"parent": "leg_right"
+		}
+	}
+}

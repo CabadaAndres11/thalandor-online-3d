@@ -18,6 +18,13 @@ const BODIES := {
 	# Plan 9: bodies of their own (tools/art/undead_bodies.mjs), same parts and pivots.
 	"zombie": {"rig": "res://assets/characters/vox_undead/zombie.json", "scale": 0.18},
 	"herald": {"rig": "res://assets/characters/vox_undead/herald.json", "scale": 0.18},
+	# Plan 9.2: the goblin village (tools/art/goblin_bodies.mjs).
+	"goblin": {"rig": "res://assets/characters/vox_goblin/goblin.json", "scale": 0.18},
+	"trasgo_warrior": {"rig": "res://assets/characters/vox_goblin/trasgo_warrior.json", "scale": 0.18},
+	"trasgo_archer": {"rig": "res://assets/characters/vox_goblin/trasgo_archer.json", "scale": 0.18},
+	"trasgo_shaman": {"rig": "res://assets/characters/vox_goblin/trasgo_shaman.json", "scale": 0.18},
+	"ogre": {"rig": "res://assets/characters/vox_goblin/ogre.json", "scale": 0.18},
+	"goblin_king": {"rig": "res://assets/characters/vox_goblin/goblin_king.json", "scale": 0.18},
 }
 const DEFAULT_BODY := "v1"
 const PARTS := ["hips", "torso", "head", "arm_left", "arm_right", "forearm_left", "forearm_right",

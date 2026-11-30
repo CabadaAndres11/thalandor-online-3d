@@ -1,0 +1,15 @@
+{
+	"id": "aldea_sargento_encargo",
+	"nodes": {
+		"start": {
+			"lines": [
+				["sargento_holt", "DLG_AG_SARG_1"],
+				["sargento_holt", "DLG_AG_SARG_2"],
+				["player", "DLG_AG_SARG_3"],
+				["sargento_holt", "DLG_AG_SARG_4"],
+				["sargento_holt", "DLG_AG_SARG_5"]
+			],
+			"choices": [{"text": "DLG_AG_SARG_ACCEPT", "action": "accept"}, {"text": "DLG_AG_SARG_LATER"}]
+		}
+	}
+}

@@ -1,0 +1,30 @@
+{
+	"id": "rey_goblin",
+	"skippable": true,
+	"stage": "here",
+	"actors": {
+		"yo": {"player": true, "at": [121.5, 34], "facing": 180},
+		"rey": {"monster": "goblin_king", "at": [121.5, 26.5], "facing": 0},
+		"g1": {"monster": "goblin", "at": [118, 29], "facing": 0, "hidden": true},
+		"g2": {"monster": "goblin", "at": [125, 29], "facing": 0, "hidden": true}
+	},
+	"tracks": [
+		[
+			{"camera": {"at": [128, 6, 37], "look": [121.5, 3, 26.5], "fov": 46}, "time": 0},
+			{"camera": {"at": [125, 5, 33], "look": [121.5, 3.5, 26.5]}, "time": 20, "ease": "in_out"}
+		],
+		[
+			{"fade": "in", "time": 0.6},
+			{"line": ["rey", "SCN_AG_REY_1"], "time": 3.2},
+			{"line": ["player", "SCN_AG_REY_2"], "time": 2.8},
+			{"line": ["rey", "SCN_AG_REY_3"], "time": 3.6},
+			{"pose": ["rey", "heavy"], "time": 0.8},
+			{"shake": "", "time": 0.5},
+			{"show": "g1"},
+			{"show": "g2"},
+			{"line": ["rey", "SCN_AG_REY_4"], "time": 3.2},
+			{"line": ["player", "SCN_AG_REY_5"], "time": 2.4},
+			{"fade": "out", "time": 0.8}
+		]
+	]
+}

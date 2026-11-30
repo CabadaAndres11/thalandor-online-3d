@@ -1,0 +1,31 @@
+{
+	"id": "goblin_king",
+	"name": "MON_GOBLIN_KING",
+	"model": "humanoid:goblin_king",
+	"tint": "#86b84a",
+	"scale": 2.5,
+	"radius": 1.3,
+	"speed": 3.2,
+	"stats": {"max_hp": 2200, "armor": 34, "attack_power": 24, "crit_chance": 0.06},
+	"aggro_range": 11,
+	"leash_range": 26,
+	"attack_range": 3.4,
+	"behavior": "boss",
+	"boss": true,
+	"abilities": ["goblin_king_anchor"],
+	"specials": [
+		{"ability": "goblin_king_stomp", "from_phase": 1, "max_range": 4},
+		{"ability": "goblin_king_belly", "from_phase": 2, "min_range": 4, "max_range": 10}
+	],
+	"summon": {"type": "goblin", "count": 3, "every_s": 16, "from_phase": 2, "max_alive": 6},
+	"look": {
+		"skin": "#86b84a",
+		"eyes": "#ff9a2a",
+		"hair": "#3e2716",
+		"primary": "#5a3a24",
+		"secondary": "#e0b83a",
+		"trousers": "#3e2716",
+		"pieces": ["weapon_king_anchor"],
+		"body": "goblin_king"
+	}
+}

@@ -1,0 +1,23 @@
+{
+	"id": "rey_goblin_muerte",
+	"skippable": true,
+	"stage": "here",
+	"actors": {"yo": {"player": true, "at": [121.5, 33], "facing": 180}, "rey": {"monster": "goblin_king", "at": [121.5, 28], "facing": 0}},
+	"tracks": [
+		[
+			{"camera": {"at": [127, 5, 35], "look": [121.5, 2, 28.5], "fov": 44}, "time": 0},
+			{"camera": {"at": [124.5, 3.4, 32], "look": [121.5, 1.6, 28]}, "time": 12, "ease": "in_out"}
+		],
+		[
+			{"fade": "in", "time": 0.6},
+			{"pose": ["rey", "kneel"], "time": 0.4},
+			{"line": ["rey", "SCN_AG_MUERTE_1"], "time": 3.2},
+			{"line": ["rey", "SCN_AG_MUERTE_2"], "time": 3.2},
+			{"pose": ["rey", "die"], "time": 1.4},
+			{"shake": "", "time": 0.6},
+			{"wait": "", "time": 0.8},
+			{"line": ["player", "SCN_AG_MUERTE_3"], "time": 2.4},
+			{"fade": "out", "time": 0.8}
+		]
+	]
+}

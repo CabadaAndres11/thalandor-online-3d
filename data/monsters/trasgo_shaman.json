@@ -1,0 +1,29 @@
+{
+	"id": "trasgo_shaman",
+	"name": "MON_TRASGO_SHAMAN",
+	"model": "humanoid:trasgo_shaman",
+	"tint": "#4f9a3a",
+	"scale": 1.05,
+	"radius": 0.4,
+	"speed": 3.6,
+	"stats": {"max_hp": 80, "armor": 4, "attack_power": 12, "crit_chance": 0.05},
+	"aggro_range": 12,
+	"leash_range": 24,
+	"attack_range": 10,
+	"behavior": "ranged_kite",
+	"kite_range": 5,
+	"pack": true,
+	"pack_group": "goblins",
+	"pack_radius": 10,
+	"abilities": ["trasgo_hex"],
+	"look": {
+		"skin": "#4f9a3a",
+		"eyes": "#ff9a2a",
+		"hair": "#3e2716",
+		"primary": "#5a3a24",
+		"secondary": "#e0b83a",
+		"trousers": "#3e2716",
+		"pieces": ["weapon_trasgo_staff"],
+		"body": "trasgo_shaman"
+	}
+}

@@ -1,0 +1,29 @@
+{
+	"id": "trasgo_archer",
+	"name": "MON_TRASGO_ARCHER",
+	"model": "humanoid:trasgo_archer",
+	"tint": "#4f9a3a",
+	"scale": 1.05,
+	"radius": 0.4,
+	"speed": 3.8,
+	"stats": {"max_hp": 75, "armor": 6, "attack_power": 12, "crit_chance": 0.06},
+	"aggro_range": 13,
+	"leash_range": 24,
+	"attack_range": 11,
+	"behavior": "ranged_kite",
+	"kite_range": 5,
+	"pack": true,
+	"pack_group": "goblins",
+	"pack_radius": 10,
+	"abilities": ["trasgo_arrow"],
+	"look": {
+		"skin": "#4f9a3a",
+		"eyes": "#ff9a2a",
+		"hair": "#3e2716",
+		"primary": "#5a3a24",
+		"secondary": "#e0b83a",
+		"trousers": "#3e2716",
+		"pieces": ["weapon_bow"],
+		"body": "trasgo_archer"
+	}
+}

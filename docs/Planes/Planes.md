@@ -41,6 +41,7 @@ Cada plan de la [[14 Hoja de ruta]] tiene su **spec** (diseño acordado) y su **
 | 8.3g · Árbol de talentos en anillos | Publicado (0.17.0) |
 | 8.3h · Kit elemental del mago y Venenero | Publicado (0.17.1) |
 | 9 · La mansión zombie (primera misión secundaria; siguen 9.1, 9.2…) | Hecho (0.18.0, sin publicar; [[Plan 9 — La mansión zombie (spec)|spec]], [[Plan 9 — La mansión zombie (plan)|plan]]) |
+| 9.2 · La aldea goblin (segunda misión secundaria) | Implementado, pendiente de prueba ([[Plan 9.2 — La aldea goblin (spec)|spec]], [[Plan 9.2 — La aldea goblin (plan)|plan]]) |
 | 10 · Secretos: clases, habilidades ocultas y títulos | Pendiente |
 | 11 · Oficios y materiales | Pendiente |
 | 12 · Sistema de objetos nuevo | Pendiente |

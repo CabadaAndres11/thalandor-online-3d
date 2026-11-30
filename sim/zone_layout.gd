@@ -463,6 +463,8 @@ func _scatter(s: Dictionary) -> void:
 			var rot := rng.randi_range(0, 3) * 90
 			if roll >= density or _road.has(c) or taken.has(c) or _near_any(c, keep_clear) or _near_exit(c) or in_band(c) or _in_sign_clear(c) or _in_water(c):
 				continue
+			if _in_rects(c, s.get("skip", [])): # a clearing kept free (Plan 9.2: the goblin village)
+				continue
 			if not _piece_defs.has(kind):
 				errors.append("unknown piece " + kind)
 				return
@@ -621,6 +623,15 @@ func _add_margin(kind: String) -> void:
 			if roll >= density or (not inside and _in_way_out(c, open)):
 				continue
 			margin_pieces.append({"id": piece, "at": c, "rot": rot})
+
+
+## True when `c` lies in one of the rects [[x, z, w, d], ...].
+static func _in_rects(c: Vector2i, rects: Variant) -> bool:
+	for r: Variant in (rects if rects is Array else []):
+		var a: Array = r
+		if c.x >= int(a[0]) and c.y >= int(a[1]) and c.x < int(a[0]) + int(a[2]) and c.y < int(a[1]) + int(a[3]):
+			return true
+	return false
 
 
 ## Cells the zone keeps free of margin ("margin_skip": [[x, z, w, d], ...]): a building stands there.

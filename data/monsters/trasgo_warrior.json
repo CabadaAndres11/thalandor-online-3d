@@ -1,0 +1,28 @@
+{
+	"id": "trasgo_warrior",
+	"name": "MON_TRASGO_WARRIOR",
+	"model": "humanoid:trasgo_warrior",
+	"tint": "#4f9a3a",
+	"scale": 1.05,
+	"radius": 0.45,
+	"speed": 3.8,
+	"stats": {"max_hp": 115, "armor": 14, "attack_power": 13, "crit_chance": 0.05},
+	"aggro_range": 9,
+	"leash_range": 22,
+	"attack_range": 1.9,
+	"behavior": "melee",
+	"pack": true,
+	"pack_group": "goblins",
+	"pack_radius": 10,
+	"abilities": ["trasgo_axe"],
+	"look": {
+		"skin": "#4f9a3a",
+		"eyes": "#ff9a2a",
+		"hair": "#3e2716",
+		"primary": "#5a3a24",
+		"secondary": "#e0b83a",
+		"trousers": "#3e2716",
+		"pieces": ["weapon_trasgo_axe"],
+		"body": "trasgo_warrior"
+	}
+}
