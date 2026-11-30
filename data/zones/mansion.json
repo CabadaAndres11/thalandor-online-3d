@@ -163,8 +163,6 @@
 		{"id": "mansion_wall", "at": [31, 33], "rot": 90},
 		{"id": "mansion_wall", "at": [31, 35], "rot": 90},
 		{"id": "mansion_wall", "at": [31, 37], "rot": 90},
-		{"id": "mansion_stairs", "at": [4, 44], "rot": 0},
-		{"id": "mansion_stairs", "at": [40, 44], "rot": 0},
 		{"id": "broken_table", "at": [6, 24], "rot": 0},
 		{"id": "broken_chair", "at": [10, 30], "rot": 0},
 		{"id": "broken_table", "at": [38, 26], "rot": 0},

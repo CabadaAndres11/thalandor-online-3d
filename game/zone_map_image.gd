@@ -50,9 +50,15 @@ static func markers(layout: ZoneLayout, client: ClientSession) -> Array:
 	var out := []
 	var npcs := NpcDB.load_default()
 	for n: Dictionary in layout.npcs:
+		var cell := Vector2(float(n.at[0]) + 0.5, float(n.at[1]) + 0.5)
+		# Plan 9.1: an NPC with a quest to give or to hand in shows its "!" or "?" in the quest's colour.
+		var sign := NpcTalk.mark(str(n.id), client.quests, client.progress.level, client.class_id, QuestDB.load_default()) if client != null else ""
+		if sign != "":
+			out.append({"kind": "npc_quest", "sign": sign, "cell": cell, "label": tr_key(str(npcs.npc(str(n.id)).get("name", n.id))), "yaw": 0.0})
+			continue
 		if bool(npcs.npc(str(n.id)).get("minor", false)):
 			continue # townsfolk and vendors are not marked (2026-11-27)
-		out.append({"kind": "npc", "cell": Vector2(float(n.at[0]) + 0.5, float(n.at[1]) + 0.5),
+		out.append({"kind": "npc", "cell": cell,
 			"label": tr_key(str(npcs.npc(str(n.id)).get("name", n.id))), "yaw": 0.0})
 	for e: Dictionary in layout.exits:
 		var r: Rect2i = e.area

@@ -1478,8 +1478,8 @@
 	"iron_gate": {
 		"vox": "res://assets/world/iron_gate.vox",
 		"scale": 0.5,
-		"offset": [-1, 0, 5],
-		"footprint": [[0, 0], [2, 0]],
+		"offset": [-1, 0, 4],
+		"footprint": [[0, 0], [4, 0]],
 		"shadow": "medium",
 		"range": 90
 	},

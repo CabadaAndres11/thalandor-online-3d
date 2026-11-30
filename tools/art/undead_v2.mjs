@@ -330,11 +330,12 @@ function queenSleeve(seed) {
   for (const v of [...s.cells.values()]) if (v[1] <= -16 && v[1] < -26 + ragged(v[0], v[2], seed) * 2) s.cells.delete(`${v[0]},${v[1]},${v[2]}`);
   return paint(without(s, ARM), seed);
 }
-// The spell book floating open beside the left hand, turned towards her: its pages face up and
+// The spell book floating open in front of her at the waist (Plan 9.1: held by nothing, it no
+// longer swings with her arm), turned towards her: its pages face up and
 // back to her face, the dark cover outwards; green runes on the pages.
 function queenBook() {
   const s = new Shape();
-  const o = [9, -2, 9], e2 = [0, 0.8, 0.6], n = [0, 0.6, -0.8]; // origin, the page's up, the page's face
+  const o = [0, 14, 20], e2 = [0, 0.8, 0.6], n = [0, 0.6, -0.8]; // origin, the page's up, the page's face
   const at = (u, v, w) => [r(o[0] + u), r(o[1] + v * e2[1] + w * n[1]), r(o[2] + v * e2[2] + w * n[2])];
   for (const side of [-1, 1]) for (let x = 0; x <= 8; x++) for (let v = -6; v <= 6; v++) {
     const lift = x * 0.3; // the halves rise a little from the spine, like an open book
@@ -343,7 +344,7 @@ function queenBook() {
     if (x <= 7 && Math.abs(v) <= 5) s.put(...at(side * x, v, 1 - lift), (x > 1 && (x * 3 + v * 5) % 7 === 0) ? GLOW : PAGE);
   }
   for (let v = -6; v <= 6; v++) s.put(...at(0, v, -1), COVER_D); // the spine
-  return without(paint(s, 85), HAND);
+  return paint(s, 85);
 }
 
 export function undeadV2() {
@@ -354,7 +355,7 @@ export function undeadV2() {
     queen_dress: p(queenDress(), "torso"),
     queen_sleeve_left: p(queenSleeve(91), "arm_left"),
     queen_sleeve_right: p(queenSleeve(92), "arm_right"),
-    queen_book: p(queenBook(), "hand_left"),
+    queen_book: p(queenBook(), "hips"),
     ...undeadCuffsV2(),
     ...undeadHipsV2(),
   };

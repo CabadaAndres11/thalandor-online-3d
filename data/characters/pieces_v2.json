@@ -364,7 +364,7 @@
 		"tag": "monster",
 		"hides": []
 	},
-	"queen_book": {"file": "res://assets/characters/pieces_v2/queen_book.vox", "part": "hand_left", "offset": [1, -9, 5], "tag": "monster", "hides": []},
+	"queen_book": {"file": "res://assets/characters/pieces_v2/queen_book.vox", "part": "hips", "offset": [-8, 7, 16], "tag": "monster", "hides": []},
 	"queen_cuff_left": {
 		"file": "res://assets/characters/pieces_v2/queen_cuff_left.vox",
 		"part": "forearm_left",

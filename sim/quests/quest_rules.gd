@@ -60,8 +60,7 @@ static func start(world: SimWorld, p: PlayerState, id: String) -> bool:
 		return false
 	var q := _db(world).quest(id)
 	p.quests.active[id] = {"step": 0, "counts": _zeros(q, 0)}
-	if p.quests.tracked == "":
-		p.quests.tracked = id
+	p.quests.tracked = id # a quest just taken is followed at once (Plan 9.1)
 	p.quests_dirty = true
 	world.emit(["quest_started", p.id, id])
 	_give(world, p, q)

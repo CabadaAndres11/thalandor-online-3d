@@ -20,6 +20,10 @@ const SHOTS := {
 	"palacio_1": ["palacio", Vector3(20.0, 3.0, 50.0), Vector3(20.0, 2.4, 4.0), 55.0],
 	"cripta_prueba_1": ["cripta_prueba", Vector3(24.5, 1.8, 5.0), Vector3(24.5, 1.6, 30.0), 60.0],
 	"cripta_prueba_2": ["cripta_prueba", Vector3(14.0, 2.4, 30.0), Vector3(30.0, 1.0, 46.0), 60.0],
+	"cementerio_1": ["cementerio", Vector3(64.0, 3.0, 44.0), Vector3(59.0, 5.0, 8.0), 58.0],
+	"cementerio_2": ["cementerio", Vector3(40.0, 2.4, 80.0), Vector3(26.0, 1.2, 56.0), 58.0],
+	"mansion_1": ["mansion", Vector3(23.5, 2.6, 56.0), Vector3(23.5, 1.4, 30.0), 60.0],
+	"mansion_2": ["mansion", Vector3(4.0, 3.0, 36.0), Vector3(12.0, 1.0, 20.0), 60.0],
 }
 
 var _queue: Array = []

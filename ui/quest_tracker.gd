@@ -43,17 +43,17 @@ func _init() -> void:
 	_name = _labels[0][0]
 
 
-## The quests shown, in order: the tracked one, then the rest of the active ones (at most MAX).
+## The quests shown, in order (at most MAX): the story always on top (Plan 9.1), then the
+## side quests; within each, the tracked one first.
 static func shown(log: QuestLog, quests: QuestDB) -> Array:
-	var out: Array = []
-	if log.tracked != "" and log.is_active(log.tracked) and not quests.quest(log.tracked).is_empty():
-		out.append(log.tracked)
+	var ids: Array = []
 	for id: String in log.active:
-		if out.size() >= MAX:
-			break
-		if not id in out and not quests.quest(id).is_empty():
-			out.append(id)
-	return out
+		if not quests.quest(id).is_empty():
+			ids.append(id)
+	var rank := func(id: String) -> int:
+		return (2 if QuestText.is_side(quests, id) else 0) + (0 if id == log.tracked else 1)
+	ids.sort_custom(func(a: String, b: String) -> bool: return rank.call(a) < rank.call(b))
+	return ids.slice(0, MAX)
 
 
 func refresh(log: QuestLog, quests: QuestDB, bag: Inventory) -> void:

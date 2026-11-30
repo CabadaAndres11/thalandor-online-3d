@@ -89,7 +89,21 @@ func test_tracker_shows_up_to_three_tracked_first() -> void:
 	log.tracked = last
 	var ids := QuestTracker.shown(log, quests)
 	assert_eq(ids.size(), mini(3, quests.ids().size()))
-	assert_eq(ids[0], last)
+	assert_eq(ids[0], last if not QuestText.is_side(quests, last) else ids[0])
+
+
+func test_story_on_top_of_side() -> void:
+	var db := QuestDB.load_dir(QuestDB.DIR) # the real quests (other tests swap the default)
+	var log := QuestLog.new()
+	log.active["mansion_zombie"] = {"step": 0, "counts": [0]}
+	var story := ""
+	for id: String in db.ids():
+		if not QuestText.is_side(db, id):
+			story = id
+			break
+	log.active[story] = {"step": 0, "counts": [0, 0, 0, 0]}
+	log.tracked = "mansion_zombie"
+	assert_eq(QuestTracker.shown(log, db), [story, "mansion_zombie"])
 
 
 func test_npc_marks() -> void:

@@ -30,6 +30,17 @@ static func draw(ci: CanvasItem, m: Dictionary, at: Vector2, radius: float, turn
 				star.append(at + Vector2(0, -rr).rotated(TAU * i / 10.0))
 			ci.draw_colored_polygon(star, col)
 			ci.draw_polyline(star + PackedVector2Array([star[0]]), Color.BLACK, 1.0)
+		"npc_quest":
+			# Plan 9.1: the NPC's quest sign, "!" or "?", gold for the story, sky blue for a side quest.
+			var sign := str(m.get("sign", "!"))
+			var c := Color(0.6, 0.6, 0.6) if sign == "!grey" else (QuestText.SIDE_COLOR if sign.ends_with("side") else QuestText.STORY_COLOR)
+			var font := ThemeDB.fallback_font
+			var size := int(radius * 4.2)
+			var glyph := sign.left(1)
+			var w := font.get_string_size(glyph, HORIZONTAL_ALIGNMENT_LEFT, -1, size).x
+			var pos := at + Vector2(-w / 2.0, size * 0.36)
+			ci.draw_string_outline(font, pos, glyph, HORIZONTAL_ALIGNMENT_LEFT, -1, size, 4, Color.BLACK)
+			ci.draw_string(font, pos, glyph, HORIZONTAL_ALIGNMENT_LEFT, -1, size, c)
 		"foe":
 			ci.draw_circle(at, radius * 0.8, col)
 		"dungeon":

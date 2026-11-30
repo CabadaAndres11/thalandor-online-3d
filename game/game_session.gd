@@ -544,6 +544,12 @@ func play_cutscene(scene_id: String) -> CutscenePlayer:
 			origin = Vector3(floorf(me.position.x), 0, floorf(me.position.z))
 	_scene_hidden.clear()
 	for spec: Variant in (data.get("actors", {}) as Dictionary).values():
+		# Plan 9.1: a monster that plays in the scene hides its real self (one Queen, not two).
+		if spec is Dictionary and (spec as Dictionary).has("monster"):
+			for ma: MonsterAvatar in _monster_avatars.values():
+				if ma.monster_type == str(spec.monster) and ma.visible:
+					ma.visible = false
+					_scene_hidden.append(ma)
 		if spec is Dictionary and (spec as Dictionary).has("npc"):
 			var same: Array = [npc_avatar(str(spec.npc))]
 			for w: Dictionary in _walkers:

@@ -123,7 +123,7 @@ const SIDE_COLOR := Color("#5cc8ff")
 
 static func is_side(quests: QuestDB, id: String) -> bool:
 	var q := quests.quest(id)
-	return not q.is_empty() and not bool(q.get("story", false))
+	return not q.is_empty() and not bool(q.get("story", true)) # like NpcTalk.mark: story unless it says not
 
 
 ## True when the active quest that wants this point is a side quest.

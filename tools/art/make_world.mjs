@@ -1068,10 +1068,17 @@ function undeadPieces(addAny) {
   for (let x = 1; x < 40; x += 4) { fenceI.box(x, 0, 9, x, 30, 10, WROUGHT); fenceI.box(x, 31, 9, x, 33, 10, GRAVE_L); }
   for (const y of [4, 26]) fenceI.box(0, y, 9, 39, y + 1, 10, WROUGHT);
   add("iron_fence", fenceI);
+  // The graveyard gate (5 cells, Plan 9.1): two stone posts on the outer cells, in line with the
+  // fence, and the two iron leaves swung wide open, leaving the middle three cells clear.
   const gate = new Shape();
-  for (const x of [0, 52]) gate.box(x, 0, 6, x + 7, 44, 13, GRAVE).box(x - 1, 45, 5, x + 8, 48, 14, GRAVE_D);
-  for (let x = 9; x < 51; x += 4) if (x < 18 || x > 42) gate.box(x, 0, x < 30 ? 9 + (x - 9) : 9 + (51 - x), x, 38, x < 30 ? 10 + (x - 9) : 10 + (51 - x), WROUGHT); // the leaves, swung open
-  add("iron_gate", paint(gate, GRAVE, [GRAVE, GRAVE_D, GRAVE_L], 211), { footprint: [[0, 0], [2, 0]] });
+  for (const x of [0, 90]) gate.box(x, 0, 5, x + 9, 46, 14, GRAVE).box(x - 1, 47, 4, x + 10, 50, 15, GRAVE_D).box(x + 2, 51, 7, x + 7, 55, 12, GRAVE_L);
+  for (const [x0, dir] of [[10, 1], [89, -1]]) for (let k = 0; k < 18; k += 3) { // each leaf turned back against the fence
+    const x = x0 + dir * Math.round(k * 0.35), z = 10 + k;
+    gate.box(x, 0, z, x, 40, z + 1, WROUGHT).box(x, 41, z, x, 43, z + 1, GRAVE_L);
+    if (k > 0) for (const y of [4, 36]) gate.box(Math.min(x, x0 + dir * Math.round((k - 3) * 0.35)), y, z - 2, Math.max(x, x0 + dir * Math.round((k - 3) * 0.35)), y + 1, z, WROUGHT);
+  }
+  gate.box(10, 44, 9, 89, 46, 10, WROUGHT); // the arch bar over the way in
+  add("iron_gate", paint(gate, GRAVE, [GRAVE, GRAVE_D, GRAVE_L], 211), { footprint: [[0, 0], [4, 0]] });
   // Dead trees: a grey twisted trunk and bare branches.
   const deadTree = (seed, n) => {
     const s = new Shape();

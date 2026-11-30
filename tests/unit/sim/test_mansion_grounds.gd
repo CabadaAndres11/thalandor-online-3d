@@ -23,3 +23,19 @@ func test_rats_in_both_zones() -> void:
 		var rats := z.hordes.filter(func(h: Dictionary) -> bool: return str(h.monsters[0][0]) == "plague_rat")
 		assert_false(rats.is_empty(), id)
 	assert_false(MonsterDB.load_default().get_type("plague_rat").is_empty())
+
+
+func test_graveyard_gate_is_the_way_out() -> void:
+	var z := ZoneLayout.load_id("cementerio")
+	var out: Array = z.exits.filter(func(e: Dictionary) -> bool: return str(e.to) == "bosque")
+	assert_eq(out.size(), 1)
+	var r: Rect2i = out[0].area
+	assert_eq(r.position.y, 85, "on the gate")
+	for x in range(59, 62):
+		assert_true(z.walkable(Vector2i(x, 85)), "the gate is three cells wide: %d" % x)
+
+
+func test_no_stairs_in_the_mansion() -> void:
+	for p: Dictionary in ZoneLayout.load_id("mansion").pieces:
+		assert_ne(str(p.id), "mansion_stairs")
+

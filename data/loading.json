@@ -6,7 +6,9 @@
 		"default": ["res://assets/ui/loading/aldea_1.jpg", "res://assets/ui/loading/bosque_1.jpg"],
 		"camino": ["res://assets/ui/loading/camino_1.jpg", "res://assets/ui/loading/camino_2.jpg"],
 		"capital": ["res://assets/ui/loading/capital_1.jpg", "res://assets/ui/loading/capital_2.jpg"],
-		"palacio": ["res://assets/ui/loading/palacio_1.jpg"]
+		"palacio": ["res://assets/ui/loading/palacio_1.jpg"],
+		"cementerio": ["res://assets/ui/loading/cementerio_1.jpg", "res://assets/ui/loading/cementerio_2.jpg"],
+		"mansion": ["res://assets/ui/loading/mansion_1.jpg", "res://assets/ui/loading/mansion_2.jpg"]
 	},
 	"tips": [
 		"TIP_ATTRIBUTES",
