@@ -18,7 +18,7 @@ Segunda misión secundaria: unos goblins saquean los carros del camino a la capi
 
 ### Historia
 - **Motivo:** desde hace semanas, los carros que van del bosque a la capital por el camino aparecen volcados y vacíos. Los goblins se llevan la mercancía a una aldea amurallada escondida en el bosque.
-- **Quien la da:** el **sargento Bram Holt** (nombre propuesto), de la guardia del camino. Está en el bosque, junto a la salida al camino, cerca de un carro volcado. Ha perdido hombres en las emboscadas.
+- **Quien la da:** el **sargento Edric Halden** (nombre propuesto), de la guardia del camino. Está en el bosque, junto a la salida al camino, cerca de un carro volcado. Ha perdido hombres en las emboscadas.
 - **Entrega:** al sargento, que sigue vivo. A diferencia de la mansión, la misión no se cierra sola.
 
 ### Misión «La aldea goblin»

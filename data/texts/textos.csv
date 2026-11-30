@@ -1479,10 +1479,10 @@ AB_GOBLIN_KING_STOMP,Pisotón
 AB_GOBLIN_KING_STOMP_DESC,"Hace temblar el suelo a su alrededor y aturde."
 AB_GOBLIN_KING_BELLY,Panzazo
 AB_GOBLIN_KING_BELLY_DESC,"Se lanza con toda su barriga, arrollando y ralentizando."
-NPC_SARGENTO_HOLT,Sargento Bram Holt
+NPC_SARGENTO_HOLT,Sargento Edric Halden
 NPC_SARGENTO_HOLT_GREET,"Mantén los ojos abiertos en este bosque."
 QUEST_ALDEA_GOBLIN,La aldea goblin
-QUEST_ALDEA_GOBLIN_SUM,"Los goblins saquean los carros del camino a la capital desde una aldea fortificada en el este del bosque. El sargento Holt quiere que la limpies y acabes con su rey."
+QUEST_ALDEA_GOBLIN_SUM,"Los goblins saquean los carros del camino a la capital desde una aldea fortificada en el este del bosque. El sargento Halden quiere que la limpies y acabes con su rey."
 QUEST_AG_S1,Busca la aldea goblin al norte del camino.
 QUEST_AG_O_PUERTA,Llega a la aldea goblin
 QUEST_AG_S2,"Limpia la aldea: goblins, trasgos y ogros."
@@ -1495,7 +1495,7 @@ QUEST_AG_BOTIN2_TXT,"Barriles de vino de la capital, vacíos, y una carta de por
 QUEST_AG_BOTIN3_TXT,"Oro, cubiertos de plata y una corona de juguete. Todo apilado para llevarlo al trono."
 QUEST_AG_S4,Derrota al Rey Goblin.
 QUEST_AG_O_REY,Derrota al Rey Goblin
-QUEST_AG_S5,El Rey Goblin ha caído. Vuelve con el sargento Holt.
+QUEST_AG_S5,El Rey Goblin ha caído. Vuelve con el sargento Halden.
 DLG_AG_SARG_1,"Alto. Este camino ya no es seguro, viajero."
 DLG_AG_SARG_2,"Tres carros en dos semanas. Volcados, saqueados, y mis hombres con flechas en la espalda."
 DLG_AG_SARG_3,¿Quién está detrás?
