@@ -39,3 +39,24 @@ func test_no_stairs_in_the_mansion() -> void:
 	for p: Dictionary in ZoneLayout.load_id("mansion").pieces:
 		assert_ne(str(p.id), "mansion_stairs")
 
+
+
+func test_no_signposts_indoors() -> void:
+	for id: String in ["mansion", "palacio"]:
+		var z := ZoneLayout.load_id(id)
+		assert_true(z.exit_markers.is_empty(), id)
+		for p: Dictionary in z.pieces:
+			assert_ne(str(p.id), "signpost", id)
+
+
+func test_signs_stand_clear_of_the_band() -> void:
+	var z := ZoneLayout.load_id("bosque")
+	for m: Dictionary in z.exit_markers:
+		assert_false(z.in_band(m.at), "%s sign at %s" % [m.to, m.at])
+
+
+func test_floor_debris_blocks() -> void:
+	var z := ZoneLayout.load_id("mansion")
+	for p: Dictionary in z.pieces:
+		if str(p.id) in ["debris_planks", "fallen_chandelier", "fallen_bookcase"]:
+			assert_true(z.collision().is_solid(p.at), str(p.id))

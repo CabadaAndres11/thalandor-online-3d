@@ -1117,7 +1117,7 @@ function undeadPieces(addAny) {
   const bchair = new Shape();
   bchair.box(2, 0, 2, 17, 3, 17, WOOD).box(2, 3, 2, 17, 4, 4, WOOD_D).box(2, 4, 4, 4, 22, 5, WOOD_D); // fallen on its back
   bchair.box(6, 0, 12, 14, 2, 14, RED_D);
-  add("broken_chair", paint(bchair, WOOD, [WOOD, WOOD_D], 223), { footprint: [] });
+  add("broken_chair", paint(bchair, WOOD, [WOOD, WOOD_D], 223));
   add("torn_painting", portrait(h), { footprint: [] });
   add("torn_landscape", landscape(h), { footprint: [] });
   brokenFurniture(add, h);
@@ -1317,13 +1317,13 @@ function brokenFurniture(add, h) {
   for (let z = 4; z < 52; z += 7) fb.box(4, 10, z, 35, 11, z + 1, WOOD_L);
   floorBooks(fb, 0, 38, 56, 66, 63);
   floorBooks(fb, 40, 52, 4, 50, 65);
-  add("fallen_bookcase", paint(fb, WOOD, [WOOD, WOOD_D], 63), { footprint: [] });
+  add("fallen_bookcase", paint(fb, WOOD, [WOOD, WOOD_D], 63)); // it blocks the way (Plan 9.1)
   const ch = new Shape(); // a wing armchair, the seat and back torn open
   ch.box(2, 8, 2, 21, 14, 21, RED_D).box(2, 15, 2, 21, 40, 6, RED_D).box(0, 8, 2, 3, 24, 21, RED_D).box(20, 8, 2, 23, 24, 21, RED_D);
   for (const [x, z] of [[1, 3], [22, 3], [1, 20]]) ch.box(x, 0, z, x + 1, 7, z + 1, WOOD_D);
   ch.box(22, 0, 20, 23, 3, 21, WOOD_D); // the fourth leg snapped short
   ch.box(8, 14, 9, 15, 16, 16, PLASTER).box(10, 30, 6, 13, 34, 7, PLASTER);
-  add("broken_armchair", paint(ch, RED_D, [RED_D, RED, RED_D], 67), { footprint: [] });
+  add("broken_armchair", paint(ch, RED_D, [RED_D, RED, RED_D], 67)); // it blocks the way (Plan 9.1)
   const wd = new Shape(); // a wardrobe, a door torn off and leaning, dark inside, clothes in rags
   wd.box(0, 0, 0, 29, 64, 13, WOOD).remove(2, 3, 3, 27, 60, 13).box(2, 3, 3, 27, 60, 3, DARKNESS);
   wd.box(0, 62, 0, 29, 66, 14, WOOD_L);
@@ -1331,17 +1331,20 @@ function brokenFurniture(add, h) {
   for (let y = 3; y < 54; y++) wd.box(30 + Math.round((54 - y) * 0.15), y, 14, 31 + Math.round((54 - y) * 0.15), y, 26, WOOD_D); // the left door, leaning on the side
   for (const x of [5, 9]) wd.box(x, 26, 5, x + 2, 54, 7, x === 9 ? CANVAS_D : RED_D);
   add("broken_wardrobe", paint(wd, WOOD, [WOOD, WOOD_D], 69), { footprint: [[0, 0], [1, 0]] });
-  const rug = new Shape(); // a long rug, gold border, ragged holes
-  for (let x = 0; x < 60; x++) for (let z = 0; z < 40; z++) {
-    if (h(x >> 2, 0, z >> 2, 71) % 13 === 0 || ((x < 3 || x > 56) && h(x, 0, z, 72) % 3 === 0)) continue;
-    rug.put(x, 0, z, x < 4 || x > 55 || z < 4 || z > 35 ? ROYAL_GOLD : ((x >> 3) + (z >> 3)) % 3 ? RED_D : ROYAL_D);
+  const rug = new Shape(); // a long rug (8 x 12 cells), gold border, a pattern of lozenges, ragged holes and frayed ends
+  const RW = 160, RL = 240;
+  for (let x = 0; x < RW; x++) for (let z = 0; z < RL; z++) {
+    if (h(x >> 3, 0, z >> 3, 71) % 17 === 0 || ((z < 4 || z > RL - 5) && h(x, 0, z, 72) % 3 === 0)) continue;
+    const bx = Math.min(x, RW - 1 - x), bz = Math.min(z, RL - 1 - z);
+    const lz = Math.abs(((x - RW / 2) % 40 + 40) % 40 - 20) + Math.abs(((z - RL / 2) % 40 + 40) % 40 - 20);
+    rug.put(x, 0, z, bx < 8 || bz < 8 ? ((bx === 3 || bz === 3) ? RED_D : ROYAL_GOLD) : (lz < 6 ? ROYAL_GOLD : lz < 12 ? ROYAL_D : RED_D));
   }
   add("torn_rug", rug, { footprint: [], flat: true });
   const cl = new Shape(); // a chandelier fallen on the boards: a bent ring, candles strewn, its chain
   for (let a = 0; a < 90; a++) { const t = (a / 90) * Math.PI * 2, x = Math.round(16 + Math.cos(t) * 14), z = Math.round(16 + Math.sin(t) * 12); cl.box(x, 0, z, x + 1, a > 60 ? 4 : 1, z + 1, WROUGHT); }
   for (let k = 0; k < 6; k++) { const x = 4 + h(k, 0, 73) % 26, z = 4 + h(k, 1, 73) % 26; cl.box(x, 0, z, x + 5, 1, z + 1, WAX); }
   for (let z = 16; z < 40; z += 2) cl.put(16, 0, z, WROUGHT);
-  add("fallen_chandelier", cl, { footprint: [] });
+  add("fallen_chandelier", cl); // it blocks the way (Plan 9.1)
   const ck = new Shape(); // a grandfather clock, its glass gone, its face cracked
   ck.box(0, 0, 0, 13, 58, 9, WOOD).box(0, 58, 0, 13, 62, 10, WOOD_L).remove(3, 6, 6, 10, 38, 9).box(3, 6, 6, 10, 38, 6, DARKNESS);
   ck.box(2, 43, 10, 11, 53, 10, PLASTER);
@@ -1355,7 +1358,7 @@ function brokenFurniture(add, h) {
     if (i & 1) db.box(x, y, z, x + len, y + 1, z + 2, i % 3 ? WOOD : WOOD_D); else db.box(x, y, z, x + 2, y + 1, z + len, i % 3 ? WOOD_D : WOOD);
   }
   for (let i = 0; i < 10; i++) { const x = h(i, 4, 77) % 30, z = h(i, 5, 77) % 30; db.box(x, 0, z, x + 3, 2, z + 3, PLASTER_D); }
-  add("debris_planks", db, { footprint: [] });
+  add("debris_planks", db); // it blocks the way (Plan 9.1)
 }
 
 // The cells a piece blocks: 1 m cells holding a voxel under BASE_H, sorted.

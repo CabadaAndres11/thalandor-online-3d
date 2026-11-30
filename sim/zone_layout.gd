@@ -535,6 +535,8 @@ func _add_exit_markers() -> void:
 			torches.append([a.x, a.y])
 			torches.append([b.x, b.y])
 		var sign := a + inward + (a - b).sign()
+		if in_band(sign): # beside the trees of the band the trees hide it (Plan 9.1): the other side
+			sign = b + inward + (b - a).sign()
 		# The board points out of the zone (its arrow is -x at rot 0; turn() turns it like a footprint).
 		var rot := 0
 		if inward.x < 0:
@@ -547,6 +549,8 @@ func _add_exit_markers() -> void:
 		var lo := Vector2i(mini(mini(a.x, b.x), sign.x), mini(mini(a.y, b.y), sign.y)) - Vector2i(2, 2)
 		var hi := Vector2i(maxi(maxi(a.x, b.x), sign.x), maxi(maxi(a.y, b.y), sign.y)) + Vector2i(3, 3)
 		_sign_clear.append(Rect2i(lo, hi - lo))
+		if not bool(_raw.get("exit_signs", true)): # indoors (the palace, the mansion): no signpost (Plan 9.1)
+			continue
 		if _piece_defs.has("signpost"): # (test piece tables have none)
 			_place("signpost", sign, rot)
 		exit_markers.append({"at": sign, "to": str(exits[i].to), "rot": rot, "exit": i})
