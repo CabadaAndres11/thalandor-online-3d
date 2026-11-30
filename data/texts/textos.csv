@@ -1412,3 +1412,34 @@ ZONE_CEMENTERIO,Cementerio de los Velmont
 ZONE_MANSION,Mansión Velmont
 NPC_NOBLE_HERIDO,Lord Aldric Velmont
 NPC_NOBLE_HERIDO_GREET,"Agh… tú… escúchame…"
+QUEST_MANSION_ZOMBIE,La mansión zombie
+QUEST_MANSION_ZOMBIE_SUM,"Lord Velmont murió en el bosque tras avisarte: los muertos han tomado su mansión y un ejército de zombies se prepara para asaltar la capital. No hay tiempo de avisar al ejército."
+QUEST_MZ_S1,Ve al cementerio de los Velmont.
+QUEST_MZ_S2,Acaba con los zombies y averigua qué los está levantando.
+QUEST_MZ_S3,Derrota a los Heraldos que guardan la puerta de la mansión.
+QUEST_MZ_S4,Entra en la mansión Velmont.
+QUEST_MZ_S5,Derrota a la Reina de los No Muertos.
+QUEST_MZ_O_ENTRADA,Llega al cementerio
+QUEST_MZ_O_ZOMBIES,Zombies destruidos
+QUEST_MZ_O_TUMBA1,Examina la tumba abierta junto al mausoleo
+QUEST_MZ_O_TUMBA2,Examina la tumba abierta del este
+QUEST_MZ_O_TUMBA3,Examina la tumba abierta del sur
+QUEST_MZ_O_HERALDOS,Heraldos Zombie derrotados
+QUEST_MZ_O_MANSION,Entra en la mansión
+QUEST_MZ_O_REINA,Reina de los No Muertos derrotada
+QUEST_MZ_TUMBA1_TXT,"La tierra está removida desde dentro. Hay marcas de uñas en la tapa del ataúd."
+QUEST_MZ_TUMBA2_TXT,"Alguien ha dibujado un círculo de runas verdes alrededor de la fosa. Todavía brillan."
+QUEST_MZ_TUMBA3_TXT,"Hojas arrancadas de un libro, escritas con tinta verde: nombres de muertos, uno tras otro. Todos tachados."
+DLG_MZ_NOBLE_1,"Agh… tú… espera… no te vayas…"
+DLG_MZ_NOBLE_2,"Soy Aldric Velmont. Los muertos… han salido de sus tumbas. Han tomado mi mansión."
+DLG_MZ_NOBLE_3,"¿Los muertos? ¿Quién los ha levantado?"
+DLG_MZ_NOBLE_4,"Una mujer… una reina pálida con un libro. Está reuniendo un ejército. Van a por la capital."
+DLG_MZ_NOBLE_5,"No hay tiempo de avisar al ejército… Tienes que detenerla tú. El camino sale al norte, por aquí."
+DLG_MZ_NOBLE_ACCEPT,Iré a tu mansión.
+DLG_MZ_NOBLE_6,"Ngh… gracias…"
+DLG_MZ_NOBLE_7,"Agh… no… hay… tiempo…"
+DLG_MZ_NOBLE_8,…
+SCN_MZ_REINA_1,"Otro vivo que llama a mi puerta. Qué amable."
+SCN_MZ_REINA_2,"Levantaos, hijos míos. Tenemos visita."
+SCN_MZ_REINA_3,Se acabó tu ejército.
+TITLE_REINA_NO_MUERTOS,Azote de la Reina

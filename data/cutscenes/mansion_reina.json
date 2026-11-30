@@ -1,0 +1,33 @@
+{
+	"id": "mansion_reina",
+	"skippable": true,
+	"stage": "here",
+	"actors": {
+		"yo": {"player": true, "at": [23.5, 30], "facing": 180},
+		"reina": {"monster": "undead_queen", "at": [23.5, 9], "facing": 0},
+		"z1": {"monster": "zombie", "at": [19, 13], "facing": 0, "hidden": true},
+		"z2": {"monster": "zombie", "at": [28, 13], "facing": 0, "hidden": true},
+		"z3": {"monster": "zombie", "at": [23.5, 15], "facing": 0, "hidden": true}
+	},
+	"tracks": [
+		[
+			{"camera": {"at": [30, 6, 24], "look": [23.5, 2, 9], "fov": 44}, "time": 0},
+			{"camera": {"at": [27, 4.5, 18], "look": [23.5, 2.5, 9]}, "time": 9, "ease": "in_out"}
+		],
+		[
+			{"fade": "in", "time": 0.6},
+			{"line": ["reina", "SCN_MZ_REINA_1"], "time": 3.2},
+			{"fx": "smoke", "at": [19, 13]},
+			{"show": "z1"},
+			{"fx": "smoke", "at": [28, 13]},
+			{"show": "z2"},
+			{"wait": "", "time": 0.8},
+			{"fx": "smoke", "at": [23.5, 15]},
+			{"show": "z3"},
+			{"shake": "", "time": 0.5},
+			{"line": ["reina", "SCN_MZ_REINA_2"], "time": 3.2},
+			{"line": ["player", "SCN_MZ_REINA_3"], "time": 2.4},
+			{"fade": "out", "time": 0.8}
+		]
+	]
+}

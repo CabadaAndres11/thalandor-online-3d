@@ -1,0 +1,16 @@
+{
+	"id": "mansion_noble_encargo",
+	"nodes": {
+		"start": {
+			"lines": [
+				["noble_herido", "DLG_MZ_NOBLE_1"],
+				["noble_herido", "DLG_MZ_NOBLE_2"],
+				["player", "DLG_MZ_NOBLE_3"],
+				["noble_herido", "DLG_MZ_NOBLE_4"],
+				["noble_herido", "DLG_MZ_NOBLE_5"]
+			],
+			"choices": [{"text": "DLG_MZ_NOBLE_ACCEPT", "next": "muerte", "action": "accept"}]
+		},
+		"muerte": {"lines": [["noble_herido", "DLG_MZ_NOBLE_6"], ["noble_herido", "DLG_MZ_NOBLE_7"], ["noble_herido", "DLG_MZ_NOBLE_8"]]}
+	}
+}

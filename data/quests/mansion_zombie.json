@@ -1,0 +1,40 @@
+{
+	"id": "mansion_zombie",
+	"name": "QUEST_MANSION_ZOMBIE",
+	"summary": "QUEST_MANSION_ZOMBIE_SUM",
+	"story": false,
+	"auto": false,
+	"giver": "noble_herido",
+	"turn_in": "",
+	"requires": {"level": 10},
+	"dialogues": {"offer": "mansion_noble_encargo"},
+	"steps": [
+		{"text": "QUEST_MZ_S1", "objectives": [{"type": "reach", "zone": "cementerio", "point": "entrada", "label": "QUEST_MZ_O_ENTRADA"}]},
+		{
+			"text": "QUEST_MZ_S2",
+			"objectives": [
+				{"type": "kill", "monster": "zombie", "count": 20, "zone": "cementerio", "label": "QUEST_MZ_O_ZOMBIES"},
+				{"type": "interact", "zone": "cementerio", "point": "tumba_1", "label": "QUEST_MZ_O_TUMBA1"},
+				{"type": "interact", "zone": "cementerio", "point": "tumba_2", "label": "QUEST_MZ_O_TUMBA2"},
+				{"type": "interact", "zone": "cementerio", "point": "tumba_3", "label": "QUEST_MZ_O_TUMBA3"}
+			]
+		},
+		{
+			"text": "QUEST_MZ_S3",
+			"objectives": [{"type": "kill", "monster": "undead_herald", "count": 2, "zone": "cementerio", "label": "QUEST_MZ_O_HERALDOS"}]
+		},
+		{
+			"text": "QUEST_MZ_S4",
+			"objectives": [{"type": "reach", "zone": "mansion", "point": "recibidor", "label": "QUEST_MZ_O_MANSION"}],
+			"on_done": {"scene": "mansion_reina"}
+		},
+		{
+			"text": "QUEST_MZ_S5",
+			"objectives": [
+				{"type": "scene", "scene": "mansion_reina"},
+				{"type": "kill", "monster": "undead_queen", "count": 1, "zone": "mansion", "label": "QUEST_MZ_O_REINA"}
+			]
+		}
+	],
+	"rewards": {"levels": 1, "gold": 300, "title": "TITLE_REINA_NO_MUERTOS", "set_item": "reina_no_muertos"}
+}

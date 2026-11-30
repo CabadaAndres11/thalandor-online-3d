@@ -88,7 +88,7 @@ static func _held(world: SimWorld, d: Dictionary) -> bool:
 	var h: Variant = d.get("hold")
 	if not h is Dictionary:
 		return false
-	var steps: Array = (h as Dictionary).get("steps", [])
+	var steps: Array = ((h as Dictionary).get("steps", []) as Array).map(func(s: Variant) -> int: return int(s)) # JSON gives floats
 	var qid := str((h as Dictionary).get("quest", ""))
 	for p: PlayerState in world.players.values():
 		if p.quests.active.has(qid) and int(p.quests.active[qid].step) in steps:

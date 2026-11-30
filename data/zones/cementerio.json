@@ -338,8 +338,8 @@
 	"torches": [[57, 86], [63, 86]],
 	"quest_points": [
 		{"id": "entrada", "at": [60, 76], "radius": 3},
-		{"id": "tumba_1", "at": [25, 40], "radius": 2, "look": "sparkle"},
-		{"id": "tumba_2", "at": [93, 58], "radius": 2, "look": "sparkle"},
-		{"id": "tumba_3", "at": [45, 72], "radius": 2, "look": "sparkle"}
+		{"id": "tumba_1", "at": [25, 40], "radius": 2, "look": "sparkle", "text": "QUEST_MZ_TUMBA1_TXT"},
+		{"id": "tumba_2", "at": [93, 58], "radius": 2, "look": "sparkle", "text": "QUEST_MZ_TUMBA2_TXT"},
+		{"id": "tumba_3", "at": [45, 72], "radius": 2, "look": "sparkle", "text": "QUEST_MZ_TUMBA3_TXT"}
 	]
 }
