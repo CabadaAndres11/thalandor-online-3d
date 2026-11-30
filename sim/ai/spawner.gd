@@ -55,8 +55,9 @@ func tick(world: SimWorld) -> void:
 				if not bool((points[m.spawn_index] as Dictionary).get("respawn", true)):
 					continue # a dungeon's monster stays dead until the dungeon is over
 				var respawn := float(points[m.spawn_index].get("respawn_s", 30.0))
-				if bool(m.def.get("boss", false)) and not (points[m.spawn_index] as Dictionary).has("respawn_s"):
-					respawn = world.balance.boss_respawn_s # a boss keeps its point's own time (Plan 9)
+				if bool(m.def.get("boss", false)):
+					# a boss waits balance.boss_respawn_s, or its point's own boss_respawn_s (Plan 9)
+					respawn = float((points[m.spawn_index] as Dictionary).get("boss_respawn_s", world.balance.boss_respawn_s))
 				(_due[m.spawn_index] as Array).append(m.died_tick + world.ticks(respawn))
 	for i in points.size():
 		if not _story_open(world, points[i]) or _held(world, points[i]):

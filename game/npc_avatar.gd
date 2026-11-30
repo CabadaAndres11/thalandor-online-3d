@@ -133,6 +133,13 @@ func set_dead(on: bool) -> void:
 		add_child(_blood)
 		set_prompt_visible(false)
 		set_mark("")
+	else: # the quest was abandoned: up again, the blood gone
+		var pose := str(NpcDB.load_default().npc(npc_id).get("pose", "idle"))
+		rig.set_pose_now(pose)
+		lying = pose == "lie"
+		if _blood != null:
+			_blood.free()
+			_blood = null
 
 
 func prompt_visible() -> bool:

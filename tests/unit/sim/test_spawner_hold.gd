@@ -32,7 +32,7 @@ func _on_step(w: SimWorld, step: int) -> PlayerState:
 
 
 func test_boss_uses_point_respawn() -> void:
-	var w := _world([{"type": "cult_acolyte", "at": [30, 30], "count": 1, "radius": 0, "respawn_s": 300}])
+	var w := _world([{"type": "cult_acolyte", "at": [30, 30], "count": 1, "radius": 0, "boss_respawn_s": 300}])
 	w.step({})
 	_kill_all(w)
 	_run(w, 200)
@@ -60,3 +60,25 @@ func test_hold_ignores_other_steps() -> void:
 	_kill_all(w)
 	_run(w, 10)
 	assert_eq(_alive(w).size(), 1, "step 1 does not hold it")
+
+
+## Review fix: the herald-kill step itself (2) must not hold, or a herald killed without
+## credit never comes back for whoever still needs it.
+func test_zone_hold_lets_the_kill_step_respawn() -> void:
+	var yard := ZoneLayout.load_id("cementerio")
+	var hold: Dictionary = yard.spawns.filter(func(s: Dictionary) -> bool: return s.type == "undead_herald")[0].hold
+	var w := _world([{"type": "marked_hound", "at": [30, 30], "count": 1, "radius": 0, "respawn_s": 5, "hold": hold}])
+	_on_step(w, 2)
+	w.step({})
+	_kill_all(w)
+	_run(w, 10)
+	assert_eq(_alive(w).size(), 1, "back for a player still on the kill step")
+
+
+## Review fix: a boss keeps balance.boss_respawn_s unless its point opts in with boss_respawn_s.
+func test_boss_point_respawn_needs_opt_in() -> void:
+	var w := _world([{"type": "cult_acolyte", "at": [30, 30], "count": 1, "radius": 0, "respawn_s": 60}])
+	w.step({})
+	_kill_all(w)
+	_run(w, 100)
+	assert_eq(_alive(w).size(), 0, "respawn_s alone does not change a boss's time")

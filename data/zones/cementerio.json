@@ -323,7 +323,7 @@
 			"radius": 0,
 			"respawn_s": 180,
 			"elite_chance": 0,
-			"hold": {"quest": "mansion_zombie", "steps": [2, 3]}
+			"hold": {"quest": "mansion_zombie", "steps": [3]}
 		},
 		{
 			"type": "undead_herald",
@@ -332,7 +332,7 @@
 			"radius": 0,
 			"respawn_s": 180,
 			"elite_chance": 0,
-			"hold": {"quest": "mansion_zombie", "steps": [2, 3]}
+			"hold": {"quest": "mansion_zombie", "steps": [3]}
 		}
 	],
 	"torches": [[57, 86], [63, 86]],

@@ -145,7 +145,7 @@ func test_second_player_sees_noble_alive() -> void:
 func test_heralds_held_for_group() -> void:
 	_accept()
 	_go("cementerio")
-	_p().quests.active[Q].step = 2
+	_p().quests.active[Q].step = 3 # beat them, on the way into the mansion
 	for i in host.balance.tick_rate:
 		host.tick()
 	var w := host.world_of(1)
@@ -156,7 +156,7 @@ func test_heralds_held_for_group() -> void:
 	_p().position = Vector3(60.5, 0, 80.5) # far from the door
 	for i in host.balance.tick_rate * 200:
 		host.tick()
-	assert_eq(heralds.call().size(), 0, "held while someone is on the heralds' step")
+	assert_eq(heralds.call().size(), 0, "held while someone who beat them is on the way in")
 	_p().quests.active.erase(Q)
 	_p().quests.done.append(Q)
 	for i in host.balance.tick_rate * 2:

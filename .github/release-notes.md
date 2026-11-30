@@ -11,7 +11,6 @@
 - **Primera misión secundaria, «La mansión zombie»** (niveles 10–15): al principio del bosque, un noble herido te cuenta que los muertos han tomado su mansión. Sigue el desvío al norte hasta el **cementerio de los Velmont**: acaba con los zombies, examina las tumbas abiertas, derrota a los dos **Heraldos Zombie** de la puerta y entra en la **mansión** para enfrentarte a la **Reina de los No Muertos** (proyectiles verdes, invoca zombies y pudre el suelo). Da un nivel entero y oro al instante, sin entregarla.
 - **Enemigos nuevos:** Zombie, Heraldo Zombie (carga avisada) y Reina de los No Muertos. Tras la misión, todos reaparecen para farmear: zombies al minuto, Heraldos a los 3 minutos y la Reina a los 5.
 - **Historia:** el enemigo del asalto a la aldea es ahora un acólito sin nombre.
-- Los jefes respetan su propio tiempo de reaparición.
 - **Todo el grupo tiene que usar la misma versión.**
 
 ### Novedades de la 0.17.1: kit elemental del mago y correcciones del prólogo
