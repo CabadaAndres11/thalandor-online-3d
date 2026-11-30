@@ -869,10 +869,10 @@
 	},
 	"garland": {
 		"vox": "res://assets/world/garland.vox",
-		"walkable": true,
 		"scale": 0.5,
 		"offset": [8, 0, 9],
 		"footprint": [[0, 0], [2, 0]],
+		"walkable": true,
 		"shadow": "medium",
 		"range": 90
 	},
@@ -1433,5 +1433,116 @@
 		"footprint": [[0, 1], [1, 1], [2, 1], [3, 1], [0, 2], [1, 2], [2, 2], [3, 2]],
 		"shadow": "medium",
 		"range": 90
-	}
+	},
+	"grave_stone_a": {
+		"vox": "res://assets/world/grave_stone_a.vox",
+		"scale": 0.5,
+		"offset": [3, 0, 2],
+		"footprint": [[0, 0]],
+		"shadow": "medium",
+		"range": 90
+	},
+	"grave_stone_b": {
+		"vox": "res://assets/world/grave_stone_b.vox",
+		"scale": 0.5,
+		"offset": [3, 0, 2],
+		"footprint": [[0, 0]],
+		"shadow": "medium",
+		"range": 90
+	},
+	"grave_cross": {"vox": "res://assets/world/grave_cross.vox", "scale": 0.5, "offset": [3, 0, 2], "footprint": [[0, 0]], "shadow": "medium", "range": 90},
+	"grave_open": {
+		"vox": "res://assets/world/grave_open.vox",
+		"scale": 0.5,
+		"offset": [0, 0, 0],
+		"footprint": [[0, 0], [0, 1]],
+		"shadow": "medium",
+		"range": 90
+	},
+	"mausoleum": {
+		"vox": "res://assets/world/mausoleum.vox",
+		"scale": 0.5,
+		"offset": [0, 0, 0],
+		"footprint": [[0, 0], [0, 1], [0, 2], [1, 0], [1, 1], [1, 2], [2, 0], [2, 1], [2, 2]],
+		"shadow": "medium",
+		"range": 90
+	},
+	"iron_fence": {
+		"vox": "res://assets/world/iron_fence.vox",
+		"scale": 0.5,
+		"offset": [0, 0, 9],
+		"footprint": [[0, 0], [1, 0]],
+		"shadow": "medium",
+		"range": 90
+	},
+	"iron_gate": {
+		"vox": "res://assets/world/iron_gate.vox",
+		"scale": 0.5,
+		"offset": [-1, 0, 5],
+		"footprint": [[0, 0], [2, 0]],
+		"shadow": "medium",
+		"range": 90
+	},
+	"dead_tree_a": {
+		"vox": "res://assets/world/dead_tree_a.vox",
+		"scale": 0.5,
+		"offset": [-20, -3, -15],
+		"footprint": [[0, 0]],
+		"shadow": "medium",
+		"range": 90
+	},
+	"dead_tree_b": {
+		"vox": "res://assets/world/dead_tree_b.vox",
+		"scale": 0.5,
+		"offset": [-12, -3, -15],
+		"footprint": [[0, 0]],
+		"shadow": "medium",
+		"range": 90
+	},
+	"mansion_facade": {
+		"vox": "res://assets/world/mansion_facade.vox",
+		"scale": 0.5,
+		"offset": [0, 0, 24],
+		"footprint": [[0, 1], [1, 1], [2, 1], [3, 1], [4, 1], [7, 1], [8, 1], [9, 1], [10, 1], [11, 1]],
+		"shadow": "medium",
+		"range": 90
+	},
+	"mansion_wall": {
+		"vox": "res://assets/world/mansion_wall.vox",
+		"scale": 0.5,
+		"offset": [0, 0, 0],
+		"footprint": [[0, 0], [1, 0]],
+		"flat": true,
+		"shadow": "medium",
+		"range": 90
+	},
+	"mansion_stairs": {
+		"vox": "res://assets/world/mansion_stairs.vox",
+		"scale": 0.5,
+		"offset": [0, 4, 0],
+		"footprint": [[0, 0], [0, 1], [0, 2], [0, 3], [0, 4], [1, 3], [1, 4], [2, 3], [2, 4], [3, 0], [3, 1], [3, 2], [3, 3], [3, 4]],
+		"shadow": "medium",
+		"range": 90
+	},
+	"broken_table": {
+		"vox": "res://assets/world/broken_table.vox",
+		"scale": 0.5,
+		"offset": [0, 0, 4],
+		"footprint": [[0, 0], [0, 1], [1, 0], [1, 1]],
+		"shadow": "medium",
+		"range": 90
+	},
+	"broken_chair": {"vox": "res://assets/world/broken_chair.vox", "scale": 0.5, "offset": [2, 0, 2], "footprint": [], "shadow": "medium", "range": 90},
+	"torn_painting": {"vox": "res://assets/world/torn_painting.vox", "scale": 0.5, "offset": [0, 30, 0], "footprint": [], "shadow": "medium", "range": 90},
+	"cobweb": {"vox": "res://assets/world/cobweb.vox", "scale": 0.5, "offset": [0, 58, 0], "footprint": [], "shadow": "medium", "range": 90},
+	"blood_stain": {
+		"vox": "res://assets/world/blood_stain.vox",
+		"scale": 0.5,
+		"offset": [0, 0, 0],
+		"footprint": [],
+		"flat": true,
+		"shadow": "medium",
+		"range": 90
+	},
+	"candelabra": {"vox": "res://assets/world/candelabra.vox", "scale": 0.5, "offset": [2, 0, 8], "footprint": [[0, 0]], "shadow": "medium", "range": 90}
 }

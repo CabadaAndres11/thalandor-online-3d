@@ -37,6 +37,17 @@ const PALETTE = {
   [49]: "#e6e0d0", [50]: "#c9c1ac", [51]: "#f4efe2", [52]: "#3c7a38", [53]: "#2c5e2a", [54]: "#5d86bd", [55]: "#e29ac0", [56]: "#2e4f8f",
   [57]: "#8e9096", [58]: "#6c6e74", [59]: "#aeb0b5", [60]: "#0e0c10",
 };
+// Plan 9 (the zombie mansion): grave stone (base, dark, light), turned earth (light, dark),
+// dead wood (base, dark), the mansion's wallpaper (base, dark), wrought iron, dried blood,
+// cobweb, a green glow and candle wax.
+const GRAVE = 61, GRAVE_D = 62, GRAVE_L = 63, SOIL = 64, SOIL_D = 65, DEADWOOD = 66, DEADWOOD_D = 67,
+  PAPER = 68, PAPER_D = 69, WROUGHT = 70, GORE = 71, WEB = 72, GREEN = 73, WAX = 74;
+// Their own palette, so the older pieces (and their files) stay as they were.
+const UNDEAD_PALETTE = {
+  ...PALETTE,
+  [61]: "#6e7377", [62]: "#50555a", [63]: "#8c9196", [64]: "#3a3026", [65]: "#2a221b", [66]: "#7a7570", [67]: "#5b5650",
+  [68]: "#4a2126", [69]: "#33161a", [70]: "#2b2a2e", [71]: "#5e1a1a", [72]: "#c9c4b8", [73]: "#4dff5a", [74]: "#e8dcc0",
+};
 // Palace rooms (2026-11-27): grey granite for the warrior statues and the dark of a stairwell.
 const GRANITE = 57, GRANITE_D = 58, GRANITE_L = 59, DARKNESS = 60;
 // Plan 8.3b: city stone (light and dark), the palace red (light and dark) and a horse's coat.
@@ -1001,7 +1012,141 @@ export function worldPieces() {
   }
   paint(bank, EARTH, [EARTH, MOSS, STONE_D], 87);
   add("river_bank", bank, { footprint: [[0, 1], [1, 1], [2, 1], [3, 1], [0, 2], [1, 2], [2, 2], [3, 2]] });
+  undeadPieces(add);
   return out;
+}
+
+// --- Plan 9: the graveyard and the zombie mansion ---------------------------------------------
+function undeadPieces(addAny) {
+  const add = (id, shape, opts = {}) => addAny(id, shape, { ...opts, palette: UNDEAD_PALETTE });
+  const h = (x, y, z, s = 0) => ((x * 73856093) ^ (y * 19349663) ^ (z * 83492791) ^ (s * 2654435)) >>> 0;
+  const mound = (s, x0, z0, x1, z1, top = 3) => { // a low heap of turned earth
+    for (let x = x0; x <= x1; x++) for (let z = z0; z <= z1; z++) {
+      const k = Math.min(x - x0, x1 - x, z - z0, z1 - z);
+      s.box(x, 0, z, x, Math.min(top, k), z, h(x, 0, z) % 5 === 0 ? SOIL_D : SOIL);
+    }
+  };
+  // Headstones: rounded, a cross and a broken slab, each on its mound, leaning a little.
+  const stone = (kind, seed) => {
+    const s = new Shape();
+    mound(s, 3, 2, 16, 19, 2);
+    const lean = kind === 2 ? 3 : 1;
+    for (let y = 0; y <= (kind === 2 ? 12 : 20); y++) {
+      const dz = Math.floor((y * lean) / 20);
+      if (kind === 1) { // a cross
+        s.box(8, y, 2 + dz, 11, y, 4 + dz, GRAVE);
+        if (y >= 12 && y <= 15) s.box(4, y, 2 + dz, 15, y, 4 + dz, GRAVE);
+      } else {
+        const half = kind === 0 && y > 16 ? Math.round(Math.sqrt(Math.max(0, 16 - (y - 16) ** 2)) * 1.4) : 6;
+        s.box(9 - half, y, 2 + dz, 10 + half, y, 4 + dz, GRAVE);
+      }
+    }
+    if (kind === 2) for (let x = 4; x <= 15; x++) if (h(x, 12, 0) % 3) s.put(x, 13, 3, GRAVE_D); // the broken edge
+    for (const v of s.cells.values()) if (v[3] === GRAVE && h(v[0], v[1], v[2], seed) % 9 === 0) v[3] = MOSS;
+    return paint(s, GRAVE, [GRAVE, GRAVE_D, GRAVE_L], seed);
+  };
+  add("grave_stone_a", stone(0, 201));
+  add("grave_stone_b", stone(2, 203));
+  add("grave_cross", stone(1, 205));
+  // An open grave (1 x 2 cells): a black pit, the earth thrown up round it, a fallen slab.
+  const open = new Shape();
+  mound(open, 0, 0, 19, 39, 5);
+  open.remove(4, 0, 6, 15, 5, 33).box(4, 0, 6, 15, 0, 33, DARKNESS);
+  for (let x = 2; x <= 17; x++) open.box(x, 6, 34 + (x & 1), x, 6 + (h(x, 6, 34) % 4), 38, SOIL);
+  open.box(1, 6, 1, 16, 8, 5, GRAVE_D);
+  add("grave_open", paint(open, SOIL, [SOIL, SOIL_D, EARTH], 207));
+  // A mausoleum (3 x 3 cells): steps, four columns, a gabled roof and a dark doorway.
+  const mau = new Shape();
+  mau.box(0, 0, 0, 59, 4, 59, GRAVE_D).box(4, 5, 4, 55, 64, 55, GRAVE);
+  mau.remove(22, 5, 52, 37, 44, 55).box(22, 5, 54, 37, 44, 54, DARKNESS);
+  for (const x of [6, 50]) mau.box(x, 5, 56, x + 4, 64, 59, GRAVE_L);
+  for (let y = 65; y <= 84; y++) { const k = y - 65; mau.box(2 + k, y, 2, 57 - k, y, 57, GRAVE_D); }
+  mau.box(26, 50, 56, 33, 57, 56, GREEN); // a green rune over the door
+  add("mausoleum", paint(mau, GRAVE, [GRAVE, GRAVE_D, MOSS], 209));
+  // Wrought-iron fence (2 cells) with spiked bars, and a gate between two stone posts.
+  const fenceI = new Shape();
+  for (let x = 1; x < 40; x += 4) { fenceI.box(x, 0, 9, x, 30, 10, WROUGHT); fenceI.box(x, 31, 9, x, 33, 10, GRAVE_L); }
+  for (const y of [4, 26]) fenceI.box(0, y, 9, 39, y + 1, 10, WROUGHT);
+  add("iron_fence", fenceI);
+  const gate = new Shape();
+  for (const x of [0, 52]) gate.box(x, 0, 6, x + 7, 44, 13, GRAVE).box(x - 1, 45, 5, x + 8, 48, 14, GRAVE_D);
+  for (let x = 9; x < 51; x += 4) if (x < 18 || x > 42) gate.box(x, 0, x < 30 ? 9 + (x - 9) : 9 + (51 - x), x, 38, x < 30 ? 10 + (x - 9) : 10 + (51 - x), WROUGHT); // the leaves, swung open
+  add("iron_gate", paint(gate, GRAVE, [GRAVE, GRAVE_D, GRAVE_L], 211), { footprint: [[0, 0], [2, 0]] });
+  // Dead trees: a grey twisted trunk and bare branches.
+  const deadTree = (seed, n) => {
+    const s = new Shape();
+    capsule(s, [9.5, 0, 9.5], [10.5, 70, 11], 4, 2.5, DEADWOOD);
+    for (let k = 0; k < n; k++) {
+      const a = (k / n) * Math.PI * 2 + seed, y0 = 34 + k * 9, len = 18 + (h(k, seed, 0) % 12);
+      const x1 = 10 + Math.cos(a) * len, z1 = 10 + Math.sin(a) * len;
+      capsule(s, [10, y0, 10], [x1, y0 + 14, z1], 1.6, 0.7, DEADWOOD);
+      capsule(s, [x1, y0 + 14, z1], [x1 + Math.cos(a + 1) * 7, y0 + 22, z1 + Math.sin(a + 1) * 7], 0.8, 0.5, DEADWOOD_D);
+    }
+    return paint(s, DEADWOOD, [DEADWOOD, DEADWOOD_D], seed);
+  };
+  add("dead_tree_a", deadTree(213, 5));
+  add("dead_tree_b", deadTree(215, 4));
+  // The mansion seen from the graveyard (12 x 2 cells): two floors of dark stone, broken
+  // windows, a gabled roof and the great door in the middle (cells 5-6 stay open).
+  const fac = new Shape();
+  const W = 240, D = 40;
+  fac.box(0, 0, 30, W - 1, 150, 39, GRAVE_D);
+  for (let x = 0; x < W; x += 40) fac.box(x, 0, 28, x + 5, 150, 39, GRAVE); // pilasters
+  fac.box(0, 74, 26, W - 1, 78, 39, GRAVE_L).box(0, 150, 24, W - 1, 154, 39, GRAVE_L); // cornices
+  for (const fy of [26, 98]) for (let x = 12; x < W; x += 40) {
+    if (fy === 26 && x >= 92 && x < 148) continue;
+    fac.box(x, fy, 29, x + 15, fy + 34, 29, DARKNESS);
+    for (let y = fy; y <= fy + 34; y += 17) fac.box(x, y, 28, x + 15, y, 28, WROUGHT);
+    if (h(x, fy, 1) % 3 === 0) fac.box(x + 3, fy + 4, 28, x + 9, fy + 12, 28, GREEN); // a green light inside
+  }
+  fac.remove(100, 0, 28, 139, 62, 39).box(100, 0, 39, 139, 62, 39, DARKNESS); // the doorway
+  for (let y = 0; y <= 66; y++) fac.box(96, y, 26, 99, y, 39, GRAVE_L).box(140, y, 26, 143, y, 39, GRAVE_L);
+  for (let y = 155; y <= 200; y++) { const k = Math.floor((y - 155) * 2.4); if (k < W / 2) fac.box(k, y, 24, W - 1 - k, y, 39, WROUGHT); }
+  fac.box(30, 150, 32, 39, 220, 39, GRAVE).box(200, 150, 32, 209, 214, 39, GRAVE); // chimneys
+  const facFoot = [];
+  for (let x = 0; x < 12; x++) if (x < 5 || x > 6) facFoot.push([x, 1]);
+  add("mansion_facade", paint(fac, GRAVE, [GRAVE, GRAVE_D, MOSS], 217), { footprint: facFoot });
+  // Inside the mansion: a wall block (2 x 1 cells, 4 m) of dark wallpaper over a wainscot.
+  const mwall = new Shape();
+  mwall.box(0, 0, 0, 39, 80, 19, PAPER).box(0, 0, 0, 39, 22, 19, WOOD_D).box(0, 23, 0, 39, 24, 19, WOOD_L);
+  for (let x = 2; x < 40; x += 8) mwall.box(x, 25, 0, x, 78, 19, PAPER_D);
+  for (const v of mwall.cells.values()) if (v[3] === PAPER && h(v[0], v[1], v[2], 9) % 23 === 0) v[3] = PAPER_D;
+  add("mansion_wall", mwall, { flat: true });
+  // A grand stair (4 x 5 cells) up to a landing, with a dusty red runner.
+  const stairs = new Shape();
+  for (let k = 0; k < 20; k++) stairs.box(0, 0, 99 - k * 5, 79, 4 + k * 4, 99 - k * 5 - 4, WOOD);
+  stairs.box(24, 0, 0, 55, 84, 99, 0);
+  for (const v of [...stairs.cells.values()]) if (v[3] === 0) stairs.cells.delete(`${v[0]},${v[1]},${v[2]}`);
+  for (let k = 0; k < 20; k++) stairs.box(28, 4 + k * 4, 99 - k * 5 - 4, 51, 5 + k * 4, 99 - k * 5, RED_D);
+  for (const x of [0, 79]) stairs.box(x, 4, 0, x, 92, 99, WOOD_D);
+  add("mansion_stairs", paint(stairs, WOOD, [WOOD, WOOD_D], 219));
+  // Broken furniture.
+  const btable = new Shape();
+  btable.box(0, 14, 4, 39, 16, 35, WOOD).box(2, 0, 6, 4, 13, 8, WOOD_D).box(35, 0, 6, 37, 13, 8, WOOD_D).box(2, 0, 31, 4, 13, 33, WOOD_D);
+  for (let x = 24; x < 40; x++) btable.box(x, 14 - Math.floor((x - 24) * 0.8), 4, x, 16 - Math.floor((x - 24) * 0.8), 35, WOOD); // snapped, one end down
+  btable.box(30, 0, 28, 36, 2, 34, PLASTER).box(10, 17, 12, 14, 22, 15, WAX);
+  add("broken_table", paint(btable, WOOD, [WOOD, WOOD_D, WOOD_L], 221));
+  const bchair = new Shape();
+  bchair.box(2, 0, 2, 17, 3, 17, WOOD).box(2, 3, 2, 17, 4, 4, WOOD_D).box(2, 4, 4, 4, 22, 5, WOOD_D); // fallen on its back
+  bchair.box(6, 0, 12, 14, 2, 14, RED_D);
+  add("broken_chair", paint(bchair, WOOD, [WOOD, WOOD_D], 223), { footprint: [] });
+  const paint1 = new Shape(); // a torn portrait on the wall, its eyes glowing
+  paint1.box(0, 30, 0, 23, 63, 1, ROYAL_GOLD).box(2, 32, 1, 21, 61, 1, PAPER_D);
+  ellipsoid(paint1, [11.5, 48, 1.5], [6, 8, 0.5], PLASTER_D);
+  paint1.put(9, 49, 2, GREEN).put(14, 49, 2, GREEN);
+  for (let y = 32; y <= 52; y++) paint1.remove(12 + ((y * 3) & 3), y, 1, 13 + ((y * 3) & 3), y, 2); // the slash
+  add("torn_painting", paint1, { footprint: [] });
+  const web = new Shape(); // a cobweb in a corner, near the ceiling
+  for (let k = 0; k <= 20; k += 4) for (let t = 0; t <= k; t++) web.put(t, 78 - (k - t), 0, WEB);
+  for (let t = 0; t <= 20; t++) web.put(t, 78 - t, 0, WEB).put(0, 78 - t, t, WEB);
+  add("cobweb", web, { footprint: [] });
+  const stain = new Shape(); // dried blood on the boards
+  for (let x = 0; x < 30; x++) for (let z = 0; z < 26; z++) if (Math.hypot((x - 14) / 1.3, z - 12) < 10 + (h(x, 0, z) % 4)) stain.put(x, 0, z, (x + z) % 7 ? GORE : PAPER_D);
+  add("blood_stain", stain, { footprint: [], flat: true });
+  const cand = new Shape(); // a tall iron candelabrum, three candles
+  cand.box(8, 0, 8, 11, 1, 11, WROUGHT).box(9, 2, 9, 10, 40, 10, WROUGHT).box(2, 40, 9, 17, 41, 10, WROUGHT);
+  for (const x of [2, 9, 16]) cand.box(x, 42, 9, x + 1, 47, 10, WAX).put(x, 48, 9, GLOW).put(x + 1, 48, 10, GLOW);
+  add("candelabra", cand, { footprint: [[0, 0]] });
 }
 
 // The cells a piece blocks: 1 m cells holding a voxel under BASE_H, sorted.
