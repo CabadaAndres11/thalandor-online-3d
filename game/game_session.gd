@@ -667,6 +667,7 @@ func refresh_quest_marks() -> void:
 		zone_view.show_story_pieces(client.quests, QuestDB.load_default())
 	var db := QuestDB.load_default()
 	for npc: NpcAvatar in _npc_avatars:
+		npc.set_dead(NpcTalk.is_dead(NpcDB.load_default().npc(npc.npc_id), client.quests))
 		npc.set_mark(NpcTalk.mark(npc.npc_id, client.quests, client.progress.level, client.class_id, db))
 	var want := QuestText.visible_points(map.quest_points, client.quests, db, map.zone_id)
 	for id: String in _point_marks.keys():

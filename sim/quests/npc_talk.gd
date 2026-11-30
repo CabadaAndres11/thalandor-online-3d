@@ -9,6 +9,8 @@ extends RefCounted
 
 ## {dialogue, quest, kind}: kind turn_in | talk | offer | progress | npc | greet.
 static func pick(npc_id: String, log: QuestLog, level: int, class_id: String, quests: QuestDB) -> Dictionary:
+	if is_dead(NpcDB.load_default().npc(npc_id), log):
+		return {"dialogue": "", "quest": "", "kind": "dead"}
 	for id: String in quests.by_turn_in(npc_id):
 		if _ready(log, quests.quest(id), id):
 			return {"dialogue": str((quests.quest(id).dialogues as Dictionary).get("turn_in", "")), "quest": id, "kind": "turn_in"}
@@ -34,6 +36,12 @@ static func pick(npc_id: String, log: QuestLog, level: int, class_id: String, qu
 	if entry != "":
 		return {"dialogue": entry, "quest": "", "kind": "npc"}
 	return {"dialogue": "", "quest": "", "kind": "greet"}
+
+
+## Plan 9: an NPC with "dies_with" is dead for a player who took (or finished) that quest.
+static func is_dead(npc: Dictionary, log: QuestLog) -> bool:
+	var qid := str(npc.get("dies_with", ""))
+	return qid != "" and (log.is_active(qid) or log.is_done(qid))
 
 
 static func _ready(log: QuestLog, q: Dictionary, id: String) -> bool:

@@ -513,6 +513,8 @@ func _talk_to(npc_id: String) -> bool:
 	var c := game.client
 	var pick := NpcTalk.pick(npc_id, c.quests, c.progress.level, c.class_id, QuestDB.load_default())
 	var dialogue := str(pick.dialogue)
+	if str(pick.kind) == "dead":
+		return true # Plan 9: a dead NPC says nothing, not even a greeting
 	if dialogue == "":
 		if str(pick.kind) == "turn_in":
 			_open_turn_in(str(pick.quest))

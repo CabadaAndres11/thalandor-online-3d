@@ -114,7 +114,25 @@ func name_visible() -> bool:
 
 func set_prompt_visible(on: bool) -> void:
 	if _prompt != null:
-		_prompt.visible = on
+		_prompt.visible = on and not dead
+
+
+## Dead for this player (Plan 9, "dies_with"): lying in a pool of blood, with nothing to say.
+var dead: bool = false
+var _blood: Node3D
+
+
+func set_dead(on: bool) -> void:
+	if on == dead or rig == null:
+		return
+	dead = on
+	if on:
+		rig.set_pose_now("lie")
+		lying = true
+		_blood = VoxelFx.node(VoxelFx.blood_pool(1.0), false, 1.0, 0.1)
+		add_child(_blood)
+		set_prompt_visible(false)
+		set_mark("")
 
 
 func prompt_visible() -> bool:

@@ -138,7 +138,7 @@ func test_boss_summons_goblins() -> void:
 func test_boss_death_announced_and_respawns() -> void:
 	var map := CollisionMap.from_layout({"size": [40, 40], "spawn": [20, 20], "blocks": [],
 		"respawn_point": [20, 20], "spawns": [
-			{"type": "cult_acolyte", "at": [30, 30], "count": 1, "radius": 0, "respawn_s": 30, "elite_chance": 1.0}]})
+			{"type": "cult_acolyte", "at": [30, 30], "count": 1, "radius": 0, "elite_chance": 1.0}]})
 	var b := Balance.load_from()
 	b.boss_respawn_s = 3.0
 	var w := SimWorld.new(b, map, 3)
@@ -152,7 +152,7 @@ func test_boss_death_announced_and_respawns() -> void:
 	for i in w.ticks(2.5):
 		w.step({})
 	assert_eq(w.monsters.values().filter(func(m: CombatEntity) -> bool: return m.is_alive()).size(), 0,
-		"boss_respawn_s, not the point's respawn_s")
+		"boss_respawn_s when the point sets no respawn_s (Plan 9)")
 	for i in w.ticks(3.0):
 		w.step({})
 	assert_eq(w.monsters.values().filter(func(m: CombatEntity) -> bool: return m.is_alive() and m.type_id == "cult_acolyte").size(), 1)

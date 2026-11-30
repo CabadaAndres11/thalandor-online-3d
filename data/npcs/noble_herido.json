@@ -1,0 +1,17 @@
+{
+	"id": "noble_herido",
+	"name": "NPC_NOBLE_HERIDO",
+	"role": "villager",
+	"pose": "kneel",
+	"dies_with": "mansion_zombie",
+	"lines": {"greet": "NPC_NOBLE_HERIDO_GREET"},
+	"look": {
+		"class": "villager",
+		"appearance": {"body": "male", "skin": "skin_2", "eyes": "brown", "hair_style": "hair_ponytail", "hair_color": "dark_brown", "beard": "goatee"},
+		"primary": "#5a1f24",
+		"secondary": "#c9a64a",
+		"trousers": "#1e1a1e",
+		"weapons": [],
+		"pieces": ["noble_doublet", "noble_cape", "noble_sleeve_l", "noble_sleeve_r", "noble_cuff_l", "noble_cuff_r", "noble_boot_l", "noble_boot_r"]
+	}
+}

@@ -1,0 +1,2 @@
+{"id": "mansion_zombie", "name": "ITEM_Q_PAQUETE", "summary": "ITEM_Q_PAQUETE", "story": false, "giver": "noble_herido", "turn_in": "", "dialogues": {"offer": "d_test"},
+ "steps": [{"text": "ITEM_Q_PAQUETE", "objectives": [{"type": "kill", "monster": "hunter_wolf", "count": 3}]}]}
