@@ -15,3 +15,13 @@ func test_zombie_gait_hunches_and_reaches() -> void:
 	add_child_autofree(plain)
 	plain.update(0.1)
 	assert_gt(plain.part("arm_left").rotation.x, -0.5, "others swing their arms as before")
+
+
+## Plan 9: the zombie and the herald wear bodies of their own, not the human one.
+func test_undead_bodies_of_their_own() -> void:
+	for id: String in ["zombie", "undead_herald"]:
+		var rig := HumanRig.build(MonsterAvatar.look_of(MonsterDB.load_default().get_type(id)))
+		add_child_autofree(rig)
+		assert_ne(rig.body, "v2", id)
+		for part: String in HumanRig.PARTS:
+			assert_not_null(rig.part_mesh(part), "%s: %s" % [id, part])

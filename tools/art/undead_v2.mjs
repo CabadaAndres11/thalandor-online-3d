@@ -349,21 +349,6 @@ function queenBook() {
 export function undeadV2() {
   const p = (shape, part, tag = "monster") => ({ shape, part, tag, palette: UNDEAD_PALETTE });
   return {
-    zombie_face: p(zombieFace(), "head"),
-    zombie_shirt: p(zombieShirt(), "torso"),
-    zombie_sleeve_left: p(zombieSleeve(64), "arm_left"),
-    zombie_sleeve_right: p(zombieSleeve(65), "arm_right"),
-    zombie_shackle: p(shackle(), "forearm_right"),
-    zombie_rot_left: p(zombieRot(66), "forearm_left"),
-    zombie_rot_right: p(zombieRot(67), "forearm_right"),
-    herald_skull: p(heraldSkull(), "head"),
-    herald_cuirass: p(heraldCuirass(), "torso"),
-    herald_pauldron_left: p(heraldPauldron(1, false), "arm_left"),
-    herald_pauldron_right: p(heraldPauldron(-1, true), "arm_right"),
-    herald_vambrace_left: p(heraldVambrace(77), "forearm_left"),
-    herald_vambrace_right: p(heraldVambrace(78), "forearm_right"),
-    herald_greave_left: p(heraldGreave(87), "shin_left"),
-    herald_greave_right: p(heraldGreave(88), "shin_right"),
     weapon_herald_greatsword: p(heraldGreatsword(), "hand_right", "weapon"),
     queen_mane: p(queenMane(), "head"),
     queen_dress: p(queenDress(), "torso"),

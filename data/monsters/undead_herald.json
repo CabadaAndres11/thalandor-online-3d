@@ -21,17 +21,7 @@
 		"secondary": "#b8995a",
 		"trousers": "#5a5e66",
 		"grip": "blade_down",
-		"body_scale": {"torso": [1.2, 1, 1.15], "arm": [1.2, 1, 1.2], "leg": [1.15, 1, 1.15]},
-		"pieces": [
-			"herald_skull",
-			"herald_cuirass",
-			"herald_pauldron_left",
-			"herald_pauldron_right",
-			"herald_vambrace_left",
-			"herald_vambrace_right",
-			"herald_greave_left",
-			"herald_greave_right",
-			"weapon_herald_greatsword"
-		]
+		"pieces": ["weapon_herald_greatsword"],
+		"body": "herald"
 	}
 }

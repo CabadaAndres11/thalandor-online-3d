@@ -142,7 +142,7 @@ static func look_of(type: Dictionary) -> Dictionary:
 			continue
 		pieces.append(catalog.piece_entry(id)) # the v2 piece (Plan 6.4.1), or v1 drawn twice as big
 	return {
-		"body": CharacterCatalog.BODY, # cult humanoids wear the v2 body like the players
+		"body": str(look.get("body", CharacterCatalog.BODY)), # the v2 body like the players, or one of its own (Plan 9)
 		"skin_color": skin,
 		"eyes_color": Color(str(look.get("eyes", "#000000"))),
 		"hair_color": Color(str(look.get("hair", look.get("skin", "#000000")))),

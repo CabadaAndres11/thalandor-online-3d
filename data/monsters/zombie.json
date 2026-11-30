@@ -22,7 +22,8 @@
 		"primary": "#4a3626",
 		"secondary": "#30231a",
 		"trousers": "#2e241b",
-		"body_scale": {"torso": [1.05, 0.95, 1.1], "arm": [0.95, 1.05, 0.95], "leg": [0.95, 1, 0.95]},
-		"pieces": ["zombie_face", "zombie_shirt", "zombie_sleeve_left", "zombie_sleeve_right", "zombie_shackle", "zombie_rot_left", "zombie_rot_right"], "gait": "zombie"
+		"pieces": [],
+		"gait": "zombie",
+		"body": "zombie"
 	}
 }

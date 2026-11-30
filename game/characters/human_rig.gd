@@ -15,6 +15,9 @@ const MODEL_SCALE := 0.36
 const BODIES := {
 	"v1": {"rig": RIG, "scale": MODEL_SCALE},
 	"v2": {"rig": "res://assets/characters/vox_v2/human_v2.json", "scale": 0.18},
+	# Plan 9: bodies of their own (tools/art/undead_bodies.mjs), same parts and pivots.
+	"zombie": {"rig": "res://assets/characters/vox_undead/zombie.json", "scale": 0.18},
+	"herald": {"rig": "res://assets/characters/vox_undead/herald.json", "scale": 0.18},
 }
 const DEFAULT_BODY := "v1"
 const PARTS := ["hips", "torso", "head", "arm_left", "arm_right", "forearm_left", "forearm_right",
