@@ -73,7 +73,7 @@ En el resto del guión, "el culto" se refiere al **Culto del Sol Negro**, que si
 
 1. **Cultista base:** soldados y fieles, el grueso de los enemigos humanos.
 1. **Inquisidores cultistas:** enemigos comunes de una zona.
-1. **Acólitos:** aprendices que ya manejan la magia del culto y tienen más rango que los inquisidores. El Heraldo, jefe final de la aldea, ocupa este rango.
+1. **Acólitos:** aprendices que ya manejan la magia del culto y tienen más rango que los inquisidores. Un acólito sin nombre dirige el asalto a la aldea y es su enemigo principal.
 1. **Vicarios:** oficiales de rango alto que dirigen un arco y son jefes intermedios, como el Hermano Valk y la Vicaria Kell.
 1. **Sacerdotes Demonio:** los cinco líderes máximos. Cada uno es el jefe final de una historia ligada a un sello.
 
@@ -82,7 +82,7 @@ En el resto del guión, "el culto" se refiere al **Culto del Sol Negro**, que si
 - **Vaelthar, "El Primer Apóstol":** fue el primero en servir al rey demonio. Jefe final del arco 1.
 - **Nhazar, "El Obispo de las Mil Voces":** encargado de reclutar gente para el culto. Jefe final del arco 2.
 
-Por definir: los otros dos Sacerdotes Demonio. El Heraldo, Acólito del Sol Negro, dirige el asalto a la aldea y es su jefe final.
+Por definir: los otros dos Sacerdotes Demonio. Un acólito sin nombre dirige el asalto a la aldea y es su enemigo principal; Vaelthar es quien lo envía.
 
 ### Sacerdote Demonio: La Acreedora
 
@@ -155,7 +155,7 @@ Todo lo que sigue es un primer borrador para revisar. Los nombres de personajes 
 | Hermana gemela | Mira | Huérfana de 18 años, alegre y curiosa |
 | Mentor | Brann | Antiguo soldado de la capital y herrero de la aldea |
 | Capitana del ejército | Verrin | Dirige las tropas que llegan tarde |
-| Acólito | El Heraldo | Acólito del Sol Negro; jefe final de la aldea |
+| Acólito | (sin nombre) | Dirige el asalto a la aldea; enemigo principal de la aldea |
 
 #### Misión 1: La víspera
 
@@ -184,14 +184,14 @@ Todo lo que sigue es un primer borrador para revisar. Los nombres de personajes 
 
 1. **La alarma.** Los gemelos salen de casa con el arma inicial. Mira quiere ayudar y el protagonista la sigue. La aldea arde y hay monstruos por las calles.
 1. **La defensa.** Fase de combate con el arma básica, sin poderes. El jugador salva a vecinos conocidos de la misión anterior (la anciana cantora, el panadero). Al fondo, Brann sostiene la puerta de la aldea con unos pocos hombres y les grita que se refugien en el sótano de la forja.
-1. **La plaza.** Los cultistas, con máscaras, reúnen a todos los jóvenes de dieciocho años en la plaza. El Heraldo los examina uno a uno. Los gemelos son atrapados.
+1. **La plaza.** Los cultistas, con máscaras, reúnen a todos los jóvenes de dieciocho años en la plaza. Un acólito los examina uno a uno. Los gemelos son atrapados.
 1. **El secuestro.** Mira es arrastrada con los demás. El protagonista intenta liberarla, pero es derribado por una criatura y queda inconsciente. [ANIMACIÓN] Cinemática: los cautivos son llevados fuera de la aldea por la columna del culto.
-1. **El alba.** El protagonista despierta entre las ruinas justo cuando rompe el primer rayo del sol. Despierta su poder (cada clase lo expresa a su manera, el guión no lo describe). Primer combate con poder completo contra las criaturas que quedan y, al final, contra el Heraldo, Acólito del Sol Negro, que se ha quedado a cubrir la retirada. Es el jefe final de la aldea. Herido, el Heraldo se retira hacia el oeste y el protagonista no logra alcanzarlo.
+1. **El alba.** El protagonista despierta entre las ruinas justo cuando rompe el primer rayo del sol. Despierta su poder (cada clase lo expresa a su manera, el guión no lo describe). Primer combate con poder completo contra las criaturas que quedan y, al final, contra el acólito que dirigía el asalto, que se ha quedado a cubrir la retirada. Es el jefe final de la aldea. Herido, el acólito se retira hacia el oeste y el protagonista no logra alcanzarlo.
 1. **Lo que queda.** Los supervivientes salen de sus escondites. El protagonista encuentra a Brann muerto junto a la puerta de la aldea, rodeado de enemigos caídos y con la espada aún en la mano. Suena un cuerno a lo lejos.
 
 **Diálogo clave:**
 
-> **El Heraldo:** Dieciocho años, la víspera del alba. Uno de vosotros es el que buscamos. Como no sé cuál, me los llevo a todos. **Mira:** ¡Hermano! **Protagonista:** ¡Mira! Te encontraré, te lo juro.
+> **El acólito:** Dieciocho años, la víspera del alba. Uno de vosotros es el que buscamos. Como no sé cuál, me los llevo a todos. **Mira:** ¡Hermano! **Protagonista:** ¡Mira! Te encontraré, te lo juro.
 >
 
 #### Misión 3: Llegan tarde
@@ -203,7 +203,7 @@ Todo lo que sigue es un primer borrador para revisar. Los nombres de personajes 
 1. **Después del humo.** Los supervivientes atienden a los heridos y entierran a los muertos, entre ellos Brann. El jugador ayuda con tareas sencillas y habla con los vecinos, que le cuentan lo que vieron al amanecer.
 1. **El ejército.** Llega una columna de soldados de la capital, dirigida por la capitana Verrin. Reconoce el desastre y no oculta su vergüenza.
 1. **La explicación.** Verrin cuenta que la capital recibió el aviso de un posible ataque hace días, pero el culto retrasó a la columna: derribaron el puente del río, cerraron tres caminos con árboles y enviaron órdenes falsas. También reconoce el nombre de Brann: fue su sargento y dejó el ejército hace años sin dar explicaciones.
-1. **El rastro.** El protagonista exige ir tras el Heraldo. Verrin le ofrece dos soldados para seguir el rastro. Misión de investigación: huellas de carros, un campamento abandonado y una máscara con un símbolo del culto. El rastro se pierde en el río, sin que haya cruce visible.
+1. **El rastro.** El protagonista exige ir tras el acólito. Verrin le ofrece dos soldados para seguir el rastro. Misión de investigación: huellas de carros, un campamento abandonado y una máscara con un símbolo del culto. El rastro se pierde en el río, sin que haya cruce visible.
 1. **El nombre.** De vuelta en la aldea, los vecinos ya saben lo que ocurrió al amanecer. La anciana cantora, ante todos, llama al protagonista Thal An Dor, el Portador del Alba. Los aldeanos repiten el nombre. Verrin, al ver la reacción y el símbolo de la máscara, le dice que en la capital hay quien necesita hablar con él.
 
 **Diálogo clave:**
@@ -406,19 +406,19 @@ Todo lo que sigue es un primer borrador para revisar. Los nombres nuevos y los g
 
 1. **Los preparativos.** El jugador compra equipo, mejora su arma con un herrero de la capital y se despide de los aliados.
 1. **El mapa.** Oriel marca en el mapa la montaña que arde, donde se sitúa el segundo sello. Hay un camino oficial y otro por el territorio de los bandidos.
-1. **La escena de Mira.** [ANIMACIÓN] Cinemática desde el punto de vista de Mira: está encadenada con otros jóvenes en las faldas de la montaña. El Heraldo señala que el portador ya despertó y que el culto lo sabe. Mira no se rinde y piensa en su hermano.
+1. **La escena de Mira.** [ANIMACIÓN] Cinemática desde el punto de vista de Mira: está encadenada con otros jóvenes en las faldas de la montaña. Vaelthar señala que el portador ya despertó y que el culto lo sabe. Mira no se rinde y piensa en su hermano.
 1. **La partida.** El protagonista sale de la capital solo, seguido por la multitud. Cierre del arco 1.
 
 **Diálogo clave:**
 
-> **El Heraldo:** Falta el que despertó. Pronto vendrá a buscaros. Y entonces veremos qué clase de héroe es. **Mira:** (en voz baja) Ven, hermano. Pero ven con cuidado.
+> **Vaelthar:** Falta el que despertó. Pronto vendrá a buscaros. Y entonces veremos qué clase de héroe es. **Mira:** (en voz baja) Ven, hermano. Pero ven con cuidado.
 >
 
 ### Arco 2: Bajo el volcán
 
 Todo lo que sigue es un primer borrador para revisar. Los nombres nuevos y los giros son provisionales.
 
-**Resumen:** el segundo sello está en la montaña que arde. El culto ha levantado una fortaleza al pie del volcán y drena la energía del sello para alimentar el ritual del Heraldo. Cuando el protagonista llega, el sello está casi consumido por la lava y los cautivos ya han sido trasladados a la cima.
+**Resumen:** el segundo sello está en la montaña que arde. El culto ha levantado una fortaleza al pie del volcán y drena la energía del sello para alimentar el ritual de Vaelthar. Cuando el protagonista llega, el sello está casi consumido por la lava y los cautivos ya han sido trasladados a la cima.
 
 **Hilo principal:** llegar a la cima, renovar el segundo sello y averiguar a dónde han llevado a Mira.
 

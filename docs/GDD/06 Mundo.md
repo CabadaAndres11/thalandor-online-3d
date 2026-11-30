@@ -34,7 +34,7 @@ La demo cubre el **prólogo y el arco 1** (misiones 1–14) y termina hacia el *
 | Zona | Niveles | Contenido |
 |---|---|---|
 | **Aldea** | 1–5 | Tutorial en solitario (misiones 1–2, variantes `vispera` y `asalto`); después, en ruinas, con el campamento de Verrin (0.13.0) |
-| **Bosque**, camino de la capital | 5–20 | Hordas y el rastro del Heraldo (misión 3); sale al este al Camino de Sumerhold |
+| **Bosque**, camino de la capital | 5–20 | Hordas y el rastro del acólito (misión 3); sale al este al Camino de Sumerhold |
 | **Camino de Sumerhold** | 4–8 | La caravana y la emboscada de bandidos (misión 4), hordas suaves y un campamento de bandidos (0.14.0) |
 | **Capital** (Sumerhold) | — | Zona segura amurallada (0.14.0): plaza con fuente y puestos, casas de piedra, el mercader, maese Corwin (reinicios) y ciudadanos que pasean. Al norte, el **palacio**: zona segura con el salón del trono (trono sobre un estrado de tres escalones, alfombra centrada, ocho estatuas gigantes de guerreros de granito gris mirando a la alfombra), la armería (armaduras y armas reales del juego en soportes y armeros, con una lanza nueva) y la sala del consejo al norte; antorchas de pared en todas las salas, la sala de la cripta (una escalera que baja al suelo, con una cadena hasta que la historia la abre) y el archivo de Oriel (estanterías con pasillos, mesas, sillas y libros por el suelo). Los nobles, con trajes y vestidos de corte, pasean en parejas sin pisar la alfombra y muestran [E] Hablar. La capital tiene torres en las esquinas de la muralla, interiores distintos en casas vecinas, gente en algunas casas, niños y habitantes de las cinco razas |
 | **Afueras de la capital** | 20–35 | Hordas entre misiones del arco 1 |
@@ -46,7 +46,7 @@ La demo cubre el **prólogo y el arco 1** (misiones 1–14) y termina hacia el *
 - **La aldea en tres momentos (0.13.0, Plan 8.3a)** **[Implementado]**:
   - **base (compartida):** en ruinas, con casas quemadas (mismas casillas que las sanas), escombros, vigas, tumbas junto a la colina y el campamento del ejército (tiendas y estandarte). PNJ: Verrin, la anciana Edda, Tobías el panadero y Garet el cazador. Sin Brann ni mercader;
   - **`vispera`:** casas sanas, guirnaldas, farolillos, mesas de fiesta y hoguera, luz de atardecer, muñeco de práctica en el patio de la forja, Brann y Mira. Se empieza dentro de la casa de la forja;
-  - **`asalto`:** de noche con fuego, cultistas de nivel 1–2 junto a los vecinos, sabuesos y el Heraldo al norte; se reaparece a salvo en la casa de la forja, a más de 15 m de toda horda.
+  - **`asalto`:** de noche con fuego, cultistas de nivel 1–2 junto a los vecinos, sabuesos y el acólito del asalto al norte; se reaparece a salvo en la casa de la forja, a más de 15 m de toda horda.
   - Las variantes pueden cambiar también `entries` y `walkers`.
 - **Relieve** (0.15.0, Plan 8.3d): `relief` en la zona (`hill`, `hollow`, `plateau` con `slope`); `ZoneLayout.height_at` da la altura y un desnivel de más de 0,6 m entre casillas es un acantilado. La simulación sigue en plano; cada cliente dibuja suelo, piezas, personajes, efectos y escenas a esa altura. El agua se queda en su hondonada.
 - **La aldea desde la 0.15.0:** calle mayor de oeste a este con 14 casas en hilera (cabaña, entramado de dos plantas, troncos, piedra y casa grande), plaza en el cruce con el camino del norte, callejones a la herrería, la colina (tumbas) y el río; **rancho** con establo, cercado, comederos y vacas que pasean. Los jabalíes, en el prado del noreste.

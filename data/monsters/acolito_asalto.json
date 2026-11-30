@@ -1,6 +1,6 @@
 {
-	"id": "heraldo",
-	"name": "MON_HERALDO",
+	"id": "acolito_asalto",
+	"name": "MON_ACOLITO_ASALTO",
 	"model": "humanoid:cult_acolyte",
 	"tint": "#1c1b1f",
 	"scale": 1.8,

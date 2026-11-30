@@ -31,6 +31,7 @@ Cada decisión importante tiene su nota (plantilla **Decisión**). Las pendiente
 - [[D-019 Prólogo como tutorial y clase en el asalto]]
 - [[D-020 WebRTC como red definitiva]]
 - [[D-021 Kit elemental del mago y Detonar toxinas del Venenero]]
+- [[D-022 Acólito sin nombre y Vaelthar]]
 
 ---
 ← [[00 Inicio|Inicio]]

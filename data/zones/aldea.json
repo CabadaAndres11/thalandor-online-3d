@@ -286,7 +286,7 @@
 			],
 			"spawns": [
 				{
-					"type": "heraldo",
+					"type": "acolito_asalto",
 					"at": [48, 14],
 					"count": 1,
 					"radius": 0,

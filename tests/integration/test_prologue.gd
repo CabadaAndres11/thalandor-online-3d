@@ -162,11 +162,11 @@ func test_the_prologue() -> void:
 	for i in 4:
 		_kill("marked_hound")
 	_clear_monsters()
-	var heraldo := MonsterDB.load_default().make("heraldo", w.next_monster_id(), _p().position + Vector3(1, 0, 0), w, 2)
-	w.add_entity(heraldo)
+	var acolyte := MonsterDB.load_default().make("acolito_asalto", w.next_monster_id(), _p().position + Vector3(1, 0, 0), w, 2)
+	w.add_entity(acolyte)
 	w.current_source = _p().id
-	Damage.apply(heraldo, {"amount": heraldo.hp, "crit": false, "dodged": false, "absorbed": 0.0}, w)
-	assert_true(heraldo.fled, "the Heraldo flees")
+	Damage.apply(acolyte, {"amount": acolyte.hp, "crit": false, "dodged": false, "absorbed": 0.0}, w)
+	assert_true(acolyte.fled, "the assault acolyte flees")
 	assert_eq(_step("prologo_2"), 5, "and that counts as his defeat")
 	host._follow_story_moments()
 	_watch("prologo_huida")

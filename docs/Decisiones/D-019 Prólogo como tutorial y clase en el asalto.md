@@ -16,7 +16,7 @@ El Plan 8.3 monta el prólogo del [[Guion]] sobre el motor de la 0.12.0. Brann m
 - **Tras el asalto la aldea queda en ruinas** para todos. La víspera y el asalto son variantes que se juegan a solas.
 - **Personajes antiguos fuera:** los guardados anteriores se apartan y no se pueden usar. Valdrá igual tras la beta.
 - **El mercader se va de la aldea.** Hay aldeanos genéricos que pasean por rutas, movidos por el reloj del anfitrión en cada cliente.
-- **El Heraldo (el Acólito) huye** con una escena al dejarlo al 10 %.
+- **El acólito del asalto huye** con una escena al dejarlo al 10 %.
 
 ## Por qué
 - Enseñar jugando, sin ventanas de texto, y que el despertar del poder sea el momento de elegir quién eres.

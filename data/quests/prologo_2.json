@@ -40,7 +40,7 @@
 			"objectives": [
 				{"type": "scene", "scene": "prologo_alba"},
 				{"type": "kill", "monster": "marked_hound", "count": 4, "zone": "aldea"},
-				{"type": "kill", "monster": "heraldo", "count": 1, "zone": "aldea"}
+				{"type": "kill", "monster": "acolito_asalto", "count": 1, "zone": "aldea"}
 			],
 			"on_done": {"scene": "prologo_huida"}
 		},

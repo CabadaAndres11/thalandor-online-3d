@@ -230,7 +230,7 @@ func test_village_moments() -> void:
 	assert_eq(night.ambience, "noche_fuego")
 	for id: String in ["alarma", "tras_mira", "puerta"]:
 		assert_true(night.quest_points.has(id), id)
-	assert_eq(night.spawns.map(func(s: Dictionary) -> String: return str(s.type)), ["heraldo"])
+	assert_eq(night.spawns.map(func(s: Dictionary) -> String: return str(s.type)), ["acolito_asalto"])
 	for h: Dictionary in night.hordes:
 		assert_lte(int(h.levels[1]), 2, "assault monsters are level 1-2")
 
