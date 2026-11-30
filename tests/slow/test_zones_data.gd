@@ -394,3 +394,26 @@ func test_village_relief() -> void:
 	var map := z.collision()
 	var reach := _reach(map, z.entries.default)
 	assert_true(reach.has(Vector2i(20, 24)), "up the hill to the graves")
+
+
+## Plan 9: the zombie mansion: a detour from the forest to the graveyard, its graves and
+## heralds (held while the quest is on them), and the mansion with the Queen.
+func test_zombie_mansion_zones() -> void:
+	var forest := ZoneLayout.load_id("bosque")
+	assert_true(forest.exits.any(func(e: Dictionary) -> bool: return e.to == "cementerio"))
+	assert_has(forest.npcs.map(func(n: Dictionary) -> String: return str(n.id)), "noble_herido")
+	var yard := ZoneLayout.load_id("cementerio")
+	for id: String in ["entrada", "tumba_1", "tumba_2", "tumba_3"]:
+		assert_true(yard.quest_points.has(id), id)
+	var heralds := yard.spawns.filter(func(s: Dictionary) -> bool: return s.type == "undead_herald")
+	assert_eq(heralds.size(), 2)
+	for s: Dictionary in heralds:
+		assert_eq(str(s.hold.quest), "mansion_zombie")
+		assert_eq((s.hold.steps as Array).map(func(v: Variant) -> int: return int(v)), [2, 3])
+		assert_eq(float(s.respawn_s), 180.0)
+	var house := ZoneLayout.load_id("mansion")
+	assert_true(house.quest_points.has("recibidor"))
+	var queen := house.spawns.filter(func(s: Dictionary) -> bool: return s.type == "undead_queen")
+	assert_eq(queen.size(), 1)
+	assert_eq(float(queen[0].respawn_s), 300.0)
+	assert_eq(house.levels, Vector2i(10, 15))

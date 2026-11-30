@@ -46,7 +46,7 @@ const GRAVE = 61, GRAVE_D = 62, GRAVE_L = 63, SOIL = 64, SOIL_D = 65, DEADWOOD =
 const UNDEAD_PALETTE = {
   ...PALETTE,
   [61]: "#6e7377", [62]: "#50555a", [63]: "#8c9196", [64]: "#3a3026", [65]: "#2a221b", [66]: "#7a7570", [67]: "#5b5650",
-  [68]: "#4a2126", [69]: "#33161a", [70]: "#2b2a2e", [71]: "#5e1a1a", [72]: "#c9c4b8", [73]: "#4dff5a", [74]: "#e8dcc0",
+  [68]: "#6e3038", [69]: "#4e2228", [70]: "#2b2a2e", [71]: "#5e1a1a", [72]: "#c9c4b8", [73]: "#4dff5a", [74]: "#e8dcc0",
 };
 // Palace rooms (2026-11-27): grey granite for the warrior statues and the dark of a stairwell.
 const GRANITE = 57, GRANITE_D = 58, GRANITE_L = 59, DARKNESS = 60;

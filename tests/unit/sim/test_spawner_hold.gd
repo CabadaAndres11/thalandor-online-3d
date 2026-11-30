@@ -2,7 +2,7 @@ extends GutTest
 ## Plan 9: a boss keeps its spawn point's respawn_s; a spawn can hold its respawns while some
 ## player in the world is on given steps of a quest (the zombie mansion's heralds).
 
-const HOLD := {"quest": "mansion_zombie", "steps": [2, 3]}
+const HOLD := {"quest": "mansion_zombie", "steps": [2.0, 3.0]} # as JSON reads it
 
 
 func _world(spawns: Array) -> SimWorld:

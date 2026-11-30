@@ -13,7 +13,7 @@ const GROUND := {
 	"grass": Color("#5f8a49"), "dirt": Color("#7a6446"), "road": Color("#8c7a5a"), "stone": Color("#6f6c66"),
 	"sand": Color("#c2ad7c"), "water": Color("#3d6f8f"), "crypt": Color("#3d3a36"),
 	"marble": Color("#a39a8a"), "cobble": Color("#8c867b"), # the palace floor and the capital's streets (Plan 8.3f)
-	"planks": Color("#4a3626"), "grave": Color("#3c3a30"), # the mansion floor and the graveyard earth (Plan 9)
+	"planks": Color("#6a4c34"), "grave": Color("#3c3a30"), # the mansion floor and the graveyard earth (Plan 9)
 	"forest": Color("#3f5530"), # the floor under the edge band (Plan 8.1.2)
 }
 const WATER_DEPTH := 0.12

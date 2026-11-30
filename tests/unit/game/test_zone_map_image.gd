@@ -22,7 +22,7 @@ func test_markers() -> void:
 	assert_eq(dungeon[0].label, tr("ZONE_CRIPTA_PRUEBA"))
 	var forest := ZoneMapImage.markers(ZoneLayout.load_id("bosque"), null)
 	assert_eq(forest.filter(func(m: Dictionary) -> bool: return m.kind == "dungeon").size(), 0)
-	assert_eq(forest.filter(func(m: Dictionary) -> bool: return m.kind == "exit").size(), 2, "to the village and the road")
+	assert_eq(forest.filter(func(m: Dictionary) -> bool: return m.kind == "exit").size(), 3, "to the village, the road and the graveyard (Plan 9)")
 	var village := ZoneMapImage.markers(ZoneLayout.load_id("aldea"), null)
 	var verrin := village.filter(func(m: Dictionary) -> bool: return m.kind == "npc" and m.label == tr("NPC_VERRIN"))
 	assert_eq(verrin.size(), 1)

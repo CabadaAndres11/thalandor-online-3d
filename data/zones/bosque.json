@@ -21,7 +21,8 @@
 		{"points": [[80, 64], [80, 88]], "width": 2, "terrain": "dirt"},
 		{"points": [[120, 70], [122, 40]], "width": 2, "terrain": "dirt"},
 		{"points": [[22, 65], [30, 80], [36, 96], [38, 104]], "width": 2, "terrain": "dirt"},
-		{"points": [[120, 70], [159, 70]], "width": 3, "terrain": "road"}
+		{"points": [[120, 70], [159, 70]], "width": 3, "terrain": "road"},
+		{"points": [[14, 63], [14, 30], [13, 2]], "width": 2, "terrain": "dirt"}
 	],
 	"pieces": [
 		{"id": "bridge", "at": [108, 100], "rot": 90},
@@ -54,9 +55,13 @@
 			"seed": 21
 		}
 	],
-	"entries": {"default": [12, 64], "from_aldea": [12, 64], "from_camino": [147, 70]},
+	"entries": {"default": [12, 64], "from_aldea": [12, 64], "from_camino": [147, 70], "from_cementerio": [13, 5]},
 	"respawn": [13, 64],
-	"exits": [{"area": [0, 62, 2, 5], "to": "aldea", "entry": "from_bosque"}, {"area": [158, 68, 2, 5], "to": "camino", "entry": "from_bosque"}],
+	"exits": [
+		{"area": [0, 62, 2, 5], "to": "aldea", "entry": "from_bosque"},
+		{"area": [158, 68, 2, 5], "to": "camino", "entry": "from_bosque"},
+		{"area": [11, 0, 5, 2], "to": "cementerio", "entry": "from_bosque"}
+	],
 	"hordes": [
 		{
 			"area": [18, 26, 30, 24],
@@ -80,5 +85,6 @@
 		{"id": "mascara", "at": [33, 85], "radius": 1.5, "look": "sparkle"},
 		{"id": "huellas_carro", "at": [36, 94], "radius": 2, "look": "sparkle"},
 		{"id": "rio", "at": [38, 104], "radius": 3}
-	]
+	],
+	"npcs": [{"id": "noble_herido", "at": [16, 58], "facing": 270}]
 }

@@ -1408,3 +1408,7 @@ AB_UNDEAD_QUEEN_VOLLEY,Lamento de la Reina
 AB_UNDEAD_QUEEN_VOLLEY_DESC,Lanza cinco saetas verdes en abanico.
 AB_UNDEAD_QUEEN_BLIGHT,Tierra maldita
 AB_UNDEAD_QUEEN_BLIGHT_DESC,"Marca el suelo y lo pudre: envenena y ralentiza a quien se queda dentro."
+ZONE_CEMENTERIO,Cementerio de los Velmont
+ZONE_MANSION,Mansión Velmont
+NPC_NOBLE_HERIDO,Lord Aldric Velmont
+NPC_NOBLE_HERIDO_GREET,"Agh… tú… escúchame…"
