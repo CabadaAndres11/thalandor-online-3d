@@ -8,9 +8,9 @@
 				0
 			],
 			"offset": [
-				-11,
+				-12,
 				-32,
-				-10
+				-11
 			]
 		},
 		"torso": {
@@ -21,9 +21,9 @@
 				0
 			],
 			"offset": [
-				-11,
+				-16,
 				-6,
-				-7
+				-9
 			],
 			"parent": "hips"
 		},
@@ -31,76 +31,76 @@
 			"file": "res://assets/characters/vox_undead/herald_head.vox",
 			"pivot": [
 				0,
-				84,
+				81,
 				0
 			],
 			"offset": [
-				-8,
-				0,
-				-8
+				-13,
+				-2,
+				-9
 			],
 			"parent": "torso"
 		},
 		"arm_left": {
 			"file": "res://assets/characters/vox_undead/herald_arm_left.vox",
 			"pivot": [
-				14,
+				17,
 				76,
 				0
 			],
 			"offset": [
-				-4,
-				-22,
-				-6
+				-5,
+				-23,
+				-12
 			],
 			"parent": "torso"
 		},
 		"arm_right": {
 			"file": "res://assets/characters/vox_undead/herald_arm_right.vox",
 			"pivot": [
-				-15,
+				-18,
 				76,
 				0
 			],
 			"offset": [
-				-12,
-				-22,
-				-10
+				-6,
+				-23,
+				-5
 			],
 			"parent": "torso"
 		},
 		"forearm_left": {
 			"file": "res://assets/characters/vox_undead/herald_forearm_left.vox",
 			"pivot": [
-				14,
+				17,
 				56,
 				0
 			],
 			"offset": [
-				-4,
-				-19,
-				-4
+				-5,
+				-21,
+				-5
 			],
 			"parent": "arm_left"
 		},
 		"forearm_right": {
 			"file": "res://assets/characters/vox_undead/herald_forearm_right.vox",
 			"pivot": [
-				-15,
+				-18,
 				56,
 				0
 			],
 			"offset": [
-				-4,
-				-19,
-				-4
+				-5,
+				-21,
+				-5
 			],
 			"parent": "arm_right"
 		},
 		"hand_left": {
 			"file": "res://assets/characters/vox_undead/herald_hand_left.vox",
 			"pivot": [
-				14,
+				17,
 				38,
 				0
 			],
@@ -114,7 +114,7 @@
 		"hand_right": {
 			"file": "res://assets/characters/vox_undead/herald_hand_right.vox",
 			"pivot": [
-				-15,
+				-18,
 				38,
 				0
 			],
@@ -128,35 +128,35 @@
 		"leg_left": {
 			"file": "res://assets/characters/vox_undead/herald_leg_left.vox",
 			"pivot": [
-				4,
+				5,
 				46,
 				0
 			],
 			"offset": [
-				-3,
-				-21,
-				-3
+				-4,
+				-23,
+				-4
 			],
 			"parent": "hips"
 		},
 		"leg_right": {
 			"file": "res://assets/characters/vox_undead/herald_leg_right.vox",
 			"pivot": [
-				-5,
+				-6,
 				46,
 				0
 			],
 			"offset": [
-				-3,
-				-21,
-				-3
+				-4,
+				-23,
+				-4
 			],
 			"parent": "hips"
 		},
 		"shin_left": {
 			"file": "res://assets/characters/vox_undead/herald_shin_left.vox",
 			"pivot": [
-				4,
+				5,
 				26,
 				0
 			],
@@ -170,7 +170,7 @@
 		"shin_right": {
 			"file": "res://assets/characters/vox_undead/herald_shin_right.vox",
 			"pivot": [
-				-5,
+				-6,
 				26,
 				0
 			],

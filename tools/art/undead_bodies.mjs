@@ -168,101 +168,125 @@ export function zombieBody() {
 }
 
 // --- Undead herald ------------------------------------------------------------------------
+// From the reference sheet: a big zombie knight. The zombie's blocky head in dead grey; a huge
+// stepped pauldron on the left shoulder; the upper chest in plate with gold edges and a green
+// gem, the ribs bare below it round a rotten hole; the right arm bare with a bracer; a belt
+// with a buckle and a long torn tabard front and back; knee guards and heavy boots. All the
+// plate silver with gold trims, dented and broken. Broader and heavier than the zombie.
 function hHead() {
-  const s = new Shape();
-  ellipsoid(s, [CX, 11, 0], [8, 9, 8.5], BONE); // the skull
-  roundBox(s, [-6, 0, -2], [5, 6, 8], 2, BONE); // the jaw
-  carve(s, (c) => { for (const x of [-6, 1]) roundBox(c, [x, 7, 4], [x + 4, 12, 10], 1, 0); }); // deep sockets
-  for (const x of [-5, -4, 2, 3]) for (const y of [9, 10]) s.put(x, y, 5, GLOW);
-  for (const x of [-6, 1]) for (let y = 7; y <= 12; y++) for (let k = 0; k <= 4; k++) if (!s.cells.has(`${x + k},${y},5`)) s.put(x + k, y, 4, VOID);
-  carve(s, (c) => roundBox(c, [-1, 5, 6], [0, 7, 10], 0, 0)); // the nose hole
-  s.put(-1, 5, 6, VOID).put(0, 5, 6, VOID);
-  for (let x = -5; x <= 4; x++) { s.put(x, 4, 8, VOID); s.put(x, 3, 8, x & 1 ? BONE_L : BONE_D); s.put(x, 5, 8, x & 1 ? BONE_D : BONE_L); } // teeth
-  for (const v of s.cells.values()) if (v[3] === BONE && h(v[0] >> 1, v[1] >> 1, v[2] >> 1, 31) < 0.06) v[3] = FLESH_D; // scraps
-  for (let y = 12; y <= 18; y++) s.put(r(-2 + (y - 12) * 0.5), y, 7 - (y > 16 ? 1 : 0), BONE_D); // a crack
-  return paint(s, 231);
+  const s = zHead();
+  for (const v of s.cells.values()) { // the zombie's head, recoloured to dead grey
+    if (v[3] === ZSK) v[3] = HSK; else if (v[3] === ZSK_D) v[3] = HSK_D; else if (v[3] === ZSK_L) v[3] = HSK_L;
+  }
+  return s;
 }
 function hTorso() {
   const s = new Shape();
-  ellipsoid(s, [CX, 5, -1], [7, 12, 4.5], FLESH_D); // what is left of the belly, dark
-  cylinder(s, [CX, -6, -2], [CX, 24, -2], 1.8, BONE); // the spine inside
-  for (let y = 8; y <= 23; y += 3) { // the ribcage: bone bars round the chest, gaps between
-    const rx = 10.5 - Math.abs(y - 16) * 0.25, rz = 7 - Math.abs(y - 16) * 0.15;
-    for (let a = 0; a < 64; a++) { const t = a / 64 * Math.PI * 2; if (Math.abs(Math.cos(t)) < 0.15 && Math.sin(t) > 0) continue; s.put(r(CX + Math.cos(t) * rx), y, r(-0.5 + Math.sin(t) * rz), BONE); }
+  ellipsoid(s, [CX, 6, -1], [10.5, 13, 6.5], HSK); // the belly
+  ellipsoid(s, [CX, 17, 0], [13, 9.5, 7.5], HSK); // a broad chest
+  for (const x of [-12, 11]) ellipsoid(s, [x, 22, -0.5], [3.4, 3.4, 4.6], HSK); // heavy shoulders
+  carve(s, (c) => roundBox(c, [-20, 27, -12], [20, 34, 12], 0, 0));
+  cylinder(s, [CX, 23, -1], [CX, 30, -1], 4.6, HSK); // the neck
+  // The ribcage over the belly: bone bars with dark rot between, a rotten hole in the middle.
+  for (const v of [...s.cells.values()]) {
+    const [x, y, z] = v;
+    if (y < -2 || y > 13) continue;
+    if (z > 2) v[3] = Math.abs(x + 0.5) <= 1 ? BONE_D : (y % 3 === 0 ? BONE : FLESH_D);
+    if (z > 3 && y >= -1 && y <= 5 && Math.abs(x + 0.5) <= 3.5) v[3] = VOID;
   }
-  for (let y = 7; y <= 24; y++) s.put(-1, y, 7, BONE_D).put(0, y, 7, BONE_D); // the sternum
-  ellipsoid(s, [CX, 15, 1], [7, 7, 4.5], FLESH_D); // rot inside the ribs
-  ellipsoid(s, [CX, 16, 3], [2.5, 2.5, 2.5], GLOW); // the green core
-  for (let y = -6; y <= 24; y += 2) for (const x of [-2, -1, 0, 1]) s.put(x, y, -6, (y & 2) ? BONE : BONE_L); // the spine at the back
-  ellipsoid(s, [CX, 26, -0.5], [11, 3.5, 7], PLATE); // a silver gorget over the shoulders
-  for (const v of [...s.cells.values()]) if (v[3] === PLATE && h(v[0] >> 1, v[1] >> 1, v[2] >> 1, 33) < 0.2) del(s, v);
-  for (let x = -11; x <= 10; x++) s.put(x, 23, 7, GOLD_D);
-  cylinder(s, [CX, 27, -1], [CX, 31, -1], 2.6, BONE); // the neck bones
-  carve(s, (c) => roundBox(c, [-20, 32, -12], [20, 40, 12], 0, 0));
-  patches(s, FLESH_D, FLESH, 6, 2.5, 35);
-  return paint(s, 233);
+  // The breastplate on the upper chest, silver edged in gold, a green gem left of the middle.
+  const plate = shellAround(s, 1, PLATE, (x, y) => y >= 13 && y <= 27);
+  for (const v of plate.cells.values()) {
+    if (v[1] === 13 || v[1] === 14) v[3] = GOLD;
+    else if (h(v[0] >> 1, v[1] >> 1, v[2] >> 1, 261) < 0.12) v[3] = PLATE_D; // dents
+    s.put(...v);
+  }
+  for (let x = 1; x <= 4; x++) for (let y = 17; y <= 20; y++) { const z = front(s, x, y); if (z !== null) s.put(x, y, z + 1, (x === 1 || x === 4 || y === 17 || y === 20) ? GOLD : GLOW); }
+  // The back: the spine and the ribs bare in a rotten patch.
+  for (let y = -4; y <= 24; y++) for (const x of [-1, 0]) { let b = null; for (const [cx, cy, cz] of s.cells.values()) if (cx === x && cy === y && (b === null || cz < b)) b = cz; if (b !== null) s.put(x, y, b - 1, (y & 2) ? BONE : BONE_L); }
+  for (const v of s.cells.values()) if (v[2] < -4 && v[1] >= 2 && v[1] <= 13 && v[3] === HSK) v[3] = v[1] % 3 === 0 ? BONE : FLESH_D;
+  patches(s, HSK, FLESH, 4, 2.4, 263, rotPick);
+  return paint(s, 265);
 }
 function hHips() {
   const s = new Shape();
-  ellipsoid(s, [CX, 3, -0.5], [9, 6, 6], FLESH_D);
-  for (let y = 3; y <= 7; y++) for (let a = 0; a < 70; a++) { const t = a / 70 * Math.PI * 2; s.put(r(CX + Math.cos(t) * 10.5), y, r(-0.5 + Math.sin(t) * 7.2), y === 3 || y === 7 ? GOLD_D : CLOTH); } // the belt
-  roundBox(s, [-3, 2, 7], [2, 8, 8], 0, GOLD); s.put(-1, 5, 9, PLATE_L).put(0, 5, 9, PLATE_L); // the buckle
-  for (const side of [1, -1]) for (let y = -34; y <= 3; y++) { // the long torn loincloth, front and back
-    const w = 6 - Math.max(0, (-y - 20) * 0.15);
+  ellipsoid(s, [CX, 3, -0.5], [10.8, 8, 7.4], HSK);
+  carve(s, (c) => roundBox(c, [-20, 9, -12], [20, 16, 12], 0, 0));
+  for (let y = 3; y <= 8; y++) for (let a = 0; a < 80; a++) { // the belt
+    const t = a / 80 * Math.PI * 2;
+    s.put(r(CX + Math.cos(t) * 11.6), y, r(-0.5 + Math.sin(t) * 8.2), y === 3 || y === 8 ? GOLD : CLOTH);
+  }
+  for (let x = -4; x <= 3; x++) for (let y = 2; y <= 9; y++) s.put(x, y, 9, x === -4 || x === 3 || y === 2 || y === 9 ? GOLD : PLATE_D); // the buckle
+  for (const side of [1, -1]) for (let y = -36; y <= 3; y++) { // the long torn tabard, front and back
+    const w = 7.5 - Math.max(0, (-y - 24) * 0.2);
     for (let x = r(CX - w); x <= r(CX + w); x++) {
-      if (y < -34 + h(x, side, 0, 37) * 14) continue;
-      if (h(x >> 1, y >> 1, side, 38) < 0.1) continue; // holes
-      s.put(x, y, side * (8 + Math.floor((3 - y) / 12)), CLOTH);
+      if (y < -36 + h(x, side, 0, 271) * 12) continue;
+      if (h(x >> 1, y >> 1, side, 272) < 0.07) continue; // holes
+      s.put(x, y, side * (9 + Math.floor((3 - y) / 12)), x <= r(CX - w) || x >= r(CX + w) ? CLOTH_D : CLOTH);
     }
   }
-  return paint(s, 235);
+  return paint(s, 273);
 }
-function hArm(seed, big, outer) {
+// The left shoulder: a huge stepped pauldron in four plates, gold rims, a big dome on top.
+function hArmLeft(seed) {
   const s = new Shape();
-  capsule(s, [CX, 0, -0.5], [CX, -20, -0.5], 2.6, 2.2, HSK); // thin dead arm
+  capsule(s, [CX, 0, -0.5], [CX, -20, -0.5], 4, 3.5, HSK);
   patches(s, HSK, FLESH, 2, 2, seed, rotPick);
-  const R = big ? 10 : 6.5; // the round pauldron
-  for (let x = -14; x <= 14; x++) for (let y = -12; y <= 10; y++) for (let z = -14; z <= 14; z++) {
-    const d = Math.hypot(x + 0.5 - outer * (big ? 2 : 1), (y - (big ? 1 : 0)) * 1.15, z + 0.5);
-    if (d > R || d < R - 2 || y < (big ? -10 : -6) || outer * (x + 0.5) < -4) continue;
-    if (h(x >> 1, y >> 1, z >> 1, seed) < 0.1) continue; // dents and holes
-    s.put(x, y, z, d > R - 0.8 && y < (big ? -8 : -4) ? GOLD : PLATE);
-  }
-  if (big) for (let y = -9; y <= 9; y++) s.put(r(CX + outer * 9.5), y, r(Math.sin(y * 0.4) * 2), GOLD_D); // a gold seam
+  [[6, 8], [2, 9.6], [-2, 11], [-6, 12.2]].forEach(([y, R], i) => {
+    for (let yy = y - 1; yy <= y + 2; yy++) for (let x = -16; x <= 16; x++) for (let z = -16; z <= 16; z++) {
+      const d = Math.hypot(x + 0.5 - 3, z + 0.5);
+      if (d > R || d < R - 2.4 || x + 0.5 < -2) continue;
+      if (h(x >> 1, yy >> 1, z >> 1, seed + i) < 0.06) continue;
+      const drop = (R - d) * 0.9; // each plate slopes down and out like a roof
+      s.put(x, r(yy - drop), z, yy === y - 1 ? GOLD : PLATE);
+    }
+  });
+  ellipsoid(s, [2.5, 8, -0.5], [8.5, 5, 8], PLATE);
+  for (const v of s.cells.values()) if (v[3] === PLATE && h(v[0] >> 1, v[1] >> 1, v[2] >> 1, seed + 9) < 0.1) v[3] = PLATE_D;
+  return paint(s, seed);
+}
+// The right arm: bare, heavy and rotting, a small plate on the shoulder.
+function hArmRight(seed) {
+  const s = new Shape();
+  capsule(s, [CX, 0, -0.5], [CX, -20, -0.5], 4, 3.5, HSK);
+  ellipsoid(s, [-1.5, 2, -0.5], [5.4, 3.4, 5.2], PLATE);
+  for (const v of s.cells.values()) if (v[3] === PLATE && v[1] <= 0) v[3] = GOLD;
+  patches(s, HSK, FLESH, 3, 2.4, seed, rotPick);
   return paint(s, seed);
 }
 function hForearm(seed) {
   const s = new Shape();
-  capsule(s, [CX, 0, -0.5], [CX, -18, -0.5], 2.3, 2, HSK);
-  for (let y = -17; y <= -6; y++) for (let a = 0; a < 30; a++) { // the bracer, silver with gold rims
-    const t = a / 30 * Math.PI * 2;
-    if (h(a >> 1, y >> 1, 0, seed) < 0.12) continue;
-    s.put(r(CX + Math.cos(t) * 3.6), y, r(-0.5 + Math.sin(t) * 3.6), y === -17 || y === -6 ? GOLD : PLATE);
+  capsule(s, [CX, 0, -0.5], [CX, -18, -0.5], 3.6, 3.1, HSK);
+  for (let y = -17; y <= -5; y++) for (let a = 0; a < 34; a++) { // the bracer, silver with gold rims
+    const t = a / 34 * Math.PI * 2;
+    if (h(a >> 1, y >> 1, 0, seed) < 0.08) continue;
+    s.put(r(CX + Math.cos(t) * 4.5), y, r(-0.5 + Math.sin(t) * 4.5), y === -17 || y === -5 || y === -11 ? GOLD : PLATE);
   }
   return paint(s, seed);
 }
 function hHand(seed) {
   const s = new Shape();
-  roundBox(s, [-3, -8, -2], [2, 0, 3], 1.4, HSK); // a fist (holds the sword)
-  for (let x = -3; x <= 2; x++) s.put(x, -6, 4, BONE_D).put(x, -3, 4, BONE); // knuckle bones
+  roundBox(s, [-3, -8, -2], [2, 0, 3], 1.4, HSK); // a heavy fist (holds the sword)
+  for (let x = -3; x <= 2; x++) s.put(x, -6, 4, HSK_D);
   return paint(s, seed);
 }
 function hThigh(seed) {
   const s = new Shape();
-  capsule(s, [0, -1, 0], [0, -19, 0], 3.2, 2.7, HSK);
-  patches(s, HSK, FLESH, 3, 2.2, seed, rotPick);
+  capsule(s, [0, -1, 0], [0, -19, 0], 4.6, 4, HSK);
+  patches(s, HSK, FLESH, 3, 2.4, seed, rotPick);
   return paint(s, seed);
 }
 function hShin(seed) {
   const s = new Shape();
-  capsule(s, [0, 0, 0], [0, -8, 0], 2.6, 2.6, HSK);
-  cylinder(s, [0, -2, 0.5], [0, -21, 0.5], 4.4, PLATE); // the heavy boot
+  ellipsoid(s, [0, -1, 2], [5, 4, 4.2], PLATE); // the knee guard
+  for (const v of s.cells.values()) if (v[1] <= -4) v[3] = GOLD;
+  cylinder(s, [0, -3, 0.5], [0, -21, 0.5], 4.8, PLATE); // the heavy boot
   roundBox(s, [-5, -26, -4], [4, -20, 9], 1.6, PLATE);
   for (const v of s.cells.values()) {
     if (v[3] !== PLATE) continue;
-    if (v[1] === -2 || v[1] === -3 || v[1] === -20) v[3] = GOLD;
+    if (v[1] === -5 || v[1] === -6 || v[1] === -19) v[3] = GOLD;
     else if (v[1] === -26) v[3] = PLATE_D;
-    else if (h(v[0] >> 1, v[1] >> 1, v[2] >> 1, seed) < 0.1) v[3] = FLESH_D; // broken through
+    else if (h(v[0] >> 1, v[1] >> 1, v[2] >> 1, seed) < 0.1) v[3] = PLATE_D; // dents
   }
   return paint(s, seed);
 }
@@ -270,17 +294,17 @@ export function heraldBody() {
   const parts = {};
   parts.hips = { shape: hHips(), pivot: [0, 46, 0] };
   parts.torso = { shape: hTorso(), pivot: [0, 53, 0], parent: "hips" };
-  parts.head = { shape: hHead(), pivot: [0, 84, 0], parent: "torso" };
-  parts.arm_left = { shape: hArm(241, false, 1), pivot: [14, 76, 0], parent: "torso" };
-  parts.arm_right = { shape: hArm(242, true, -1), pivot: [-15, 76, 0], parent: "torso" };
-  parts.forearm_left = { shape: hForearm(243), pivot: [14, 56, 0], parent: "arm_left" };
-  parts.forearm_right = { shape: hForearm(244), pivot: [-15, 56, 0], parent: "arm_right" };
-  parts.hand_left = { shape: hHand(245), pivot: [14, 38, 0], parent: "forearm_left" };
-  parts.hand_right = { shape: hHand(246), pivot: [-15, 38, 0], parent: "forearm_right" };
-  parts.leg_left = { shape: hThigh(247), pivot: [4, 46, 0], parent: "hips" };
-  parts.leg_right = { shape: hThigh(248), pivot: [-5, 46, 0], parent: "hips" };
-  parts.shin_left = { shape: hShin(249), pivot: [4, 26, 0], parent: "leg_left" };
-  parts.shin_right = { shape: hShin(250), pivot: [-5, 26, 0], parent: "leg_right" };
+  parts.head = { shape: hHead(), pivot: [0, 81, 0], parent: "torso" };
+  parts.arm_left = { shape: hArmLeft(281), pivot: [17, 76, 0], parent: "torso" };
+  parts.arm_right = { shape: hArmRight(282), pivot: [-18, 76, 0], parent: "torso" };
+  parts.forearm_left = { shape: hForearm(283), pivot: [17, 56, 0], parent: "arm_left" };
+  parts.forearm_right = { shape: hForearm(284), pivot: [-18, 56, 0], parent: "arm_right" };
+  parts.hand_left = { shape: hHand(285), pivot: [17, 38, 0], parent: "forearm_left" };
+  parts.hand_right = { shape: hHand(286), pivot: [-18, 38, 0], parent: "forearm_right" };
+  parts.leg_left = { shape: hThigh(287), pivot: [5, 46, 0], parent: "hips" };
+  parts.leg_right = { shape: hThigh(288), pivot: [-6, 46, 0], parent: "hips" };
+  parts.shin_left = { shape: hShin(289), pivot: [5, 26, 0], parent: "leg_left" };
+  parts.shin_right = { shape: hShin(290), pivot: [-6, 26, 0], parent: "leg_right" };
   return { parts, palette: BODY_PALETTE };
 }
 
