@@ -24,7 +24,7 @@ func test_alive_until_quest_taken() -> void:
 func test_pick_and_mark_follow_death() -> void:
 	var log := QuestLog.new()
 	assert_eq(str(NpcTalk.pick("noble_herido", log, 10, "warrior", quests).kind), "offer")
-	assert_eq(NpcTalk.mark("noble_herido", log, 10, "warrior", quests), "!")
+	assert_eq(NpcTalk.mark("noble_herido", log, 10, "warrior", quests), "!side", "a side quest: its own colour")
 	log.active["mansion_zombie"] = {"step": 0, "counts": [0]}
 	assert_eq(str(NpcTalk.pick("noble_herido", log, 10, "warrior", quests).kind), "dead")
 	assert_eq(NpcTalk.mark("noble_herido", log, 10, "warrior", quests), "")

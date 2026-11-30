@@ -39,6 +39,7 @@ func refresh(log: QuestLog, quests: QuestDB, bag: Inventory) -> void:
 	if not visible:
 		return
 	_name.text = tr(str(q.name))
+	_name.add_theme_color_override("font_color", QuestText.SIDE_COLOR if QuestText.is_side(quests, id) else Color("#ffd27a")) # Plan 9
 	_step.text = QuestText.step_text(log, quests, id)
 	_lines.text = "\n".join(QuestText.objective_lines(log, quests, id, bag))
 

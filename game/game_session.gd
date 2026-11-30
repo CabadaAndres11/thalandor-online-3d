@@ -685,10 +685,12 @@ func refresh_quest_marks() -> void:
 		glow.mesh = sphere
 		var mat := StandardMaterial3D.new()
 		mat.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
-		mat.albedo_color = Color(1.0, 0.85, 0.3, 0.8)
+		var side := QuestText.point_is_side(client.quests, db, id) # Plan 9: side quests in sky blue
+		var tint := QuestText.SIDE_COLOR if side else Color(1.0, 0.85, 0.3)
+		mat.albedo_color = Color(tint, 0.8)
 		mat.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
 		mat.emission_enabled = true
-		mat.emission = Color(1.0, 0.8, 0.3)
+		mat.emission = tint
 		glow.material_override = mat
 		glow.position = Vector3(at.x + 0.5, 1.2 + ground_y(at.x + 0.5, at.y + 0.5), at.y + 0.5)
 		glow.name = "QuestPoint_" + id

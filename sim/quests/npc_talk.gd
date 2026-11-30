@@ -49,17 +49,20 @@ static func _ready(log: QuestLog, q: Dictionary, id: String) -> bool:
 
 
 static func mark(npc_id: String, log: QuestLog, level: int, class_id: String, quests: QuestDB) -> String:
-	var k := str(pick(npc_id, log, level, class_id, quests).kind)
+	var p := pick(npc_id, log, level, class_id, quests)
+	var k := str(p.kind)
+	# Plan 9: a side quest (not story) gets its own colour: "!side", "?side".
+	var side := "side" if str(p.quest) != "" and not bool(quests.quest(str(p.quest)).get("story", true)) else ""
 	if k in ["turn_in", "talk"]:
-		return "?"
+		return "?" + side
 	if k == "offer":
-		return "!"
+		return "!" + side
 	for id: String in quests.by_giver(npc_id):
 		var q := quests.quest(id)
 		if bool(q.auto) or log.is_active(id) or log.is_done(id) or QuestRules.requirements_met(q, log, level, class_id):
 			continue
 		if QuestRules.requirements_met(q, log, PlayerProgress.MAX_LEVEL, class_id):
-			return "!grey" # only the level is missing
+			return "!grey" # only the level is missing (grey whatever the quest)
 	return ""
 
 

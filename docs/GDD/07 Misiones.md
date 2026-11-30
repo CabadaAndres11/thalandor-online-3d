@@ -32,6 +32,7 @@ actualizado: 2026-11-26
 - Si el acólito del asalto huye antes de su paso, vuelve a su sitio; los sabuesos del alba reaparecen y la defensa tiene 8 cultistas para los 6 que pide: ninguna misión se queda sin enemigos.
 
 ## Misiones secundarias **[En curso]**
+- **Color propio:** las misiones secundarias (las que no son de historia) llevan sus marcas en **azul celeste**: el «!» y el «?» de los PNJ, el brillo de sus puntos, la estrella del mapa (con su entrada en la leyenda) y el nombre en el rastreador y el diario. La historia sigue en dorado.
 - **La mansión zombie** (`mansion_zombie`, 0.18.0, nivel 10): la da Lord Aldric Velmont, herido junto al desvío del bosque, que **muere al darla** (`dies_with`: para quien la tiene o la terminó queda tumbado en un charco de sangre, sin cartel ni diálogo). Pasos: llegar al cementerio; matar 20 zombies y examinar 3 tumbas (los puntos de misión pueden llevar un `text` que se lee al examinarlos); matar a los 2 Heraldos Zombie, que no reaparecen mientras alguien que ya los venció no haya entrado en la mansión (`hold`); entrar en la mansión (escena `mansion_reina`) y vencer a la Reina. Se completa al momento: un nivel y 300 de oro. Quedan anotados un título y un objeto del set de la Reina (planes 10 y 12); es uno de los requisitos de una clase oculta.
 
 ## Diálogos (0.12.0) **[Implementado]**

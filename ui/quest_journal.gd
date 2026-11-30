@@ -189,6 +189,7 @@ func _rebuild() -> void:
 func _show_detail() -> void:
 	var q := _quests.quest(_selected) if _quests != null else {}
 	_title.text = tr(str(q.get("name", ""))) if not q.is_empty() else tr("UI_QUEST_NONE")
+	_title.add_theme_color_override("font_color", QuestText.SIDE_COLOR if not q.is_empty() and not bool(q.get("story", false)) else Color("#ffd27a")) # Plan 9
 	_track_b.visible = not q.is_empty() and _log.is_active(_selected)
 	_abandon_b.visible = _track_b.visible and not bool(q.get("story", false))
 	if q.is_empty():

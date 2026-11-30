@@ -105,8 +105,8 @@ func test_two_players_differ() -> void:
 	var a := _log()
 	var b := _log()
 	b.active = {"q_collect": {"step": 1, "counts": []}}
-	assert_eq(NpcTalk.mark("brann", a, 5, "warrior", quests), "!")
-	assert_eq(NpcTalk.mark("brann", b, 5, "warrior", quests), "?")
+	assert_eq(NpcTalk.mark("brann", a, 5, "warrior", quests), "!side") # test quests are not story: side colour (Plan 9)
+	assert_eq(NpcTalk.mark("brann", b, 5, "warrior", quests), "?side")
 	assert_eq(NpcTalk.mark("panadero", a, 5, "warrior", quests), "")
 
 

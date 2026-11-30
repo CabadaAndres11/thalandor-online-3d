@@ -116,6 +116,25 @@ static func visible_points(points: Dictionary, log: QuestLog, quests: QuestDB, z
 	return out
 
 
+## Quest signs: the story in gold, side quests (not story) in sky blue (Plan 9).
+const STORY_COLOR := Color("#ffcc33")
+const SIDE_COLOR := Color("#5cc8ff")
+
+
+static func is_side(quests: QuestDB, id: String) -> bool:
+	var q := quests.quest(id)
+	return not q.is_empty() and not bool(q.get("story", false))
+
+
+## True when the active quest that wants this point is a side quest.
+static func point_is_side(log: QuestLog, quests: QuestDB, point: String) -> bool:
+	for id: String in log.active:
+		for o: Dictionary in objectives(log, quests, id):
+			if str(o.get("point", "")) == point:
+				return is_side(quests, id)
+	return false
+
+
 ## An interact point the local player can examine from `pos` ("" if none).
 static func interact_point_near(points: Dictionary, log: QuestLog, quests: QuestDB, zone_id: String, pos: Vector3) -> String:
 	for id: String in log.active:

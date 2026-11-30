@@ -38,7 +38,7 @@ func setup(id: String, at: Vector3, facing: float) -> void:
 	_label.visible = not bool(data.get("minor", false)) # townsfolk and vendors go nameless (2026-11-27)
 	_prompt = _text(tr("UI_HELP_PROMPT" if str(data.get("pose", "")) == "lie" else "UI_TALK_PROMPT"), NAME_HEIGHT + 0.3, 32, Color.WHITE)
 	_prompt.visible = false
-	_mark = _text("", NAME_HEIGHT + 0.75, 72, Color("#ffcc33"))
+	_mark = _text("", NAME_HEIGHT + 0.75, 72, Color.WHITE) # coloured by set_mark
 	_mark.outline_size = 14
 
 
@@ -82,8 +82,12 @@ func set_mark(kind: String) -> void:
 	_mark_kind = kind
 	if _mark == null:
 		return
-	_mark.text = "!" if kind.begins_with("!") else ("?" if kind == "?" else "")
-	_mark.modulate = Color(0.6, 0.6, 0.6) if kind == "!grey" else Color("#ffcc33")
+	_mark.text = "!" if kind.begins_with("!") else ("?" if kind.begins_with("?") else "")
+	_mark.modulate = Color(0.6, 0.6, 0.6) if kind == "!grey" else (QuestText.SIDE_COLOR if kind.ends_with("side") else QuestText.STORY_COLOR)
+
+
+func mark_color() -> Color:
+	return _mark.modulate if _mark != null else Color.WHITE
 
 
 func mark_text() -> String:
