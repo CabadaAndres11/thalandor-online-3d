@@ -1,7 +1,7 @@
 extends GutTest
 ## The prologue's bestiary (the night the cult attacks the village) as data.
 
-const ROSTER := ["acolito_asalto", "bandit", "bandit_archer", "bandit_chief", "cult_acolyte", "cult_archer", "cult_inquisitor", "cultist", "marked_boar", "marked_hound", "nhazar", "training_dummy", "vaelthar"]
+const ROSTER := ["acolito_asalto", "bandit", "bandit_archer", "bandit_chief", "cult_acolyte", "cult_archer", "cult_inquisitor", "cultist", "marked_boar", "marked_hound", "nhazar", "training_dummy", "undead_herald", "undead_queen", "vaelthar", "zombie"]
 
 
 func _types() -> Array:
@@ -31,7 +31,7 @@ func test_every_monster_loads() -> void:
 		else:
 			assert_true(model.begins_with("humanoid:"), t.id + " model kind")
 			for id: String in t.look.pieces:
-				assert_false(catalog.piece(id).is_empty(), "%s: piece %s" % [t.id, id])
+				assert_false(catalog.piece(id).is_empty() and catalog.piece_v2(id).is_empty(), "%s: piece %s" % [t.id, id]) # v2-only pieces since Plan 9
 		for ab: String in t.abilities:
 			assert_false(abilities.get_ability(ab).is_empty(), "%s: %s" % [t.id, ab])
 		assert_ne(tr(str(t.name)), str(t.name), t.id + " name translated")

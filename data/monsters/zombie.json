@@ -1,0 +1,28 @@
+{
+	"id": "zombie",
+	"name": "MON_ZOMBIE",
+	"model": "humanoid:zombie",
+	"tint": "#6f7d68",
+	"scale": 1.05,
+	"radius": 0.45,
+	"speed": 2.4,
+	"stats": {"max_hp": 77, "armor": 6, "attack_power": 9, "crit_chance": 0.03},
+	"aggro_range": 7,
+	"leash_range": 20,
+	"attack_range": 1.6,
+	"behavior": "melee",
+	"pack": true,
+	"pack_group": "undead",
+	"pack_radius": 9,
+	"abilities": ["zombie_claw"],
+	"look": {
+		"skin": "#6f7d68",
+		"eyes": "#4dff5a",
+		"hair": "#3d4438",
+		"primary": "#4a3626",
+		"secondary": "#30231a",
+		"trousers": "#2e241b",
+		"body_scale": {"torso": [1.05, 0.95, 1.1], "arm": [0.95, 1.05, 0.95], "leg": [0.95, 1, 0.95]},
+		"pieces": ["zombie_face", "zombie_shirt", "zombie_sleeve_left", "zombie_sleeve_right", "zombie_shackle"]
+	}
+}

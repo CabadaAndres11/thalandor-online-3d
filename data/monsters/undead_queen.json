@@ -1,0 +1,33 @@
+{
+	"id": "undead_queen",
+	"name": "MON_UNDEAD_QUEEN",
+	"model": "humanoid:undead_queen",
+	"tint": "#a9d6be",
+	"scale": 2,
+	"radius": 0.9,
+	"speed": 3,
+	"hover": 0.8,
+	"hide_parts": ["leg_left", "leg_right", "shin_left", "shin_right"],
+	"stats": {"max_hp": 1300, "armor": 30, "attack_power": 18, "crit_chance": 0.06},
+	"aggro_range": 12,
+	"leash_range": 28,
+	"attack_range": 12,
+	"behavior": "boss",
+	"boss": true,
+	"abilities": ["undead_queen_bolt"],
+	"specials": [
+		{"ability": "undead_queen_volley", "from_phase": 1, "min_range": 3, "max_range": 14},
+		{"ability": "undead_queen_blight", "from_phase": 3, "max_range": 12}
+	],
+	"summon": {"type": "zombie", "count": 3, "every_s": 18, "from_phase": 2, "max_alive": 6},
+	"look": {
+		"skin": "#a9d6be",
+		"eyes": "#4dff5a",
+		"hair": "#9aa8a0",
+		"primary": "#a9d6be",
+		"secondary": "#7fae98",
+		"trousers": "#7fae98",
+		"body_scale": {"torso": [0.95, 1, 0.95], "arm": [0.9, 1.05, 0.9]},
+		"pieces": ["queen_mane", "queen_dress", "queen_sleeve_left", "queen_sleeve_right", "queen_cuff_left", "queen_cuff_right", "queen_hips", "queen_book"]
+	}
+}

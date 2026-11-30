@@ -610,5 +610,139 @@
 		"range": 2.2,
 		"anim": "melee",
 		"effects": [{"type": "melee_arc", "angle_deg": 100, "range": 2.2, "damage": {"base": 13, "coef": 0, "kind": "physical"}}]
+	},
+	{
+		"id": "zombie_claw",
+		"monster": "zombie",
+		"name": "AB_ZOMBIE_CLAW",
+		"desc": "AB_ZOMBIE_CLAW_DESC",
+		"icon": "brutal",
+		"kind": "active",
+		"level": 1,
+		"cost": 0,
+		"cooldown_s": 1.8,
+		"gcd": false,
+		"range": 1.8,
+		"anim": "melee",
+		"effects": [{"type": "melee_arc", "angle_deg": 70, "range": 1.8, "damage": {"base": 8, "coef": 0, "kind": "physical"}}]
+	},
+	{
+		"id": "undead_herald_cleave",
+		"monster": "undead_herald",
+		"name": "AB_UNDEAD_HERALD_CLEAVE",
+		"desc": "AB_UNDEAD_HERALD_CLEAVE_DESC",
+		"icon": "brutal",
+		"kind": "active",
+		"level": 1,
+		"cost": 0,
+		"cooldown_s": 2.4,
+		"gcd": false,
+		"range": 3,
+		"anim": "melee",
+		"effects": [{"type": "melee_arc", "angle_deg": 150, "range": 3, "damage": {"base": 24, "coef": 0, "kind": "physical"}}]
+	},
+	{
+		"id": "undead_herald_charge",
+		"monster": "undead_herald",
+		"name": "AB_UNDEAD_HERALD_CHARGE",
+		"desc": "AB_UNDEAD_HERALD_CHARGE_DESC",
+		"icon": "charge",
+		"kind": "active",
+		"level": 1,
+		"cost": 0,
+		"cooldown_s": 9,
+		"gcd": false,
+		"range": 8,
+		"anim": "dash",
+		"effects": [
+			{
+				"type": "charge",
+				"distance": 8,
+				"width": 1.6,
+				"windup_s": 0.9,
+				"speed": 15,
+				"damage": {"base": 30, "coef": 0, "kind": "physical"}
+			}
+		]
+	},
+	{
+		"id": "undead_queen_bolt",
+		"monster": "undead_queen",
+		"name": "AB_UNDEAD_QUEEN_BOLT",
+		"desc": "AB_UNDEAD_QUEEN_BOLT_DESC",
+		"icon": "missile",
+		"kind": "active",
+		"level": 1,
+		"cost": 0,
+		"cooldown_s": 1.6,
+		"gcd": false,
+		"range": 12,
+		"anim": "cast",
+		"effects": [
+			{
+				"type": "projectile",
+				"speed": 15,
+				"radius": 0.35,
+				"range": 13,
+				"pierce": false,
+				"damage": {"base": 18, "coef": 0, "kind": "magic", "element": "poison"}
+			}
+		]
+	},
+	{
+		"id": "undead_queen_volley",
+		"monster": "undead_queen",
+		"name": "AB_UNDEAD_QUEEN_VOLLEY",
+		"desc": "AB_UNDEAD_QUEEN_VOLLEY_DESC",
+		"icon": "multishot",
+		"kind": "active",
+		"level": 1,
+		"cost": 0,
+		"cooldown_s": 8,
+		"gcd": false,
+		"range": 14,
+		"anim": "cast",
+		"effects": [
+			{
+				"type": "projectile",
+				"speed": 13,
+				"radius": 0.35,
+				"range": 16,
+				"pierce": false,
+				"count": 5,
+				"spread_deg": 45,
+				"damage": {"base": 16, "coef": 0, "kind": "magic", "element": "poison"}
+			}
+		]
+	},
+	{
+		"id": "undead_queen_blight",
+		"monster": "undead_queen",
+		"name": "AB_UNDEAD_QUEEN_BLIGHT",
+		"desc": "AB_UNDEAD_QUEEN_BLIGHT_DESC",
+		"icon": "contagion",
+		"kind": "active",
+		"level": 1,
+		"cost": 0,
+		"cooldown_s": 12,
+		"gcd": false,
+		"range": 12,
+		"anim": "cast",
+		"effects": [
+			{
+				"type": "area",
+				"at": "cursor",
+				"radius": 3.5,
+				"delay_s": 1,
+				"telegraph": true,
+				"pulses": 4,
+				"interval_s": 1,
+				"damage": {"base": 14, "coef": 0, "kind": "magic", "element": "poison"},
+				"statuses": [
+					{"kind": "poison", "duration_s": 6, "magnitude": 3, "every_s": 1, "max_stacks": 4},
+					{"kind": "slow", "duration_s": 2, "magnitude": 0.4}
+				]
+			}
+		]
 	}
 ]

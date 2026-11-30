@@ -1,0 +1,37 @@
+{
+	"id": "undead_herald",
+	"name": "MON_UNDEAD_HERALD",
+	"model": "humanoid:undead_herald",
+	"tint": "#3a3d42",
+	"scale": 2,
+	"radius": 0.8,
+	"speed": 3.6,
+	"stats": {"max_hp": 320, "armor": 30, "attack_power": 18, "crit_chance": 0.06},
+	"aggro_range": 9,
+	"leash_range": 22,
+	"attack_range": 2.8,
+	"behavior": "charger",
+	"charge": {"ability": "undead_herald_charge", "min_range": 3, "max_range": 8},
+	"abilities": ["undead_herald_cleave"],
+	"look": {
+		"skin": "#6a776a",
+		"eyes": "#4dff5a",
+		"hair": "#3a3d42",
+		"primary": "#3a3d42",
+		"secondary": "#b8995a",
+		"trousers": "#24262a",
+		"grip": "blade_down",
+		"body_scale": {"torso": [1.2, 1, 1.15], "arm": [1.2, 1, 1.2], "leg": [1.15, 1, 1.15]},
+		"pieces": [
+			"herald_skull",
+			"herald_cuirass",
+			"herald_pauldron_left",
+			"herald_pauldron_right",
+			"herald_vambrace_left",
+			"herald_vambrace_right",
+			"herald_greave_left",
+			"herald_greave_right",
+			"weapon_herald_greatsword"
+		]
+	}
+}

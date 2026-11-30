@@ -1393,3 +1393,18 @@ AB_MAGE_ARCANE_BOLT_DESC,Una descarga arcana que ralentiza al enemigo un 50 % du
 AB_MAGE_PIERCING_COLD_FIRE_DESC,+20 % de daño a enemigos ardiendo.
 AB_MAGE_PIERCING_COLD_ARCANE_DESC,+20 % de daño a enemigos inmovilizados.
 UPGRADE_KIT,"Tu kit cambia: %s."
+MON_ZOMBIE,Zombie
+MON_UNDEAD_HERALD,Heraldo Zombie
+MON_UNDEAD_QUEEN,Reina de los No Muertos
+AB_ZOMBIE_CLAW,Zarpazo podrido
+AB_ZOMBIE_CLAW_DESC,Araña con las uñas rotas a quien tiene delante.
+AB_UNDEAD_HERALD_CLEAVE,Tajo del heraldo
+AB_UNDEAD_HERALD_CLEAVE_DESC,Barre con el espadón en un arco muy ancho.
+AB_UNDEAD_HERALD_CHARGE,Embestida sepulcral
+AB_UNDEAD_HERALD_CHARGE_DESC,"Avisa una línea y carga por ella, golpeando a todo lo que encuentra."
+AB_UNDEAD_QUEEN_BOLT,Saeta de tumba
+AB_UNDEAD_QUEEN_BOLT_DESC,Lanza un proyectil verde desde su libro.
+AB_UNDEAD_QUEEN_VOLLEY,Lamento de la Reina
+AB_UNDEAD_QUEEN_VOLLEY_DESC,Lanza cinco saetas verdes en abanico.
+AB_UNDEAD_QUEEN_BLIGHT,Tierra maldita
+AB_UNDEAD_QUEEN_BLIGHT_DESC,"Marca el suelo y lo pudre: envenena y ralentiza a quien se queda dentro."
