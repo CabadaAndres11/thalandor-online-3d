@@ -5,13 +5,14 @@
 	"margin": "forest",
 	"levels": [10, 15],
 	"terrain": {"base": "grave", "areas": [{"kind": "dirt", "area": [50, 14, 20, 8]}]},
+	"margin_skip": [[46, 0, 28, 15]],
 	"paths": [
 		{"points": [[60, 95], [60, 70], [58, 40], [60, 14]], "width": 3, "terrain": "dirt"},
 		{"points": [[58, 60], [30, 60], [26, 42]], "width": 2, "terrain": "dirt"},
 		{"points": [[59, 46], [92, 52]], "width": 2, "terrain": "dirt"}
 	],
 	"pieces": [
-		{"id": "mansion_facade", "at": [54, 12], "rot": 0},
+		{"id": "mansion_facade", "at": [49, 3], "rot": 0},
 		{"id": "iron_gate", "at": [59, 88], "rot": 0},
 		{"id": "iron_fence", "at": [4, 88], "rot": 0},
 		{"id": "iron_fence", "at": [6, 88], "rot": 0},
@@ -309,11 +310,14 @@
 		{"area": [59, 13, 2, 1], "to": "mansion", "entry": "from_cementerio"}
 	],
 	"hordes": [
-		{"area": [10, 24, 22, 16], "monsters": [["zombie", 1]], "levels": [10, 12], "count": 5, "respawn_s": 60, "elite_chance": 0.05},
-		{"area": [70, 22, 24, 14], "monsters": [["zombie", 1]], "levels": [11, 13], "count": 5, "respawn_s": 60, "elite_chance": 0.05},
-		{"area": [30, 44, 22, 14], "monsters": [["zombie", 1]], "levels": [11, 13], "count": 6, "respawn_s": 60, "elite_chance": 0.05},
-		{"area": [70, 58, 30, 16], "monsters": [["zombie", 1]], "levels": [12, 14], "count": 6, "respawn_s": 60, "elite_chance": 0.08},
-		{"area": [28, 70, 24, 12], "monsters": [["zombie", 1]], "levels": [10, 12], "count": 5, "respawn_s": 60, "elite_chance": 0.05}
+		{"area": [10, 24, 22, 16], "monsters": [["zombie", 1]], "levels": [10, 12], "count": 9, "respawn_s": 60, "elite_chance": 0.05},
+		{"area": [70, 22, 24, 14], "monsters": [["zombie", 1]], "levels": [11, 13], "count": 9, "respawn_s": 60, "elite_chance": 0.05},
+		{"area": [30, 44, 22, 14], "monsters": [["zombie", 1]], "levels": [11, 13], "count": 10, "respawn_s": 60, "elite_chance": 0.05},
+		{"area": [70, 58, 30, 16], "monsters": [["zombie", 1]], "levels": [12, 14], "count": 11, "respawn_s": 60, "elite_chance": 0.08},
+		{"area": [28, 70, 24, 12], "monsters": [["zombie", 1]], "levels": [10, 12], "count": 9, "respawn_s": 60, "elite_chance": 0.05},
+		{"area": [22, 12, 10, 8], "monsters": [["plague_rat", 1]], "levels": [10, 12], "count": 5, "respawn_s": 60, "elite_chance": 0},
+		{"area": [96, 38, 14, 12], "monsters": [["plague_rat", 1]], "levels": [11, 13], "count": 5, "respawn_s": 60, "elite_chance": 0},
+		{"area": [70, 76, 20, 8], "monsters": [["plague_rat", 1]], "levels": [10, 12], "count": 4, "respawn_s": 60, "elite_chance": 0}
 	],
 	"spawns": [
 		{

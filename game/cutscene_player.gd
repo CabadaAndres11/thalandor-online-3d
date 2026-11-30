@@ -198,8 +198,12 @@ func _end(step: Dictionary) -> void:
 
 func _pose(name: String, pose: String) -> void:
 	var a: Node3D = _actors.get(name)
-	if a != null and a.get("rig") is HumanRig:
+	if a == null:
+		return
+	if a.get("rig") is HumanRig:
 		(a.get("rig") as HumanRig).play_action(pose)
+	elif a.get("_humanoid") is HumanRig: # a humanoid monster (Plan 9.1: the Queen falls)
+		(a.get("_humanoid") as HumanRig).play_action(pose)
 
 
 static func _ease(k: float, kind: String) -> float:

@@ -1,0 +1,98 @@
+{
+	"voxel_scale": 0.25,
+	"parts": {
+		"body": {
+			"file": "res://assets/monsters/vox/plague_rat_body.vox",
+			"pivot": [
+				0,
+				0,
+				0
+			],
+			"offset": [
+				-11,
+				15,
+				-20
+			]
+		},
+		"head": {
+			"file": "res://assets/monsters/vox/plague_rat_head.vox",
+			"pivot": [
+				0,
+				28,
+				16
+			],
+			"offset": [
+				-11,
+				-10,
+				-12
+			],
+			"parent": "body"
+		},
+		"leg_front_left": {
+			"file": "res://assets/monsters/vox/plague_rat_leg_front_left.vox",
+			"pivot": [
+				-6,
+				16,
+				10
+			],
+			"offset": [
+				-3,
+				-17,
+				-3
+			]
+		},
+		"leg_front_right": {
+			"file": "res://assets/monsters/vox/plague_rat_leg_front_right.vox",
+			"pivot": [
+				6,
+				16,
+				10
+			],
+			"offset": [
+				-3,
+				-17,
+				-3
+			]
+		},
+		"leg_back_left": {
+			"file": "res://assets/monsters/vox/plague_rat_leg_back_left.vox",
+			"pivot": [
+				-8,
+				16,
+				-12
+			],
+			"offset": [
+				-5,
+				-17,
+				-7
+			]
+		},
+		"leg_back_right": {
+			"file": "res://assets/monsters/vox/plague_rat_leg_back_right.vox",
+			"pivot": [
+				8,
+				16,
+				-12
+			],
+			"offset": [
+				-5,
+				-17,
+				-7
+			]
+		},
+		"tail": {
+			"file": "res://assets/monsters/vox/plague_rat_tail.vox",
+			"pivot": [
+				0,
+				26,
+				-20
+			],
+			"offset": [
+				-7,
+				-16,
+				-46
+			],
+			"parent": "body"
+		}
+	}
+}

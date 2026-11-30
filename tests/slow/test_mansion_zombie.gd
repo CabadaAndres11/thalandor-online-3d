@@ -79,6 +79,7 @@ func _kill(type_id: String) -> void:
 	w.add_entity(m)
 	m.hp = 0.0
 	w.on_zero_hp(m)
+	host._follow_story_moments() # as if it fell inside a tick (the events are cleared at the next)
 
 
 func _watch(scene: String) -> void:
@@ -128,6 +129,10 @@ func test_full_run() -> void:
 	var level_before_queen := _p().progress.level
 	_kill("undead_queen")
 	host.tick()
+	assert_false(_p().quests.is_done(Q), "her fall plays first (Plan 9.1)")
+	_calm()
+	_watch("mansion_reina_muerte")
+	host.tick()
 	assert_true(_p().quests.is_done(Q), "done at once, nobody to hand it to")
 	assert_gte(_p().progress.level, level_before_queen + 1, "a whole level from the quest")
 	assert_gt(_p().progress.level, level)
@@ -175,5 +180,8 @@ func test_full_bag_does_not_block() -> void:
 	_go("mansion")
 	_calm()
 	_kill("undead_queen")
+	host.tick()
+	_calm()
+	_watch("mansion_reina_muerte")
 	host.tick()
 	assert_true(_p().quests.is_done(Q), "no items, so a full bag does not hold it")

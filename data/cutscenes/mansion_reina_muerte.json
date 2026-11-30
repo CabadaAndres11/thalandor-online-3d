@@ -1,0 +1,25 @@
+{
+	"id": "mansion_reina_muerte",
+	"skippable": true,
+	"stage": "here",
+	"actors": {"yo": {"player": true, "at": [23.5, 15], "facing": 180}, "reina": {"monster": "undead_queen", "at": [23.5, 10], "facing": 0}},
+	"tracks": [
+		[
+			{"camera": {"at": [29, 4, 18], "look": [23.5, 1.5, 11], "fov": 42}, "time": 0},
+			{"camera": {"at": [26.5, 2.6, 14.5], "look": [23.5, 1, 10]}, "time": 12, "ease": "in_out"}
+		],
+		[
+			{"fade": "in", "time": 0.6},
+			{"pose": ["reina", "kneel"], "time": 0.4},
+			{"line": ["reina", "SCN_MZ_MUERTE_1"], "time": 3.2},
+			{"line": ["reina", "SCN_MZ_MUERTE_2"], "time": 3.4},
+			{"pose": ["reina", "die"], "time": 1.2},
+			{"fx": "smoke", "at": [23.5, 10]},
+			{"shake": "", "time": 0.4},
+			{"hide": "reina"},
+			{"wait": "", "time": 0.8},
+			{"line": ["player", "SCN_MZ_MUERTE_3"], "time": 2.4},
+			{"fade": "out", "time": 0.8}
+		]
+	]
+}

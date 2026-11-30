@@ -28,6 +28,8 @@ const MARGIN_KINDS := {
 	"city": ["tree_oak", "tree_pine", "bush"],
 	# The palace grounds (Plan 8.3f): a marble wall, then clipped gardens, all closed (no gaps).
 	"palace": ["palace_block", "hedge"],
+	# The mansion's grounds (Plan 9.1): a hedge round the walls, then lawn with a few bushes and dead trees.
+	"garden": ["hedge", "bush", "dead_tree_a", "dead_tree_b"],
 }
 ## sim/ does not know the visual Ambience class: the same default id.
 const DEFAULT_AMBIENCE := "exterior_dia"
@@ -84,6 +86,8 @@ var houses: Array = []
 var _house_cells: Dictionary = {} # Vector2i -> house index
 ## Pieces outside the map (a thick tree line or rock), drawn only: {id, at, rot}.
 var margin_pieces: Array = []
+## The kind of outer margin ("forest", "rock", "garden"...): the view picks the ground beyond by it.
+var margin_kind: String = "forest"
 ## Depth of the edge band (0: none, as in dungeons) and the paths through it.
 var band: int = 0
 var _paths_out: Array = [] # Rect2i
@@ -178,6 +182,7 @@ static func from_dict(zone_id: String, d: Dictionary, pieces_path: String = PIEC
 	z._add_exit_markers()
 	for s: Dictionary in d.get("scatter", []):
 		z._scatter(s)
+	z.margin_kind = margin_kind
 	if margin_kind != "none":
 		z._add_margin(margin_kind)
 	var monsters := MonsterDB.load_default()
@@ -605,6 +610,10 @@ func _add_margin(kind: String) -> void:
 				piece = str(kinds[0] if ring <= 2 else kinds[1])
 				rot = 0
 				density = 1.0 if ring <= 8 else 0.8
+			elif kind == "garden":
+				piece = str(kinds[0] if ring <= 2 else kinds[rng.randi_range(1, kinds.size() - 1)])
+				rot = 0 if ring <= 2 else rot
+				density = 1.0 if ring <= 2 else 0.06
 			if roll >= density or (not inside and _in_way_out(c, open)):
 				continue
 			margin_pieces.append({"id": piece, "at": c, "rot": rot})

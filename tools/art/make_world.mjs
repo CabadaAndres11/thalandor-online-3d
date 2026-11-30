@@ -1086,26 +1086,7 @@ function undeadPieces(addAny) {
   };
   add("dead_tree_a", deadTree(213, 5));
   add("dead_tree_b", deadTree(215, 4));
-  // The mansion seen from the graveyard (12 x 2 cells): two floors of dark stone, broken
-  // windows, a gabled roof and the great door in the middle (cells 5-6 stay open).
-  const fac = new Shape();
-  const W = 240, D = 40;
-  fac.box(0, 0, 30, W - 1, 150, 39, GRAVE_D);
-  for (let x = 0; x < W; x += 40) fac.box(x, 0, 28, x + 5, 150, 39, GRAVE); // pilasters
-  fac.box(0, 74, 26, W - 1, 78, 39, GRAVE_L).box(0, 150, 24, W - 1, 154, 39, GRAVE_L); // cornices
-  for (const fy of [26, 98]) for (let x = 12; x < W; x += 40) {
-    if (fy === 26 && x >= 92 && x < 148) continue;
-    fac.box(x, fy, 29, x + 15, fy + 34, 29, DARKNESS);
-    for (let y = fy; y <= fy + 34; y += 17) fac.box(x, y, 28, x + 15, y, 28, WROUGHT);
-    if (h(x, fy, 1) % 3 === 0) fac.box(x + 3, fy + 4, 28, x + 9, fy + 12, 28, GREEN); // a green light inside
-  }
-  fac.remove(100, 0, 28, 139, 62, 39).box(100, 0, 39, 139, 62, 39, DARKNESS); // the doorway
-  for (let y = 0; y <= 66; y++) fac.box(96, y, 26, 99, y, 39, GRAVE_L).box(140, y, 26, 143, y, 39, GRAVE_L);
-  for (let y = 155; y <= 200; y++) { const k = Math.floor((y - 155) * 2.4); if (k < W / 2) fac.box(k, y, 24, W - 1 - k, y, 39, WROUGHT); }
-  fac.box(30, 150, 32, 39, 220, 39, GRAVE).box(200, 150, 32, 209, 214, 39, GRAVE); // chimneys
-  const facFoot = [];
-  for (let x = 0; x < 12; x++) if (x < 5 || x > 6) facFoot.push([x, 1]);
-  add("mansion_facade", paint(fac, GRAVE, [GRAVE, GRAVE_D, MOSS], 217), { footprint: facFoot });
+  add("mansion_facade", mansionExterior(h), { footprint: mansionFoot(), scale: 1 });
   // Inside the mansion: a wall block (2 x 1 cells, 4 m) of dark wallpaper over a wainscot.
   const mwall = new Shape();
   mwall.box(0, 0, 0, 39, 80, 19, PAPER).box(0, 0, 0, 39, 22, 19, WOOD_D).box(0, 23, 0, 39, 24, 19, WOOD_L);
@@ -1130,12 +1111,9 @@ function undeadPieces(addAny) {
   bchair.box(2, 0, 2, 17, 3, 17, WOOD).box(2, 3, 2, 17, 4, 4, WOOD_D).box(2, 4, 4, 4, 22, 5, WOOD_D); // fallen on its back
   bchair.box(6, 0, 12, 14, 2, 14, RED_D);
   add("broken_chair", paint(bchair, WOOD, [WOOD, WOOD_D], 223), { footprint: [] });
-  const paint1 = new Shape(); // a torn portrait on the wall, its eyes glowing
-  paint1.box(0, 30, 0, 23, 63, 1, ROYAL_GOLD).box(2, 32, 1, 21, 61, 1, PAPER_D);
-  ellipsoid(paint1, [11.5, 48, 1.5], [6, 8, 0.5], PLASTER_D);
-  paint1.put(9, 49, 2, GREEN).put(14, 49, 2, GREEN);
-  for (let y = 32; y <= 52; y++) paint1.remove(12 + ((y * 3) & 3), y, 1, 13 + ((y * 3) & 3), y, 2); // the slash
-  add("torn_painting", paint1, { footprint: [] });
+  add("torn_painting", portrait(h), { footprint: [] });
+  add("torn_landscape", landscape(h), { footprint: [] });
+  brokenFurniture(add, h);
   const web = new Shape(); // a cobweb in a corner, near the ceiling
   for (let k = 0; k <= 20; k += 4) for (let t = 0; t <= k; t++) web.put(t, 78 - (k - t), 0, WEB);
   for (let t = 0; t <= 20; t++) web.put(t, 78 - t, 0, WEB).put(0, 78 - t, t, WEB);
@@ -1147,6 +1125,230 @@ function undeadPieces(addAny) {
   cand.box(8, 0, 8, 11, 1, 11, WROUGHT).box(9, 2, 9, 10, 40, 10, WROUGHT).box(2, 40, 9, 17, 41, 10, WROUGHT);
   for (const x of [2, 9, 16]) cand.box(x, 42, 9, x + 1, 47, 10, WAX).put(x, 48, 9, GLOW).put(x + 1, 48, 10, GLOW);
   add("candelabra", cand, { footprint: [[0, 0]] });
+}
+
+// The whole mansion seen from the graveyard (Plan 9.1), at 10 cm voxels (scale 1), 22 x 11
+// cells: a two-floor main body with a gabled roof full of holes, two forward wings with their
+// own gables, a square tower with a broken spire on the left, the right wing half fallen in,
+// a porch with a broken balcony over the great door (cells 10-11 of the front row stay open),
+// windows dark, boarded or lit green, ivy climbing the walls.
+function mansionFoot() {
+  const out = [];
+  for (let x = 0; x < 22; x++) for (let z = 0; z < 11; z++) if (!(z === 10 && (x === 10 || x === 11))) out.push([x, z]);
+  return out;
+}
+function mansionExterior(h) {
+  const m = new Shape();
+  const WALL = GRAVE_D, TRIM = GRAVE_L, ROOF = WROUGHT;
+  const n = (x, y, z, sd) => (h(x, y, z, sd) % 1000) / 1000;
+  const del = (x, y, z) => m.cells.delete(`${x},${y},${z}`);
+  const hollow = (x0, z0, x1, z1, top, t = 3) => {
+    m.box(x0, 0, z0, x1, top, z0 + t, WALL).box(x0, 0, z1 - t, x1, top, z1, WALL);
+    m.box(x0, 0, z0, x0 + t, top, z1, WALL).box(x1 - t, 0, z0, x1, top, z1, WALL);
+    m.box(x0 + t + 1, 0, z0 + t + 1, x1 - t - 1, 0, z1 - t - 1, DARKNESS); // the dark inside
+    m.box(x0 + t + 1, top - 1, z0 + t + 1, x1 - t - 1, top - 1, z1 - t - 1, DARKNESS); // the attic floor, seen through the holes
+    for (const y of [45, top]) m.box(x0 - 1, y, z0 - 1, x1 + 1, y + 1, z1 + 1, TRIM); // cornices
+  };
+  // A window 10 x 18: dark glass, some boarded, some lit green; a sill and a lintel in front.
+  const win = (x, y, z, face) => {
+    const r = n(x, y, z, 31);
+    for (let i = 0; i < 10; i++) for (let j = 0; j < 18; j++) {
+      const board = r < 0.25 && (Math.abs(j - i * 1.6) < 2 || (j > 6 && j < 9));
+      const col = board ? WOOD_D : (r > 0.85 && j < 10 && i > 2 && i < 8 ? GREEN : DARKNESS);
+      if (face === "z") {
+        for (let k = 0; k <= 3; k++) del(x + i, y + j, z - k);
+        m.put(x + i, y + j, z - 3, col);
+        if (board) m.put(x + i, y + j, z, col);
+      } else {
+        const dir = face === "x-" ? 1 : -1;
+        for (let k = 0; k <= 3; k++) del(x + dir * k, y + j, z + i);
+        m.put(x + dir * 3, y + j, z + i, col);
+        if (board) m.put(x, y + j, z + i, col);
+      }
+    }
+    if (face === "z") m.box(x - 1, y - 2, z, x + 10, y - 1, z + 1, TRIM).box(x - 1, y + 18, z, x + 10, y + 20, z + 1, TRIM);
+  };
+  // The main body (x 40-179, z 8-104), 9 m, its roof along x.
+  hollow(40, 8, 179, 104, 90);
+  for (let k = 0; k <= 51; k++) {
+    const y = 91 + Math.floor(k * 0.85), z0 = 5 + k, z1 = 107 - k;
+    if (z0 > z1) break;
+    for (let x = 38; x <= 181; x++) for (const z of z1 - z0 <= 3 ? [z0, z1] : [z0, z0 + 1, z1 - 1, z1]) {
+      if (n(x >> 3, y >> 2, z >> 3, 41) < 0.13 && x > 50 && x < 170 && k > 3 && k < 44) continue; // holes in the roof
+      m.put(x, y, z, ROOF);
+    }
+  }
+  for (const [x, top] of [[60, 150], [150, 128]]) m.box(x, 90, 40, x + 9, top, 49, WALL).box(x - 1, top - 3, 39, x + 10, top, 50, TRIM); // chimneys (one broken)
+  // The front of the main body: pilasters, two rows of windows, the door and the porch.
+  for (let x = 40; x <= 172; x += 22) m.box(x, 0, 105, x + 4, 90, 106, TRIM);
+  for (let x = 47; x < 175; x += 22) for (const y of [12, 58]) {
+    if (y === 12 && x > 84 && x < 128) continue;
+    win(x + 3, y, 104, "z");
+  }
+  m.remove(100, 0, 100, 119, 38, 109);
+  m.box(100, 0, 99, 119, 38, 99, DARKNESS);
+  for (let x = 100; x <= 119; x++) { const top = 38 + Math.round(Math.sqrt(Math.max(0, 100 - (x - 109.5) ** 2)) * 0.6); m.box(x, 38, 101, x, top, 104, DARKNESS); }
+  for (const x of [93, 122]) m.box(x, 0, 104, x + 4, 46, 109, TRIM); // the porch columns
+  m.box(88, 47, 100, 131, 50, 109, TRIM); // the balcony
+  for (let x = 88; x <= 131; x += 3) if (n(x, 0, 0, 33) > 0.35) m.box(x, 51, 108, x + 1, 57, 109, TRIM); // its broken balustrade
+  m.box(88, 58, 108, 112, 59, 109, TRIM);
+  m.box(96, 0, 106, 123, 1, 109, TRIM); // a low step
+  // The wings (x 0-39 and 180-219, z 0-109), 10 m, gables to the front.
+  for (const [x0, x1] of [[0, 39], [180, 219]]) {
+    const right = x0 > 100;
+    hollow(x0, 0, x1, 109, 100);
+    for (let k = 0; k <= 21; k++) {
+      const y = 101 + Math.floor(k * 1.4), a = x0 - 2 + k, b = x1 + 2 - k;
+      if (a > b) break;
+      for (let z = -2; z <= 111; z++) for (const x of b - a <= 3 ? [a, b] : [a, a + 1, b - 1, b]) {
+        if (right && z < 70) continue; // the right wing's roof has fallen in
+        if (n(x >> 3, y >> 2, z >> 3, 43) < 0.08 && z > 6 && z < 104) continue;
+        m.put(x, y, z, ROOF);
+      }
+      if (a + 2 <= b - 2) { m.box(a + 2, y, 107, b - 2, y, 109, WALL); if (!right) m.box(a + 2, y, 0, b - 2, y, 2, WALL); }
+    }
+    for (const y of [12, 58]) for (const x of [x0 + 7, x0 + 23]) win(x, y, 109, "z");
+    for (const y of [12, 58]) for (let z = 14; z < 70; z += 22) win(x0 === 0 ? 0 : 219, y, z, x0 === 0 ? "x-" : "x+");
+  }
+  m.box(15, 110, 107, 24, 119, 109, DARKNESS); // a dark round window in the left gable
+  // The right wing broken: the top of its walls gone in a jagged line, rubble inside.
+  for (const v of [...m.cells.values()]) {
+    if (v[0] < 180 || v[2] > 80) continue;
+    const top = 50 + Math.floor(n(v[0] >> 2, 0, v[2] >> 2, 45) * 30) + Math.floor(v[2] / 2);
+    if (v[1] > top) del(v[0], v[1], v[2]);
+  }
+  for (let i = 0; i < 70; i++) { const x = 185 + (h(i, 1, 0, 47) % 30), z = 6 + (h(i, 2, 0, 47) % 70), y = h(i, 3, 0, 47) % 14; m.box(x, 0, z, x + 3, y, z + 3, i % 3 ? WALL : WOOD_D); }
+  // The tower on the left wing's front corner, its spire broken.
+  m.box(2, 0, 74, 36, 160, 108, WALL);
+  m.remove(6, 1, 78, 32, 158, 104);
+  for (const y of [100, 160]) m.box(0, y, 72, 38, y + 2, 110, TRIM);
+  for (const y of [70, 125]) { for (let x = 15; x <= 23; x++) for (let yy = y; yy <= y + 18; yy++) { for (let k = 105; k <= 108; k++) del(x, yy, k); m.put(x, yy, 104, DARKNESS); } }
+  for (let k = 0; k <= 19; k++) { const y = 163 + k * 3; m.box(1 + k, y, 73 + k, 37 - k, y + 2, 109 - k, ROOF); }
+  for (const v of [...m.cells.values()]) if (v[1] > 188 && v[0] > 15) del(v[0], v[1], v[2]);
+  // Ivy climbing the walls from the ground.
+  for (const v of m.cells.values()) {
+    if (v[3] !== WALL && v[3] !== TRIM) continue;
+    const reach = n(v[0] >> 3, 0, v[2] >> 3, 49) * 90 - 25;
+    if (v[1] < reach && n(v[0] >> 1, v[1] >> 1, v[2] >> 1, 51) < 0.7) v[3] = MOSS;
+  }
+  paint(m, WALL, [WALL, GRAVE, WALL], 53);
+  return paint(m, ROOF, [ROOF, GRAVE_D, ROOF], 55);
+}
+
+// A torn portrait (Plan 9.1): a gilt frame, a lady in black on dark red, her eyes lit green,
+// a long slash across the canvas with its flap hanging out. Hung on a wall (faces +z).
+function portrait(h) {
+  const p = new Shape();
+  const W = 28, Y0 = 26, H = 40;
+  p.box(0, Y0, 0, W - 1, Y0 + H - 1, 0, PAPER_D);
+  for (let x = 0; x < W; x++) for (let y = Y0; y < Y0 + H; y++) {
+    const fx = x - (W - 1) / 2, fy = y - Y0;
+    let c = fy > 20 ? RED_D : RED;
+    if (Math.hypot(fx / 11, (fy - 4) / 9) < 1 && fy < 12) c = WROUGHT; // the black dress
+    if (Math.abs(fx) < 2 && fy >= 11 && fy < 15) c = PLASTER_D; // the neck
+    if (Math.hypot(fx / 7, (fy - 23) / 8) < 1 && (fy > 26 || Math.abs(fx) > 4.6)) c = WOOD_D; // the hair
+    if (Math.hypot(fx / 5, (fy - 21) / 6.5) < 1) c = PLASTER; // the face
+    if (fy === 22 && (Math.abs(fx + 2) < 1 || Math.abs(fx - 2) < 1)) c = GREEN;
+    if (fy === 18 && Math.abs(fx) < 1.5) c = GORE;
+    p.put(x, y, 1, c);
+  }
+  for (let x = 0; x < W; x++) for (let y = Y0; y < Y0 + H; y++) if (x < 3 || x >= W - 3 || y < Y0 + 3 || y >= Y0 + H - 3) p.box(x, y, 0, x, y, (x === 1 || x === W - 2 || y === Y0 + 1 || y === Y0 + H - 2) ? 3 : 2, ROYAL_GOLD);
+  for (let t = 0; t <= 26; t++) { // the slash, top left to bottom right, and its flap
+    const x = 6 + Math.round(t * 0.6), y = Y0 + 34 - t;
+    p.put(x, y, 1, DARKNESS).put(x + 1, y, 1, DARKNESS);
+    if (t > 10 && t % 2) p.put(x + 2, y - 1, 2, RED_D).put(x + 2, y - 2, 3, RED_D);
+  }
+  return p;
+}
+// A torn landscape: a dark sky, a moon, black hills and the mansion on them, slashed twice.
+function landscape(h) {
+  const p = new Shape();
+  const W = 38, Y0 = 34, H = 26;
+  for (let x = 0; x < W; x++) for (let y = Y0; y < Y0 + H; y++) {
+    const fy = y - Y0;
+    const hill = 8 + Math.round(Math.sin(x / 5) * 2 + Math.sin(x / 2.3));
+    let c = fy < hill ? (fy < hill - 3 ? GRAVE_D : MOSS) : (fy > 18 ? ROYAL_D : CANVAS_D);
+    if (Math.hypot(x - 28, fy - 18) < 3) c = WAX;
+    if (x >= 10 && x <= 17 && fy >= hill && fy < hill + 6 + (x === 13 || x === 14 ? 3 : 0)) c = WROUGHT;
+    p.put(x, y, 1, c);
+  }
+  p.box(0, Y0, 0, W - 1, Y0 + H - 1, 0, PAPER_D);
+  for (let x = 0; x < W; x++) for (let y = Y0; y < Y0 + H; y++) if (x < 2 || x >= W - 2 || y < Y0 + 2 || y >= Y0 + H - 2) p.box(x, y, 0, x, y, 2, ROYAL_GOLD);
+  for (const [x0, y0] of [[4, Y0 + 20], [20, Y0 + 22]]) for (let t = 0; t < 16; t++) p.put(x0 + t, y0 - Math.round(t * 1.1), 1, DARKNESS);
+  return p;
+}
+
+// Broken furniture to fill the mansion (Plan 9.1): a bookcase with a snapped shelf and books on
+// the floor, one fallen on its face, a torn armchair, a wardrobe with a door torn off, a rug in
+// rags, a chandelier fallen on the boards, a grandfather clock and a heap of broken planks.
+function brokenFurniture(add, h) {
+  const BOOKS = [RED_D, ROYAL_D, MOSS, CANVAS, WOOD_L, GRAVE_L];
+  const books = (s, x0, x1, y, z0, z1, seed) => {
+    for (let x = x0; x <= x1; x += 2) {
+      const k = h(x, y, seed) % 9;
+      if (k < 2) continue; // a gap
+      s.box(x, y, z0, x + 1, y + 6 + (k % 3), z1, BOOKS[k % BOOKS.length]);
+    }
+  };
+  const floorBooks = (s, x0, x1, z0, z1, seed) => {
+    for (let i = 0; i < 9; i++) { const x = x0 + h(i, 1, seed) % (x1 - x0), z = z0 + h(i, 2, seed) % (z1 - z0); s.box(x, 0, z, x + 3 + (i & 1) * 2, 1, z + 4, BOOKS[i % BOOKS.length]); }
+  };
+  const bc = new Shape();
+  bc.box(0, 0, 0, 39, 56, 1, WOOD_D).box(0, 0, 0, 1, 56, 9, WOOD).box(38, 0, 0, 39, 56, 9, WOOD).box(0, 55, 0, 39, 57, 10, WOOD);
+  for (const y of [0, 14, 28, 42]) {
+    if (y === 28) { // snapped and sagging, its books slid down
+      for (let x = 2; x < 38; x++) { const dy = Math.round(Math.max(0, (x - 18) * 0.5)); bc.box(x, y - dy, 2, x, y - dy + 1, 9, WOOD); }
+      continue;
+    }
+    bc.box(2, y, 2, 37, y + 1, 9, WOOD);
+    books(bc, 3, 35, y + 2, 3, 8, y + 5);
+  }
+  floorBooks(bc, 2, 36, 11, 19, 61);
+  add("broken_bookcase", paint(bc, WOOD, [WOOD, WOOD_D, WOOD_L], 61), { footprint: [[0, 0], [1, 0]] });
+  const fb = new Shape(); // fallen on its face, books spilled round it
+  fb.box(0, 0, 0, 39, 9, 55, WOOD).box(2, 10, 2, 37, 10, 53, WOOD_D);
+  for (let z = 4; z < 52; z += 7) fb.box(4, 10, z, 35, 11, z + 1, WOOD_L);
+  floorBooks(fb, 0, 38, 56, 66, 63);
+  floorBooks(fb, 40, 52, 4, 50, 65);
+  add("fallen_bookcase", paint(fb, WOOD, [WOOD, WOOD_D], 63), { footprint: [] });
+  const ch = new Shape(); // a wing armchair, the seat and back torn open
+  ch.box(2, 8, 2, 21, 14, 21, RED_D).box(2, 15, 2, 21, 40, 6, RED_D).box(0, 8, 2, 3, 24, 21, RED_D).box(20, 8, 2, 23, 24, 21, RED_D);
+  for (const [x, z] of [[1, 3], [22, 3], [1, 20]]) ch.box(x, 0, z, x + 1, 7, z + 1, WOOD_D);
+  ch.box(22, 0, 20, 23, 3, 21, WOOD_D); // the fourth leg snapped short
+  ch.box(8, 14, 9, 15, 16, 16, PLASTER).box(10, 30, 6, 13, 34, 7, PLASTER);
+  add("broken_armchair", paint(ch, RED_D, [RED_D, RED, RED_D], 67), { footprint: [] });
+  const wd = new Shape(); // a wardrobe, a door torn off and leaning, dark inside, clothes in rags
+  wd.box(0, 0, 0, 29, 64, 13, WOOD).remove(2, 3, 3, 27, 60, 13).box(2, 3, 3, 27, 60, 3, DARKNESS);
+  wd.box(0, 62, 0, 29, 66, 14, WOOD_L);
+  for (let y = 3; y < 61; y++) wd.box(16, y, 13, 27, y, 14, WOOD_D); // the right door, closed
+  for (let y = 3; y < 54; y++) wd.box(30 + Math.round((54 - y) * 0.15), y, 14, 31 + Math.round((54 - y) * 0.15), y, 26, WOOD_D); // the left door, leaning on the side
+  for (const x of [5, 9]) wd.box(x, 26, 5, x + 2, 54, 7, x === 9 ? CANVAS_D : RED_D);
+  add("broken_wardrobe", paint(wd, WOOD, [WOOD, WOOD_D], 69), { footprint: [[0, 0], [1, 0]] });
+  const rug = new Shape(); // a long rug, gold border, ragged holes
+  for (let x = 0; x < 60; x++) for (let z = 0; z < 40; z++) {
+    if (h(x >> 2, 0, z >> 2, 71) % 13 === 0 || ((x < 3 || x > 56) && h(x, 0, z, 72) % 3 === 0)) continue;
+    rug.put(x, 0, z, x < 4 || x > 55 || z < 4 || z > 35 ? ROYAL_GOLD : ((x >> 3) + (z >> 3)) % 3 ? RED_D : ROYAL_D);
+  }
+  add("torn_rug", rug, { footprint: [], flat: true });
+  const cl = new Shape(); // a chandelier fallen on the boards: a bent ring, candles strewn, its chain
+  for (let a = 0; a < 90; a++) { const t = (a / 90) * Math.PI * 2, x = Math.round(16 + Math.cos(t) * 14), z = Math.round(16 + Math.sin(t) * 12); cl.box(x, 0, z, x + 1, a > 60 ? 4 : 1, z + 1, WROUGHT); }
+  for (let k = 0; k < 6; k++) { const x = 4 + h(k, 0, 73) % 26, z = 4 + h(k, 1, 73) % 26; cl.box(x, 0, z, x + 5, 1, z + 1, WAX); }
+  for (let z = 16; z < 40; z += 2) cl.put(16, 0, z, WROUGHT);
+  add("fallen_chandelier", cl, { footprint: [] });
+  const ck = new Shape(); // a grandfather clock, its glass gone, its face cracked
+  ck.box(0, 0, 0, 13, 58, 9, WOOD).box(0, 58, 0, 13, 62, 10, WOOD_L).remove(3, 6, 6, 10, 38, 9).box(3, 6, 6, 10, 38, 6, DARKNESS);
+  ck.box(2, 43, 10, 11, 53, 10, PLASTER);
+  ck.box(6, 48, 11, 6, 51, 11, WROUGHT).box(6, 48, 11, 9, 48, 11, WROUGHT);
+  for (let y = 14; y < 34; y++) ck.put(6, y, 7, ROYAL_GOLD); // the pendulum
+  ck.box(5, 10, 7, 8, 13, 7, ROYAL_GOLD);
+  add("broken_clock", paint(ck, WOOD, [WOOD, WOOD_D], 75), { footprint: [[0, 0]] });
+  const db = new Shape(); // broken planks and plaster fallen from the ceiling
+  for (let i = 0; i < 14; i++) {
+    const x = h(i, 0, 77) % 24, z = h(i, 1, 77) % 24, len = 10 + h(i, 2, 77) % 14, y = (i % 4);
+    if (i & 1) db.box(x, y, z, x + len, y + 1, z + 2, i % 3 ? WOOD : WOOD_D); else db.box(x, y, z, x + 2, y + 1, z + len, i % 3 ? WOOD_D : WOOD);
+  }
+  for (let i = 0; i < 10; i++) { const x = h(i, 4, 77) % 30, z = h(i, 5, 77) % 30; db.box(x, 0, z, x + 3, 2, z + 3, PLASTER_D); }
+  add("debris_planks", db, { footprint: [] });
 }
 
 // The cells a piece blocks: 1 m cells holding a voxel under BASE_H, sorted.

@@ -75,7 +75,21 @@ func test_tracker_counts() -> void:
 	assert_string_contains(text, "1/3")
 	log.tracked = ""
 	t.refresh(log, quests, bag)
+	assert_true(t.visible, "an active quest shows even untracked (Plan 9.1)")
+	log.active = {}
+	t.refresh(log, quests, bag)
 	assert_false(t.visible)
+
+
+func test_tracker_shows_up_to_three_tracked_first() -> void:
+	var log := QuestLog.new()
+	for id: String in quests.ids():
+		log.active[id] = {"step": 0, "counts": [0, 0, 0, 0]}
+	var last: String = quests.ids()[-1]
+	log.tracked = last
+	var ids := QuestTracker.shown(log, quests)
+	assert_eq(ids.size(), mini(3, quests.ids().size()))
+	assert_eq(ids[0], last)
 
 
 func test_npc_marks() -> void:

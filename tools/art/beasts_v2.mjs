@@ -164,6 +164,58 @@ function boar() {
   return { parts, palette: BOAR_PALETTE, voxel_scale: 0.25 };
 }
 
+// --- The plague rat (Plan 9.1) ----------------------------------------------------------------
+// A rat the size of a dog: a hunched body, mangy patches showing pink skin, a long pointed head
+// with big round ears and yellow teeth, short legs and a long bare tail.
+const RAT_PALETTE = { ...BEAST_PALETTE, [BELLY]: "#8f7f72", [PAW]: "#c98f8a", [NOSE]: "#d97f86", [BONE]: "#e0c56a", [BONE_D]: "#a88c3c", [GLOW]: "#ff2a2a" };
+function rat() {
+  const parts = {};
+  const body = new Shape();
+  ellipsoid(body, [CX, 24, 6], [9, 10, 11], P); // the shoulders
+  ellipsoid(body, [CX, 28, -8], [11, 13, 13], P); // the hunched back
+  for (const v of body.cells.values()) if (v[1] < 18) v[3] = BELLY;
+  for (const v of body.cells.values()) { // mange: bare pink skin in patches
+    const k = ((v[0] >> 2) * 73856093) ^ ((v[1] >> 2) * 19349663) ^ ((v[2] >> 2) * 83492791);
+    if (v[3] === P && ((k >>> 0) % 11) === 0) v[3] = PAW;
+  }
+  for (let z = -18; z <= 8; z += 3) { // a ridge of bristles
+    let top = 0;
+    for (const [x, y, zz] of body.cells.values()) if (Math.abs(x - CX) < 1 && zz === z && y > top) top = y;
+    capsule(body, [CX, top - 1, z], [CX, top + 3, z - 2], 1.2, 0.3, DARK);
+  }
+  parts.body = { shape: finish(body, 41), pivot: [0, 0, 0] };
+  const head = new Shape(); // pivot at the neck
+  capsule(head, [CX, -2, -6], [CX, 0, 6], 7, 6.5, P);
+  capsule(head, [CX, -1, 6], [CX, -4, 22], 5.5, 2.4, P); // the long pointed snout
+  ellipsoid(head, [CX, -3.5, 23], [2.2, 1.8, 1.6], NOSE);
+  for (const x of [-2, 1]) capsule(head, [x, -6, 19], [x, -10, 19.5], 1.0, 0.6, BONE); // the big yellow incisors
+  for (const side of [-1, 1]) { // round ears, pink inside
+    ellipsoid(head, [CX + side * 6, 7, 0], [3.6, 4.2, 1.4], P);
+    ellipsoid(head, [CX + side * 6, 7, 1.2], [2.4, 3, 0.6], NOSE);
+  }
+  for (const x of [-4, 3]) roundBox(head, [x - 1, 1, 12], [x + 1, 2, 12], 0, GLOW);
+  for (const side of [-1, 1]) for (let k = 0; k < 3; k++) capsule(head, [CX + side * 3, -3, 18], [CX + side * 11, -2 + k * 1.5, 16 + k], 0.4, 0.3, DARK_L); // whiskers
+  parts.head = { shape: finish(head, 43), pivot: [0, 28, 16], parent: "body" };
+  const leg = (back, seed) => {
+    const l = new Shape();
+    ellipsoid(l, [CX, -2, back ? -2 : 0], [back ? 4.5 : 3.2, back ? 7 : 5, back ? 6 : 3.5], P);
+    capsule(l, [CX, -4, 0], [CX, -15, back ? -2 : 1], 1.8, 1.4, P);
+    ellipsoid(l, [CX, -16, back ? 0 : 2.5], [2.4, 1.2, back ? 4 : 2.8], PAW); // pink paws
+    for (const x of [-1, 1]) l.put(x, -16, back ? 4 : 5, DARK);
+    return finish(l, seed);
+  };
+  parts.leg_front_left = { shape: leg(false, 45), pivot: [-6, 16, 10] };
+  parts.leg_front_right = { shape: leg(false, 46), pivot: [6, 16, 10] };
+  parts.leg_back_left = { shape: leg(true, 47), pivot: [-8, 16, -12] };
+  parts.leg_back_right = { shape: leg(true, 48), pivot: [8, 16, -12] };
+  const tail = new Shape(); // long, bare and ringed, dragging behind
+  const pts = [[0, 0, 0], [0, -6, -12], [2, -12, -24], [-2, -15, -36], [-6, -16, -46]];
+  for (let k = 0; k < pts.length - 1; k++) capsule(tail, [CX + pts[k][0], pts[k][1], pts[k][2]], [CX + pts[k + 1][0], pts[k + 1][1], pts[k + 1][2]], 2.6 - k * 0.5, 2.1 - k * 0.5, PAW);
+  for (const v of tail.cells.values()) if ((v[2] & 3) === 0) v[3] = NOSE;
+  parts.tail = { shape: finish(tail, 49), pivot: [0, 26, -20], parent: "body" };
+  return { parts, palette: RAT_PALETTE, voxel_scale: 0.25 };
+}
+
 export function beastsV2() {
-  return { marked_hound: hound(true), marked_boar: boar(), hunter_wolf: hound(false) };
+  return { marked_hound: hound(true), marked_boar: boar(), hunter_wolf: hound(false), plague_rat: rat() };
 }

@@ -157,6 +157,8 @@ func _build_ground() -> void:
 	# Under the outer margin: forest floor (or the dungeon's rock), so gaps between trees
 	# read as undergrowth, not as void (Plan 8.1.2).
 	var beyond: Color = GROUND.crypt if layout.instanced else GROUND.forest
+	if layout.margin_kind == "garden":
+		beyond = GROUND.grass # the mansion's lawn (Plan 9.1)
 	outer_mat.albedo_color = beyond.darkened(0.15)
 	outer_mat.roughness = 1.0
 	plane.material = outer_mat
@@ -271,11 +273,30 @@ func make_ground_image(cells: Dictionary) -> Image:
 					kind = other
 			var patch := _hash3(x / 2, y / 2, 11)
 			var col: Color = (tones.get(kind, tones.grass) as Array)[0 if patch < 0.55 else (1 if patch < 0.8 else 2)]
+			if kind == "planks":
+				col = plank_color(x, y)
 			data[i] = col.r8
 			data[i + 1] = col.g8
 			data[i + 2] = col.b8
 			i += 3
 	return Image.create_from_data(w, h, false, Image.FORMAT_RGB8, data)
+
+
+## Wooden boards (the mansion floor, Plan 9.1): one cell wide along x, five long and
+## staggered row by row, each with its own tone, dark seams between them and a little grain.
+static func plank_color(x: int, y: int) -> Color:
+	var px := GROUND_PX
+	var row := y / px
+	var run := x / px + row * 3
+	var board := run / 5
+	var base: Color = GROUND.planks
+	var t := _hash3(board, row, 13)
+	var col := base.darkened(0.15) if t < 0.33 else (base.lightened(0.1) if t > 0.7 else base)
+	if y % px == 0 or (x % px == 0 and run % 5 == 0):
+		return base.darkened(0.45)
+	if _hash3(x, row, 17) < 0.15:
+		col = col.darkened(0.08) # grain
+	return col
 
 
 static func _hash3(a: int, b: int, c: int) -> float:

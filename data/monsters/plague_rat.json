@@ -1,0 +1,18 @@
+{
+	"id": "plague_rat",
+	"name": "MON_PLAGUE_RAT",
+	"model": "rig:plague_rat",
+	"tint": "#5b4f48",
+	"scale": 0.75,
+	"radius": 0.45,
+	"speed": 5,
+	"stats": {"max_hp": 45, "armor": 4, "attack_power": 7, "crit_chance": 0.05},
+	"aggro_range": 7,
+	"leash_range": 18,
+	"attack_range": 1.4,
+	"behavior": "melee",
+	"pack": true,
+	"pack_group": "undead",
+	"pack_radius": 8,
+	"abilities": ["plague_rat_bite"]
+}

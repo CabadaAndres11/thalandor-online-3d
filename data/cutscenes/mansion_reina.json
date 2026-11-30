@@ -12,11 +12,15 @@
 	"tracks": [
 		[
 			{"camera": {"at": [30, 6, 24], "look": [23.5, 2, 9], "fov": 44}, "time": 0},
-			{"camera": {"at": [27, 4.5, 18], "look": [23.5, 2.5, 9]}, "time": 9, "ease": "in_out"}
+			{"camera": {"at": [27, 4.5, 18], "look": [23.5, 2.5, 9]}, "time": 22, "ease": "in_out"}
 		],
 		[
 			{"fade": "in", "time": 0.6},
 			{"line": ["reina", "SCN_MZ_REINA_1"], "time": 3.2},
+			{"line": ["player", "SCN_MZ_REINA_1B"], "time": 2.8},
+			{"line": ["reina", "SCN_MZ_REINA_1C"], "time": 4},
+			{"line": ["player", "SCN_MZ_REINA_1D"], "time": 3},
+			{"line": ["reina", "SCN_MZ_REINA_1E"], "time": 3.4},
 			{"fx": "smoke", "at": [19, 13]},
 			{"show": "z1"},
 			{"fx": "smoke", "at": [28, 13]},

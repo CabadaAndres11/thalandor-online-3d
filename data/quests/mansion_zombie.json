@@ -33,8 +33,10 @@
 			"objectives": [
 				{"type": "scene", "scene": "mansion_reina"},
 				{"type": "kill", "monster": "undead_queen", "count": 1, "zone": "mansion", "label": "QUEST_MZ_O_REINA"}
-			]
-		}
+			],
+			"on_done": {"scene": "mansion_reina_muerte"}
+		},
+		{"text": "QUEST_MZ_S6", "objectives": [{"type": "scene", "scene": "mansion_reina_muerte"}]}
 	],
 	"rewards": {"levels": 1, "gold": 300, "title": "TITLE_REINA_NO_MUERTOS", "set_item": "reina_no_muertos"}
 }

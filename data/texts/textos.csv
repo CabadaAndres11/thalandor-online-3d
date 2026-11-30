@@ -1395,6 +1395,9 @@ AB_MAGE_PIERCING_COLD_FIRE_DESC,+20 % de daño a enemigos ardiendo.
 AB_MAGE_PIERCING_COLD_ARCANE_DESC,+20 % de daño a enemigos inmovilizados.
 UPGRADE_KIT,"Tu kit cambia: %s."
 MON_ZOMBIE,Zombie
+MON_PLAGUE_RAT,Rata de la plaga
+AB_PLAGUE_RAT_BITE,Mordisco
+AB_PLAGUE_RAT_BITE_DESC,Muerde con sus dientes podridos.
 MON_UNDEAD_HERALD,Heraldo Zombie
 MON_UNDEAD_QUEEN,Reina de los No Muertos
 AB_ZOMBIE_CLAW,Zarpazo podrido
@@ -1443,4 +1446,12 @@ DLG_MZ_NOBLE_8,…
 SCN_MZ_REINA_1,"Otro vivo que llama a mi puerta. Qué amable."
 SCN_MZ_REINA_2,"Levantaos, hijos míos. Tenemos visita."
 SCN_MZ_REINA_3,Se acabó tu ejército.
+SCN_MZ_REINA_1B,Así que tú eres quien ha levantado a los muertos de este lugar.
+SCN_MZ_REINA_1C,"¿Levantado? Qué palabra tan fea. Los he despertado. Esta casa es mía, y ellos son mis invitados."
+SCN_MZ_REINA_1D,El noble que huyó de aquí murió desangrado en el bosque.
+SCN_MZ_REINA_1E,"Lo sé. Pronto volverá a casa, como todos."
+SCN_MZ_MUERTE_1,"No... esta casa... es mía..."
+SCN_MZ_MUERTE_2,"Volveré... Los muertos siempre vuelven."
+SCN_MZ_MUERTE_3,"Descansa, por fin."
+QUEST_MZ_S6,La Reina de los No Muertos ha caído.
 TITLE_REINA_NO_MUERTOS,Azote de la Reina

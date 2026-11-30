@@ -858,7 +858,8 @@ func _quest_command(rec: Dictionary, parts: Array) -> void:
 		"fin":
 			while tracked != "" and p.quests.is_active(tracked) and not QuestRules.is_ready(w, p, tracked):
 				QuestRules.complete_step(w, p, tracked)
-		"borrar":
+		"borrar", "reiniciar":
+			# /mision reiniciar <id>: as if never taken (the noble alive again, the heralds back).
 			if parts.size() >= 3:
 				p.quests.active.erase(str(parts[2]))
 				p.quests.done.erase(str(parts[2]))
