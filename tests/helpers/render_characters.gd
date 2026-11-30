@@ -38,8 +38,9 @@ func _initialize() -> void:
 	if _name == "boss":
 		_boss_scene()
 		return
-	if _name in ["acolyte", "vaelthar", "nhazar", "inquisitor", "zombie", "undead_herald", "undead_queen"]:
-		_turnaround({"acolyte": "cult_acolyte", "inquisitor": "cult_inquisitor"}.get(_name, _name))
+	if _name.trim_suffix("_close") in ["acolyte", "vaelthar", "nhazar", "inquisitor", "zombie", "undead_herald", "undead_queen"]:
+		var t := _name.trim_suffix("_close")
+		_turnaround({"acolyte": "cult_acolyte", "inquisitor": "cult_inquisitor"}.get(t, t), _name.ends_with("_close"))
 		return
 	if _name in ["heads", "heads_back"]:
 		_heads(_name == "heads_back")
@@ -418,7 +419,7 @@ func _monsters_b() -> void:
 
 
 ## A monster seen from the front, its left, the back and its right, with a cultist for scale.
-func _turnaround(type_id: String) -> void:
+func _turnaround(type_id: String, close := false) -> void:
 	var db := MonsterDB.load_default()
 	var tall := float(db.get_type(type_id).get("bar_height", 1.9)) / 1.9 # a big head needs room and a wider shot
 	var spacing := 3.0 * maxf(1.0, tall * 0.95)
@@ -433,7 +434,11 @@ func _turnaround(type_id: String) -> void:
 	var cam := Camera3D.new()
 	cam.fov = 40
 	root.add_child(cam)
-	cam.look_at_from_position(Vector3(20.0, 3.4 * tall, 34.0 + 10.0 * (tall - 1.0)), Vector3(20.0, 2.0 * tall, 20.0))
+	if close: # "<set>_close": the front view up close (Plan 9: faces and details)
+		var top := float(db.get_type(type_id).get("scale", 1.0)) * 1.75 + float(db.get_type(type_id).get("hover", 0.0))
+		cam.look_at_from_position(Vector3(20.0 - 2.0 * spacing, top * 0.85, 20.0 + top * 1.3), Vector3(20.0 - 2.0 * spacing, top * 0.7, 20.0))
+	else:
+		cam.look_at_from_position(Vector3(20.0, 3.4 * tall, 34.0 + 10.0 * (tall - 1.0)), Vector3(20.0, 2.0 * tall, 20.0))
 
 
 ## Plan 6.2 sets: the bare v1 and v2 bodies (front, side, back) side by side; "faces"

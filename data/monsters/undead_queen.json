@@ -21,7 +21,7 @@
 	],
 	"summon": {"type": "zombie", "count": 3, "every_s": 18, "from_phase": 2, "max_alive": 6},
 	"look": {
-		"skin": "#a9d6be",
+		"skin": "#4d6458",
 		"eyes": "#4dff5a",
 		"hair": "#9aa8a0",
 		"primary": "#a9d6be",

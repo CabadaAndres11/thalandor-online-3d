@@ -86,6 +86,10 @@ var _combo_step: int = 0
 var _last_combo_time: float = -1000.0
 ## False when an avatar drives update() itself (from its state updates).
 var auto_update: bool = true
+## How it walks (Plan 9): "" or "zombie" (hunched, arms reaching forward).
+var _gait: String = ""
+const ZOMBIE_HUNCH := 0.45
+const ZOMBIE_REACH := -1.35
 
 
 ## look: skin_color, eyes_color, hair_color, voxel_hair_color, primary, secondary,
@@ -249,6 +253,7 @@ func _setup(look: Dictionary) -> void:
 	_race_scale = look.get("race_scale", {})
 	_head_fit = look.get("head_fit", {})
 	_grip = str(look.get("grip", ""))
+	_gait = str(look.get("gait", ""))
 	_body = Node3D.new()
 	_body.name = "Body"
 	add_child(_body)
@@ -677,6 +682,17 @@ func _locomotion(walk: float) -> void:
 	(_parts["hips"] as Node3D).position.y += absf(sin(_phase)) * 0.04 * walk
 	_rot("hand_left", 0.1)
 	_rot("hand_right", 0.1)
+	if _gait == "zombie":
+		# Plan 9: hunched over, head hanging, both arms reaching forward, a slow shamble.
+		(_parts["torso"] as Node3D).rotation.x = ZOMBIE_HUNCH
+		(_parts["head"] as Node3D).rotation.x = 0.25 + sin(_time * 1.1) * 0.05
+		_rot("arm_left", ZOMBIE_REACH + swing * 0.15 + sin(_time * 1.7) * 0.05)
+		_rot("arm_right", ZOMBIE_REACH - swing * 0.15 + sin(_time * 1.9 + 1.0) * 0.05)
+		_rot("forearm_left", -0.15)
+		_rot("forearm_right", -0.2)
+		_rot("hand_left", 0.3)
+		_rot("hand_right", 0.3)
+		(_parts["torso"] as Node3D).rotation.z = sin(_phase) * 0.06 * walk # a lurching sway
 	if _grip == "bow" and _bow_drawn:
 		# The bow is held out in front at chest height, upright, not dangling from the hand.
 		_rot("arm_left", BOW_ARM - swing * 0.15)

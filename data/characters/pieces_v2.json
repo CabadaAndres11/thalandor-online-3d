@@ -342,18 +342,18 @@
 		"hides": []
 	},
 	"zombie_face": {"file": "res://assets/characters/pieces_v2/zombie_face.vox", "part": "head", "offset": [-8, 3, -3], "tag": "monster", "hides": []},
-	"zombie_shirt": {"file": "res://assets/characters/pieces_v2/zombie_shirt.vox", "part": "torso", "offset": [-13, -10, -8], "tag": "monster", "hides": []},
+	"zombie_shirt": {"file": "res://assets/characters/pieces_v2/zombie_shirt.vox", "part": "torso", "offset": [-13, -16, -8], "tag": "monster", "hides": []},
 	"zombie_sleeve_left": {
 		"file": "res://assets/characters/pieces_v2/zombie_sleeve_left.vox",
 		"part": "arm_left",
-		"offset": [-4, -10, -4],
+		"offset": [-4, -12, -4],
 		"tag": "monster",
 		"hides": []
 	},
 	"zombie_sleeve_right": {
 		"file": "res://assets/characters/pieces_v2/zombie_sleeve_right.vox",
 		"part": "arm_right",
-		"offset": [-4, -10, -4],
+		"offset": [-4, -12, -4],
 		"tag": "monster",
 		"hides": []
 	},
@@ -364,7 +364,21 @@
 		"tag": "monster",
 		"hides": []
 	},
-	"herald_skull": {"file": "res://assets/characters/pieces_v2/herald_skull.vox", "part": "head", "offset": [-8, 0, -8], "tag": "monster", "hides": []},
+	"zombie_rot_left": {
+		"file": "res://assets/characters/pieces_v2/zombie_rot_left.vox",
+		"part": "forearm_left",
+		"offset": [-4, -20, -4],
+		"tag": "monster",
+		"hides": []
+	},
+	"zombie_rot_right": {
+		"file": "res://assets/characters/pieces_v2/zombie_rot_right.vox",
+		"part": "forearm_right",
+		"offset": [-4, -20, -4],
+		"tag": "monster",
+		"hides": []
+	},
+	"herald_skull": {"file": "res://assets/characters/pieces_v2/herald_skull.vox", "part": "head", "offset": [-9, -1, -8], "tag": "monster", "hides": []},
 	"herald_cuirass": {
 		"file": "res://assets/characters/pieces_v2/herald_cuirass.vox",
 		"part": "torso",
@@ -389,7 +403,7 @@
 	"herald_vambrace_left": {
 		"file": "res://assets/characters/pieces_v2/herald_vambrace_left.vox",
 		"part": "forearm_left",
-		"offset": [-5, -18, -4],
+		"offset": [-5, -20, -4],
 		"tag": "monster",
 		"hides": []
 	},
@@ -437,7 +451,7 @@
 		"tag": "monster",
 		"hides": []
 	},
-	"queen_book": {"file": "res://assets/characters/pieces_v2/queen_book.vox", "part": "hand_left", "offset": [2, -12, 7], "tag": "monster", "hides": []},
+	"queen_book": {"file": "res://assets/characters/pieces_v2/queen_book.vox", "part": "hand_left", "offset": [1, -9, 5], "tag": "monster", "hides": []},
 	"queen_cuff_left": {
 		"file": "res://assets/characters/pieces_v2/queen_cuff_left.vox",
 		"part": "forearm_left",

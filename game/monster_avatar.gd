@@ -152,6 +152,7 @@ static func look_of(type: Dictionary) -> Dictionary:
 		"trousers": Color(str(look.trousers)) if look.has("trousers") else Color(str(look.get("primary", "#808080"))).darkened(HumanRig.TROUSERS_DARKEN),
 		"body_scale": look.get("body_scale", {}),
 		"grip": str(look.get("grip", "")),
+		"gait": str(look.get("gait", "")),
 		"pieces": pieces,
 	}
 
