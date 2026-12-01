@@ -93,8 +93,53 @@ func build_steps(p_layout: ZoneLayout, quality_level: int = GraphicsQuality.MEDI
 	steps.append(_build_blocks)
 	steps.append(_build_exit_marks)
 	steps.append(func() -> void: _add_torches(layout.torches))
+	steps.append(_add_fountain_jets)
 	steps.append(_apply_lighting)
 	return steps
+
+
+## Plan 9.3: a fountain sprays water: a jet up out of its bowl falling back in drops, and a ring
+## of drops spilling from the bowl's rim into the basin.
+const FOUNTAIN_TOP := 2.2
+
+
+func _add_fountain_jets() -> void:
+	for p: Dictionary in layout.pieces:
+		if str(p.id) != "fountain":
+			continue
+		var at := Vector3(p.at.x + 1.5, FOUNTAIN_TOP, p.at.y + 1.5)
+		add_child(_water_emitter("FountainJet", at, Vector3.UP, 8.0, 2.6, 3.2, 0.75, 90, 0.0))
+		add_child(_water_emitter("FountainSpill", at - Vector3(0, 0.05, 0), Vector3.DOWN, 0.0, 0.2, 0.4, 0.55, 70, 0.42))
+
+
+func _water_emitter(n: String, at: Vector3, dir: Vector3, spread: float, v_min: float, v_max: float, life: float, amount: int, ring: float) -> CPUParticles3D:
+	var e := CPUParticles3D.new()
+	e.name = n
+	e.position = at
+	e.amount = amount
+	e.lifetime = life
+	e.direction = dir
+	e.spread = spread
+	e.initial_velocity_min = v_min
+	e.initial_velocity_max = v_max
+	e.gravity = Vector3(0, -9.8, 0)
+	e.scale_amount_min = 0.6
+	e.scale_amount_max = 1.0
+	if ring > 0.0:
+		e.emission_shape = CPUParticles3D.EMISSION_SHAPE_RING
+		e.emission_ring_radius = ring
+		e.emission_ring_inner_radius = ring * 0.85
+		e.emission_ring_height = 0.02
+		e.emission_ring_axis = Vector3.UP
+	var mesh := BoxMesh.new()
+	mesh.size = Vector3.ONE * 0.06
+	var mat := StandardMaterial3D.new()
+	mat.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+	mat.albedo_color = Color(0.75, 0.9, 1.0, 0.8)
+	mat.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+	mesh.material = mat
+	e.mesh = mesh
+	return e
 
 
 ## Switches to another data ambience; false (and no change) if it does not exist.

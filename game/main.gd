@@ -546,6 +546,8 @@ func _open_talk(npc_id: String, runner: DialogueRunner, talk: Dictionary) -> voi
 	var me := c.render_state(c.my_id)
 	if avatar != null and not me.is_empty():
 		avatar.face(me.position)
+	if avatar != null:
+		game.aim_lock = avatar.position # the player looks at whoever it talks to, not at the mouse
 	var npc := NpcDB.load_default().npc(npc_id)
 	dialogue_window.show_for(runner, tr(str(npc.get("name", npc_id))), c.player_name, _epithet())
 
@@ -585,6 +587,8 @@ func _on_dialogue_closed() -> void:
 
 func _end_talk() -> void:
 	_talk = {}
+	if game != null:
+		game.aim_lock = null
 	if game != null and game.camera != null:
 		game.camera.focus(false)
 

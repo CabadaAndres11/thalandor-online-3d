@@ -226,6 +226,10 @@ static func _move_toward(world: SimWorld, m: MonsterState, goal: Vector3) -> boo
 
 static func _start_return(m: MonsterState) -> void:
 	m.ai = MonsterState.RETURN
+	# Plan 9.3: losing its target heals it at once (not only once home), so it cannot be
+	# pulled away, worn down and caught again on its way back.
+	m.hp = m.stats.max_hp
+	m.statuses.clear()
 	m.target_id = 0
 	m.threat.clear()
 	m.path = PackedVector2Array()

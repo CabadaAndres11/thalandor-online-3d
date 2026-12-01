@@ -25,6 +25,8 @@ var client: ClientSession
 var host: HostSession
 ## When true (chat open) movement input is ignored.
 var input_blocked: bool = false
+## Plan 9.3: while set (a conversation), the player looks at this point instead of the mouse.
+var aim_lock: Variant = null
 ## When true (the K, C or T window is open) mouse attacks are ignored; moving still works.
 var attacks_blocked: bool = false
 ## Text key of the last open_group()/join() error.
@@ -415,7 +417,10 @@ func _physics_process(delta: float) -> void:
 	var move := Vector2.ZERO
 	if not input_blocked:
 		move = InputReader.camera_relative_move(InputReader.read_raw(), camera.yaw())
-	_update_aim()
+	if aim_lock is Vector3:
+		_aim = aim_lock
+	else:
+		_update_aim()
 	if _loopback != null:
 		_loopback.advance(delta * 1000.0)
 	var buttons := 0 if input_blocked else InputReader.read_buttons()

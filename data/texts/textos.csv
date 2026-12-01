@@ -381,7 +381,7 @@ ATTR_STRENGTH_DESC,Poder de ataque (menos el arquero) y bloqueo.
 ATTR_AGILITY_DESC,"Crítico, esquiva y velocidad de movimiento; poder de ataque del arquero."
 ATTR_INTELLECT_DESC,Poder de hechizos y maná máximo.
 ATTR_STAMINA_DESC,Vida máxima.
-ATTR_SPIRIT_DESC,Regeneración de vida y de maná.
+ATTR_SPIRIT_DESC,"Regeneración de vida y de recurso por segundo (maná, energía y concentración; la furia no)."
 STAT_ROW_HP,Vida máxima
 STAT_ROW_RESOURCE,Recurso máximo
 STAT_ROW_ATTACK,Poder de ataque
@@ -1546,3 +1546,7 @@ DLG_HA_ESPERA,"El nido está al sur del camino, poco antes de la capital. No te 
 DLG_HA_ENTREGA_1,"El nido está limpio."
 DLG_HA_ENTREGA_2,"¡Maravilloso! Toma, y si algún día quieres una capa de seda, ya sabes dónde estoy."
 DLG_HA_ENTREGA_OK,Gracias.
+BTN_DROP,Soltar
+BTN_DESTROY,Destruir
+BTN_DESTROY_SURE,¿Destruir? Pulsa otra vez
+STAT_ROW_RESOURCE_REGEN,Regeneración de recurso por segundo

@@ -958,6 +958,12 @@ func _on_item_action(rec: Dictionary, action: String, args: Array) -> void:
 				Merchant.sell(w, p, args[0])
 		"repair":
 			Merchant.repair_all(w, p)
+		"drop":
+			if int_arg:
+				ItemRequests.drop(w, p, args[0])
+		"destroy":
+			if int_arg:
+				ItemRequests.destroy(w, p, args[0])
 		"sort":
 			p.inventory.sort_bag(w.items)
 			p.inventory_dirty = true

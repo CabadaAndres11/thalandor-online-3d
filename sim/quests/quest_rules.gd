@@ -277,12 +277,42 @@ static func _finish(world: SimWorld, p: PlayerState, id: String) -> void:
 	check_auto(world, p)
 
 
-static func _remove_quest_items(world: SimWorld, p: PlayerState, q: Dictionary) -> void:
+## Every quest item a quest dealt in leaves the bag when it is handed in or abandoned: what its
+## objectives collect or deliver, and what it or its steps handed over ("give", Plan 9.3).
+static func quest_item_bases(world: SimWorld, q: Dictionary) -> Array:
+	var out: Array = []
+	var gives: Array = (q.get("give", []) as Array).duplicate()
 	for step: Dictionary in q.steps:
 		for o: Dictionary in step.objectives:
-			if str(o.type) in ["collect", "deliver"] and world.items.is_quest(str(o.get("item", ""))):
-				if p.inventory.remove_count(str(o.item), 1 << 30) > 0:
-					p.inventory_dirty = true
+			if str(o.type) in ["collect", "deliver"]:
+				out.append(str(o.get("item", "")))
+		if step.get("on_done") is Dictionary:
+			gives.append_array((step.on_done as Dictionary).get("give", []))
+	for g: Variant in gives:
+		if g is Array and not (g as Array).is_empty():
+			out.append(str(g[0]))
+	return out.filter(func(b: String) -> bool: return world.items.is_quest(b))
+
+
+static func _remove_quest_items(world: SimWorld, p: PlayerState, q: Dictionary) -> void:
+	var db := _db(world)
+	for b: String in quest_item_bases(world, q):
+		# An item it only handed over, that a later quest still asks for, stays (the cult mask
+		# carried to the capital); what it collected or delivered itself always goes.
+		var later := not _asks_for(q, b) and db.ids().any(func(other: String) -> bool:
+			return other != str(q.get("id", "")) and not p.quests.is_done(other) and _asks_for(db.quest(other), b))
+		if later:
+			continue
+		if p.inventory.remove_count(b, 1 << 30) > 0:
+			p.inventory_dirty = true
+
+
+static func _asks_for(q: Dictionary, base_id: String) -> bool:
+	for step: Dictionary in q.get("steps", []):
+		for o: Dictionary in step.objectives:
+			if str(o.type) in ["collect", "deliver"] and str(o.get("item", "")) == base_id:
+				return true
+	return false
 
 
 ## Killing and collecting: every player sharing the experience with that objective.

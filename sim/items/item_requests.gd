@@ -28,6 +28,34 @@ static func unequip(world: SimWorld, p: PlayerState, slot: String) -> bool:
 	return _changed(world, p, true)
 
 
+## Drops the bag item at `index` (Plan 9.3): it lies on the ground a step ahead, the owner's
+## loot like any other (picked up again by walking over it, gone after loot_ttl_s). Quest items
+## stay in the bag.
+const DROP_AHEAD := 1.8
+
+
+static func drop(world: SimWorld, p: PlayerState, index: int) -> bool:
+	var inv := p.inventory
+	if p.life != CombatEntity.ALIVE or index < 0 or index >= inv.bag.size() or inv.bag[index] == null:
+		return false
+	var it: Item = inv.bag[index]
+	if _db(world).is_quest(it.base_id):
+		return false
+	inv.bag[index] = null
+	var ahead := Vector3(sin(p.facing), 0.0, cos(p.facing)) * DROP_AHEAD
+	Loot.place(world, p.id, it, p.position + ahead)
+	return _changed(world, p, false)
+
+
+## Destroys the bag item at `index` for good (Plan 9.3). Quest items cannot be destroyed.
+static func destroy(world: SimWorld, p: PlayerState, index: int) -> bool:
+	var inv := p.inventory
+	if index < 0 or index >= inv.bag.size() or inv.bag[index] == null or _db(world).is_quest((inv.bag[index] as Item).base_id):
+		return false
+	inv.bag[index] = null
+	return _changed(world, p, false)
+
+
 ## Uses the bag item at `index`. Potions are no longer in the bag (they are drunk with
 ## use_potion), so nothing in it can be used for now.
 static func use(world: SimWorld, p: PlayerState, index: int) -> bool:

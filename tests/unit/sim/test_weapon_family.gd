@@ -34,7 +34,7 @@ func test_polearm_thrust() -> void:
 	var a := WeaponFamily.adjust(abilities.get_ability("warrior_slash"), _fam("polearm"))
 	assert_eq(a.anim, "thrust")
 	assert_almost_eq(float(a.range), 4.0, 0.0001)
-	assert_eq(int(a.effects[0].angle_deg), 50)
+	assert_eq(int(a.effects[0].angle_deg), 90) # Plan 9.3: a wider sweep
 
 
 func test_wand_projectile() -> void:

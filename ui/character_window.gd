@@ -72,15 +72,13 @@ func _init() -> void:
 	var model := HBoxContainer.new()
 	model.add_theme_constant_override("separation", 8)
 	body.add_child(model)
+	eye_button = EyeButton.new() # Plan 9.3: beside the worn helmet, not on the model
+	eye_button.pressed.connect(press_eye)
 	model.add_child(_slot_column(SLOTS_LEFT))
 	_preview = CharacterPreview.new()
 	_preview.turning = false
 	_preview.custom_minimum_size = PREVIEW_SIZE
 	model.add_child(_preview)
-	eye_button = EyeButton.new()
-	eye_button.position = Vector2(6, 6)
-	eye_button.pressed.connect(press_eye)
-	_preview.add_child(eye_button)
 	model.add_child(_slot_column(SLOTS_RIGHT))
 
 	var left := VBoxContainer.new()
@@ -184,10 +182,14 @@ func show_for(char_name: String, class_id: String, progress: PlayerProgress, sta
 	eye_button.hidden_head = inventory != null and inventory.hide_head
 	eye_button.tooltip_text = tr("CHAR_HELM_SHOW" if eye_button.hidden_head else "CHAR_HELM_HIDE")
 	eye_button.queue_redraw()
+	var main: Item = inventory.equipment.get("main") if inventory != null else null
+	var two := main != null and ItemDB.load_default().hands(main.base_id) == 2
 	for id: String in _slot_boxes:
 		var slot: ItemSlot = _slot_boxes[id]
 		slot.class_id = class_id
 		slot.level = progress.level
+		# Plan 9.3: a two-handed weapon fills the off hand too (shown faded there).
+		slot.ghost = main if id == "offhand" and two else null
 		slot.set_item(inventory.equipment.get(id) if inventory != null else null)
 	# The model is rebuilt only when the class, the look or the gear changes (progress updates keep it turning).
 	var key := class_id + JSON.stringify(appearance) + JSON.stringify(gear)
@@ -219,6 +221,8 @@ func _stat_rows(s: CombatStats, resource_kind: String, balance: Balance) -> Arra
 		[tr("STAT_ROW_LIFESTEAL"), _pct(s.lifesteal)],
 		[tr("STAT_ROW_REGEN"), "%s" % snappedf(s.hp_regen, 0.1)],
 	])
+	if s.resource_regen_add > 0.0 and resource_kind != "rage":
+		rows.append([tr("STAT_ROW_RESOURCE_REGEN"), "+%s" % snappedf(s.resource_regen_add, 0.1)])
 	return rows
 
 
@@ -234,10 +238,21 @@ func _slot_column(ids: Array) -> VBoxContainer:
 	col.alignment = BoxContainer.ALIGNMENT_CENTER
 	for id: String in ids:
 		var slot := ItemSlot.new(tr("EQUIP_" + id.to_upper()).left(4))
+		slot.set_empty_kind(id)
 		slot.set_item(null)
 		slot.tooltip_text = "%s\n%s" % [tr("EQUIP_" + id.to_upper()), tr("EQUIP_EMPTY")]
 		slot.right_clicked.connect(right_click_slot.bind(id))
-		col.add_child(slot)
+		slot.size_flags_horizontal = Control.SIZE_SHRINK_END
+		if id == "head": # the eye beside the helmet
+			var row := HBoxContainer.new()
+			row.alignment = BoxContainer.ALIGNMENT_END
+			row.add_theme_constant_override("separation", 4)
+			eye_button.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+			row.add_child(eye_button)
+			row.add_child(slot)
+			col.add_child(row)
+		else:
+			col.add_child(slot)
 		_slot_boxes[id] = slot
 	return col
 

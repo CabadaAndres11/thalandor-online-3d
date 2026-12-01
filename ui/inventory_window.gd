@@ -8,6 +8,12 @@ signal item_action(action: String, args: Array)
 signal sell_requested(index: int)
 ## Asks the host to sort the bag (Plan 8.1.1).
 var sort_button: Button
+## Plan 9.3: left click picks a bag slot; these drop it on the ground or destroy it (the
+## second asks again before it destroys).
+var drop_button: Button
+var destroy_button: Button
+var selected: int = -1
+var _destroy_armed: bool = false
 
 const COLUMNS := 5
 const MARGIN := 24.0
@@ -52,6 +58,19 @@ func _init() -> void:
 	_gold.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	row.add_child(sort_button)
 	box.add_child(row)
+	var acts := HBoxContainer.new()
+	drop_button = Button.new()
+	drop_button.text = tr("BTN_DROP")
+	drop_button.focus_mode = Control.FOCUS_NONE
+	drop_button.pressed.connect(_drop_selected)
+	destroy_button = Button.new()
+	destroy_button.text = tr("BTN_DESTROY")
+	destroy_button.focus_mode = Control.FOCUS_NONE
+	destroy_button.pressed.connect(_destroy_selected)
+	for b: Button in [drop_button, destroy_button]:
+		b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		acts.add_child(b)
+	box.add_child(acts)
 	var hint := Label.new()
 	hint.text = tr("INV_HINT")
 	hint.add_theme_font_size_override("font_size", 13)
@@ -65,6 +84,7 @@ func show_for(inv: Inventory, class_id: String, level: int) -> void:
 	while _slots.size() < inv.bag.size():
 		var slot := ItemSlot.new()
 		slot.right_clicked.connect(right_click.bind(_slots.size()))
+		slot.left_clicked.connect(select.bind(_slots.size()))
 		_grid.add_child(slot)
 		_slots.append(slot)
 	while _slots.size() > inv.bag.size():
@@ -80,6 +100,9 @@ func show_for(inv: Inventory, class_id: String, level: int) -> void:
 		slot.worn = _worn_for(it, inv, db)
 		slot.set_item(it)
 	_gold.text = tr("INV_GOLD") % inv.gold
+	if selected >= inv.bag.size() or (selected >= 0 and inv.bag[selected] == null):
+		selected = -1
+	_refresh_actions()
 	visible = true
 	_place()
 
@@ -121,6 +144,43 @@ func right_click(index: int) -> void:
 		return
 	var it: Item = _inv.bag[index]
 	item_action.emit("use" if ItemDB.load_default().is_consumable(it.base_id) else "equip", [index])
+
+
+## Picks a bag slot for the drop and destroy buttons (clicking it again lets it go).
+func select(index: int) -> void:
+	selected = -1 if selected == index else index
+	_destroy_armed = false
+	_refresh_actions()
+
+
+func _refresh_actions() -> void:
+	var it: Item = _inv.bag[selected] if _inv != null and selected >= 0 and selected < _inv.bag.size() else null
+	var usable := it != null and not ItemDB.load_default().is_quest(it.base_id)
+	drop_button.disabled = not usable
+	destroy_button.disabled = not usable
+	destroy_button.text = tr("BTN_DESTROY_SURE") if _destroy_armed else tr("BTN_DESTROY")
+	for i in _slots.size():
+		(_slots[i] as ItemSlot).set_selected(i == selected)
+
+
+func _drop_selected() -> void:
+	if not drop_button.disabled:
+		item_action.emit("drop", [selected])
+		selected = -1
+		_refresh_actions()
+
+
+func _destroy_selected() -> void:
+	if destroy_button.disabled:
+		return
+	if not _destroy_armed:
+		_destroy_armed = true # one more press to be sure
+		_refresh_actions()
+		return
+	item_action.emit("destroy", [selected])
+	selected = -1
+	_destroy_armed = false
+	_refresh_actions()
 
 
 # --- Readable state (tests) ---

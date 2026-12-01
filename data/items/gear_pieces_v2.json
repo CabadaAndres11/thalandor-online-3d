@@ -720,8 +720,8 @@
 	"w_bow_t1": {"file": "res://assets/items/vox_v2/w_bow_t1.vox", "part": "hand_left", "offset": [-2, -33, -6], "tag": "weapon", "hides": []},
 	"w_crossbow_t1": {"file": "res://assets/items/vox_v2/w_crossbow_t1.vox", "part": "hand_right", "offset": [-18, -10, -8], "tag": "weapon", "hides": []},
 	"w_shield_t1": {"file": "res://assets/items/vox_v2/w_shield_t1.vox", "part": "hand_left", "offset": [3, -18, -11], "tag": "weapon", "hides": []},
-	"w_orb_t1": {"file": "res://assets/items/vox_v2/w_orb_t1.vox", "part": "hand_left", "offset": [-6, 6, -5], "tag": "weapon", "hides": []},
-	"w_tome_t1": {"file": "res://assets/items/vox_v2/w_tome_t1.vox", "part": "hand_left", "offset": [-4, 0, -4], "tag": "weapon", "hides": []},
+	"w_orb_t1": {"file": "res://assets/items/vox_v2/w_orb_t1.vox", "part": "hand_left", "offset": [-6, -14, -5], "tag": "weapon", "hides": []},
+	"w_tome_t1": {"file": "res://assets/items/vox_v2/w_tome_t1.vox", "part": "hand_left", "offset": [-4, -10, -4], "tag": "weapon", "hides": []},
 	"w_sword_t1": {"file": "res://assets/items/vox_v2/w_sword_t1.vox", "part": "hand_right", "offset": [-3, -17, -6], "tag": "weapon", "hides": []},
 	"w_short_sword_t1": {"file": "res://assets/items/vox_v2/w_short_sword_t1.vox", "part": "hand_right", "offset": [-3, -12, -6], "tag": "weapon", "hides": []},
 	"w_short_sword_t1_left": {
@@ -746,8 +746,8 @@
 	"w_bow_t2": {"file": "res://assets/items/vox_v2/w_bow_t2.vox", "part": "hand_left", "offset": [-2, -35, -6], "tag": "weapon", "hides": []},
 	"w_crossbow_t2": {"file": "res://assets/items/vox_v2/w_crossbow_t2.vox", "part": "hand_right", "offset": [-20, -10, -8], "tag": "weapon", "hides": []},
 	"w_shield_t2": {"file": "res://assets/items/vox_v2/w_shield_t2.vox", "part": "hand_left", "offset": [3, -20, -13], "tag": "weapon", "hides": []},
-	"w_orb_t2": {"file": "res://assets/items/vox_v2/w_orb_t2.vox", "part": "hand_left", "offset": [-10, 4, -9], "tag": "weapon", "hides": []},
-	"w_tome_t2": {"file": "res://assets/items/vox_v2/w_tome_t2.vox", "part": "hand_left", "offset": [-4, 0, -4], "tag": "weapon", "hides": []},
+	"w_orb_t2": {"file": "res://assets/items/vox_v2/w_orb_t2.vox", "part": "hand_left", "offset": [-10, -17, -9], "tag": "weapon", "hides": []},
+	"w_tome_t2": {"file": "res://assets/items/vox_v2/w_tome_t2.vox", "part": "hand_left", "offset": [-4, -10, -4], "tag": "weapon", "hides": []},
 	"w_sword_t2": {"file": "res://assets/items/vox_v2/w_sword_t2.vox", "part": "hand_right", "offset": [-3, -19, -6], "tag": "weapon", "hides": []},
 	"w_short_sword_t2": {"file": "res://assets/items/vox_v2/w_short_sword_t2.vox", "part": "hand_right", "offset": [-3, -12, -6], "tag": "weapon", "hides": []},
 	"w_short_sword_t2_left": {
@@ -772,8 +772,8 @@
 	"w_bow_t3": {"file": "res://assets/items/vox_v2/w_bow_t3.vox", "part": "hand_left", "offset": [-2, -37, -6], "tag": "weapon", "hides": []},
 	"w_crossbow_t3": {"file": "res://assets/items/vox_v2/w_crossbow_t3.vox", "part": "hand_right", "offset": [-22, -10, -8], "tag": "weapon", "hides": []},
 	"w_shield_t3": {"file": "res://assets/items/vox_v2/w_shield_t3.vox", "part": "hand_left", "offset": [3, -22, -15], "tag": "weapon", "hides": []},
-	"w_orb_t3": {"file": "res://assets/items/vox_v2/w_orb_t3.vox", "part": "hand_left", "offset": [-10, 2, -9], "tag": "weapon", "hides": []},
-	"w_tome_t3": {"file": "res://assets/items/vox_v2/w_tome_t3.vox", "part": "hand_left", "offset": [-4, 0, -4], "tag": "weapon", "hides": []},
+	"w_orb_t3": {"file": "res://assets/items/vox_v2/w_orb_t3.vox", "part": "hand_left", "offset": [-10, -19, -9], "tag": "weapon", "hides": []},
+	"w_tome_t3": {"file": "res://assets/items/vox_v2/w_tome_t3.vox", "part": "hand_left", "offset": [-4, -10, -4], "tag": "weapon", "hides": []},
 	"w_sword_t3": {"file": "res://assets/items/vox_v2/w_sword_t3.vox", "part": "hand_right", "offset": [-3, -23, -6], "tag": "weapon", "hides": []},
 	"w_short_sword_t3": {"file": "res://assets/items/vox_v2/w_short_sword_t3.vox", "part": "hand_right", "offset": [-3, -12, -6], "tag": "weapon", "hides": []},
 	"w_short_sword_t3_left": {

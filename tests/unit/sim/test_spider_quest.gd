@@ -43,3 +43,12 @@ func test_nest_keeps_the_grass_and_has_no_straight_edge() -> void:
 	for p: Dictionary in z.pieces:
 		if str(p.id) in ["tree_oak", "tree_pine"]:
 			assert_false(z.in_webs(p.at, z._raw.webs), "every tree in the webs is shrouded")
+
+
+func test_capital_fountain_sprays() -> void:
+	var v := ZoneView.new()
+	add_child_autofree(v)
+	v.layout = ZoneLayout.load_id("capital")
+	v._add_fountain_jets()
+	assert_not_null(v.get_node_or_null("FountainJet"))
+	assert_not_null(v.get_node_or_null("FountainSpill"))

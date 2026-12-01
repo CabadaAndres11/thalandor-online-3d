@@ -38,14 +38,14 @@ const SCALE_GROUP := {
 ## Seconds each action lasts; downed and die then stay.
 const ACTIONS := {"melee": 0.45, "shoot": 0.65, "cast": 0.6, "ground_slam": 0.6, "dash": 0.35, "downed": 0.5, "die": 0.7, "cast_long": 1.0,
 	"stab_right": 0.32, "stab_left": 0.32, "overhead": 0.6, "spin": 0.6, "flurry": 0.7,
-	"heavy": 0.55, "thrust": 0.45, "stab": 0.32, "pray": 4.0, "kneel": 0.6, "point": 1.2, "lie": 0.1}
+	"heavy": 0.55, "thrust": 0.49, "stab": 0.32, "pray": 4.0, "kneel": 0.6, "point": 1.2, "lie": 0.1}
 ## kneel, point and lie are for cutscenes (Plan 8.3a).
 const LASTING := ["downed", "die", "kneel", "lie"]
 ## Melee swings (the weapon's path is traced by a SlashFx): action -> [start, end] of the swing in
 ## the animation, as a share of its length.
 const SWINGS := {
 	"melee": [0.26, 0.72], "stab_right": [0.2, 0.7], "stab_left": [0.2, 0.7], "overhead": [0.28, 0.75],
-	"spin": [0.05, 0.97], "flurry": [0.04, 0.98], "heavy": [0.26, 0.72], "thrust": [0.26, 0.7], "stab": [0.2, 0.7],
+	"spin": [0.05, 0.97], "flurry": [0.04, 0.98], "heavy": [0.26, 0.72], "thrust": [0.36, 0.74], "stab": [0.2, 0.7],
 }
 ## Basic melee attacks that chain three different swings (the same hit each time: only the
 ## animation changes). A pause longer than COMBO_RESET_S starts the chain over.
@@ -687,7 +687,15 @@ func _locomotion(walk: float) -> void:
 	_rot("forearm_right", -0.18 - 0.25 * walk)
 	var breath := sin(_time * 2.0)
 	(_parts["torso"] as Node3D).position.y += breath * 0.004 * (1.0 - walk)
-	(_parts["torso"] as Node3D).rotation.y = sin(_phase) * 0.08 * walk
+	# Plan 9.3: a natural walk: the pelvis turns a little with the leg going forward and the
+	# shoulders a little the other way (the torso hangs from the hips, so it turns back more),
+	# the head stays on the path, and the body rolls slightly over the foot it stands on.
+	var pelvis := sin(_phase) * 0.06 * walk
+	var shoulders := -sin(_phase) * 0.035 * walk
+	(_parts["hips"] as Node3D).rotation.y = pelvis
+	(_parts["torso"] as Node3D).rotation.y = shoulders - pelvis
+	(_parts["torso"] as Node3D).rotation.z = sin(_phase) * 0.02 * walk
+	(_parts["head"] as Node3D).rotation.y = -shoulders
 	(_parts["head"] as Node3D).rotation.x = sin(_time * 1.3) * 0.03
 	(_parts["hips"] as Node3D).position.y += absf(sin(_phase)) * 0.04 * walk
 	_rot("hand_left", 0.1)
@@ -792,19 +800,21 @@ func _chop(k: float) -> void:
 	_body.position.z = _keys(k, 0.0, -0.06, 0.26, 0.0)
 
 
-## A straight two-handed thrust with a polearm; reach > 1 lunges deeper.
+## A straight two-handed thrust with a polearm; reach > 1 lunges deeper. Plan 9.3: drawn back
+## much further first (the shaft pulled past the hip, the body turned and leaning back).
 func _thrust(k: float, reach: float) -> void:
-	var arms := _keys(k, -0.3, 0.3, -1.45, -0.3)
+	var arms := _keys(k, -0.3, 0.75, -1.45, -0.3)
 	_rot("arm_right", arms)
 	_rot("arm_left", arms - 0.2)
-	_rot("forearm_right", _keys(k, -0.7, -1.4, -0.05, -0.7))
-	_rot("forearm_left", _keys(k, -0.6, -1.2, -0.05, -0.6))
-	(_parts["torso"] as Node3D).rotation.x = _keys(k, 0.0, -0.1, 0.3 * reach, 0.0)
-	(_parts["torso"] as Node3D).rotation.y = _keys(k, 0.0, 0.3, -0.2, 0.0)
+	_rot("forearm_right", _keys(k, -0.7, -1.75, -0.05, -0.7))
+	_rot("forearm_left", _keys(k, -0.6, -1.5, -0.05, -0.6))
+	(_parts["torso"] as Node3D).rotation.x = _keys(k, 0.0, -0.25, 0.3 * reach, 0.0)
+	(_parts["torso"] as Node3D).rotation.y = _keys(k, 0.0, 0.55, -0.25, 0.0)
+	(_parts["hips"] as Node3D).rotation.y = _keys(k, 0.0, 0.25, -0.1, 0.0)
 	_rot("leg_left", _keys(k, 0.0, 0.15, -0.65 * reach, 0.0))
 	_rot("leg_right", _keys(k, 0.0, -0.2, 0.5 * reach, 0.0))
 	_rot("shin_right", _keys(k, 0.05, 0.45, 0.8, 0.05))
-	_body.position.z = _keys(k, 0.0, -0.06, 0.24 * reach, 0.0)
+	_body.position.z = _keys(k, 0.0, -0.18, 0.24 * reach, 0.0)
 	_body.position.y = _keys(k, 0.0, 0.0, -0.08 * reach, 0.0)
 
 

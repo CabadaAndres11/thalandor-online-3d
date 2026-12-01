@@ -35,9 +35,9 @@ static func tick(e: CombatEntity, world: SimWorld) -> void:
 			change = (float(d.get("regen_per_s", 0.0)) * e.stats.resource_regen_mult + e.stats.resource_regen_add) * per_tick * mult
 		"focus":
 			var mult := float(d.get("dodging_regen_mult", 1.0)) if e.is_dashing() else 1.0
-			change = float(d.get("regen_per_s", 0.0)) * per_tick * mult
+			change = (float(d.get("regen_per_s", 0.0)) + e.stats.resource_regen_add) * per_tick * mult
 		"energy":
-			change = float(d.get("regen_per_s", 0.0)) * per_tick
+			change = (float(d.get("regen_per_s", 0.0)) + e.stats.resource_regen_add) * per_tick
 	add(e, change)
 
 

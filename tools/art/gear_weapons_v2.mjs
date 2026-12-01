@@ -115,8 +115,8 @@ const WEAPON = {
     if (m.rune) ellipsoid(s, [9, cy, cz], [0.8, 1.6, 1.6], m.rune);
     roundBox(s, [3, Math.round(CY) - 2, -2], [3, Math.round(CY) + 2, 3], 0, C.LEATHER_D); // strap
   },
-  orb(s, m, t) { // a glowing sphere floating above the open left hand, ringed by gold
-    const cy = CY + 16, r = 4 + 2 * Math.min(t, 2);
+  orb(s, m, t) { // a glowing sphere held in the left fist (Plan 9.3: not up the sleeve), ringed by gold
+    const r = 4 + 2 * Math.min(t, 2), cy = CY - r * 0.6;
     ellipsoid(s, [CX, cy, CZ], [r, r, r], m.crystal);
     recolor(s, (x, y, z, i) => i === m.crystal && (x + y + z) % 3 === 0, C.CRYSTAL_D);
     s.put(-2, Math.round(cy + r * 0.5), Math.round(CZ + r * 0.6), GLOW);
@@ -129,7 +129,9 @@ const WEAPON = {
       s.put(Math.round(CX + Math.cos(ang) * (r + 2)), Math.round(cy + Math.sin(ang) * (r + 2)), Math.round(CZ), GLOW);
     }
   },
-  tome(s, m, t) { // a thick book held flat in the left fist, its cover in the secondary colour
+  tome(s, m, t) { // a thick book gripped in the left fist, its cover in the secondary colour
+    const B = new Shape(); // built where it used to be, then lowered into the hand (Plan 9.3)
+    const s0 = s; s = B;
     roundBox(s, [-3, 1, -3], [8, 4, 14], 0, C.PAPER);
     recolor(s, (x, y, z) => x === -3, C.PAPER_D);
     for (const y of [0, 5]) roundBox(s, [-4, y, -4], [9, y, 15], 0.5, S);
@@ -139,6 +141,7 @@ const WEAPON = {
       ellipsoid(s, [2.5, 6, 5.5], [1.6, 0.6, 1.6], m.gem);
     }
     if (t >= 3) for (const z of [-2, 13]) roundBox(s, [-1, 6, z], [6, 6, z], 0, GLOW);
+    for (const [x, y, z, c] of B.cells.values()) s0.put(x, y - 10, z, c);
   },
 };
 const HEADS_V3 = headsV3({ hilt, haft });
