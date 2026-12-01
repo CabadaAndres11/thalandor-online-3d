@@ -1,4 +1,9 @@
 {
 	"id": "aldea_sargento_entrega",
-	"nodes": {"start": {"lines": [["player", "DLG_AG_ENTREGA_1"], ["sargento_holt", "DLG_AG_ENTREGA_2"], ["sargento_holt", "DLG_AG_ENTREGA_3"]]}}
+	"nodes": {
+		"start": {
+			"lines": [["player", "DLG_AG_ENTREGA_1"], ["sargento_holt", "DLG_AG_ENTREGA_2"], ["sargento_holt", "DLG_AG_ENTREGA_3"]],
+			"choices": [{"text": "DLG_AG_ENTREGA_OK", "action": "turn_in"}]
+		}
+	}
 }

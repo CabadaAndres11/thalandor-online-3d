@@ -66,3 +66,15 @@ func test_scene_monsters_animate_on_their_own() -> void:
 	var m := MonsterAvatar.for_scene("goblin_king")
 	add_child_autofree(m)
 	assert_true(m._humanoid.auto_update, "a monster in a cutscene plays its poses")
+
+
+func test_turn_in_dialogues_hand_the_quest_in() -> void:
+	# A quest's "turn_in" dialogue must end in a choice with the turn_in action, or the
+	# player talks and nothing is handed in (Plan 9.2 playtest).
+	var db := QuestDB.load_dir(QuestDB.DIR)
+	for id: String in db.ids():
+		var dlg := str((db.quest(id).get("dialogues", {}) as Dictionary).get("turn_in", ""))
+		if dlg == "":
+			continue
+		var text := FileAccess.get_file_as_string(DialogueRunner.DIR + "/" + dlg + ".json")
+		assert_string_contains(text, "\"turn_in\"", id)
