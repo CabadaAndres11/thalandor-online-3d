@@ -2046,7 +2046,7 @@
 	"web_ground": {
 		"vox": "res://assets/world/web_ground.vox",
 		"scale": 0.5,
-		"offset": [0, 0, 0],
+		"offset": [1, 0, 0],
 		"footprint": [],
 		"flat": true,
 		"shadow": "medium",

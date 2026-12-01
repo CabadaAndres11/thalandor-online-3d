@@ -46,6 +46,8 @@ export function nestPieces(addAny) {
   const sh = new Shape();
   for (let x = 0; x < 60; x++) for (let z = 0; z < 40; z++) {
     const n = noise3(x >> 2, 0, z >> 2, 603);
+    const edge = Math.hypot((x - 29.5) / 30, (z - 19.5) / 20); // thinning out to a ragged oval edge
+    if (edge > 0.75 + n * 0.35) continue;
     if (((x + z) % 5 === 0 || (x - z + 100) % 7 === 0) && n > 0.25) sh.put(x, 0, z, n > 0.7 ? SILK_D : SILK);
   }
   add("web_ground", sh, { footprint: [], flat: true });

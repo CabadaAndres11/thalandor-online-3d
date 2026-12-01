@@ -27,5 +27,19 @@ func test_quest_is_side_with_turn_in() -> void:
 func test_nest_on_the_road() -> void:
 	var z := ZoneLayout.load_id("camino")
 	for id: String in ["tree_oak_webbed", "tree_pine_webbed", "funnel_nest", "spider_eggs", "cocoon", "web_ground"]:
+		if id.ends_with("_webbed"):
+			assert_true((z.pieces + z.margin_pieces).any(func(p: Dictionary) -> bool: return str(p.id) == id), id + " (the trees inside the webs)")
+			continue
 		assert_true(z.pieces.any(func(p: Dictionary) -> bool: return str(p.id) == id), id)
 	assert_true(z.hordes.any(func(h: Dictionary) -> bool: return str(h.monsters[0][0]) == "spider"))
+
+
+func test_nest_keeps_the_grass_and_has_no_straight_edge() -> void:
+	var z := ZoneLayout.load_id("camino")
+	assert_false(z.terrain.get("areas", []).any(func(a: Dictionary) -> bool: return str(a.kind) == "dirt" and int(a.area[0]) == 127), "no brown patch")
+	assert_eq(z.pieces.filter(func(p: Dictionary) -> bool: return str(p.id) == "funnel_nest").size(), 3, "several nests")
+	assert_true(z.in_webs(Vector2i(131, 43), z._raw.webs))
+	assert_false(z.in_webs(Vector2i(118, 30), z._raw.webs), "the road stays clear")
+	for p: Dictionary in z.pieces:
+		if str(p.id) in ["tree_oak", "tree_pine"]:
+			assert_false(z.in_webs(p.at, z._raw.webs), "every tree in the webs is shrouded")

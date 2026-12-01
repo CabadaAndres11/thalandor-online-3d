@@ -185,6 +185,7 @@ static func from_dict(zone_id: String, d: Dictionary, pieces_path: String = PIEC
 	z.margin_kind = margin_kind
 	if margin_kind != "none":
 		z._add_margin(margin_kind)
+	z._web_over(d.get("webs", []))
 	var monsters := MonsterDB.load_default()
 	for h: Dictionary in z.hordes:
 		for m: Variant in h.get("monsters", []):
@@ -632,6 +633,27 @@ static func _in_rects(c: Vector2i, rects: Variant) -> bool:
 		if c.x >= int(a[0]) and c.y >= int(a[1]) and c.x < int(a[0]) + int(a[2]) and c.y < int(a[1]) + int(a[3]):
 			return true
 	return false
+
+
+## Plan 9.3: "webs": [[x, z, r], ...] blobs of spider silk; their trees (the scatter's and the
+## margin's oaks and pines) are swapped for the same trees shrouded in webs. The edge wanders a
+## little (noise on the radius), so the nest has no straight sides.
+func in_webs(c: Vector2i, blobs: Array) -> bool:
+	for b: Variant in blobs:
+		var a: Array = b
+		var r := float(a[2]) * (0.8 + 0.4 * absf(sin(c.x * 0.9 + c.y * 1.7)))
+		if Vector2(c.x + 0.5 - float(a[0]), c.y + 0.5 - float(a[1])).length() <= r:
+			return true
+	return false
+
+
+func _web_over(blobs: Array) -> void:
+	if blobs.is_empty() or not _piece_defs.has("tree_oak_webbed"):
+		return
+	for list: Array in [pieces, margin_pieces]:
+		for p: Dictionary in list:
+			if str(p.id) in ["tree_oak", "tree_pine"] and in_webs(p.at, blobs):
+				p.id = str(p.id) + "_webbed"
 
 
 ## Cells the zone keeps free of margin ("margin_skip": [[x, z, w, d], ...]): a building stands there.
