@@ -66,3 +66,19 @@ func test_upgrade_mark() -> void:
 	s.worn = ItemRoll.new_item("sword_t3", 10)
 	s.set_item(ItemRoll.new_item("sword_t1", 3))
 	assert_false(s.upgrade(), "weaker than what is worn")
+
+
+func test_item_card() -> void:
+	var w := InventoryWindow.new()
+	add_child_autofree(w)
+	var inv := Inventory.new()
+	inv.bag[0] = ItemRoll.new_item("halberd_t1", 5)
+	w.show_for(inv, "warrior", 10)
+	assert_false(w.detail.visible)
+	w.select(0)
+	assert_true(w.detail.visible, "picking an item opens its card")
+	var text := " ".join(ItemDetailPanel.rows(inv.bag[0], "warrior", 10, null, ItemDB.load_default()).map(func(r: Array) -> String: return str(r[0])))
+	assert_string_contains(text, "«")
+	assert_string_contains(text, tr("CARD_FLAVOUR_HALBERD"))
+	w.select(0)
+	assert_false(w.detail.visible, "picking it again closes it")

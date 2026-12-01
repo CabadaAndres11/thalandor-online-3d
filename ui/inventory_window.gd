@@ -14,6 +14,10 @@ var drop_button: Button
 var destroy_button: Button
 var selected: int = -1
 var _destroy_armed: bool = false
+## The item card beside the bag (Plan 9.3), for the picked item.
+var detail: ItemDetailPanel
+var _class_id: String = ""
+var _level: int = 1
 
 const COLUMNS := 5
 const MARGIN := 24.0
@@ -36,6 +40,8 @@ func _init() -> void:
 	_panel.mouse_filter = MOUSE_FILTER_STOP
 	HoloTheme.add_shine(_panel)
 	add_child(_panel)
+	detail = ItemDetailPanel.new()
+	add_child(detail)
 	var box := VBoxContainer.new()
 	box.add_theme_constant_override("separation", 8)
 	_panel.add_child(box)
@@ -81,6 +87,8 @@ func _init() -> void:
 ## Fills the window with the player's inventory and opens it.
 func show_for(inv: Inventory, class_id: String, level: int) -> void:
 	_inv = inv
+	_class_id = class_id
+	_level = level
 	while _slots.size() < inv.bag.size():
 		var slot := ItemSlot.new()
 		slot.right_clicked.connect(right_click.bind(_slots.size()))
@@ -122,6 +130,10 @@ func _place() -> void:
 	_panel.size = size
 	var view := get_viewport_rect().size if is_inside_tree() else Vector2(1280, 720)
 	_panel.position = Vector2(view.x - size.x - MARGIN, (view.y - size.y) / 2.0)
+	if detail != null and detail.visible: # the card opens to the left of the bag, level with its top
+		var ds := detail.get_combined_minimum_size()
+		detail.size = ds
+		detail.position = Vector2(_panel.position.x - ds.x - 10.0, _panel.position.y)
 
 
 func _notification(what: int) -> void:
@@ -161,6 +173,9 @@ func _refresh_actions() -> void:
 	destroy_button.text = tr("BTN_DESTROY_SURE") if _destroy_armed else tr("BTN_DESTROY")
 	for i in _slots.size():
 		(_slots[i] as ItemSlot).set_selected(i == selected)
+	if detail != null:
+		detail.show_item(it, _class_id, _level, _worn_for(it, _inv, ItemDB.load_default()) if it != null else null)
+		_place()
 
 
 func _drop_selected() -> void:

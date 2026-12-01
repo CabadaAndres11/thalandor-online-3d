@@ -1550,3 +1550,28 @@ BTN_DROP,Soltar
 BTN_DESTROY,Destruir
 BTN_DESTROY_SURE,¿Destruir? Pulsa otra vez
 STAT_ROW_RESOURCE_REGEN,Regeneración de recurso por segundo
+CARD_GRADE,Grado: %s
+CARD_REQUIRES,Requisito: nivel %d
+CARD_FLAVOUR_GREATSWORD,"Una hoja larga y pesada que se blande con las dos manos; cada tajo barre lo que tiene delante."
+CARD_FLAVOUR_GREAT_AXE,"Un hacha enorme de doble filo, hecha para partir escudos y huesos."
+CARD_FLAVOUR_WARHAMMER,"Una cabeza de hierro macizo en un mango largo: abolla armaduras como si fueran de hojalata."
+CARD_FLAVOUR_HALBERD,"Hoja de hacha, punta de lanza y gancho en un asta larga; mantiene a raya al enemigo."
+CARD_FLAVOUR_STAFF,"Una vara de madera vieja que concentra la magia de quien la empuña."
+CARD_FLAVOUR_BOW,"Madera flexible y cuerda tensa: la muerte llega antes de que el enemigo te alcance."
+CARD_FLAVOUR_CROSSBOW,"Lenta de cargar, pero cada virote atraviesa cuero y malla."
+CARD_FLAVOUR_SWORD,"La espada de siempre: equilibrada, fiable, buena compañera de un escudo."
+CARD_FLAVOUR_AXE,"Un hacha de una mano, corta y brutal."
+CARD_FLAVOUR_MACE,"Una maza de cabeza de hierro; no corta, pero rompe."
+CARD_FLAVOUR_SHORT_SWORD,"Corta y ligera, para golpes rápidos y precisos."
+CARD_FLAVOUR_DAGGER,"Pequeña y afilada; en buenas manos, mortal."
+CARD_FLAVOUR_WAND,"Una varita que dispara la magia en ráfagas rápidas."
+CARD_FLAVOUR_SCEPTER,"Un cetro de culto, símbolo y arma de quien lo porta."
+CARD_FLAVOUR_SHIELD,"Un escudo para parar golpes y aguantar la línea."
+CARD_FLAVOUR_ORB,"Una esfera que guarda energía arcana y la devuelve a su dueño."
+CARD_FLAVOUR_TOME,"Un libro de hechizos y plegarias, gastado de tanto leerlo."
+CARD_FLAVOUR_WOOD_SWORD,"Una espada de madera para aprender a no cortarse."
+CARD_FLAVOUR_CLOTH,"Tela fina y bordada, ligera, pensada para quien lucha con la mente."
+CARD_FLAVOUR_LEATHER,"Cuero curtido que protege sin restar agilidad."
+CARD_FLAVOUR_MAIL,"Anillas de hierro entrelazadas: un término medio entre peso y protección."
+CARD_FLAVOUR_PLATE,"Placas de acero forjado; pesadas, pero detienen casi cualquier golpe."
+CARD_FLAVOUR_JEWELRY,"Una joya trabajada con mimo; dicen que guarda algo de quien la llevó antes."
