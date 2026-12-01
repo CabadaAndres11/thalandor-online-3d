@@ -1,0 +1,9 @@
+{
+	"id": "ilsa_encargo",
+	"nodes": {
+		"start": {
+			"lines": [["tejedora_ilsa", "DLG_HA_1"], ["tejedora_ilsa", "DLG_HA_2"], ["player", "DLG_HA_3"], ["tejedora_ilsa", "DLG_HA_4"]],
+			"choices": [{"text": "DLG_HA_ACCEPT", "action": "accept"}, {"text": "DLG_HA_LATER"}]
+		}
+	}
+}

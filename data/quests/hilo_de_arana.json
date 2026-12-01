@@ -1,0 +1,18 @@
+{
+	"id": "hilo_de_arana",
+	"name": "QUEST_HILO_ARANA",
+	"summary": "QUEST_HILO_ARANA_SUM",
+	"story": false,
+	"auto": false,
+	"giver": "tejedora_ilsa",
+	"turn_in": "tejedora_ilsa",
+	"requires": {"level": 6},
+	"dialogues": {"offer": "ilsa_encargo", "progress": "ilsa_espera", "turn_in": "ilsa_entrega"},
+	"steps": [
+		{
+			"text": "QUEST_HA_S1",
+			"objectives": [{"type": "kill", "monster": "spider", "count": 12}, {"type": "kill", "monster": "giant_spider", "count": 2}]
+		}
+	],
+	"rewards": {"levels": 1, "gold": 150}
+}

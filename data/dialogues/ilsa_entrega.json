@@ -1,0 +1,9 @@
+{
+	"id": "ilsa_entrega",
+	"nodes": {
+		"start": {
+			"lines": [["player", "DLG_HA_ENTREGA_1"], ["tejedora_ilsa", "DLG_HA_ENTREGA_2"]],
+			"choices": [{"text": "DLG_HA_ENTREGA_OK", "action": "turn_in"}]
+		}
+	}
+}

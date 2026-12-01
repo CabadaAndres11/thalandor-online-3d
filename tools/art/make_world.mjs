@@ -11,6 +11,7 @@ import { fileURLToPath } from "node:url";
 import { write, Shape, GLOW, SHADE, LIGHT, TEX_D, TEX_L, TINT_PRIMARY, TINT_SECONDARY } from "./vox.mjs";
 import { ellipsoid, capsule, cylinder, roundBox, carve, noise3 } from "./sculpt.mjs";
 import { villagePieces } from "./goblin_village.mjs";
+import { nestPieces } from "./spider_nest.mjs";
 import { armorV2 } from "./gear_armor_v2.mjs";
 import { gearWeaponsV2 } from "./gear_weapons_v2.mjs";
 
@@ -217,6 +218,30 @@ function shelf(f, cx, cz) {
   f.floor.box(x0 + 1, 1, z0 + 1, x0 + 8, 18, z0 + 3, WOOD);
   for (const y of [6, 12]) f.floor.box(x0 + 2, y, z0 + 1, x0 + 7, y + 1, z0 + 2, HAY);
   f.block(cx, cz);
+}
+// Plan 9.3, the weaver's workshop: a loom (two cells along x) with a half-woven cloth, and a
+// spinning wheel with a skein of pale spider silk.
+function loom(f, cx, cz) {
+  const x0 = cx * f.C, z0 = cz * f.C, x1 = x0 + 2 * f.C - 1;
+  for (const x of [x0 + 1, x1 - 1]) f.floor.box(x, 1, z0 + 2, x + 1, 22, z0 + 3, WOOD).box(x, 1, z0 + 7, x + 1, 12, z0 + 8, WOOD);
+  f.floor.box(x0 + 1, 22, z0 + 2, x1 - 1, 23, z0 + 3, WOOD_L).box(x0 + 1, 10, z0 + 7, x1 - 1, 11, z0 + 8, WOOD_L);
+  for (let x = x0 + 3; x <= x1 - 3; x++) for (let y = 12; y <= 21; y++) f.floor.put(x, y, z0 + 3 + (y < 15 ? 1 : 0), y > 16 ? PLASTER : ((x + y) % 4 < 2 ? ROYAL : CLOTH));
+  f.floor.box(x0 + 4, 9, z0 + 4, x1 - 4, 9, z0 + 6, PLASTER); // the warp threads
+  f.block(cx, cz); f.block(cx + 1, cz);
+}
+function spinningWheel(f, cx, cz) {
+  const x0 = cx * f.C, z0 = cz * f.C;
+  f.floor.box(x0 + 2, 1, z0 + 2, x0 + 7, 5, z0 + 3, WOOD);
+  for (let a = 0; a < 40; a++) { const t = (a / 40) * Math.PI * 2; f.floor.put(Math.round(x0 + 5 + Math.cos(t) * 4), Math.round(12 + Math.sin(t) * 4), z0 + 5, WOOD_L); }
+  for (let k = 0; k < 4; k++) { const t = k * 0.8; f.floor.put(Math.round(x0 + 5 + Math.cos(t) * 2), Math.round(12 + Math.sin(t) * 2), z0 + 5, WOOD); }
+  f.floor.box(x0 + 5, 5, z0 + 5, x0 + 5, 12, z0 + 5, WOOD_D);
+  f.floor.box(x0 + 1, 6, z0 + 6, x0 + 3, 9, z0 + 8, PLASTER); // a skein of white silk
+  f.block(cx, cz);
+}
+function bolts(f, cx, cz) { // a table heaped with bolts of cloth and silk
+  table(f, cx, cz, 2);
+  const x0 = cx * f.C, z0 = cz * f.C;
+  for (const [x, c] of [[2, ROYAL], [6, CLOTH], [10, PLASTER], [14, RED_D]]) f.floor.box(x0 + x, 9, z0 + 2, x0 + x + 2, 11, z0 + 7, c);
 }
 function hearth(f, cx, cz) {
   const x0 = cx * f.C, z0 = cz * f.C;
@@ -684,6 +709,7 @@ export function worldPieces() {
   addHouse("house_city", houseParts(7, 6, (f) => { table(f, 2, 2, 2); shelf(f, 5, 1); chest(f, 5, 3); }, { stone: true, tall: true, planks: true }));
   // Two more interiors so the capital's houses differ: a home with a hearth, and a bedroom.
   addHouse("house_city_b", houseParts(7, 6, (f) => { hearth(f, 3, 1); bed(f, 1, 1); shelf(f, 5, 1); chest(f, 5, 3); }, { stone: true, tall: true, planks: true }));
+  addHouse("house_city_workshop", houseParts(7, 6, (f) => { loom(f, 1, 1); spinningWheel(f, 4, 1); bolts(f, 1, 3); shelf(f, 5, 3); }, { stone: true, tall: true, planks: true }));
   addHouse("house_city_c", houseParts(7, 6, (f) => { bed(f, 1, 1); bed(f, 5, 1); table(f, 2, 2, 2); chest(f, 1, 4); }, { stone: true, tall: true, planks: true }));
   // A market stall: a counter, four posts and a striped awning; goods on the counter.
   const stall = new Shape();
@@ -1015,6 +1041,7 @@ export function worldPieces() {
   add("river_bank", bank, { footprint: [[0, 1], [1, 1], [2, 1], [3, 1], [0, 2], [1, 2], [2, 2], [3, 2]] });
   undeadPieces(add);
   villagePieces(add); // Plan 9.2
+  nestPieces(add); // Plan 9.3
   return out;
 }
 

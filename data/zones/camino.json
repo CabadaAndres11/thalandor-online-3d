@@ -4,7 +4,14 @@
 	"ambience": "exterior_dia",
 	"margin": "forest",
 	"levels": [4, 8],
-	"terrain": {"base": "grass", "areas": [{"kind": "dirt", "area": [74, 26, 14, 14]}, {"kind": "dirt", "area": [116, 12, 14, 10]}]},
+	"terrain": {
+		"base": "grass",
+		"areas": [
+			{"kind": "dirt", "area": [74, 26, 14, 14]},
+			{"kind": "dirt", "area": [116, 12, 14, 10]},
+			{"kind": "dirt", "area": [127, 38, 22, 15]}
+		]
+	},
 	"paths": [
 		{"points": [[0, 32], [40, 30], [80, 34], [120, 30], [159, 32]], "width": 3, "terrain": "road"},
 		{"points": [[100, 31], [118, 20]], "width": 2, "terrain": "dirt"}
@@ -19,14 +26,31 @@
 		{"id": "bandit_palisade", "at": [126, 11], "rot": 0},
 		{"id": "camp_ruined", "at": [118, 15], "rot": 0},
 		{"id": "rock_large", "at": [60, 42], "rot": 0},
-		{"id": "rock_large", "at": [96, 20], "rot": 0}
+		{"id": "rock_large", "at": [96, 20], "rot": 0},
+		{"id": "web_trees", "at": [129, 40], "rot": 0},
+		{"id": "web_trees", "at": [140, 39], "rot": 0},
+		{"id": "web_trees", "at": [134, 47], "rot": 90},
+		{"id": "web_trees", "at": [145, 47], "rot": 90},
+		{"id": "web_ground", "at": [131, 43], "rot": 0},
+		{"id": "web_ground", "at": [138, 42], "rot": 0},
+		{"id": "web_ground", "at": [141, 49], "rot": 0},
+		{"id": "web_ground", "at": [128, 49], "rot": 0},
+		{"id": "funnel_nest", "at": [137, 46], "rot": 0},
+		{"id": "spider_eggs", "at": [132, 41], "rot": 0},
+		{"id": "spider_eggs", "at": [143, 44], "rot": 0},
+		{"id": "spider_eggs", "at": [130, 51], "rot": 0},
+		{"id": "spider_eggs", "at": [147, 41], "rot": 0},
+		{"id": "cocoon", "at": [135, 43], "rot": 0},
+		{"id": "cocoon", "at": [144, 51], "rot": 0},
+		{"id": "cocoon", "at": [128, 46], "rot": 0}
 	],
 	"scatter": [
 		{
 			"area": [0, 0, 160, 64],
 			"pieces": ["tree_oak", "tree_pine", "tree_pine", "bush", "rock_small", "stump"],
 			"density": 0.07,
-			"seed": 31
+			"seed": 31,
+			"skip": [[126, 37, 24, 17]]
 		}
 	],
 	"npcs": [{"id": "caravanero", "at": [64, 32], "facing": 90}],
@@ -42,12 +66,15 @@
 			"count": 6,
 			"elite_chance": 0.05
 		},
-		{"area": [116, 14, 12, 8], "monsters": [["bandit", 2], ["bandit_archer", 1]], "levels": [6, 8], "count": 5, "elite_chance": 0.05}
+		{"area": [116, 14, 12, 8], "monsters": [["bandit", 2], ["bandit_archer", 1]], "levels": [6, 8], "count": 5, "elite_chance": 0.05},
+		{"area": [128, 40, 20, 12], "monsters": [["spider", 1]], "levels": [6, 8], "count": 10, "respawn_s": 60, "elite_chance": 0.04}
 	],
 	"spawns": [
 		{"type": "bandit", "at": [76, 20], "count": 4, "radius": 1.5, "respawn_s": 30, "level_offset": 4},
 		{"type": "bandit_archer", "at": [84, 17], "count": 2, "radius": 1, "respawn_s": 30, "level_offset": 4},
-		{"type": "bandit_chief", "at": [80, 20], "count": 1, "radius": 0, "respawn_s": 45, "level_offset": 3}
+		{"type": "bandit_chief", "at": [80, 20], "count": 1, "radius": 0, "respawn_s": 45, "level_offset": 3},
+		{"type": "giant_spider", "at": [139, 45], "count": 1, "radius": 2, "respawn_s": 180, "elite_chance": 0},
+		{"type": "giant_spider", "at": [131, 48], "count": 1, "radius": 2, "respawn_s": 180, "elite_chance": 0}
 	],
 	"quest_points": [{"id": "caravana", "at": [62, 32], "radius": 3, "look": "sparkle"}, {"id": "emboscada", "at": [80, 33], "radius": 4}],
 	"torches": []

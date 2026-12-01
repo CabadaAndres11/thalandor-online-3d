@@ -1531,3 +1531,18 @@ AB_GIANT_SPIDER_BITE,Colmillos
 AB_GIANT_SPIDER_BITE_DESC,"Hunde sus colmillos en un arco amplio: mucho veneno."
 AB_GIANT_SPIDER_POUNCE,Salto
 AB_GIANT_SPIDER_POUNCE_DESC,"Salta sobre su presa y la deja inmovilizada un instante."
+NPC_TEJEDORA_ILSA,Ilsa la tejedora
+NPC_TEJEDORA_ILSA_GREET,"Cuidado con los hilos, que están recién tendidos."
+QUEST_HILO_ARANA,Hilo de araña
+QUEST_HILO_ARANA_SUM,"Ilsa, la tejedora de la capital, ya no puede mandar a nadie a por seda: las arañas se han hecho con el camino. Mata arañas y arañas gigantes."
+QUEST_HA_S1,"Mata arañas y arañas gigantes (hay un nido junto al camino, cerca de la capital)."
+DLG_HA_1,"¿Ves esa tela? La mejor seda del reino sale de las arañas del camino."
+DLG_HA_2,"Pero se han multiplicado. Han tejido un nido entero junto al camino y ya nadie se atreve a acercarse."
+DLG_HA_3,¿Y qué necesitas?
+DLG_HA_4,"Que las espantes. Mata una docena, y a las dos gigantes que las guardan. Luego mis chicos irán a recoger la seda."
+DLG_HA_ACCEPT,Hecho.
+DLG_HA_LATER,Ahora no.
+DLG_HA_ESPERA,"El nido está al sur del camino, poco antes de la capital. No te dejes atrapar."
+DLG_HA_ENTREGA_1,"El nido está limpio."
+DLG_HA_ENTREGA_2,"¡Maravilloso! Toma, y si algún día quieres una capa de seda, ya sabes dónde estoy."
+DLG_HA_ENTREGA_OK,Gracias.

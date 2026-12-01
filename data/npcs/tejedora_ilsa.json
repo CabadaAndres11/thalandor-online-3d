@@ -1,0 +1,14 @@
+{
+	"id": "tejedora_ilsa",
+	"name": "NPC_TEJEDORA_ILSA",
+	"role": "villager",
+	"lines": {"greet": "NPC_TEJEDORA_ILSA_GREET"},
+	"look": {
+		"class": "villager",
+		"appearance": {"body": "female", "skin": "skin_2", "eyes": "green", "hair_style": "hair_bun", "hair_color": "auburn", "beard": "none"},
+		"primary": "#5a3a6a",
+		"secondary": "#d8c8a0",
+		"trousers": "#3a2a3a",
+		"weapons": []
+	}
+}

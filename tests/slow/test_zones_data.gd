@@ -319,7 +319,7 @@ func test_road_level_band() -> void:
 func test_ambush_is_out_of_reach() -> void:
 	var z := ZoneLayout.load_id("camino")
 	var at := Vector2(z.quest_points.emboscada.at)
-	assert_eq(z.spawns.size(), 3)
+	assert_eq(z.spawns.filter(func(s: Dictionary) -> bool: return str(s.type) != "giant_spider").size(), 3) # (Plan 9.3: two giant spiders nest far east)
 	for s: Dictionary in z.spawns:
 		var aggro := float(MonsterDB.load_default().get_type(str(s.type)).get("aggro_range", 8))
 		var d := at.distance_to(Vector2(float(s.at[0]), float(s.at[1]))) - float(s.get("radius", 0.0))
