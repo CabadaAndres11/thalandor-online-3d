@@ -19,6 +19,8 @@ var biting: bool = false
 var voxel_scale: float = 1.0
 ## How it moves: "" (legs) or "slime" (Plan 9.3: it squashes and hops, wobbling at rest).
 var gait: String = ""
+## How far the tail is tipped (radians about x; Plan 9.3: the crocodile's lies flat, 0).
+var tail_tilt: float = -0.35
 
 
 static func build(rig_name: String, tint: Color) -> BeastRig:
@@ -31,6 +33,7 @@ static func build(rig_name: String, tint: Color) -> BeastRig:
 	var parts: Dictionary = data.get("parts", {})
 	rig.voxel_scale = float(data.get("voxel_scale", 1.0))
 	rig.gait = str(data.get("gait", ""))
+	rig.tail_tilt = float(data.get("tail_tilt", -0.35))
 	var unit := VoxMesher.VOXEL_SIZE * rig.voxel_scale
 	var pivots := {} # name -> absolute pivot (voxels)
 	for part_name: String in parts:
@@ -80,7 +83,7 @@ func animate(speed: float, delta: float) -> void:
 	var tail := part("tail")
 	if tail != null:
 		tail.rotation.y = sin(_time * (3.0 + 6.0 * amount)) * 0.35
-		tail.rotation.x = -0.35
+		tail.rotation.x = tail_tilt
 	var body := part("body")
 	if body != null and gait == "slime":
 		# Hops: up off the ground on each beat, squashed flat when it lands; a slow wobble at rest.

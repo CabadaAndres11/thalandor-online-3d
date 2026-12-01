@@ -213,7 +213,7 @@ function rat() {
   for (let k = 0; k < pts.length - 1; k++) capsule(tail, [CX + pts[k][0], pts[k][1], pts[k][2]], [CX + pts[k + 1][0], pts[k + 1][1], pts[k + 1][2]], 2.6 - k * 0.5, 2.1 - k * 0.5, PAW);
   for (const v of tail.cells.values()) if ((v[2] & 3) === 0) v[3] = NOSE;
   parts.tail = { shape: finish(tail, 49), pivot: [0, 26, -20], parent: "body" };
-  return { parts, palette: RAT_PALETTE, voxel_scale: 0.25 };
+  return { parts, palette: RAT_PALETTE, voxel_scale: 0.25, tail_tilt: 0 }; // it drags behind, not into the ground
 }
 
 // --- The slime (Plan 9.3) ---------------------------------------------------------------------
@@ -295,7 +295,7 @@ function croc() {
     if (z % 3 === 0) for (const x of k < 0.5 ? [-3, 2] : [-1]) tail.put(x, Math.ceil(hgt) + 1 - Math.round(k * 4), z, DARK);
   }
   parts.tail = { shape: finish(tail, 79), pivot: [0, 9, -18], parent: "body" };
-  return { parts, palette: CROC_PALETTE, voxel_scale: 0.25 };
+  return { parts, palette: CROC_PALETTE, voxel_scale: 0.25, tail_tilt: 0 }; // the tail lies along the ground
 }
 
 export function beastsV2() {

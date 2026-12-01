@@ -1,5 +1,6 @@
 {
 	"voxel_scale": 0.25,
+	"tail_tilt": 0,
 	"parts": {
 		"body": {
 			"file": "res://assets/monsters/vox/crocodile_body.vox",

@@ -27,8 +27,8 @@ for (const [name, build] of Object.entries(BODIES)) {
   write(`${outDir}/${name}.vox`, shape.size(), shape.voxels(), palette);
   console.log(`wrote monster ${name} ${shape.size().join("x")} (${shape.voxels().length} voxels)`);
 }
-for (const [name, { parts, palette, gait, voxel_scale }] of Object.entries(beastsV2())) {
-  const rig = { ...(voxel_scale ? { voxel_scale } : {}), ...(gait ? { gait } : {}), parts: {} };
+for (const [name, { parts, palette, gait, voxel_scale, tail_tilt }] of Object.entries(beastsV2())) {
+  const rig = { ...(voxel_scale ? { voxel_scale } : {}), ...(gait ? { gait } : {}), ...(tail_tilt !== undefined ? { tail_tilt } : {}), parts: {} };
   for (const [part, { shape, pivot, parent }] of Object.entries(parts)) {
     const file = `${name}_${part}.vox`;
     write(`${outDir}/${file}`, shape.size(), shape.voxels(), palette);

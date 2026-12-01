@@ -103,3 +103,15 @@ func test_crocodiles_by_the_water() -> void:
 				var r := Rect2i(int(w.area[0]), int(w.area[1]), int(w.area[2]), int(w.area[3])).grow(4)
 				near = near or r.intersects(Rect2i(int(a[0]), int(a[1]), int(a[2]), int(a[3])))
 		assert_true(near, "on a bank: %s" % [a])
+
+
+func test_crocodile_tail_stays_above_ground() -> void:
+	for beast: String in ["crocodile", "marked_hound", "plague_rat"]:
+		var rig := BeastRig.build(beast, Color.WHITE)
+		add_child_autofree(rig)
+		rig.animate(0.0, 0.1)
+		var low := INF
+		for mi: MeshInstance3D in rig.part("tail").find_children("*", "MeshInstance3D", true, false):
+			var box := mi.global_transform * mi.get_aabb()
+			low = minf(low, box.position.y)
+		assert_gt(low, -0.02, "%s: the tail does not sink into the ground (%.2f)" % [beast, low])
