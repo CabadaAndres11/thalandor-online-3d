@@ -1,0 +1,98 @@
+{
+	"voxel_scale": 0.25,
+	"parts": {
+		"body": {
+			"file": "res://assets/monsters/vox/crocodile_body.vox",
+			"pivot": [
+				0,
+				0,
+				0
+			],
+			"offset": [
+				-11,
+				4,
+				-17
+			]
+		},
+		"head": {
+			"file": "res://assets/monsters/vox/crocodile_head.vox",
+			"pivot": [
+				0,
+				10,
+				24
+			],
+			"offset": [
+				-8,
+				-6,
+				-3
+			],
+			"parent": "body"
+		},
+		"leg_front_left": {
+			"file": "res://assets/monsters/vox/crocodile_leg_front_left.vox",
+			"pivot": [
+				-9,
+				9,
+				14
+			],
+			"offset": [
+				-10,
+				-10,
+				-2
+			]
+		},
+		"leg_front_right": {
+			"file": "res://assets/monsters/vox/crocodile_leg_front_right.vox",
+			"pivot": [
+				9,
+				9,
+				14
+			],
+			"offset": [
+				-3,
+				-10,
+				-2
+			]
+		},
+		"leg_back_left": {
+			"file": "res://assets/monsters/vox/crocodile_leg_back_left.vox",
+			"pivot": [
+				-9,
+				9,
+				-10
+			],
+			"offset": [
+				-10,
+				-10,
+				-3
+			]
+		},
+		"leg_back_right": {
+			"file": "res://assets/monsters/vox/crocodile_leg_back_right.vox",
+			"pivot": [
+				9,
+				9,
+				-10
+			],
+			"offset": [
+				-3,
+				-10,
+				-3
+			]
+		},
+		"tail": {
+			"file": "res://assets/monsters/vox/crocodile_tail.vox",
+			"pivot": [
+				0,
+				9,
+				-18
+			],
+			"offset": [
+				-8,
+				-5,
+				-48
+			],
+			"parent": "body"
+		}
+	}
+}

@@ -186,7 +186,9 @@
 			"count": 24,
 			"respawn_s": 60,
 			"elite_chance": 0.08
-		}
+		},
+		{"area": [97, 94, 26, 5], "monsters": [["crocodile", 1]], "levels": [9, 12], "count": 4, "respawn_s": 90, "elite_chance": 0.08},
+		{"area": [51, 102, 9, 5], "monsters": [["crocodile", 1]], "levels": [10, 13], "count": 3, "respawn_s": 90, "elite_chance": 0.08}
 	],
 	"torches": [[119, 57], [124, 57], [116, 38], [127, 38], [121, 25]],
 	"quest_points": [

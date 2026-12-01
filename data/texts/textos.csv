@@ -1520,3 +1520,6 @@ DLG_AG_ENTREGA_OK,Gracias.
 MON_SLIME,Slime
 AB_SLIME_SPLASH,Salpicón
 AB_SLIME_SPLASH_DESC,"Se lanza contra ti y te pringa, ralentizándote."
+MON_CROCODILE,Cocodrilo
+AB_CROCODILE_BITE,Dentellada
+AB_CROCODILE_BITE_DESC,"Una mordida que desgarra y retiene: sangrado y ralentización."

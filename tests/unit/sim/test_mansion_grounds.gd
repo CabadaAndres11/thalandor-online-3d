@@ -89,3 +89,17 @@ func test_slime_hops_and_squashes() -> void:
 	var first: Dictionary = ZoneLayout.load_id("bosque").hordes[0]
 	assert_eq(str(first.monsters[0][0]), "slime", "the forest's first foes")
 	assert_lte(int(first.levels[0]), 3)
+
+
+func test_crocodiles_by_the_water() -> void:
+	var z := ZoneLayout.load_id("bosque")
+	var crocs := z.hordes.filter(func(h: Dictionary) -> bool: return str(h.monsters[0][0]) == "crocodile")
+	assert_eq(crocs.size(), 2)
+	for h: Dictionary in crocs:
+		var a: Array = h.area
+		var near := false
+		for w: Dictionary in z.terrain.get("areas", []):
+			if str(w.kind) == "water":
+				var r := Rect2i(int(w.area[0]), int(w.area[1]), int(w.area[2]), int(w.area[3])).grow(4)
+				near = near or r.intersects(Rect2i(int(a[0]), int(a[1]), int(a[2]), int(a[3])))
+		assert_true(near, "on a bank: %s" % [a])

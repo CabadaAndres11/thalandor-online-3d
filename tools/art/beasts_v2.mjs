@@ -245,6 +245,59 @@ function slime() {
   return { parts: { body: { shape: shaded, pivot: [0, 0, 0] } }, palette: SLIME_PALETTE, voxel_scale: 0.25, gait: "slime" };
 }
 
+// --- The crocodile (Plan 9.3) -----------------------------------------------------------------
+// Low and long: a flat armoured back with rows of ridged scutes, a pale yellowish belly, a long
+// flat snout with jagged teeth showing outside the closed mouth, yellow eyes on bumps on top of
+// the head, four short splayed legs and a long tail with a double crest.
+const CROC_PALETTE = { ...BEAST_PALETTE, [BELLY]: "#b8b07a", [BONE]: "#ece4c8", [NOSE]: "#1a1c14", [GLOW]: "#e8c020", [PAW]: "#3a4a2a", [DARK]: "#2a3420", [DARK_L]: "#4a5a36" };
+function scutes(sh, z0, z1, xs, seed) { // rows of ridged plates along the back
+  for (let z = z0; z <= z1; z += 3) for (const x of xs) {
+    let top = null; for (const [cx, cy, cz] of sh.cells.values()) if (cx === x && cz === z && (top === null || cy > top)) top = cy;
+    if (top !== null) sh.put(x, top + 1, z, DARK).put(x, top + 1, z + 1, DARK_L);
+    void seed;
+  }
+}
+function croc() {
+  const parts = {};
+  const body = new Shape(); // faces +z; the belly 3 voxels above the ground
+  ellipsoid(body, [CX, 9, 4], [11, 6, 22], P);
+  for (const v of body.cells.values()) if (v[1] < 7) v[3] = BELLY;
+  scutes(body, -16, 22, [-6, -3, 2, 5], 71);
+  parts.body = { shape: finish(body, 71), pivot: [0, 0, 0] };
+  const head = new Shape(); // pivot at the neck
+  ellipsoid(head, [CX, 0, 4], [8, 5, 8], P); // the skull
+  roundBox(head, [-5, -3, 8], [4, 1, 32], 2, P); // the long flat snout
+  roundBox(head, [-5, -6, 8], [4, -3, 31], 2, BELLY); // the lower jaw
+  for (let z = 11; z <= 30; z += 2) for (const x of [-5, 4]) head.put(x, -3 + ((z >> 1) & 1), z, BONE); // teeth along the sides
+  for (const x of [-4, 3]) { ellipsoid(head, [x, 4, 6], [2, 2, 2], P); head.put(x, 5, 8, GLOW).put(x, 5, 7, GLOW); } // eye bumps
+  head.put(-2, 1, 32, NOSE).put(1, 1, 32, NOSE); // nostrils
+  scutes(head, -2, 6, [-3, 2], 73);
+  parts.head = { shape: finish(head, 73), pivot: [0, 10, 24], parent: "body" };
+  const leg = (back, side, seed) => { // short, splayed out to the side
+    const l = new Shape();
+    capsule(l, [CX, 0, 0], [CX + side * 6, -4, back ? -1 : 1], 3, 2.6, P);
+    capsule(l, [CX + side * 6, -4, 0], [CX + side * 7, -8, 1], 2.4, 2, P);
+    roundBox(l, [CX + side * 7 - 3, -10, -1], [CX + side * 7 + 3, -8, 5], 0.8, PAW);
+    for (const dx of [-2, 0, 2]) l.put(r(CX + side * 7 + dx), -10, 6, BONE);
+    return finish(l, seed);
+  };
+  parts.leg_front_left = { shape: leg(false, -1, 75), pivot: [-9, 9, 14] };
+  parts.leg_front_right = { shape: leg(false, 1, 76), pivot: [9, 9, 14] };
+  parts.leg_back_left = { shape: leg(true, -1, 77), pivot: [-9, 9, -10] };
+  parts.leg_back_right = { shape: leg(true, 1, 78), pivot: [9, 9, -10] };
+  const tail = new Shape(); // long, thick at the root, flattened, a double crest
+  for (let z = 0; z >= -48; z--) {
+    const k = -z / 48, w = 8 * (1 - k * 0.85), hgt = 5 * (1 - k * 0.7);
+    for (let x = -Math.ceil(w); x <= Math.ceil(w); x++) for (let y = -Math.ceil(hgt); y <= Math.ceil(hgt); y++) {
+      if ((x + 0.5) ** 2 / (w * w) + y * y / (hgt * hgt) > 1) continue;
+      tail.put(x, y - Math.round(k * 4), z, y < -hgt * 0.4 ? BELLY : P);
+    }
+    if (z % 3 === 0) for (const x of k < 0.5 ? [-3, 2] : [-1]) tail.put(x, Math.ceil(hgt) + 1 - Math.round(k * 4), z, DARK);
+  }
+  parts.tail = { shape: finish(tail, 79), pivot: [0, 9, -18], parent: "body" };
+  return { parts, palette: CROC_PALETTE, voxel_scale: 0.25 };
+}
+
 export function beastsV2() {
-  return { marked_hound: hound(true), marked_boar: boar(), hunter_wolf: hound(false), plague_rat: rat(), slime: slime() };
+  return { marked_hound: hound(true), marked_boar: boar(), hunter_wolf: hound(false), plague_rat: rat(), slime: slime(), crocodile: croc() };
 }
