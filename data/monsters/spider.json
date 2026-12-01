@@ -1,0 +1,18 @@
+{
+	"id": "spider",
+	"name": "MON_SPIDER",
+	"model": "rig:spider",
+	"tint": "#5a4636",
+	"scale": 0.8,
+	"radius": 0.4,
+	"speed": 5,
+	"stats": {"max_hp": 45, "armor": 4, "attack_power": 9, "crit_chance": 0.06},
+	"aggro_range": 8,
+	"leash_range": 18,
+	"attack_range": 1.4,
+	"behavior": "melee",
+	"pack": true,
+	"pack_group": "spiders",
+	"pack_radius": 9,
+	"abilities": ["spider_bite"]
+}

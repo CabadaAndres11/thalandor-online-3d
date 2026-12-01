@@ -987,5 +987,76 @@
 				"statuses": [{"kind": "bleed", "duration_s": 5, "coef": 0.25, "every_s": 1}, {"kind": "slow", "duration_s": 1.5, "magnitude": 0.3}]
 			}
 		]
+	},
+	{
+		"id": "spider_bite",
+		"monster": "spider",
+		"name": "AB_SPIDER_BITE",
+		"desc": "AB_SPIDER_BITE_DESC",
+		"icon": "contagion",
+		"kind": "active",
+		"level": 1,
+		"cost": 0,
+		"cooldown_s": 1.4,
+		"gcd": false,
+		"range": 1.4,
+		"anim": "melee",
+		"effects": [
+			{
+				"type": "melee_arc",
+				"angle_deg": 60,
+				"range": 1.4,
+				"damage": {"base": 6, "coef": 0, "kind": "physical"},
+				"statuses": [{"kind": "poison", "duration_s": 4, "magnitude": 2, "every_s": 1, "max_stacks": 3}]
+			}
+		]
+	},
+	{
+		"id": "giant_spider_bite",
+		"monster": "giant_spider",
+		"name": "AB_GIANT_SPIDER_BITE",
+		"desc": "AB_GIANT_SPIDER_BITE_DESC",
+		"icon": "contagion",
+		"kind": "active",
+		"level": 1,
+		"cost": 0,
+		"cooldown_s": 2,
+		"gcd": false,
+		"range": 2.8,
+		"anim": "melee",
+		"effects": [
+			{
+				"type": "melee_arc",
+				"angle_deg": 90,
+				"range": 2.8,
+				"damage": {"base": 30, "coef": 0, "kind": "physical"},
+				"statuses": [{"kind": "poison", "duration_s": 6, "magnitude": 5, "every_s": 1, "max_stacks": 3}]
+			}
+		]
+	},
+	{
+		"id": "giant_spider_pounce",
+		"monster": "giant_spider",
+		"name": "AB_GIANT_SPIDER_POUNCE",
+		"desc": "AB_GIANT_SPIDER_POUNCE_DESC",
+		"icon": "charge",
+		"kind": "active",
+		"level": 1,
+		"cost": 0,
+		"cooldown_s": 10,
+		"gcd": false,
+		"range": 9,
+		"anim": "dash",
+		"effects": [
+			{
+				"type": "charge",
+				"distance": 9,
+				"width": 2,
+				"windup_s": 0.9,
+				"speed": 16,
+				"damage": {"base": 32, "coef": 0, "kind": "physical"},
+				"statuses": [{"kind": "root", "duration_s": 1.5}]
+			}
+		]
 	}
 ]

@@ -298,6 +298,46 @@ function croc() {
   return { parts, palette: CROC_PALETTE, voxel_scale: 0.25, tail_tilt: 0 }; // the tail lies along the ground
 }
 
+// --- The spiders (Plan 9.3) -------------------------------------------------------------------
+// One rig for both sizes: a big round hairy abdomen with a pale marking, a small thorax, a head
+// with eight glowing eyes and two fangs, and eight jointed legs, two to each leg part (so the
+// four-legged walk cycle moves them in diagonal pairs of pairs).
+const SPIDER_PALETTE = { ...BEAST_PALETTE, [BELLY]: "#2a2420", [BONE]: "#d8cfb8", [NOSE]: "#120e0c", [GLOW]: "#ff3020", [DARK]: "#141110", [DARK_L]: "#c8b89a" };
+function spider() {
+  const parts = {};
+  const body = new Shape();
+  ellipsoid(body, [CX, 13, -12], [10, 9, 12], P); // the abdomen
+  ellipsoid(body, [CX, 10, 4], [7, 5, 7], P); // the thorax
+  for (const v of body.cells.values()) if (v[1] < 8) v[3] = BELLY;
+  for (const v of body.cells.values()) { // a pale hourglass marking on the abdomen's top
+    if (v[2] > -3 || v[2] < -21 || v[1] < 17) continue;
+    const w = 1.5 + Math.abs(v[2] + 12) * 0.35;
+    if (Math.abs(v[0] - CX) < w) v[3] = DARK_L;
+  }
+  for (const v of body.cells.values()) if (v[3] === P && ((v[0] * 7 + v[1] * 3 + v[2] * 5) % 9 === 0)) v[3] = DARK; // bristles
+  parts.body = { shape: finish(body, 81), pivot: [0, 0, 0] };
+  const head = new Shape(); // pivot where it meets the thorax
+  ellipsoid(head, [CX, 0, 3], [5, 4, 4], P);
+  for (const [x, y] of [[-3, 2], [2, 2], [-1, 3], [0, 3], [-4, 0], [3, 0], [-2, 1], [1, 1]]) head.put(x, y, 7, GLOW); // eight eyes
+  for (const x of [-3, 2]) capsule(head, [x, -2, 6], [x + (x < 0 ? 1 : -1), -7, 8], 1.4, 0.6, NOSE); // the fangs
+  parts.head = { shape: finish(head, 83), pivot: [0, 10, 10], parent: "body" };
+  const legs = (side, front, seed) => { // two legs out to one side, each in two segments, knee high
+    const l = new Shape();
+    for (const dz of front ? [4, 1.5] : [-1.5, -4]) {
+      const knee = [CX + side * 13, 7, dz * 2.2], foot = [CX + side * 21, -10, dz * 3.4];
+      capsule(l, [CX, 0, dz * 0.6], knee, 1.6, 1.3, P);
+      capsule(l, knee, foot, 1.3, 0.7, P);
+      for (const t of [0.3, 0.6]) { const p = [knee[0] + (foot[0] - knee[0]) * t, knee[1] + (foot[1] - knee[1]) * t, knee[2] + (foot[2] - knee[2]) * t]; ellipsoid(l, p, [1.5, 1, 1.5], DARK); } // bands
+    }
+    return finish(l, seed);
+  };
+  parts.leg_front_left = { shape: legs(-1, true, 85), pivot: [-5, 10, 4] };
+  parts.leg_front_right = { shape: legs(1, true, 86), pivot: [5, 10, 4] };
+  parts.leg_back_left = { shape: legs(-1, false, 87), pivot: [-5, 10, 2] };
+  parts.leg_back_right = { shape: legs(1, false, 88), pivot: [5, 10, 2] };
+  return { parts, palette: SPIDER_PALETTE, voxel_scale: 0.25 };
+}
+
 export function beastsV2() {
-  return { marked_hound: hound(true), marked_boar: boar(), hunter_wolf: hound(false), plague_rat: rat(), slime: slime(), crocodile: croc() };
+  return { marked_hound: hound(true), marked_boar: boar(), hunter_wolf: hound(false), plague_rat: rat(), slime: slime(), crocodile: croc(), spider: spider() };
 }

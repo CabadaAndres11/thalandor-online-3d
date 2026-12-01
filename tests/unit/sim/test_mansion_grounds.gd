@@ -106,11 +106,13 @@ func test_crocodiles_by_the_water() -> void:
 
 
 func test_crocodile_tail_stays_above_ground() -> void:
-	for beast: String in ["crocodile", "marked_hound", "plague_rat"]:
+	for beast: String in ["crocodile", "marked_hound", "plague_rat", "spider"]:
 		var rig := BeastRig.build(beast, Color.WHITE)
 		add_child_autofree(rig)
 		rig.animate(0.0, 0.1)
 		var low := INF
+		if rig.part("tail") == null:
+			continue
 		for mi: MeshInstance3D in rig.part("tail").find_children("*", "MeshInstance3D", true, false):
 			var box := mi.global_transform * mi.get_aabb()
 			low = minf(low, box.position.y)

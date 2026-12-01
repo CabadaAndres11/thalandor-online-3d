@@ -1523,3 +1523,11 @@ AB_SLIME_SPLASH_DESC,"Se lanza contra ti y te pringa, ralentizándote."
 MON_CROCODILE,Cocodrilo
 AB_CROCODILE_BITE,Dentellada
 AB_CROCODILE_BITE_DESC,"Una mordida que desgarra y retiene: sangrado y ralentización."
+MON_SPIDER,Araña
+MON_GIANT_SPIDER,Araña gigante
+AB_SPIDER_BITE,Picadura
+AB_SPIDER_BITE_DESC,Una mordida venenosa.
+AB_GIANT_SPIDER_BITE,Colmillos
+AB_GIANT_SPIDER_BITE_DESC,"Hunde sus colmillos en un arco amplio: mucho veneno."
+AB_GIANT_SPIDER_POUNCE,Salto
+AB_GIANT_SPIDER_POUNCE_DESC,"Salta sobre su presa y la deja inmovilizada un instante."

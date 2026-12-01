@@ -1,0 +1,84 @@
+{
+	"voxel_scale": 0.25,
+	"parts": {
+		"body": {
+			"file": "res://assets/monsters/vox/spider_body.vox",
+			"pivot": [
+				0,
+				0,
+				0
+			],
+			"offset": [
+				-10,
+				5,
+				-23
+			]
+		},
+		"head": {
+			"file": "res://assets/monsters/vox/spider_head.vox",
+			"pivot": [
+				0,
+				10,
+				10
+			],
+			"offset": [
+				-5,
+				-7,
+				0
+			],
+			"parent": "body"
+		},
+		"leg_front_left": {
+			"file": "res://assets/monsters/vox/spider_leg_front_left.vox",
+			"pivot": [
+				-5,
+				10,
+				4
+			],
+			"offset": [
+				-22,
+				-10,
+				0
+			]
+		},
+		"leg_front_right": {
+			"file": "res://assets/monsters/vox/spider_leg_front_right.vox",
+			"pivot": [
+				5,
+				10,
+				4
+			],
+			"offset": [
+				-2,
+				-10,
+				0
+			]
+		},
+		"leg_back_left": {
+			"file": "res://assets/monsters/vox/spider_leg_back_left.vox",
+			"pivot": [
+				-5,
+				10,
+				2
+			],
+			"offset": [
+				-22,
+				-10,
+				-14
+			]
+		},
+		"leg_back_right": {
+			"file": "res://assets/monsters/vox/spider_leg_back_right.vox",
+			"pivot": [
+				5,
+				10,
+				2
+			],
+			"offset": [
+				-2,
+				-10,
+				-14
+			]
+		}
+	}
+}

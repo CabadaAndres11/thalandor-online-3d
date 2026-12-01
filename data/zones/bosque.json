@@ -13,7 +13,8 @@
 			{"kind": "water", "area": [96, 100, 30, 8]},
 			{"kind": "water", "area": [20, 108, 40, 9]},
 			{"kind": "dirt", "area": [27, 80, 9, 8]},
-			{"kind": "dirt", "area": [104, 20, 40, 35]}
+			{"kind": "dirt", "area": [104, 20, 40, 35]},
+			{"kind": "dirt", "area": [54, 28, 18, 12]}
 		]
 	},
 	"paths": [
@@ -188,7 +189,8 @@
 			"elite_chance": 0.08
 		},
 		{"area": [97, 94, 26, 5], "monsters": [["crocodile", 1]], "levels": [9, 12], "count": 4, "respawn_s": 90, "elite_chance": 0.08},
-		{"area": [51, 102, 9, 5], "monsters": [["crocodile", 1]], "levels": [10, 13], "count": 3, "respawn_s": 90, "elite_chance": 0.08}
+		{"area": [51, 102, 9, 5], "monsters": [["crocodile", 1]], "levels": [10, 13], "count": 3, "respawn_s": 90, "elite_chance": 0.08},
+		{"area": [54, 28, 18, 12], "monsters": [["spider", 1]], "levels": [7, 10], "count": 9, "respawn_s": 60, "elite_chance": 0.05}
 	],
 	"torches": [[119, 57], [124, 57], [116, 38], [127, 38], [121, 25]],
 	"quest_points": [
@@ -214,6 +216,8 @@
 			"boss_respawn_s": 300,
 			"elite_chance": 0,
 			"requires": {"quest": "aldea_goblin", "steps": [3]}
-		}
+		},
+		{"type": "giant_spider", "at": [62, 32], "count": 1, "radius": 3, "respawn_s": 180, "elite_chance": 0},
+		{"type": "giant_spider", "at": [69, 37], "count": 1, "radius": 3, "respawn_s": 180, "elite_chance": 0}
 	]
 }

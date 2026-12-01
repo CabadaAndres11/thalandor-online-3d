@@ -1,0 +1,19 @@
+{
+	"id": "giant_spider",
+	"name": "MON_GIANT_SPIDER",
+	"model": "rig:spider",
+	"tint": "#2a2228",
+	"scale": 2.6,
+	"radius": 1.2,
+	"speed": 4,
+	"stats": {"max_hp": 520, "armor": 24, "attack_power": 22, "crit_chance": 0.06},
+	"aggro_range": 10,
+	"leash_range": 22,
+	"attack_range": 2.8,
+	"behavior": "charger",
+	"charge": {"ability": "giant_spider_pounce", "min_range": 4, "max_range": 9},
+	"pack": true,
+	"pack_group": "spiders",
+	"pack_radius": 10,
+	"abilities": ["giant_spider_bite"]
+}
