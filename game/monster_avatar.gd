@@ -157,6 +157,16 @@ static func look_of(type: Dictionary) -> Dictionary:
 	}
 
 
+## A monster acting in a cutscene (Plan 9.2): nothing feeds it states, so its body animates
+## on its own (a pose the scene asks for plays out instead of freezing).
+static func for_scene(type_id: String) -> MonsterAvatar:
+	var m := MonsterAvatar.new()
+	m.setup(MonsterDB.load_default().get_type(type_id))
+	if m._humanoid != null:
+		m._humanoid.auto_update = true
+	return m
+
+
 func apply_state(state: Dictionary, info: Dictionary, delta: float) -> void:
 	if state.is_empty():
 		return

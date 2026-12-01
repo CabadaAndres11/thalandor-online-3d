@@ -620,9 +620,7 @@ func _cutscene_actor(spec: Dictionary) -> Node3D:
 		npc.setup(str(spec.npc), Vector3.ZERO, 0.0)
 		return npc
 	if spec.has("monster"):
-		var m := MonsterAvatar.new()
-		m.setup(MonsterDB.load_default().get_type(str(spec.monster)))
-		return m
+		return MonsterAvatar.for_scene(str(spec.monster))
 	var holder := CutsceneActor.new()
 	if spec.has("player") or str(spec.get("look", "")) == "player":
 		holder.set_rig(HumanRig.create(client.class_id, client.appearance, null, client.progress.upgrade, client.gear_of(client.my_id)))

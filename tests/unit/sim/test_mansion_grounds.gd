@@ -60,3 +60,9 @@ func test_floor_debris_blocks() -> void:
 	for p: Dictionary in z.pieces:
 		if str(p.id) in ["debris_planks", "fallen_chandelier", "fallen_bookcase"]:
 			assert_true(z.collision().is_solid(p.at), str(p.id))
+
+
+func test_scene_monsters_animate_on_their_own() -> void:
+	var m := MonsterAvatar.for_scene("goblin_king")
+	add_child_autofree(m)
+	assert_true(m._humanoid.auto_update, "a monster in a cutscene plays its poses")
