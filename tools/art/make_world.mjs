@@ -243,6 +243,42 @@ function bolts(f, cx, cz) { // a table heaped with bolts of cloth and silk
   const x0 = cx * f.C, z0 = cz * f.C;
   for (const [x, c] of [[2, ROYAL], [6, CLOTH], [10, PLASTER], [14, RED_D]]) f.floor.box(x0 + x, 9, z0 + 2, x0 + x + 2, 11, z0 + 7, c);
 }
+// Ilsa's workshop (Plan 9.3): long and low beside the tall city houses, timber-framed, a striped
+// awning over the front, and a hanging sign by the door painted with a spool and a needle.
+function workshop() {
+  const h = houseParts(10, 5, (f) => { loom(f, 1, 1); spinningWheel(f, 7, 1); chest(f, 8, 1); bolts(f, 1, 3); shelf(f, 8, 3); }, { beams: true, planks: true });
+  const C = HOUSE_CELL, W = 10 * C, D = 5 * C, walls = h.parts.walls;
+  for (let z = D; z <= D + 7; z++) { // the awning, sloping down from the wall, red and cream stripes
+    const y = 27 - Math.floor((z - D) * 0.7);
+    for (let x = 4; x <= W - 5; x++) walls.put(x, y, z, Math.floor(x / 5) % 2 ? RED : PLASTER);
+  }
+  for (let x = 4; x <= W - 5; x += 3) walls.put(x, 27 - 5, D + 8, Math.floor(x / 5) % 2 ? RED : PLASTER); // its fringe
+  // The sign: an iron arm out of the wall right of the door, a board hanging from two chains.
+  const sx = 66, sz = D + 4;
+  walls.box(sx - 1, 25, D, sx, 25, D + 9, IRON).box(sx - 1, 24, D + 1, sx, 24, D + 1, IRON);
+  for (const zz of [sz - 2, sz + 2]) walls.box(sx, 21, zz, sx, 24, zz, IRON_L);
+  walls.box(sx, 11, sz - 4, sx + 1, 20, sz + 4, WOOD_L).box(sx, 11, sz - 4, sx + 1, 11, sz + 4, WOOD_D).box(sx, 20, sz - 4, sx + 1, 20, sz + 4, WOOD_D);
+  for (const side of [sx - 1, sx + 2]) { // the painting, on both faces: a spool of red thread and a needle
+    walls.box(side, 13, sz - 2, side, 18, sz - 2, WOOD_D).box(side, 13, sz + 1, side, 18, sz + 1, WOOD_D);
+    walls.box(side, 14, sz - 1, side, 17, sz, RED);
+    for (let k = 0; k < 6; k++) walls.put(side, 12 + k, sz + 3 - Math.floor(k / 3), IRON_L);
+  }
+  // A second sign on the end wall that faces the main street (local x 0), seen from the road.
+  {
+    const ez = Math.floor(D / 2);
+    walls.box(-9, 25, ez, 0, 25, ez + 1, IRON);
+    for (const xx of [-7, -2]) walls.box(xx, 21, ez, xx, 24, ez, IRON_L);
+    walls.box(-9, 9, ez - 1, 0, 20, ez + 2, WOOD_L).box(-9, 9, ez - 1, 0, 9, ez + 2, WOOD_D).box(-9, 20, ez - 1, 0, 20, ez + 2, WOOD_D);
+    for (const zz of [ez - 2, ez + 3]) {
+      walls.box(-7, 11, zz, -2, 18, zz, WOOD_D); walls.box(-6, 12, zz, -3, 17, zz, RED);
+      for (let k = 0; k < 8; k++) walls.put(-8 + k, 11 + k, zz, IRON_L);
+    }
+  }
+  // Bolts of cloth drying on a rail along the front, left of the door.
+  for (let x = 6; x <= 34; x += 7) walls.box(x, 6, D, x + 4, 19, D, [ROYAL, CLOTH, RED_D, PLASTER, CLOTH_D][(x / 7) | 0]);
+  walls.box(4, 20, D, 36, 20, D + 1, WOOD_D);
+  return h;
+}
 function hearth(f, cx, cz) {
   const x0 = cx * f.C, z0 = cz * f.C;
   f.floor.box(x0, 1, z0, x0 + 9, 12, z0 + 6, STONE).remove(x0 + 2, 1, z0 + 2, x0 + 7, 7, z0 + 6);
@@ -396,6 +432,35 @@ function treeOak(seed) {
   paint(crown, LEAF, [LEAF, LEAF_D, LEAF_L], seed + 1);
   for (const v of crown.cells.values()) if (v[1] < 52 && v[3] === LEAF) v[3] = LEAF_D; // shade under the crown
   return merge(s, crown);
+}
+
+// Plan 9.3: the same oak and pine shrouded in spider silk: a veil over the crown, strands
+// hanging from it, and webs from the trunk down to the ground all round.
+function webbed(tree, seed) {
+  const s = new Shape();
+  for (const [x, y, z, c] of tree.cells.values()) s.put(x, y, z, c);
+  const hv = (x, y, z) => ((((x * 73856093) ^ (y * 19349663) ^ (z * 83492791) ^ (seed * 2654435)) >>> 0) % 1000) / 1000;
+  const thread = (a, b) => { const n = Math.ceil(Math.hypot(b[0] - a[0], b[1] - a[1], b[2] - a[2])); for (let k = 0; k <= n; k++) s.put(Math.round(a[0] + (b[0] - a[0]) * k / n), Math.round(a[1] + (b[1] - a[1]) * k / n), Math.round(a[2] + (b[2] - a[2]) * k / n), WEB); };
+  const leaves = [...tree.cells.values()].filter((v) => v[3] !== BARK && v[3] !== BARK_D && v[1] > 24);
+  const cx = 9.5, cz = 9.5;
+  for (const [x, y, z] of leaves) { // the veil: silk laid over the outer leaves
+    const dx = x - cx, dz = z - cz, d = Math.hypot(dx, dz) || 1;
+    if (hv(x >> 1, y >> 1, z >> 1) < 0.35) s.put(Math.round(x + dx / d), y + 1, Math.round(z + dz / d), WEB);
+  }
+  let low = 999; for (const v of leaves) low = Math.min(low, v[1]);
+  for (let k = 0; k < 10; k++) { // strands hanging from the crown's underside
+    const t = k * 0.63, r = 8 + (k % 3) * 4, x = cx + Math.cos(t) * r, z = cz + Math.sin(t) * r;
+    thread([x, low + 2, z], [x + 1, low - 8 - (k % 4) * 3, z]);
+  }
+  for (let k = 0; k < 6; k++) { // webs from the trunk to the ground
+    const t = k * 1.05 + seed, top = 18 + (k % 3) * 6;
+    const a = [cx + Math.cos(t) * 3, top, cz + Math.sin(t) * 3], b = [cx + Math.cos(t) * 24, 0, cz + Math.sin(t) * 24];
+    thread(a, b);
+    const a2 = [cx + Math.cos(t + 0.5) * 3, top - 6, cz + Math.sin(t + 0.5) * 3], b2 = [cx + Math.cos(t + 0.5) * 22, 0, cz + Math.sin(t + 0.5) * 22];
+    thread(a2, b2);
+    for (let q = 0.3; q < 1; q += 0.25) thread([a[0] + (b[0] - a[0]) * q, a[1] + (b[1] - a[1]) * q, a[2] + (b[2] - a[2]) * q], [a2[0] + (b2[0] - a2[0]) * q, a2[1] + (b2[1] - a2[1]) * q, a2[2] + (b2[2] - a2[2]) * q]);
+  }
+  return s;
 }
 
 function treePine(seed) {
@@ -630,6 +695,8 @@ export function worldPieces() {
   add("crates", paint(crates, PLANK, [PLANK, PLANK_D, WOOD_L], 10));
   add("tree_oak", treeOak(21));
   add("tree_pine", treePine(23));
+  add("tree_oak_webbed", webbed(treeOak(21), 31), { footprint: [[0, 0]], palette: UNDEAD_PALETTE }); // Plan 9.3
+  add("tree_pine_webbed", webbed(treePine(23), 33), { footprint: [[0, 0]], palette: UNDEAD_PALETTE });
   const bush = new Shape();
   for (const [cx, cz, r] of [[9, 9, 9], [15, 6, 6], [5, 14, 6]]) ellipsoid(bush, [cx, 5, cz], [r, r * 0.8, r], LEAF);
   carve(bush, (t) => roundBox(t, [-20, -20, -20], [40, -1, 40], 0, 1));
@@ -709,7 +776,7 @@ export function worldPieces() {
   addHouse("house_city", houseParts(7, 6, (f) => { table(f, 2, 2, 2); shelf(f, 5, 1); chest(f, 5, 3); }, { stone: true, tall: true, planks: true }));
   // Two more interiors so the capital's houses differ: a home with a hearth, and a bedroom.
   addHouse("house_city_b", houseParts(7, 6, (f) => { hearth(f, 3, 1); bed(f, 1, 1); shelf(f, 5, 1); chest(f, 5, 3); }, { stone: true, tall: true, planks: true }));
-  addHouse("house_city_workshop", houseParts(7, 6, (f) => { loom(f, 1, 1); spinningWheel(f, 4, 1); bolts(f, 1, 3); shelf(f, 5, 3); }, { stone: true, tall: true, planks: true }));
+  addHouse("house_city_workshop", workshop());
   addHouse("house_city_c", houseParts(7, 6, (f) => { bed(f, 1, 1); bed(f, 5, 1); table(f, 2, 2, 2); chest(f, 1, 4); }, { stone: true, tall: true, planks: true }));
   // A market stall: a counter, four posts and a striped awning; goods on the counter.
   const stall = new Shape();

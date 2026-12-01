@@ -129,7 +129,7 @@
 		{"id": "house_city_c", "at": [83, 57], "rot": 180},
 		{"id": "house_city_c", "at": [18, 65], "rot": 180},
 		{"id": "house_city_b", "at": [27, 65], "rot": 180},
-		{"id": "house_city_workshop", "at": [36, 65], "rot": 180},
+		{"id": "house_city_workshop", "at": [39, 65], "rot": 180},
 		{"id": "house_city_c", "at": [60, 65], "rot": 180},
 		{"id": "house_city_b", "at": [68, 65], "rot": 180},
 		{"id": "house_city", "at": [83, 65], "rot": 180},
@@ -220,7 +220,7 @@
 		{"id": "vecina_2", "at": [79, 23], "facing": 270},
 		{"id": "vecino_3", "at": [80, 53], "facing": 0},
 		{"id": "vecina_3", "at": [57, 61], "facing": 0},
-		{"id": "tejedora_ilsa", "at": [33, 62], "facing": 0}
+		{"id": "tejedora_ilsa", "at": [34, 63], "facing": 0}
 	],
 	"walkers": [
 		{"npc": "ciudadano_1", "route": [[44, 30], [44, 48], [53, 48], [53, 30]], "speed": 1.1, "pause_s": 3, "loop": true},

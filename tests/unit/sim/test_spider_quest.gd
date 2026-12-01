@@ -10,6 +10,9 @@ func test_workshop_and_weaver() -> void:
 	assert_eq(ilsa.size(), 1)
 	var c := Vector2i(int(ilsa[0].at[0]), int(ilsa[0].at[1]))
 	assert_false(z.collision().is_solid(c), "she stands on a free cell inside")
+	var shop: Array = z.houses.filter(func(h: Dictionary) -> bool: return str(h.id) == "house_city_workshop")
+	assert_eq(shop.size(), 1)
+	assert_true(c in shop[0].cells, "inside the workshop")
 
 
 func test_quest_is_side_with_turn_in() -> void:
@@ -23,6 +26,6 @@ func test_quest_is_side_with_turn_in() -> void:
 
 func test_nest_on_the_road() -> void:
 	var z := ZoneLayout.load_id("camino")
-	for id: String in ["web_trees", "funnel_nest", "spider_eggs", "cocoon", "web_ground"]:
+	for id: String in ["tree_oak_webbed", "tree_pine_webbed", "funnel_nest", "spider_eggs", "cocoon", "web_ground"]:
 		assert_true(z.pieces.any(func(p: Dictionary) -> bool: return str(p.id) == id), id)
 	assert_true(z.hordes.any(func(h: Dictionary) -> bool: return str(h.monsters[0][0]) == "spider"))
