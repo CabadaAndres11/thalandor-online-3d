@@ -216,6 +216,35 @@ function rat() {
   return { parts, palette: RAT_PALETTE, voxel_scale: 0.25 };
 }
 
+// --- The slime (Plan 9.3) ---------------------------------------------------------------------
+// The forest's first foe: a wobbling dome of green jelly, lighter on top with a wet shine, two
+// big round eyes and a small open mouth, a few bubbles and a swallowed bone inside showing
+// through a clearer window low on its side. One part (body): it squashes and hops (gait "slime").
+const SLIME_PALETTE = { ...BEAST_PALETTE, [BELLY]: "#3f8f2e", [BONE]: "#e6dfcc", [NOSE]: "#1a3a14", [PAW]: "#b8f08a", [DARK]: "#0e0e10", [DARK_L]: "#f4f4ee" };
+function slime() {
+  const body = new Shape();
+  for (let y = 0; y <= 20; y++) { // a dome: wide and flat at the base, round on top
+    const k = y / 20, rr = 15 * Math.sqrt(Math.max(0, 1 - k * k * k)) + (y < 3 ? 1 : 0);
+    for (let x = -17; x <= 16; x++) for (let z = -17; z <= 16; z++) if (Math.hypot(x + 0.5, z + 0.5) <= rr) body.put(x, y, z, y < 3 ? BELLY : P);
+  }
+  for (const v of body.cells.values()) if (v[1] >= 15 && v[2] > 0 && v[0] < 0 && v[3] === P) v[3] = PAW; // the wet shine
+  for (const [x, y, z] of [[-6, 6, 13], [8, 10, 12], [3, 4, 14]]) body.put(x, y, z, PAW); // bubbles
+  for (let x = -4; x <= 5; x++) body.put(x, 5, 14 - (x === -4 || x === 5 ? 1 : 0), BONE); // a swallowed bone, near the skin
+  for (const ex of [-6, 5]) { // big eyes, a white glint each
+    for (let x = ex - 3; x <= ex + 3; x++) for (let y = 9; y <= 15; y++) {
+      if (Math.hypot(x - ex, (y - 12) * 0.9) > 3.2) continue;
+      let z = null; for (const [cx, cy, cz] of body.cells.values()) if (cx === x && cy === y && (z === null || cz > z)) z = cz;
+      if (z !== null) body.put(x, y, z + 1, Math.hypot(x - ex, y - 12) < 1.8 ? DARK : DARK_L);
+    }
+    body.put(ex + 1, 13, 16, DARK_L);
+  }
+  for (let x = -2; x <= 2; x++) { let z = null; for (const [cx, cy, cz] of body.cells.values()) if (cx === x && cy === 6 && (z === null || cz > z)) z = cz; if (z !== null) body.put(x, 6, z, NOSE); } // the mouth
+  tone(body, P, [P, TEX_D(P), TEX_L(P)], 61, [0.75, 0.15, 0.1]);
+  const form = { shade: SHADE(P), light: LIGHT(P) };
+  const shaded = shadeByFacing(body, [P, TEX_D(P), TEX_L(P)], { [P]: form, [TEX_D(P)]: form, [TEX_L(P)]: form });
+  return { parts: { body: { shape: shaded, pivot: [0, 0, 0] } }, palette: SLIME_PALETTE, voxel_scale: 0.25, gait: "slime" };
+}
+
 export function beastsV2() {
-  return { marked_hound: hound(true), marked_boar: boar(), hunter_wolf: hound(false), plague_rat: rat() };
+  return { marked_hound: hound(true), marked_boar: boar(), hunter_wolf: hound(false), plague_rat: rat(), slime: slime() };
 }

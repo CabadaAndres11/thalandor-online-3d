@@ -169,6 +169,8 @@
 		{"area": [11, 0, 5, 2], "to": "cementerio", "entry": "from_bosque"}
 	],
 	"hordes": [
+		{"area": [20, 51, 10, 6], "monsters": [["slime", 1]], "levels": [3, 5], "count": 7, "respawn_s": 45, "elite_chance": 0.03},
+		{"area": [48, 52, 12, 8], "monsters": [["slime", 1]], "levels": [4, 6], "count": 8, "respawn_s": 45, "elite_chance": 0.04},
 		{
 			"area": [18, 26, 30, 24],
 			"monsters": [["marked_hound", 3], ["marked_boar", 2]],

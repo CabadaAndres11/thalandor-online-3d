@@ -17,6 +17,8 @@ var _time: float = 0.0
 var biting: bool = false
 ## The size of this rig's voxels relative to VoxMesher.VOXEL_SIZE.
 var voxel_scale: float = 1.0
+## How it moves: "" (legs) or "slime" (Plan 9.3: it squashes and hops, wobbling at rest).
+var gait: String = ""
 
 
 static func build(rig_name: String, tint: Color) -> BeastRig:
@@ -28,6 +30,7 @@ static func build(rig_name: String, tint: Color) -> BeastRig:
 		return rig
 	var parts: Dictionary = data.get("parts", {})
 	rig.voxel_scale = float(data.get("voxel_scale", 1.0))
+	rig.gait = str(data.get("gait", ""))
 	var unit := VoxMesher.VOXEL_SIZE * rig.voxel_scale
 	var pivots := {} # name -> absolute pivot (voxels)
 	for part_name: String in parts:
@@ -79,6 +82,13 @@ func animate(speed: float, delta: float) -> void:
 		tail.rotation.y = sin(_time * (3.0 + 6.0 * amount)) * 0.35
 		tail.rotation.x = -0.35
 	var body := part("body")
+	if body != null and gait == "slime":
+		# Hops: up off the ground on each beat, squashed flat when it lands; a slow wobble at rest.
+		var hop := absf(sin(_phase * 0.5)) * amount
+		var squash := 1.0 - 0.22 * (1.0 - hop) * amount + sin(_time * 3.0) * 0.04
+		body.scale = Vector3(1.0 / sqrt(squash), squash, 1.0 / sqrt(squash))
+		body.position.y = hop * 0.18
+		return
 	if body != null:
 		body.position.y = absf(sin(_phase)) * 0.04 * amount + sin(_time * 1.6) * 0.008
 

@@ -1,0 +1,19 @@
+{
+	"voxel_scale": 0.25,
+	"gait": "slime",
+	"parts": {
+		"body": {
+			"file": "res://assets/monsters/vox/slime_body.vox",
+			"pivot": [
+				0,
+				0,
+				0
+			],
+			"offset": [
+				-16,
+				0,
+				-16
+			]
+		}
+	}
+}

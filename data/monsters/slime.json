@@ -1,0 +1,18 @@
+{
+	"id": "slime",
+	"name": "MON_SLIME",
+	"model": "rig:slime",
+	"tint": "#6ad04a",
+	"scale": 1.15,
+	"radius": 0.5,
+	"speed": 2.4,
+	"stats": {"max_hp": 32, "armor": 0, "attack_power": 5, "crit_chance": 0.02},
+	"aggro_range": 6,
+	"leash_range": 16,
+	"attack_range": 1.4,
+	"behavior": "melee",
+	"pack": true,
+	"pack_group": "slimes",
+	"pack_radius": 7,
+	"abilities": ["slime_splash"]
+}

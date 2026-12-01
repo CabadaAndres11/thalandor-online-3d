@@ -38,7 +38,7 @@ func _initialize() -> void:
 	if _name == "boss":
 		_boss_scene()
 		return
-	if _name.trim_suffix("_close") in ["acolyte", "vaelthar", "nhazar", "inquisitor", "zombie", "undead_herald", "undead_queen", "goblin", "trasgo_warrior", "trasgo_archer", "trasgo_shaman", "ogre", "goblin_king", "goblin_king_back"]:
+	if _name.trim_suffix("_close") in ["acolyte", "vaelthar", "nhazar", "inquisitor", "zombie", "undead_herald", "undead_queen", "goblin", "trasgo_warrior", "trasgo_archer", "trasgo_shaman", "ogre", "goblin_king", "goblin_king_back", "slime"]:
 		var t := _name.trim_suffix("_close")
 		_turnaround({"acolyte": "cult_acolyte", "inquisitor": "cult_inquisitor"}.get(t, t), _name.ends_with("_close"))
 		return

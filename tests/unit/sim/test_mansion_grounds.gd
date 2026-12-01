@@ -78,3 +78,14 @@ func test_turn_in_dialogues_hand_the_quest_in() -> void:
 			continue
 		var text := FileAccess.get_file_as_string(DialogueRunner.DIR + "/" + dlg + ".json")
 		assert_string_contains(text, "\"turn_in\"", id)
+
+
+func test_slime_hops_and_squashes() -> void:
+	var rig := BeastRig.build("slime", Color("#6ad04a"))
+	add_child_autofree(rig)
+	assert_eq(rig.gait, "slime")
+	rig.animate(2.4, 0.3)
+	assert_ne(rig.part("body").scale, Vector3.ONE, "it squashes as it moves")
+	var first: Dictionary = ZoneLayout.load_id("bosque").hordes[0]
+	assert_eq(str(first.monsters[0][0]), "slime", "the forest's first foes")
+	assert_lte(int(first.levels[0]), 3)

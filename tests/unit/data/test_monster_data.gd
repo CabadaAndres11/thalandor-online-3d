@@ -1,7 +1,7 @@
 extends GutTest
 ## The prologue's bestiary (the night the cult attacks the village) as data.
 
-const ROSTER := ["acolito_asalto", "bandit", "bandit_archer", "bandit_chief", "cult_acolyte", "cult_archer", "cult_inquisitor", "cultist", "goblin", "goblin_king", "marked_boar", "marked_hound", "nhazar", "ogre", "plague_rat", "training_dummy", "trasgo_archer", "trasgo_shaman", "trasgo_warrior", "undead_herald", "undead_queen", "vaelthar", "zombie"]
+const ROSTER := ["acolito_asalto", "bandit", "bandit_archer", "bandit_chief", "cult_acolyte", "cult_archer", "cult_inquisitor", "cultist", "goblin", "goblin_king", "marked_boar", "marked_hound", "nhazar", "ogre", "plague_rat", "slime", "training_dummy", "trasgo_archer", "trasgo_shaman", "trasgo_warrior", "undead_herald", "undead_queen", "vaelthar", "zombie"]
 
 
 func _types() -> Array:
