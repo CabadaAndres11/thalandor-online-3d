@@ -1,0 +1,33 @@
+{
+	"id": "madre_zarza",
+	"name": "MON_MADRE_ZARZA",
+	"model": "humanoid:madre_zarza",
+	"tint": "#6a3a8a",
+	"scale": 1.8,
+	"radius": 0.9,
+	"speed": 2.6,
+	"hide_parts": ["leg_left", "leg_right", "shin_left", "shin_right"],
+	"stats": {"max_hp": 1500, "armor": 26, "attack_power": 22, "crit_chance": 0.05},
+	"aggro_range": 12,
+	"leash_range": 26,
+	"attack_range": 3.2,
+	"behavior": "boss",
+	"boss": true,
+	"abilities": ["zarza_lash"],
+	"specials": [
+		{"ability": "zarza_thorns", "from_phase": 1, "min_range": 2, "max_range": 12},
+		{"ability": "zarza_embrace", "from_phase": 2, "max_range": 5},
+		{"ability": "zarza_spores", "from_phase": 3, "max_range": 14}
+	],
+	"summon": {"type": "esporero", "count": 2, "every_s": 20, "from_phase": 2, "max_alive": 4},
+	"look": {
+		"skin": "#c4ab92",
+		"eyes": "#c88aff",
+		"hair": "#5e7a3e",
+		"primary": "#3a4a2a",
+		"secondary": "#6a3a8a",
+		"trousers": "#26321c",
+		"pieces": [],
+		"body": "madre_zarza"
+	}
+}

@@ -4,6 +4,7 @@
 //   El Campanero Hueco: a hooded bell-ringer under a tattered magenta cap, two yellow eyes in
 //   the dark of the hood, a long ragged purple robe (no legs seen), a small bell at the chest,
 //   bony stem hands; he carries a crooked staff with a lantern hanging from its hook.
+//   La Madre Zarza (Plan 9.5): the forest matriarch of brambles, rooted in a thorny skirt.
 //   node tools/art/fungal_bosses.mjs assets/characters/vox_fungal
 import { fileURLToPath } from "node:url";
 import { Shape, GLOW } from "./vox.mjs";
@@ -123,9 +124,121 @@ function lanternStaff() {
 export function courtPieces() {
   return { weapon_campanero_lantern: { shape: lanternStaff(), part: "hand_right", tag: "weapon", palette: COURT_PALETTE } };
 }
+
+// --- La Madre Zarza ---------------------------------------------------------------------------
+// The forest's matriarch: a gaunt pale face under a crown of thorns and violet caps, long moss
+// hanging like hair, a bodice and a great skirt of woven brambles rooted in the ground (no legs
+// seen), long thorny arms ending in claws. Violet eyes; the thorns pale.
+export const BRIAR_PALETTE = {
+  ...COURT_PALETTE,
+  [CAP]: "#6a3a8a", [CAP_D]: "#4a2866", [CAP_L]: "#8e5ab0", [SPOT]: "#d8c8e8",
+  [ROBE]: "#3a4a2a", [ROBE_D]: "#26321c", [ROBE_L]: "#52643a", [ROOT]: "#4a3a2c", [ROOT_D]: "#30261c",
+  [BRONZE]: "#c8b896", [BRONZE_D]: "#9a8a6a", [MOSS]: "#5e7a3e", [ROPE]: "#6a5a3a", [GLOW]: "#c88aff",
+};
+// Thorns: short pale spikes out of a shape's surface, pointing away from (cx, cz).
+function thorns(s, cx, cz, n, seed, len = 2) {
+  const cells = [...s.cells.values()].filter((v) => v[3] === ROBE || v[3] === ROBE_D || v[3] === ROBE_L);
+  for (let i = 0; i < n && cells.length; i++) {
+    const v = cells[Math.floor(hash(i, 3, 0, seed) * cells.length)];
+    const dx = v[0] - cx, dz = v[2] - cz, d = Math.hypot(dx, dz) || 1;
+    for (let k = 1; k <= len; k++) s.put(r(v[0] + (dx / d) * k), v[1] + (k > 1 ? 1 : 0), r(v[2] + (dz / d) * k), k === len ? BRONZE : BRONZE_D);
+  }
+}
+// A bramble: a wavy vine from a to b.
+function vine(s, a, b, R, seed, c = ROBE) {
+  const n = 6;
+  let p = a;
+  for (let i = 1; i <= n; i++) {
+    const t = i / n, w = i < n ? 1 : 0;
+    const q = [a[0] + (b[0] - a[0]) * t + (hash(i, 0, 0, seed) - 0.5) * 3 * w, a[1] + (b[1] - a[1]) * t, a[2] + (b[2] - a[2]) * t + (hash(i, 1, 0, seed) - 0.5) * 3 * w];
+    capsule(s, p, q, R, R, i % 2 ? c : ROBE_D);
+    p = q;
+  }
+}
+function mzHead() {
+  const s = new Shape();
+  ellipsoid(s, [CX, 6, 0], [6, 8, 6], STEM); // the gaunt face
+  for (const x of [-4, 3]) { s.box(x - 1, 6, 5, x + 1, 8, 6, VOID); s.box(x, 7, 6, x, 7, 6, GLOW); } // hollow eyes
+  for (let x = -3; x <= 2; x++) s.put(x, 1, 6, VOID); // a thin mouth
+  for (let x = -2; x <= 1; x++) s.put(x, 4, 7, STEM_D); // the nose
+  ellipsoid(s, [CX, 9, -2], [7, 7, 6], ROBE_D); // the woven cowl over the back of the head
+  for (let i = 0; i < 14; i++) { // moss hanging like hair
+    const t = (i / 14) * Math.PI * 1.4 + Math.PI * 0.8, x = CX + Math.cos(t) * 6.5, z = -1 + Math.sin(t) * 6.5;
+    vine(s, [x, 10, z], [x * 1.3, -14 - hash(i, 2, 0, 831) * 12, z * 1.3 - 2], 0.9, 831 + i, i % 3 ? MOSS : ROBE_L);
+  }
+  for (let i = 0; i < 9; i++) { // the crown of thorns
+    const t = (i / 9) * Math.PI * 2, x = CX + Math.cos(t) * 6, z = Math.sin(t) * 6;
+    capsule(s, [x, 13, z], [x * 1.4, 21 + hash(i, 0, 0, 833) * 4, z * 1.4], 1, 0.3, i % 2 ? BRONZE : BRONZE_D);
+  }
+  cap(s, [CX - 4, 15, -2], 6, 4, { jag: 1, seed: 835, spots: 3, blueBack: false });
+  cap(s, [CX + 4, 17, 1], 4, 3, { seed: 836, spots: 2, blueBack: false });
+  cap(s, [CX + 1, 19, -4], 3, 3, { seed: 837, spots: 1, blueBack: false });
+  return cpaint(s, 839);
+}
+function mzTorso() {
+  const s = new Shape();
+  ellipsoid(s, [CX, 9, 0], [8, 12, 6], ROBE); // a gaunt woven bodice
+  ellipsoid(s, [CX, 20, 0], [12, 6, 7], ROBE);
+  ellipsoid(s, [CX, 14, 3], [4, 6, 3], STEM); // the pale breastbone showing through
+  for (let i = 0; i < 6; i++) vine(s, [CX - 9 + i * 3.6, 24, 6], [CX + 9 - i * 3.6, 0, 6], 1, 841 + i, i % 2 ? ROBE_L : ROBE_D); // woven across
+  for (const [x, y, z, h, R] of [[-11, 25, -2, 4, 4], [10, 26, -3, 5, 4], [-6, 25, -6, 3, 2]]) sprout(s, [x, y, z], h, R, 843 + x);
+  thorns(s, CX, 0, 30, 845);
+  return cpaint(s, 847);
+}
+function mzHips() {
+  const s = new Shape();
+  for (let y = 4; y >= -44; y--) { // the skirt of brambles flaring to the ground
+    const k = (4 - y) / 48, rx = 9 + k * k * 14, rz = 7 + k * k * 12;
+    for (let x = -24; x <= 24; x++) for (let z = -20; z <= 20; z++) {
+      const d = ((x + 0.5) / rx) ** 2 + ((z + 0.5) / rz) ** 2;
+      if (d <= 1 && d >= (y > -40 ? 0.68 : 0)) s.put(x, y, z, hash(x >> 1, y >> 2, z >> 1, 851) < 0.3 ? ROBE_D : (hash(x, y, z, 852) < 0.1 ? MOSS : ROBE));
+    }
+  }
+  for (let i = 0; i < 14; i++) { // brambles twisting down it
+    const t = (i / 14) * Math.PI * 2;
+    vine(s, [CX + Math.cos(t) * 9, 2, Math.sin(t) * 7], [CX + Math.cos(t + 0.6) * 24, -44, Math.sin(t + 0.6) * 20], 1.3, 853 + i, ROBE_L);
+  }
+  for (let i = 0; i < 12; i++) { const t = (i / 12) * Math.PI * 2; capsule(s, [CX + Math.cos(t) * 20, -42, Math.sin(t) * 16], [CX + Math.cos(t) * 30, -46, Math.sin(t) * 25], 1.8, 0.7, ROOT); } // roots into the ground
+  thorns(s, CX, 0, 90, 855, 3);
+  for (const [x, z] of [[14, 10], [-16, 6], [6, -14], [-10, -12]]) sprout(s, [x, -40, z], 4, 3, 857 + x);
+  return cpaint(s, 859);
+}
+function mzArm(seed, len) {
+  const s = new Shape();
+  vine(s, [CX, 0, 0], [CX, -len, 0], 2.4, seed);
+  vine(s, [CX + 1.5, 0, 1], [CX - 1, -len, -1], 1.2, seed + 1, ROBE_L);
+  thorns(s, CX, 0, 12, seed + 2);
+  return cpaint(s, seed);
+}
+function mzHand(seed) {
+  const s = new Shape();
+  roundBox(s, [-3, -5, -2], [2, 0, 3], 1, STEM_D);
+  for (const x of [-3, -1, 1]) capsule(s, [x, -4, 2], [x * 1.3, -14, 6], 0.9, 0.3, BRONZE); // long thorn claws
+  capsule(s, [2, -3, 0], [4, -9, 4], 0.8, 0.3, BRONZE);
+  return cpaint(s, seed);
+}
+export function zarzaBody() {
+  const parts = {};
+  const leg = () => { const s = new Shape(); s.put(0, 0, 0, ROBE_D); return s; };
+  parts.hips = { shape: mzHips(), pivot: [0, 46, 0] };
+  parts.torso = { shape: mzTorso(), pivot: [0, 53, 0], parent: "hips" };
+  parts.head = { shape: mzHead(), pivot: [0, 80, 0], parent: "torso" };
+  parts.arm_left = { shape: mzArm(861, 22), pivot: [14, 76, 0], parent: "torso" };
+  parts.arm_right = { shape: mzArm(864, 22), pivot: [-15, 76, 0], parent: "torso" };
+  parts.forearm_left = { shape: mzArm(867, 22), pivot: [14, 54, 0], parent: "arm_left" };
+  parts.forearm_right = { shape: mzArm(870, 22), pivot: [-15, 54, 0], parent: "arm_right" };
+  parts.hand_left = { shape: mzHand(873), pivot: [14, 32, 0], parent: "forearm_left" };
+  parts.hand_right = { shape: mzHand(874), pivot: [-15, 32, 0], parent: "forearm_right" };
+  parts.leg_left = { shape: leg(), pivot: [5, 46, 0], parent: "hips" };
+  parts.leg_right = { shape: leg(), pivot: [-6, 46, 0], parent: "hips" };
+  parts.shin_left = { shape: leg(), pivot: [5, 26, 0], parent: "leg_left" };
+  parts.shin_right = { shape: leg(), pivot: [-6, 26, 0], parent: "leg_right" };
+  return { parts, palette: BRIAR_PALETTE };
+}
 void CAP_L; void SPOT; void BLUE; void BLUE_D; void GILL; void EYE; void IRON; void MOSS; void cylinder; void ROOT_D;
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
   const outDir = process.argv[2] ?? "assets/characters/vox_fungal", res = "res://assets/characters/vox_fungal";
   writeRig("campanero_hueco", campaneroBody, outDir, res);
+  writeRig("madre_zarza", zarzaBody, outDir, res);
 }

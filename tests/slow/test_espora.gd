@@ -159,3 +159,54 @@ func test_both_missions() -> void:
 	_near("kaela_vorn")
 	_act("turn_in", ["espora_2", ""])
 	assert_true(_p().quests.is_done("espora_2"))
+
+
+func _zarzas() -> Array:
+	return host.world_of(1).monsters.values().filter(func(m: CombatEntity) -> bool: return m.type_id == "madre_zarza" and m.is_alive())
+
+
+func test_mission_3() -> void:
+	const Q3 := "espora_3"
+	_p().quests.done.append_array(["espora_1", "espora_2"])
+	_p().progress.level = 14
+	_go("tuneles")
+	assert_eq(str(NpcTalk.mark("kaela_vorn", _p().quests, 14, "warrior", QuestDB.load_default())), "!arc")
+	_near("kaela_vorn")
+	_act("accept", [Q3])
+	assert_true(_p().quests.is_active(Q3))
+	var step := func() -> int: return int(_p().quests.active[Q3].step)
+	_go("susurros")
+	_calm()
+	_reach("susurros_linde")
+	assert_eq(step.call(), 1, "in the wood")
+	for t: Array in [["setilla", 8], ["esporero", 4], ["myconid_warrior", 4]]:
+		for i in int(t[1]):
+			_kill(str(t[0]))
+	assert_eq(step.call(), 2, "the host down")
+	for g: String in ["ruinas_estatua", "ruinas_foco", "ruinas_campamento"]:
+		_calm()
+		_examine(g)
+	assert_eq(step.call(), 3, "the ruins read")
+	_calm()
+	_reach("puesto")
+	assert_eq(step.call(), 4, "at the outpost")
+	for i in host.balance.tick_rate * 2:
+		host.tick()
+	assert_eq(_zarzas().size(), 0, "no Mother Briar before her step")
+	_calm()
+	_reach("colonia")
+	_watch("madre_zarza")
+	assert_eq(step.call(), 5)
+	for i in host.balance.tick_rate * 2:
+		host.tick()
+	assert_eq(_zarzas().size(), 1, "the Mother Briar in her clearing")
+	_calm()
+	_kill("madre_zarza")
+	host.tick()
+	_calm()
+	_watch("madre_zarza_muerte")
+	host.tick()
+	assert_true(QuestRules.is_ready(host.world_of(1), _p(), Q3), "ready to hand in")
+	_near("edda_rook")
+	_act("turn_in", [Q3, ""])
+	assert_true(_p().quests.is_done(Q3))

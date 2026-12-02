@@ -4,7 +4,7 @@ extends GutTest
 const ROSTER := [
 	"acolito_asalto", "bandit", "bandit_archer", "bandit_chief", "campanero_hueco", "crocodile", "cult_acolyte",
 	"cult_archer", "cult_inquisitor", "cultist", "esporero", "fauce_fungica", "giant_spider",
-	"goblin", "goblin_king", "marked_boar", "marked_hound", "mycelial_colossus", "myconid_shaman",
+	"goblin", "goblin_king", "madre_zarza", "marked_boar", "marked_hound", "mycelial_colossus", "myconid_shaman",
 	"myconid_warrior", "nhazar", "ogre", "plague_rat", "setilla", "slime", "spider", "training_dummy",
 	"trasgo_archer", "trasgo_shaman", "trasgo_warrior", "undead_herald", "undead_queen", "vaelthar",
 	"zombie"

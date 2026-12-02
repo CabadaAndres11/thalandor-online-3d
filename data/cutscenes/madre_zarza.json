@@ -1,0 +1,23 @@
+{
+	"id": "madre_zarza",
+	"skippable": true,
+	"stage": "here",
+	"actors": {"yo": {"player": true, "at": [25.5, 87.5], "facing": 180}, "zarza": {"monster": "madre_zarza", "at": [25.5, 81.5], "facing": 0}},
+	"tracks": [
+		[
+			{"camera": {"at": [32, 6.5, 91], "look": [25.5, 3.2, 82.5], "fov": 46}, "time": 0},
+			{"camera": {"at": [29.5, 5, 88], "look": [25.5, 3.6, 82]}, "time": 24, "ease": "in_out"}
+		],
+		[
+			{"fade": "in", "time": 0.6},
+			{"line": ["zarza", "SCN_E3_ZARZA_1"], "time": 3.8},
+			{"line": ["player", "SCN_E3_ZARZA_2"], "time": 2.4},
+			{"line": ["zarza", "SCN_E3_ZARZA_3"], "time": 4},
+			{"pose": ["zarza", "cast"], "time": 0.8},
+			{"shake": "", "time": 0.6},
+			{"line": ["zarza", "SCN_E3_ZARZA_4"], "time": 3.6},
+			{"line": ["player", "SCN_E3_ZARZA_5"], "time": 2},
+			{"fade": "out", "time": 0.8}
+		]
+	]
+}

@@ -1,0 +1,9 @@
+{
+	"id": "espora3_edda_entrega",
+	"nodes": {
+		"start": {
+			"lines": [["edda_rook", "DLG_E3_EDDA_1"], ["player", "DLG_E3_EDDA_2"], ["edda_rook", "DLG_E3_EDDA_3"], ["edda_rook", "DLG_E3_EDDA_4"]],
+			"choices": [{"text": "DLG_E3_EDDA_OK", "action": "turn_in"}]
+		}
+	}
+}

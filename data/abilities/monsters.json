@@ -1285,5 +1285,105 @@
 				"statuses": [{"kind": "poison", "duration_s": 5, "magnitude": 2, "every_s": 1, "max_stacks": 3}]
 			}
 		]
+	},
+	{
+		"id": "zarza_lash",
+		"monster": "madre_zarza",
+		"name": "AB_ZARZA_LASH",
+		"desc": "AB_ZARZA_LASH_DESC",
+		"kind": "active",
+		"level": 1,
+		"cost": 0,
+		"gcd": false,
+		"icon": "brutal",
+		"cooldown_s": 2.4,
+		"range": 3.2,
+		"anim": "heavy",
+		"effects": [
+			{
+				"type": "melee_arc",
+				"angle_deg": 140,
+				"range": 3.4,
+				"damage": {"base": 30, "coef": 0, "kind": "physical"},
+				"statuses": [{"kind": "bleed", "duration_s": 4, "coef": 0.2, "every_s": 1}]
+			}
+		]
+	},
+	{
+		"id": "zarza_thorns",
+		"monster": "madre_zarza",
+		"name": "AB_ZARZA_THORNS",
+		"desc": "AB_ZARZA_THORNS_DESC",
+		"kind": "active",
+		"level": 1,
+		"cost": 0,
+		"gcd": false,
+		"icon": "contagion",
+		"cooldown_s": 10,
+		"range": 12,
+		"anim": "cast",
+		"effects": [
+			{
+				"type": "area",
+				"at": "cursor",
+				"radius": 3,
+				"delay_s": 1.2,
+				"telegraph": true,
+				"damage": {"base": 44, "coef": 0, "kind": "physical"},
+				"statuses": [{"kind": "root", "duration_s": 2}]
+			}
+		]
+	},
+	{
+		"id": "zarza_embrace",
+		"monster": "madre_zarza",
+		"name": "AB_ZARZA_EMBRACE",
+		"desc": "AB_ZARZA_EMBRACE_DESC",
+		"kind": "active",
+		"level": 1,
+		"cost": 0,
+		"gcd": false,
+		"icon": "holy_nova",
+		"cooldown_s": 15,
+		"range": 0,
+		"anim": "cast",
+		"effects": [
+			{
+				"type": "area",
+				"at": "self",
+				"radius": 5,
+				"delay_s": 1.4,
+				"telegraph": true,
+				"damage": {"base": 40, "coef": 0, "kind": "physical"},
+				"statuses": [{"kind": "root", "duration_s": 1.5}, {"kind": "bleed", "duration_s": 5, "coef": 0.25, "every_s": 1}]
+			}
+		]
+	},
+	{
+		"id": "zarza_spores",
+		"monster": "madre_zarza",
+		"name": "AB_ZARZA_SPORES",
+		"desc": "AB_ZARZA_SPORES_DESC",
+		"kind": "active",
+		"level": 1,
+		"cost": 0,
+		"gcd": false,
+		"icon": "contagion",
+		"cooldown_s": 9,
+		"range": 14,
+		"anim": "cast",
+		"effects": [
+			{
+				"type": "area",
+				"at": "cursor",
+				"radius": 3.5,
+				"delay_s": 1,
+				"telegraph": true,
+				"pulses": 3,
+				"interval_s": 1,
+				"damage": {"base": 12, "coef": 0, "kind": "magic", "element": "poison"},
+				"statuses": [{"kind": "poison", "duration_s": 5, "magnitude": 3, "every_s": 1, "max_stacks": 3}]
+			}
+		]
 	}
 ]

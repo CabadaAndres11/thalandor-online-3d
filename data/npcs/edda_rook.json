@@ -1,0 +1,14 @@
+{
+	"id": "edda_rook",
+	"name": "NPC_EDDA_ROOK",
+	"role": "villager",
+	"lines": {"greet": "NPC_EDDA_ROOK_GREET"},
+	"look": {
+		"class": "archer",
+		"appearance": {"body": "female", "skin": "skin_2", "eyes": "green", "hair_style": "hair_ponytail", "hair_color": "red", "beard": "none"},
+		"primary": "#3e4a32",
+		"secondary": "#8a6a42",
+		"trousers": "#2a2a22",
+		"weapons": ["weapon_bow"]
+	}
+}

@@ -1,0 +1,50 @@
+{
+	"id": "espora_3",
+	"name": "QUEST_ESPORA_3",
+	"summary": "QUEST_ESPORA_3_SUM",
+	"story": false,
+	"arc": "espora",
+	"auto": false,
+	"giver": "kaela_vorn",
+	"turn_in": "edda_rook",
+	"requires": {"level": 14, "quests": ["espora_2"]},
+	"dialogues": {"offer": "espora3_kaela_encargo", "progress": "espora3_kaela_espera", "turn_in": "espora3_edda_entrega"},
+	"steps": [
+		{
+			"text": "QUEST_E3_S1",
+			"objectives": [{"type": "reach", "zone": "susurros", "point": "susurros_linde", "label": "QUEST_E3_O_LINDE"}]
+		},
+		{
+			"text": "QUEST_E3_S2",
+			"objectives": [
+				{"type": "kill", "monster": "setilla", "count": 8, "zone": "susurros"},
+				{"type": "kill", "monster": "esporero", "count": 4, "zone": "susurros"},
+				{"type": "kill", "monster": "myconid_warrior", "count": 4, "zone": "susurros"}
+			]
+		},
+		{
+			"text": "QUEST_E3_S3",
+			"objectives": [
+				{"type": "interact", "zone": "susurros", "point": "ruinas_estatua", "label": "QUEST_E3_O_ESTATUA"},
+				{"type": "interact", "zone": "susurros", "point": "ruinas_foco", "label": "QUEST_E3_O_FOCO"},
+				{"type": "interact", "zone": "susurros", "point": "ruinas_campamento", "label": "QUEST_E3_O_CAMPAMENTO"}
+			]
+		},
+		{"text": "QUEST_E3_S4", "objectives": [{"type": "reach", "zone": "susurros", "point": "puesto", "label": "QUEST_E3_O_PUESTO"}]},
+		{
+			"text": "QUEST_E3_S5",
+			"objectives": [{"type": "reach", "zone": "susurros", "point": "colonia", "label": "QUEST_E3_O_COLONIA"}],
+			"on_done": {"scene": "madre_zarza"}
+		},
+		{
+			"text": "QUEST_E3_S6",
+			"objectives": [
+				{"type": "scene", "scene": "madre_zarza"},
+				{"type": "kill", "monster": "madre_zarza", "count": 1, "zone": "susurros", "label": "QUEST_E3_O_ZARZA"}
+			],
+			"on_done": {"scene": "madre_zarza_muerte"}
+		},
+		{"text": "QUEST_E3_S7", "objectives": [{"type": "scene", "scene": "madre_zarza_muerte"}]}
+	],
+	"rewards": {"levels": 1, "gold": 400}
+}

@@ -1,0 +1,185 @@
+{
+	"parts": {
+		"hips": {
+			"file": "res://assets/characters/vox_fungal/madre_zarza_hips.vox",
+			"pivot": [
+				0,
+				46,
+				0
+			],
+			"offset": [
+				-31,
+				-46,
+				-25
+			]
+		},
+		"torso": {
+			"file": "res://assets/characters/vox_fungal/madre_zarza_torso.vox",
+			"pivot": [
+				0,
+				53,
+				0
+			],
+			"offset": [
+				-15,
+				-2,
+				-8
+			],
+			"parent": "hips"
+		},
+		"head": {
+			"file": "res://assets/characters/vox_fungal/madre_zarza_head.vox",
+			"pivot": [
+				0,
+				80,
+				0
+			],
+			"offset": [
+				-11,
+				-25,
+				-12
+			],
+			"parent": "torso"
+		},
+		"arm_left": {
+			"file": "res://assets/characters/vox_fungal/madre_zarza_arm_left.vox",
+			"pivot": [
+				14,
+				76,
+				0
+			],
+			"offset": [
+				-4,
+				-24,
+				-4
+			],
+			"parent": "torso"
+		},
+		"arm_right": {
+			"file": "res://assets/characters/vox_fungal/madre_zarza_arm_right.vox",
+			"pivot": [
+				-15,
+				76,
+				0
+			],
+			"offset": [
+				-5,
+				-24,
+				-3
+			],
+			"parent": "torso"
+		},
+		"forearm_left": {
+			"file": "res://assets/characters/vox_fungal/madre_zarza_forearm_left.vox",
+			"pivot": [
+				14,
+				54,
+				0
+			],
+			"offset": [
+				-5,
+				-24,
+				-3
+			],
+			"parent": "arm_left"
+		},
+		"forearm_right": {
+			"file": "res://assets/characters/vox_fungal/madre_zarza_forearm_right.vox",
+			"pivot": [
+				-15,
+				54,
+				0
+			],
+			"offset": [
+				-4,
+				-24,
+				-3
+			],
+			"parent": "arm_right"
+		},
+		"hand_left": {
+			"file": "res://assets/characters/vox_fungal/madre_zarza_hand_left.vox",
+			"pivot": [
+				14,
+				32,
+				0
+			],
+			"offset": [
+				-4,
+				-14,
+				-2
+			],
+			"parent": "forearm_left"
+		},
+		"hand_right": {
+			"file": "res://assets/characters/vox_fungal/madre_zarza_hand_right.vox",
+			"pivot": [
+				-15,
+				32,
+				0
+			],
+			"offset": [
+				-4,
+				-14,
+				-2
+			],
+			"parent": "forearm_right"
+		},
+		"leg_left": {
+			"file": "res://assets/characters/vox_fungal/madre_zarza_leg_left.vox",
+			"pivot": [
+				5,
+				46,
+				0
+			],
+			"offset": [
+				0,
+				0,
+				0
+			],
+			"parent": "hips"
+		},
+		"leg_right": {
+			"file": "res://assets/characters/vox_fungal/madre_zarza_leg_right.vox",
+			"pivot": [
+				-6,
+				46,
+				0
+			],
+			"offset": [
+				0,
+				0,
+				0
+			],
+			"parent": "hips"
+		},
+		"shin_left": {
+			"file": "res://assets/characters/vox_fungal/madre_zarza_shin_left.vox",
+			"pivot": [
+				5,
+				26,
+				0
+			],
+			"offset": [
+				0,
+				0,
+				0
+			],
+			"parent": "leg_left"
+		},
+		"shin_right": {
+			"file": "res://assets/characters/vox_fungal/madre_zarza_shin_right.vox",
+			"pivot": [
+				-6,
+				26,
+				0
+			],
+			"offset": [
+				0,
+				0,
+				0
+			],
+			"parent": "leg_right"
+		}
+	}
+}

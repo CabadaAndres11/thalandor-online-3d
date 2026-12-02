@@ -279,7 +279,7 @@
 			"skip": [[28, 6, 56, 26], [34, 28, 40, 34]]
 		}
 	],
-	"npcs": [],
+	"npcs": [{"id": "edda_rook", "at": [54, 51], "facing": 0}, {"id": "resistencia_vigia", "at": [47, 49], "facing": 0}],
 	"entries": {"default": [56, 133], "from_valle": [56, 133], "from_bastion": [53, 32]},
 	"respawn": [56, 130],
 	"exits": [
@@ -340,8 +340,25 @@
 		{"type": "fauce_fungica", "level": 17, "at": [30, 104], "count": 1, "radius": 0, "respawn_s": 120, "elite_chance": 0},
 		{"type": "fauce_fungica", "level": 20, "at": [96, 92], "count": 1, "radius": 0, "respawn_s": 120, "elite_chance": 0},
 		{"type": "fauce_fungica", "level": 23, "at": [36, 34], "count": 1, "radius": 0, "respawn_s": 120, "elite_chance": 0},
-		{"type": "mycelial_colossus", "level": 21, "at": [86, 100], "count": 1, "radius": 1, "respawn_s": 240, "elite_chance": 1}
+		{"type": "mycelial_colossus", "level": 21, "at": [86, 100], "count": 1, "radius": 1, "respawn_s": 240, "elite_chance": 1},
+		{
+			"type": "madre_zarza",
+			"level": 16,
+			"at": [25, 81],
+			"count": 1,
+			"radius": 0,
+			"boss_respawn_s": 300,
+			"elite_chance": 0,
+			"requires": {"quest": "espora_3", "steps": [5]}
+		}
 	],
 	"torches": [],
-	"quest_points": []
+	"quest_points": [
+		{"id": "susurros_linde", "at": [56, 124], "radius": 5},
+		{"id": "ruinas_estatua", "at": [77, 73], "radius": 2, "look": "sparkle", "text": "QUEST_E3_ESTATUA_TXT"},
+		{"id": "ruinas_foco", "at": [85, 77], "radius": 2, "look": "sparkle", "text": "QUEST_E3_FOCO_TXT"},
+		{"id": "ruinas_campamento", "at": [90, 79], "radius": 2, "look": "sparkle", "text": "QUEST_E3_CAMPAMENTO_TXT"},
+		{"id": "puesto", "at": [54, 54], "radius": 5},
+		{"id": "colonia", "at": [25, 86], "radius": 4}
+	]
 }
