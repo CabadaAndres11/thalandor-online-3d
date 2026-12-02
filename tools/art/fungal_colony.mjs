@@ -17,6 +17,7 @@ export const COLONY_PALETTE = {
   [KCAP]: "#7e5a9a", [KCAP_D]: "#56406e", [KCAP_L]: "#a07ec0", [POOL]: "#5a4a9a", [GLOW]: "#e89cff",
 };
 const KIN = { ...COLONY_PALETTE, [GLOW]: "#a8f0dc" };
+export const KIN_PALETTE = KIN;
 const h = (x, y, z, s = 0) => ((((x * 73856093) ^ (y * 19349663) ^ (z * 83492791) ^ (s * 2654435)) >>> 0) % 1000) / 1000;
 const r = Math.round;
 const cells = (w, d) => { const f = []; for (let x = 0; x < w; x++) for (let z = 0; z < d; z++) f.push([x, z]); return f; };
@@ -144,34 +145,6 @@ export function fungalColonyPieces(addAny) {
   }
 
   // --- The Children of the Mycelium ---------------------------------------------------------
-  // A cottage (3 x 3 cells) of old stone and timber, roofed by a great soft violet cap grown
-  // over it, windows lit, a little door, mushrooms at its foot.
-  for (const [id, seed, R] of [["kin_cottage", 991, 40], ["kin_cottage_small", 993, 34]]) {
-    const s = new Shape();
-    const W = id === "kin_cottage" ? 56 : 46, x0 = 30 - W / 2, x1 = 30 + W / 2 - 1;
-    for (let y = 0; y <= 40; y++) for (let x = x0; x <= x1; x++) for (let z = x0; z <= x1; z++) {
-      const edge = x === x0 || x === x1 || z === x0 || z === x1;
-      if (!edge) continue;
-      const u = (x === x0 || x === x1) ? z : x;
-      if (y > 14 && y < 28 && Math.abs(u - 30) < 5) { s.put(x, y, z, GLOW); continue; } // a window each side
-      if ((z === x1) && y < 26 && Math.abs(x - 30 - 10) < 5) { if (y < 25) s.put(x, y, z, WOOD_D); continue; } // the door
-      const timber = (u - x0) % 12 === 0 || y === 0 || y === 40;
-      s.put(x, y, z, timber ? WOOD_D : (y < 12 ? (h(x >> 2, y >> 2, z >> 2, seed) < 0.3 ? STONE_D : STONE) : PALE_D));
-    }
-    capsule(s, [30, 38, 30], [30, 50, 30], 7, 6, PALE); // the stem coming up through the roof
-    for (let x = 30 - R; x <= 30 + R; x++) for (let z = 30 - R; z <= 30 + R; z++) { // the cap
-      const d = Math.hypot(x - 30, z - 30) / R;
-      if (d > 1) continue;
-      const top = 48 + r(Math.sqrt(1 - d * d) * R * 0.55), bot = top - (d > 0.85 ? 4 : 3);
-      for (let y = bot; y <= top; y++) s.put(x, y, z, y === bot ? PURP_D : (y === top && h(x >> 2, 0, z >> 2, seed) < 0.12 ? PALE : (d > 0.9 ? KCAP_D : (h(x >> 2, y >> 2, z >> 2, seed + 1) < 0.25 ? KCAP_L : KCAP))));
-    }
-    for (let k = 0; k < 10; k++) { // gills glowing softly under the rim
-      const a = (k / 10) * Math.PI * 2;
-      for (let d = R * 0.6; d < R * 0.95; d++) s.put(r(30 + Math.cos(a) * d), 47 - (d > R * 0.85 ? 1 : 0), r(30 + Math.sin(a) * d), GLOW);
-    }
-    for (const [x, z] of [[x0 - 3, x1 - 4], [x1 + 3, 20], [12, x1 + 4]]) { capsule(s, [x, 0, z], [x, 8, z], 1.4, 1, PALE); ellipsoid(s, [x, 9, z], [4, 2, 4], KCAP); }
-    add(id, s, { footprint: cells(3, 3), range: 200, palette: KIN });
-  }
   // A mushroom garden (2 x 2 cells): tilled rows with little caps in lines, a stake at a corner.
   {
     const s = new Shape();

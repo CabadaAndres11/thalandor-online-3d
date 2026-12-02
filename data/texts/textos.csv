@@ -1802,11 +1802,11 @@ NPC_HIJA_MICELIO,Hija del Micelio
 NPC_HIJA_MICELIO_GREET,"Tus soldados nos miran como a enfermos. ¿Tú también? Aquí nadie pasa hambre, ni frío, ni está solo."
 MON_MARISCAL_ESPORON,El Mariscal Esporón
 AB_MARISCAL_SMITE,Golpe del mariscal
-AB_MARISCAL_SMITE_DESC,Un barrido de su maza larga: las espinas desgarran y hacen sangrar.
+AB_MARISCAL_SMITE_DESC,"Golpea con la maza y el hacha, una tras otra y luego las dos a la vez: las espinas desgarran y hacen sangrar."
 AB_MARISCAL_LUNGE,Embestida
 AB_MARISCAL_LUNGE_DESC,"Tras un aviso, carga en línea recta y aturde a quien arrolla."
-AB_MARISCAL_QUAKE,Juicio de la red
-AB_MARISCAL_QUAKE_DESC,"Hunde la maza en el suelo: tras un aviso, el micelio brota a su alrededor y enraíza a quien esté cerca."
+AB_MARISCAL_QUAKE,Torbellino de la red
+AB_MARISCAL_QUAKE_DESC,"Gira con sus dos armas: tras un aviso, el micelio brota a su alrededor y enraíza a quien esté cerca."
 AB_MARISCAL_SPORES,Nube de mando
 AB_MARISCAL_SPORES_DESC,Señala un punto y la red lo cubre de esporas que envenenan a quien las pisa.
 QUEST_ESPORA_5,El corazón de la colonia

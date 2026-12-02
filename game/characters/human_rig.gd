@@ -46,14 +46,14 @@ const SCALE_GROUP := {
 ## Seconds each action lasts; downed and die then stay.
 const ACTIONS := {"melee": 0.45, "shoot": 0.65, "cast": 0.6, "ground_slam": 0.6, "dash": 0.35, "downed": 0.5, "die": 0.7, "cast_long": 1.0,
 	"stab_right": 0.32, "stab_left": 0.32, "overhead": 0.6, "spin": 0.6, "flurry": 0.7,
-	"heavy": 0.55, "thrust": 0.49, "stab": 0.32, "pray": 4.0, "kneel": 0.6, "point": 1.2, "lie": 0.1}
+	"heavy": 0.55, "dual": 0.55, "thrust": 0.49, "stab": 0.32, "pray": 4.0, "kneel": 0.6, "point": 1.2, "lie": 0.1}
 ## kneel, point and lie are for cutscenes (Plan 8.3a).
 const LASTING := ["downed", "die", "kneel", "lie"]
 ## Melee swings (the weapon's path is traced by a SlashFx): action -> [start, end] of the swing in
 ## the animation, as a share of its length.
 const SWINGS := {
 	"melee": [0.26, 0.72], "stab_right": [0.2, 0.7], "stab_left": [0.2, 0.7], "overhead": [0.28, 0.75],
-	"spin": [0.05, 0.97], "flurry": [0.04, 0.98], "heavy": [0.26, 0.72], "thrust": [0.36, 0.74], "stab": [0.2, 0.7],
+	"spin": [0.05, 0.97], "flurry": [0.04, 0.98], "heavy": [0.26, 0.72], "dual": [0.26, 0.72], "thrust": [0.36, 0.74], "stab": [0.2, 0.7],
 }
 ## Basic melee attacks that chain three different swings (the same hit each time: only the
 ## animation changes). A pause longer than COMBO_RESET_S starts the chain over.
@@ -161,7 +161,10 @@ func play_action(kind: String, combo: bool = false) -> float:
 		return 0.0
 	if not ACTIONS.has(kind):
 		return 0.0
-	if combo and kind in COMBO_ACTIONS:
+	if kind == "dual": # a weapon in each hand (Plan 9.6): right, left, then both, blow after blow
+		_combo_step = (_combo_step + 1) % 3 if _action == "dual" or _time - _last_combo_time <= COMBO_RESET_S else 0
+		_last_combo_time = _time
+	elif combo and kind in COMBO_ACTIONS:
 		_combo_step = (_combo_step + 1) % 3 if _time - _last_combo_time <= COMBO_RESET_S else 0
 		_last_combo_time = _time
 	else:
@@ -231,6 +234,8 @@ func combo_hands() -> Array:
 		return [["right"], ["left"], ["right", "left"]][_combo_step]
 	if _action == "stab_left":
 		return ["left"]
+	if _action == "dual":
+		return [["right"], ["left"], ["right", "left"]][_combo_step]
 	if _action in ["spin", "flurry"]:
 		return ["right", "left"]
 	return ["right"]
@@ -545,6 +550,11 @@ func _pose() -> void:
 				1: _side_slash(k, -1.0, true)
 				2: _overhead(k)
 				_: _side_slash(k, 1.0, true)
+		"dual":
+			match _combo_step:
+				1: _off_slash(k)
+				2: _overhead(k)
+				_: _side_slash(k, 1.0, false)
 		"thrust":
 			match _combo_step:
 				1: _sweep(k)
@@ -791,6 +801,28 @@ func _side_slash(k: float, dir: float, both: bool) -> void:
 	(_parts["head"] as Node3D).rotation.y = -twist * 0.5 # the eyes stay on the target
 	_body.position.z = _keys(k, 0.0, -0.06, 0.26, 0.0)
 	_body.position.y = _keys(k, 0.0, 0.0, -0.12 if not both else -0.15, 0.0)
+
+
+## The off hand's slash (Plan 9.6): the left arm sweeps back toward the right while the right
+## arm draws back, the body turning through it.
+func _off_slash(k: float) -> void:
+	var left := signf((_rest["arm_left"] as Vector3).x)
+	var sweep := -left
+	_rot("arm_left", _keys(k, 0.0, -1.45, -1.45, 0.0))
+	_rot("forearm_left", _keys(k, -0.18, -0.35, -0.1, -0.18))
+	_rot("hand_left", _keys(k, 0.1, 1.35, 1.35, 0.1))
+	(_parts["arm_left"] as Node3D).rotation.y = _keys(k, 0.0, -0.6 * sweep, 0.7 * sweep, 0.0)
+	_rot("arm_right", _keys(k, 0.0, 0.5, -0.6, 0.0))
+	var twist := _keys(k, 0.0, -1.2 * sweep, 1.0 * sweep, 0.0)
+	(_parts["torso"] as Node3D).rotation.y = twist
+	(_parts["hips"] as Node3D).rotation.y = twist * 0.55
+	(_parts["torso"] as Node3D).rotation.x = _keys(k, 0.0, -0.15, 0.32, 0.0)
+	_rot("leg_right", _keys(k, 0.0, 0.25, -0.9, 0.0))
+	_rot("leg_left", _keys(k, 0.0, -0.3, 0.7, 0.0))
+	_rot("shin_left", _keys(k, 0.05, 0.55, 0.95, 0.05))
+	(_parts["head"] as Node3D).rotation.y = -twist * 0.5
+	_body.position.z = _keys(k, 0.0, -0.06, 0.26, 0.0)
+	_body.position.y = _keys(k, 0.0, 0.0, -0.12, 0.0)
 
 
 ## The third link: a downward blow with one hand, the weight dropping into it.

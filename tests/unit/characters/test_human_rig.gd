@@ -333,6 +333,16 @@ func test_dagger_combo_hands() -> void:
 	assert_eq(hands, [["right"], ["left"], ["right", "left"]])
 
 
+func test_dual_cycles_both_weapons() -> void:
+	var rig := _rig()
+	var hands := []
+	for i in 3:
+		rig.play_action("dual")
+		hands.append(rig.combo_hands())
+		rig.update(0.6)
+	assert_eq(hands, [["right"], ["left"], ["right", "left"]])
+
+
 func test_aura_from_look() -> void:
 	var look := _look()
 	look["auras"] = [Color("#c07bff")]

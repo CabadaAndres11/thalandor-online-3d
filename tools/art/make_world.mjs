@@ -15,7 +15,7 @@ import { nestPieces } from "./spider_nest.mjs";
 import { fungalWorldPieces } from "./fungal_world.mjs";
 import { fungalValleyPieces } from "./fungal_valley.mjs";
 import { fungalForestPieces } from "./fungal_forest.mjs";
-import { fungalColonyPieces } from "./fungal_colony.mjs";
+import { fungalColonyPieces, KIN_PALETTE } from "./fungal_colony.mjs";
 import { armorV2 } from "./gear_armor_v2.mjs";
 import { gearWeaponsV2 } from "./gear_weapons_v2.mjs";
 
@@ -667,6 +667,32 @@ export function worldPieces() {
     furnace(f, 1, 1, true); furnace(f, 5, 1, false); bellows(f, 3, 1); toolRack(f, 5, 4); barrel(f, 1, 5);
   }, { stone: true, planks: true }));
   addHouse("forge_shed", shedParts(6, 4));
+  // Plan 9.6: the Children of the Mycelium's homes - walkable like any house, walls of pale
+  // mycelium-grown timber with stone footings, roofed by a great soft violet cap whose gills
+  // glow teal under the rim.
+  const kinHouse = (id, w, d, furnish, seed) => {
+    const hp = houseParts(w, d, furnish, { beams: true, planks: true });
+    for (const v of hp.parts.walls.cells.values()) if (v[3] === PLASTER || v[3] === PLASTER_D) v[3] = v[1] < 8 ? STONE_D : (((v[0] * 7 + v[1] * 3 + v[2] * 5 + seed) % 9) < 2 ? 126 : 125);
+    for (const v of hp.parts.walls_cut.cells.values()) if (v[3] === PLASTER || v[3] === PLASTER_D) v[3] = v[1] < 8 ? STONE_D : 125;
+    const W = w * HOUSE_CELL, D = d * HOUSE_CELL, cx = (W - 1) / 2, cz = (D - 1) / 2, R = Math.max(W, D) * 0.56 + 3, y0 = HOUSE_H + 1;
+    const cap = new Shape();
+    for (let x = Math.floor(cx - R); x <= cx + R; x++) for (let z = Math.floor(cz - R); z <= cz + R; z++) {
+      const dd = Math.hypot((x - cx) / R, (z - cz) / R);
+      if (dd > 1) continue;
+      const top = y0 + 2 + Math.round(Math.sqrt(1 - dd * dd) * R * 0.5), bot = y0 + (dd > 0.82 ? -2 : 0);
+      for (let y = bot; y <= top; y++) {
+        const k = (((x >> 2) * 73856093) ^ ((y >> 2) * 19349663) ^ ((z >> 2) * 83492791) ^ seed) >>> 0;
+        cap.put(x, y, z, y === bot ? (dd > 0.6 && (Math.round(Math.atan2(z - cz, x - cx) * 9) % 2 === 0) ? GLOW : 122) : (y === top && k % 9 === 0 ? 125 : (dd > 0.9 ? 155 : (k % 4 === 0 ? 156 : 154))));
+      }
+    }
+    // The cap's underside closes over the walls: gable ends become a ring of pale stem tissue.
+    for (let y = y0; y <= y0 + 1; y++) for (let x = 0; x < W; x++) for (let z = 0; z < D; z++) if (x < 3 || z < 3 || x > W - 4 || z > D - 4) cap.put(x, y, z, 126);
+    hp.parts.roof = cap;
+    out[id] = { ...hp, scale: 1, palette: { ...PALETTE, ...KIN_PALETTE } };
+  };
+  kinHouse("kin_house", 7, 6, (f) => { bed(f, 1, 1); table(f, 3, 2, 2); hearth(f, 5, 1); }, 3);
+  kinHouse("kin_house_b", 6, 6, (f) => { bed(f, 1, 1); shelf(f, 4, 1); chest(f, 4, 3); }, 5);
+  kinHouse("kin_house_small", 5, 5, (f) => { table(f, 1, 1); chest(f, 3, 1); }, 7);
   add("grass_tuft", grassTuft(3), { footprint: [] });
   add("flower_blue", flower(FLOWER_B), { footprint: [] });
   add("flower_white", flower(FLOWER_W), { footprint: [] });

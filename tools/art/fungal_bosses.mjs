@@ -378,12 +378,31 @@ function marshalMace() {
   for (const z of [-17, -18]) s.box(-2, CY - 1, z, 1, CY + 2, z, BRONZE);
   return mpaint(s, 989);
 }
+// His purple axe for the off hand (on the grip, y -4.5, pointing +z): a dark haft, a broad
+// crescent blade of violet chitin with a glowing edge, a gilt collar and a spike at the back.
+const AXE_PALETTE = { ...MARSHAL_PALETTE, [BLUE]: "#6a2a9a", [BLUE_D]: "#45186a", [GILL]: "#9a5ad0" };
+function marshalAxe() {
+  const s = new Shape(), CY = -4.5;
+  for (let z = -10; z <= 40; z++) s.box(-1, CY, z, 0, CY + 1, z, z % 7 < 2 ? BRONZE_D : ROBE_D);
+  roundBox(s, [-2, CY - 1, 30], [1, CY + 2, 33], 0, BRONZE);
+  for (let z = 26; z <= 46; z++) { // the crescent, out to +y
+    const t = (z - 36) / 10, reach = 15 * Math.sqrt(Math.max(0, 1 - t * t)) + 2;
+    for (let y = 2; y <= reach; y++) {
+      const edge = y > reach - 1.5;
+      s.box(-1, r(CY + y), z, 0, r(CY + y), z, edge ? GLOW : (y > reach - 4 ? GILL : (hash(y, z, 0, 991) < 0.3 ? BLUE_D : BLUE)));
+    }
+  }
+  capsule(s, [CX, CY, 36], [CX, CY - 8, 38], 1.4, 0.3, BRONZE_D); // the back spike
+  capsule(s, [CX, CY + 0.5, 40], [CX, CY + 0.5, 46], 1.2, 0.3, BRONZE_D); // the top spike
+  return mpaint(s, 993);
+}
 export function courtPieces() {
   return {
     weapon_campanero_lantern: { shape: lanternStaff(), part: "hand_right", tag: "weapon", palette: COURT_PALETTE },
     weapon_capitan_maza: { shape: captainMace(), part: "hand_right", tag: "weapon", palette: AGARIC_PALETTE },
     shield_capitan: { shape: captainShield(), part: "hand_left", tag: "weapon", palette: AGARIC_PALETTE },
     weapon_mariscal_maza: { shape: marshalMace(), part: "hand_right", tag: "weapon", palette: MARSHAL_PALETTE },
+    weapon_mariscal_hacha: { shape: marshalAxe(), part: "hand_left", tag: "weapon", palette: AXE_PALETTE },
   };
 }
 

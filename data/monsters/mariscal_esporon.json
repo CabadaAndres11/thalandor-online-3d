@@ -27,7 +27,7 @@
 		"primary": "#c8a060",
 		"secondary": "#7a1428",
 		"trousers": "#4e0c1a",
-		"pieces": ["weapon_mariscal_maza"],
+		"pieces": ["weapon_mariscal_maza", "weapon_mariscal_hacha"],
 		"body": "mariscal_esporon"
 	}
 }

@@ -1496,7 +1496,7 @@
 		"icon": "brutal",
 		"cooldown_s": 2.2,
 		"range": 3.6,
-		"anim": "heavy",
+		"anim": "dual",
 		"effects": [
 			{
 				"type": "melee_arc",
@@ -1544,7 +1544,7 @@
 		"icon": "holy_nova",
 		"cooldown_s": 13,
 		"range": 0,
-		"anim": "cast",
+		"anim": "spin",
 		"effects": [
 			{
 				"type": "area",
