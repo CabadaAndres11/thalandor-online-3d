@@ -2,7 +2,7 @@
 tags: [plan, spec]
 plan: 9.6
 fecha: 2026-12-02
-estado: borrador
+estado: aprobada
 ---
 # Plan 9.6 — El Reino Bajo la Espora: la Colonia y los Hijos del Micelio (misiones 5–7)
 

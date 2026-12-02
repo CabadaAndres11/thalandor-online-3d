@@ -1,0 +1,33 @@
+{
+	"id": "mariscal_esporon",
+	"name": "MON_MARISCAL_ESPORON",
+	"model": "humanoid:mariscal_esporon",
+	"tint": "#8a1a2e",
+	"scale": 1.8,
+	"radius": 0.85,
+	"speed": 3.6,
+	"hide_parts": ["leg_left", "leg_right", "shin_left", "shin_right"],
+	"stats": {"max_hp": 3600, "armor": 44, "attack_power": 36, "crit_chance": 0.1},
+	"aggro_range": 12,
+	"leash_range": 26,
+	"attack_range": 3.6,
+	"behavior": "boss",
+	"boss": true,
+	"abilities": ["mariscal_smite"],
+	"specials": [
+		{"ability": "mariscal_lunge", "from_phase": 1, "min_range": 4, "max_range": 10},
+		{"ability": "mariscal_quake", "from_phase": 2, "max_range": 6},
+		{"ability": "mariscal_spores", "from_phase": 3, "max_range": 14}
+	],
+	"summon": {"type": "myconid_warrior", "count": 2, "every_s": 20, "from_phase": 2, "max_alive": 4},
+	"look": {
+		"skin": "#d8c4a8",
+		"eyes": "#d890ff",
+		"hair": "#8a1a2e",
+		"primary": "#c8a060",
+		"secondary": "#7a1428",
+		"trousers": "#4e0c1a",
+		"pieces": ["weapon_mariscal_maza"],
+		"body": "mariscal_esporon"
+	}
+}

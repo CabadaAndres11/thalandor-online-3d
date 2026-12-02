@@ -1,0 +1,185 @@
+{
+	"parts": {
+		"hips": {
+			"file": "res://assets/characters/vox_fungal/mariscal_esporon_hips.vox",
+			"pivot": [
+				0,
+				46,
+				0
+			],
+			"offset": [
+				-16,
+				-46,
+				-12
+			]
+		},
+		"torso": {
+			"file": "res://assets/characters/vox_fungal/mariscal_esporon_torso.vox",
+			"pivot": [
+				0,
+				53,
+				0
+			],
+			"offset": [
+				-24,
+				-37,
+				-15
+			],
+			"parent": "hips"
+		},
+		"head": {
+			"file": "res://assets/characters/vox_fungal/mariscal_esporon_head.vox",
+			"pivot": [
+				0,
+				80,
+				0
+			],
+			"offset": [
+				-20,
+				-4,
+				-20
+			],
+			"parent": "torso"
+		},
+		"arm_left": {
+			"file": "res://assets/characters/vox_fungal/mariscal_esporon_arm_left.vox",
+			"pivot": [
+				16,
+				76,
+				0
+			],
+			"offset": [
+				-5,
+				-23,
+				-6
+			],
+			"parent": "torso"
+		},
+		"arm_right": {
+			"file": "res://assets/characters/vox_fungal/mariscal_esporon_arm_right.vox",
+			"pivot": [
+				-17,
+				76,
+				0
+			],
+			"offset": [
+				-5,
+				-23,
+				-5
+			],
+			"parent": "torso"
+		},
+		"forearm_left": {
+			"file": "res://assets/characters/vox_fungal/mariscal_esporon_forearm_left.vox",
+			"pivot": [
+				16,
+				56,
+				0
+			],
+			"offset": [
+				-5,
+				-21,
+				-5
+			],
+			"parent": "arm_left"
+		},
+		"forearm_right": {
+			"file": "res://assets/characters/vox_fungal/mariscal_esporon_forearm_right.vox",
+			"pivot": [
+				-17,
+				56,
+				0
+			],
+			"offset": [
+				-5,
+				-21,
+				-5
+			],
+			"parent": "arm_right"
+		},
+		"hand_left": {
+			"file": "res://assets/characters/vox_fungal/mariscal_esporon_hand_left.vox",
+			"pivot": [
+				16,
+				38,
+				0
+			],
+			"offset": [
+				-4,
+				-9,
+				-3
+			],
+			"parent": "forearm_left"
+		},
+		"hand_right": {
+			"file": "res://assets/characters/vox_fungal/mariscal_esporon_hand_right.vox",
+			"pivot": [
+				-17,
+				38,
+				0
+			],
+			"offset": [
+				-4,
+				-9,
+				-3
+			],
+			"parent": "forearm_right"
+		},
+		"leg_left": {
+			"file": "res://assets/characters/vox_fungal/mariscal_esporon_leg_left.vox",
+			"pivot": [
+				5,
+				46,
+				0
+			],
+			"offset": [
+				0,
+				0,
+				0
+			],
+			"parent": "hips"
+		},
+		"leg_right": {
+			"file": "res://assets/characters/vox_fungal/mariscal_esporon_leg_right.vox",
+			"pivot": [
+				-6,
+				46,
+				0
+			],
+			"offset": [
+				0,
+				0,
+				0
+			],
+			"parent": "hips"
+		},
+		"shin_left": {
+			"file": "res://assets/characters/vox_fungal/mariscal_esporon_shin_left.vox",
+			"pivot": [
+				5,
+				26,
+				0
+			],
+			"offset": [
+				0,
+				0,
+				0
+			],
+			"parent": "leg_left"
+		},
+		"shin_right": {
+			"file": "res://assets/characters/vox_fungal/mariscal_esporon_shin_right.vox",
+			"pivot": [
+				-6,
+				26,
+				0
+			],
+			"offset": [
+				0,
+				0,
+				0
+			],
+			"parent": "leg_right"
+		}
+	}
+}

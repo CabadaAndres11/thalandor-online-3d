@@ -1483,5 +1483,105 @@
 				"statuses": [{"kind": "slow", "duration_s": 3, "magnitude": 0.4}]
 			}
 		]
+	},
+	{
+		"id": "mariscal_smite",
+		"monster": "mariscal_esporon",
+		"name": "AB_MARISCAL_SMITE",
+		"desc": "AB_MARISCAL_SMITE_DESC",
+		"kind": "active",
+		"level": 1,
+		"cost": 0,
+		"gcd": false,
+		"icon": "brutal",
+		"cooldown_s": 2.2,
+		"range": 3.6,
+		"anim": "heavy",
+		"effects": [
+			{
+				"type": "melee_arc",
+				"angle_deg": 130,
+				"range": 3.8,
+				"damage": {"base": 52, "coef": 0, "kind": "physical"},
+				"statuses": [{"kind": "bleed", "duration_s": 4, "coef": 0.25, "every_s": 1}]
+			}
+		]
+	},
+	{
+		"id": "mariscal_lunge",
+		"monster": "mariscal_esporon",
+		"name": "AB_MARISCAL_LUNGE",
+		"desc": "AB_MARISCAL_LUNGE_DESC",
+		"kind": "active",
+		"level": 1,
+		"cost": 0,
+		"gcd": false,
+		"icon": "brutal",
+		"cooldown_s": 10,
+		"range": 10,
+		"anim": "dash",
+		"effects": [
+			{
+				"type": "charge",
+				"distance": 10,
+				"width": 2,
+				"windup_s": 0.9,
+				"speed": 17,
+				"damage": {"base": 64, "coef": 0, "kind": "physical"},
+				"statuses": [{"kind": "stun", "duration_s": 1}]
+			}
+		]
+	},
+	{
+		"id": "mariscal_quake",
+		"monster": "mariscal_esporon",
+		"name": "AB_MARISCAL_QUAKE",
+		"desc": "AB_MARISCAL_QUAKE_DESC",
+		"kind": "active",
+		"level": 1,
+		"cost": 0,
+		"gcd": false,
+		"icon": "holy_nova",
+		"cooldown_s": 13,
+		"range": 0,
+		"anim": "cast",
+		"effects": [
+			{
+				"type": "area",
+				"at": "self",
+				"radius": 6,
+				"delay_s": 1.3,
+				"telegraph": true,
+				"damage": {"base": 70, "coef": 0, "kind": "physical"},
+				"statuses": [{"kind": "root", "duration_s": 1.5}]
+			}
+		]
+	},
+	{
+		"id": "mariscal_spores",
+		"monster": "mariscal_esporon",
+		"name": "AB_MARISCAL_SPORES",
+		"desc": "AB_MARISCAL_SPORES_DESC",
+		"kind": "active",
+		"level": 1,
+		"cost": 0,
+		"gcd": false,
+		"icon": "contagion",
+		"cooldown_s": 8,
+		"range": 14,
+		"anim": "cast",
+		"effects": [
+			{
+				"type": "area",
+				"at": "cursor",
+				"radius": 3.5,
+				"delay_s": 1,
+				"telegraph": true,
+				"pulses": 3,
+				"interval_s": 1,
+				"damage": {"base": 20, "coef": 0, "kind": "magic", "element": "poison"},
+				"statuses": [{"kind": "poison", "duration_s": 5, "magnitude": 5, "every_s": 1, "max_stacks": 3}]
+			}
+		]
 	}
 ]

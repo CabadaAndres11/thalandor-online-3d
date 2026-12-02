@@ -1,0 +1,33 @@
+{
+	"id": "espora_5",
+	"name": "QUEST_ESPORA_5",
+	"summary": "QUEST_ESPORA_5_SUM",
+	"story": false,
+	"arc": "espora",
+	"auto": false,
+	"giver": "orven",
+	"turn_in": "orven",
+	"requires": {"level": 28, "quests": ["espora_4"]},
+	"dialogues": {"offer": "espora5_orven_encargo", "progress": "espora5_orven_espera", "turn_in": "espora5_orven_entrega"},
+	"steps": [
+		{"text": "QUEST_E5_S1", "objectives": [{"type": "reach", "zone": "colonia", "point": "colonia_linde", "label": "QUEST_E5_O_LINDE"}]},
+		{
+			"text": "QUEST_E5_S2",
+			"objectives": [
+				{"type": "kill", "monster": "myconid_warrior", "count": 8, "zone": "colonia"},
+				{"type": "kill", "monster": "myconid_shaman", "count": 2, "zone": "colonia"},
+				{"type": "kill", "monster": "esporero", "count": 4, "zone": "colonia"}
+			]
+		},
+		{
+			"text": "QUEST_E5_S3",
+			"objectives": [
+				{"type": "interact", "zone": "colonia", "point": "conducto_1", "label": "QUEST_E5_O_CONDUCTO1"},
+				{"type": "interact", "zone": "colonia", "point": "conducto_2", "label": "QUEST_E5_O_CONDUCTO2"},
+				{"type": "interact", "zone": "colonia", "point": "conducto_3", "label": "QUEST_E5_O_CONDUCTO3"}
+			]
+		},
+		{"text": "QUEST_E5_S4", "objectives": [{"type": "interact", "zone": "colonia", "point": "corazon", "label": "QUEST_E5_O_CORAZON"}]}
+	],
+	"rewards": {"levels": 1, "gold": 800}
+}

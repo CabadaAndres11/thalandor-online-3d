@@ -1,0 +1,87 @@
+{
+	"name": "ZONE_HIJOS",
+	"size": [72, 64],
+	"ambience": "hijos",
+	"margin": "whisper",
+	"levels": [34, 44],
+	"terrain": {"base": "whisper", "areas": [{"kind": "grass", "area": [10, 12, 46, 44]}, {"kind": "colony", "area": [52, 0, 20, 22]}]},
+	"paths": [
+		{"points": [[0, 33], [12, 33], [33, 33]], "width": 2, "terrain": "dirt"},
+		{"points": [[36, 28], [36, 20], [44, 20]], "width": 2, "terrain": "dirt"},
+		{"points": [[36, 34], [36, 46]], "width": 2, "terrain": "dirt"},
+		{"points": [[40, 32], [50, 32]], "width": 2, "terrain": "dirt"}
+	],
+	"margin_skip": [[0, 28, 10, 10]],
+	"pieces": [
+		{"id": "memory_pool", "at": [34, 30], "rot": 0},
+		{"id": "kin_cottage", "at": [22, 18], "rot": 0},
+		{"id": "kin_cottage_small", "at": [44, 16], "rot": 0},
+		{"id": "kin_cottage", "at": [50, 34], "rot": 0},
+		{"id": "kin_cottage_small", "at": [22, 40], "rot": 0},
+		{"id": "kin_cottage", "at": [36, 46], "rot": 0},
+		{"id": "kin_cottage_small", "at": [12, 28], "rot": 0},
+		{"id": "mushroom_garden", "at": [14, 48], "rot": 0},
+		{"id": "mushroom_garden", "at": [52, 46], "rot": 0},
+		{"id": "mushroom_garden", "at": [28, 8], "rot": 0},
+		{"id": "mushroom_garden", "at": [56, 22], "rot": 0},
+		{"id": "mushroom_garden", "at": [10, 38], "rot": 0},
+		{"id": "glow_lantern", "at": [32, 28], "rot": 0},
+		{"id": "glow_lantern", "at": [38, 28], "rot": 0},
+		{"id": "glow_lantern", "at": [32, 34], "rot": 0},
+		{"id": "glow_lantern", "at": [38, 34], "rot": 0},
+		{"id": "glow_lantern", "at": [20, 32], "rot": 0},
+		{"id": "glow_lantern", "at": [46, 30], "rot": 0},
+		{"id": "glow_lantern", "at": [30, 22], "rot": 0},
+		{"id": "glow_lantern", "at": [30, 42], "rot": 0},
+		{"id": "glow_lantern", "at": [8, 33], "rot": 0},
+		{"id": "glow_lantern", "at": [16, 33], "rot": 0},
+		{"id": "mushroom_pale", "at": [26, 26], "rot": 0},
+		{"id": "mushroom_pale", "at": [42, 40], "rot": 0},
+		{"id": "mushroom_pale", "at": [18, 24], "rot": 0},
+		{"id": "mushroom_pale", "at": [46, 26], "rot": 0},
+		{"id": "mushroom_giant", "at": [60, 50], "rot": 0},
+		{"id": "mushroom_giant", "at": [8, 12], "rot": 0},
+		{"id": "mushroom_giant", "at": [62, 8], "rot": 0},
+		{"id": "vesicle_cluster", "at": [60, 10], "rot": 0},
+		{"id": "vesicle_cluster", "at": [64, 18], "rot": 0},
+		{"id": "vesicle_cluster", "at": [56, 4], "rot": 0},
+		{"id": "fungal_spire", "at": [64, 4], "rot": 0},
+		{"id": "blight_focus", "at": [58, 14], "rot": 0},
+		{"id": "colony_veins", "at": [56, 8], "rot": 0}
+	],
+	"scatter": [
+		{
+			"area": [6, 6, 60, 52],
+			"pieces": ["grass_tuft", "mushroom_pale", "grass_tuft", "shroom_glow", "rock_small"],
+			"density": 0.03,
+			"seed": 963,
+			"skip": [[10, 10, 50, 46]]
+		}
+	],
+	"npcs": [
+		{"id": "ysolde", "at": [33, 37], "facing": 0},
+		{"id": "hijo_micelio", "at": [27, 30], "facing": 90},
+		{"id": "hija_micelio", "at": [41, 36], "facing": 270}
+	],
+	"entries": {"default": [8, 33], "from_colonia": [8, 33]},
+	"respawn": [9, 33],
+	"exits": [{"area": [0, 31, 2, 5], "to": "colonia", "entry": "from_hijos"}],
+	"hordes": [
+		{
+			"area": [50, 10, 12, 10],
+			"monsters": [["myconid_warrior", 2], ["setilla", 2], ["esporero", 1]],
+			"levels": [36, 40],
+			"count": 8,
+			"respawn_s": 60,
+			"elite_chance": 0.06
+		}
+	],
+	"spawns": [{"type": "mycelial_colossus", "level": 40, "at": [60, 12], "count": 1, "radius": 1, "respawn_s": 240, "elite_chance": 1}],
+	"torches": [],
+	"quest_points": [
+		{"id": "hijos_entrada", "at": [11, 33], "radius": 4},
+		{"id": "huertos", "at": [15, 49], "radius": 2, "look": "sparkle", "text": "QUEST_E7_HUERTOS_TXT"},
+		{"id": "estanque", "at": [33, 29], "radius": 2, "look": "sparkle", "text": "QUEST_E7_ESTANQUE_TXT"},
+		{"id": "casas", "at": [40, 50], "radius": 2, "look": "sparkle", "text": "QUEST_E7_CASAS_TXT"}
+	]
+}

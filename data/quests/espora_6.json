@@ -1,0 +1,36 @@
+{
+	"id": "espora_6",
+	"name": "QUEST_ESPORA_6",
+	"summary": "QUEST_ESPORA_6_SUM",
+	"story": false,
+	"arc": "espora",
+	"auto": false,
+	"giver": "orven",
+	"turn_in": "orven",
+	"requires": {"level": 32, "quests": ["espora_5"]},
+	"dialogues": {"offer": "espora6_orven_encargo", "progress": "espora6_orven_espera", "turn_in": "espora6_orven_entrega"},
+	"steps": [
+		{
+			"text": "QUEST_E6_S1",
+			"objectives": [{"type": "reach", "zone": "colonia", "point": "puesto_mariscal", "label": "QUEST_E6_O_PUESTO"}]
+		},
+		{
+			"text": "QUEST_E6_S2",
+			"objectives": [
+				{"type": "kill", "monster": "myconid_warrior", "count": 8, "zone": "colonia"},
+				{"type": "kill", "monster": "myconid_shaman", "count": 3, "zone": "colonia"}
+			],
+			"on_done": {"scene": "mariscal"}
+		},
+		{
+			"text": "QUEST_E6_S3",
+			"objectives": [
+				{"type": "scene", "scene": "mariscal"},
+				{"type": "kill", "monster": "mariscal_esporon", "count": 1, "zone": "colonia", "label": "QUEST_E6_O_MARISCAL"}
+			],
+			"on_done": {"scene": "mariscal_retirada"}
+		},
+		{"text": "QUEST_E6_S4", "objectives": [{"type": "scene", "scene": "mariscal_retirada"}]}
+	],
+	"rewards": {"levels": 1, "gold": 1000}
+}

@@ -1,0 +1,14 @@
+{
+	"id": "orven",
+	"name": "NPC_ORVEN",
+	"role": "villager",
+	"lines": {"greet": "NPC_ORVEN_GREET"},
+	"look": {
+		"class": "mage",
+		"appearance": {"body": "male", "skin": "skin_2", "eyes": "grey", "hair_style": "bald", "hair_color": "grey", "beard": "full"},
+		"primary": "#5a4a3a",
+		"secondary": "#8a7a5a",
+		"trousers": "#3a3026",
+		"weapons": []
+	}
+}

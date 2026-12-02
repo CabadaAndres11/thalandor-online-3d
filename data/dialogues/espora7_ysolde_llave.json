@@ -1,0 +1,13 @@
+{
+	"id": "espora7_ysolde_llave",
+	"nodes": {
+		"start": {
+			"lines": [
+				["ysolde", "DLG_E7_YSOLDE_LLAVE_1"],
+				["ysolde", "DLG_E7_YSOLDE_LLAVE_2"],
+				["player", "DLG_E7_YSOLDE_LLAVE_3"],
+				["ysolde", "DLG_E7_YSOLDE_LLAVE_4"]
+			]
+		}
+	}
+}

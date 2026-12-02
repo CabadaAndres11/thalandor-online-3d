@@ -256,6 +256,7 @@ func test_mission_4_and_the_bastion_kept() -> void:
 	_reach("torre")
 	_watch("capitan_agarico")
 	assert_eq(step.call(), 5)
+	_at_point("bastion_patio") # out of his reach while he rises
 	for i in host.balance.tick_rate * 2:
 		host.tick()
 	assert_eq(_alive("capitan_agarico").size(), 1, "the Captain before his keep")
@@ -272,3 +273,90 @@ func test_mission_4_and_the_bastion_kept() -> void:
 	assert_false(Spawner._story_open(host.world_of(1), horde), "the Bastion, taken back, keeps no host")
 	_p().quests.done.erase(Q4)
 	assert_true(Spawner._story_open(host.world_of(1), horde), "while it is not taken back")
+
+
+func _points_open(zone: String) -> void:
+	var map := host.world_of(1).map
+	for n: String in map.quest_points:
+		assert_false(map.is_solid(map.quest_points[n].at), zone + ": " + n + " stands on open ground")
+
+
+func _take(q: String, giver: String, level: int) -> void:
+	assert_eq(str(NpcTalk.mark(giver, _p().quests, level, "warrior", QuestDB.load_default())), "!arc", q + " offered")
+	_near(giver)
+	_act("accept", [q])
+	assert_true(_p().quests.is_active(q), q + " taken")
+
+
+func _hand_in(q: String, npc: String) -> void:
+	assert_true(QuestRules.is_ready(host.world_of(1), _p(), q), q + " ready")
+	_near(npc)
+	_act("turn_in", [q, ""])
+	assert_true(_p().quests.is_done(q), q + " done")
+
+
+func _kills(list: Array) -> void:
+	for t: Array in list:
+		for i in int(t[1]):
+			_kill(str(t[0]))
+
+
+func test_missions_5_to_7() -> void:
+	_p().quests.done.append_array(["espora_1", "espora_2", "espora_3", "espora_4"])
+	_p().progress.level = 38
+	var step := func(q: String) -> int: return int(_p().quests.active[q].step)
+	# M5: the Heart of the Colony.
+	_go("bastion")
+	_take("espora_5", "orven", 38)
+	_go("colonia")
+	_points_open("colonia")
+	_calm()
+	_reach("colonia_linde")
+	assert_eq(step.call("espora_5"), 1)
+	_kills([["myconid_warrior", 8], ["myconid_shaman", 2], ["esporero", 4]])
+	assert_eq(step.call("espora_5"), 2)
+	for g: String in ["conducto_1", "conducto_2", "conducto_3", "corazon"]:
+		_calm()
+		_examine(g)
+	_go("bastion")
+	_hand_in("espora_5", "orven")
+	# M6: the Marshal, who withdraws.
+	_take("espora_6", "orven", 38)
+	_go("colonia")
+	_calm()
+	_reach("puesto_mariscal")
+	_kills([["myconid_warrior", 8], ["myconid_shaman", 3]])
+	assert_eq(_alive("mariscal_esporon").size(), 0, "no Marshal before his scene")
+	_watch("mariscal")
+	assert_eq(step.call("espora_6"), 2)
+	for i in host.balance.tick_rate * 2:
+		host.tick()
+	assert_eq(_alive("mariscal_esporon").size(), 1, "the Marshal at his post")
+	_calm()
+	_kill("mariscal_esporon")
+	host.tick()
+	_calm()
+	_watch("mariscal_retirada")
+	host.tick()
+	_go("bastion")
+	_hand_in("espora_6", "orven")
+	# M7: the Children of the Mycelium.
+	_take("espora_7", "orven", 38)
+	_go("hijos")
+	_points_open("hijos")
+	_calm()
+	_reach("hijos_entrada")
+	assert_eq(step.call("espora_7"), 1)
+	_near("ysolde")
+	_act("talk_done", ["ysolde", "espora7_ysolde_hablar"])
+	assert_eq(step.call("espora_7"), 2, "spoke with Ysolde")
+	for g: String in ["huertos", "estanque", "casas"]:
+		_calm()
+		_examine(g)
+	assert_eq(step.call("espora_7"), 3)
+	_kills([["myconid_warrior", 6], ["setilla", 6], ["mycelial_colossus", 1]])
+	assert_eq(step.call("espora_7"), 4, "the settlement defended")
+	_near("ysolde")
+	_act("talk_done", ["ysolde", "espora7_ysolde_llave"])
+	_go("bastion")
+	_hand_in("espora_7", "orven")

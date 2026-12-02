@@ -17,6 +17,7 @@ const GROUND := {
 	"forest": Color("#3f5530"), # the floor under the edge band (Plan 8.1.2)
 	"blight": Color("#636b3e"), # olive, withered grass of the spore lands (Plan 9.4)
 	"whisper": Color("#4a5538"), # the Whispering Wood's mossy floor (Plan 9.5)
+	"colony": Color("#4e3a46"), # the Colony's floor of flesh and mycelium (Plan 9.6)
 }
 const WATER_DEPTH := 0.12
 ## Pixels per cell of the ground texture (Plan 8.1.3).
@@ -240,7 +241,7 @@ static func ground_cells_of(layout: ZoneLayout) -> Dictionary:
 		for x in layout.size.x:
 			for z in layout.size.y:
 				if layout.in_band(Vector2i(x, z)):
-					kinds[Vector2i(x, z)] = layout.margin_kind if layout.margin_kind in ["blight", "whisper"] else "forest"
+					kinds[Vector2i(x, z)] = layout.margin_kind if layout.margin_kind in ["blight", "whisper", "colony"] else "forest"
 	for x in layout.size.x:
 		for z in layout.size.y:
 			var c := Vector2i(x, z)
@@ -260,7 +261,7 @@ func _build_ground() -> void:
 	var beyond: Color = GROUND.crypt if layout.instanced else GROUND.forest
 	if layout.margin_kind == "garden":
 		beyond = GROUND.grass # the mansion's lawn (Plan 9.1)
-	elif layout.margin_kind in ["blight", "whisper"]:
+	elif layout.margin_kind in ["blight", "whisper", "colony"]:
 		beyond = (GROUND[layout.margin_kind] as Color).darkened(0.2)
 	outer_mat.albedo_color = beyond.darkened(0.15)
 	outer_mat.roughness = 1.0

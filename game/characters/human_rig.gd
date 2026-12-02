@@ -32,6 +32,7 @@ const BODIES := {
 	"campanero_hueco": {"rig": "res://assets/characters/vox_fungal/campanero_hueco.json", "scale": 0.18},
 	"madre_zarza": {"rig": "res://assets/characters/vox_fungal/madre_zarza.json", "scale": 0.18},
 	"capitan_agarico": {"rig": "res://assets/characters/vox_fungal/capitan_agarico.json", "scale": 0.18},
+	"mariscal_esporon": {"rig": "res://assets/characters/vox_fungal/mariscal_esporon.json", "scale": 0.18},
 }
 const DEFAULT_BODY := "v1"
 const PARTS := ["hips", "torso", "head", "arm_left", "arm_right", "forearm_left", "forearm_right",

@@ -6,6 +6,7 @@
 //   bony stem hands; he carries a crooked staff with a lantern hanging from its hook.
 //   La Madre Zarza (Plan 9.5): the forest matriarch of brambles, rooted in a thorny skirt.
 //   El Capitán Agárico (Plan 9.5): short and stocky in heavy plate under a huge red cap, mace and shield.
+//   El Mariscal Esporón (Plan 9.6): a tall gaunt champion in thorned gilt armour and crimson robes.
 //   node tools/art/fungal_bosses.mjs assets/characters/vox_fungal
 import { fileURLToPath } from "node:url";
 import { Shape, GLOW } from "./vox.mjs";
@@ -258,11 +259,131 @@ function captainShield() {
   roundBox(s, [3, -7, -2], [3, -2, 3], 0, WOOD_D); // the strap
   return apaint(s, 955);
 }
+// --- El Mariscal Esporón ----------------------------------------------------------------------
+// From the user's reference sheet: a tall gaunt champion, once human, in ornate gilt armour all
+// thorns and filigree, a high collar of spikes, a long tattered crimson mantle and robes to the
+// ground; a crimson cap with a ragged frill over a bony pale face with glowing eyes; a
+// long-hafted spiked mace. Violet spore light about him.
+export const MARSHAL_PALETTE = {
+  ...COURT_PALETTE,
+  [CAP]: "#8a1a2e", [CAP_D]: "#5a1020", [CAP_L]: "#b02a40", [SPOT]: "#e8c8a0", [STEM]: "#d8c4a8", [STEM_D]: "#a08a70",
+  [BRONZE]: "#a8844e", [BRONZE_D]: "#6a4e2a", [IRON]: "#c8a468", [IRON_D]: "#4a3620",
+  [ROBE]: "#7a1428", [ROBE_D]: "#4e0c1a", [ROBE_L]: "#9a2438", [VOID]: "#0a0608", [GLOW]: "#d890ff",
+};
+const MMATS = { ...MATS, [BRONZE]: [BRONZE, BRONZE_D, IRON] };
+function mpaint(s, seed) {
+  const idxs = [], map = {};
+  for (const [m, t] of Object.entries(MMATS).map(([k, v]) => [Number(k), v])) {
+    tone(s, m, t, seed + m, [0.74, 0.18, 0.08]);
+    for (const i of t) { if (!idxs.includes(i)) idxs.push(i); map[i] = { light: t[2], shade: t[1] }; }
+  }
+  return shadeByFacing(s, idxs, map);
+}
+// Thorns of gilt out of a shape's bronze surface, pointing away from (cx, cz).
+function gthorns(s, cx, cz, n, seed, len = 3) {
+  const cl = [...s.cells.values()].filter((v) => v[3] === BRONZE || v[3] === BRONZE_D);
+  for (let i = 0; i < n && cl.length; i++) {
+    const v = cl[Math.floor(hash(i, 5, 0, seed) * cl.length)];
+    const dx = v[0] - cx, dz = v[2] - cz, d = Math.hypot(dx, dz) || 1;
+    capsule(s, [v[0], v[1], v[2]], [v[0] + (dx / d) * len, v[1] + len * 0.6, v[2] + (dz / d) * len], 0.9, 0.3, BRONZE_D);
+  }
+}
+function msHead(final) {
+  const s = new Shape();
+  ellipsoid(s, [CX, 4, 1], [6, 8, 6], STEM); // a gaunt bony face
+  for (const x of [-4, 2]) { s.box(x - 1, 5, 5, x + 1, 7, 7, VOID); s.box(x, 6, 7, x, 6, 7, GLOW); }
+  for (let x = -3; x <= 2; x++) s.put(x, 0, 7, x % 2 ? VOID : STEM_D); // bared teeth
+  for (let y = -4; y <= 2; y++) for (let a = 0; a < 60; a++) { const t = (a / 60) * Math.PI * 2; if (Math.sin(t) > -0.2 || y < -1) s.put(r(CX + Math.cos(t) * 8), y, r(1 + Math.sin(t) * 7.5), BRONZE); } // gilt gorget
+  for (let i = 0; i < 9; i++) { const t = Math.PI * (0.05 + i * 0.1), x = CX + Math.cos(t) * 8; capsule(s, [x, 0, 1 - Math.sin(t) * 7], [x * 1.4, 12 + (i % 2) * 3, 1 - Math.sin(t) * 10], 1, 0.3, BRONZE_D); } // the collar of spikes behind
+  cap(s, [CX, 11, 0], final ? 20 : 17, final ? 11 : 9, { jag: 4, tilt: 2, seed: 961, spots: final ? 12 : 9, blueBack: false });
+  return mpaint(s, 963);
+}
+function msTorso(final) {
+  const s = new Shape();
+  ellipsoid(s, [CX, 10, 0], [11, 14, 8], BRONZE); // the ornate cuirass
+  ellipsoid(s, [CX, 21, 0], [14, 6, 8], BRONZE);
+  for (let y = 2; y <= 20; y += 3) for (let a = 0; a < 40; a++) { const t = (a / 40) * Math.PI - Math.PI; const x = CX + Math.cos(t) * 10, z = 7.6; if (hash(a, y, 0, 965) < 0.5) s.put(r(x), y + r(Math.sin(a * 0.5)), r(z), BRONZE_D); } // filigree
+  ellipsoid(s, [CX, 12, 7], [3, 4, 2], ROBE); // a crimson heart-gem
+  s.put(-1, 12, 9, GLOW).put(0, 12, 9, GLOW);
+  for (const side of [-1, 1]) { ellipsoid(s, [CX + side * 15, 22, 0], [7, 6, 8], BRONZE); for (let k = 0; k < (final ? 6 : 4); k++) capsule(s, [CX + side * 16, 25, -5 + k * 3], [CX + side * (21 + k % 2 * 3), 33 + k % 2 * 3, -6 + k * 3], 1.2, 0.3, BRONZE_D); } // spiked pauldrons
+  gthorns(s, CX, 0, final ? 26 : 14, 967);
+  for (let y = 26; y >= -40; y--) for (let x = -16; x <= 15; x++) { // the crimson mantle
+    const z = -10 - (26 - y) * 0.08;
+    if (y < -24 && hash(x >> 1, y >> 1, 0, 969) < (-24 - y) / 16) continue;
+    s.put(x, y, r(z), (x + 40) % 6 === 0 ? ROBE_D : ROBE);
+  }
+  return mpaint(s, 971);
+}
+function msHips() {
+  const s = new Shape();
+  for (let y = 4; y >= -44; y--) { // robes to the ground, open at the front over gilt greaves
+    const k = (4 - y) / 48, rx = 10 + k * 6, rz = 7 + k * 5;
+    for (let x = -18; x <= 18; x++) for (let z = -14; z <= 14; z++) {
+      const d = ((x + 0.5) / rx) ** 2 + ((z + 0.5) / rz) ** 2;
+      if (d > 1 || d < (y > -40 ? 0.7 : 0)) continue;
+      if (z > 3 && Math.abs(x + 0.5) < 4 + k * 3 && y < -6) continue; // the open front
+      s.put(x, y, z, (x + 40) % 5 === 0 ? ROBE_D : ROBE);
+    }
+  }
+  tatter(s, -32, -44, 973);
+  for (let y = 4; y >= 1; y--) for (let a = 0; a < 60; a++) { const t = (a / 60) * Math.PI * 2; s.put(r(CX + Math.cos(t) * 10.5), y, r(Math.sin(t) * 7.5), BRONZE); } // the girdle
+  for (const x of [-5, 4]) { capsule(s, [x, -6, 2], [x, -40, 3], 3.6, 3.2, BRONZE); roundBox(s, [x - 3, -46, -1], [x + 3, -40, 7], 1, BRONZE_D); } // gilt greaves seen through it
+  for (let i = 0; i < 4; i++) s.box(-2, -10 - i * 6, 8, 1, -8 - i * 6, 8, BRONZE_D); // a tabard strip
+  return mpaint(s, 975);
+}
+function msArm(seed, len, final) {
+  const s = new Shape();
+  capsule(s, [CX, 0, -0.5], [CX, -len, -0.5], 4, 3.4, BRONZE);
+  for (let y = -3; y > -len; y -= 5) for (let a = 0; a < 30; a++) { const t = (a / 30) * Math.PI * 2; s.put(r(CX + Math.cos(t) * 4.2), y, r(-0.5 + Math.sin(t) * 4.2), BRONZE_D); }
+  gthorns(s, CX, -0.5, final ? 8 : 4, seed, 2);
+  return mpaint(s, seed);
+}
+function msHand(seed) {
+  const s = new Shape();
+  roundBox(s, [-4, -7, -3], [3, 0, 4], 1.4, BRONZE_D);
+  for (const x of [-3, -1, 1]) capsule(s, [x, -6, 3], [x, -9, 4], 0.8, 0.4, BRONZE);
+  return mpaint(s, seed);
+}
+export function marshalBody(final = false) {
+  const parts = {};
+  const leg = () => { const s = new Shape(); s.put(0, 0, 0, ROBE_D); return s; }; // seen under the robe
+  parts.hips = { shape: msHips(), pivot: [0, 46, 0] };
+  parts.torso = { shape: msTorso(final), pivot: [0, 53, 0], parent: "hips" };
+  parts.head = { shape: msHead(final), pivot: [0, 80, 0], parent: "torso" };
+  parts.arm_left = { shape: msArm(981, 20, final), pivot: [16, 76, 0], parent: "torso" };
+  parts.arm_right = { shape: msArm(982, 20, final), pivot: [-17, 76, 0], parent: "torso" };
+  parts.forearm_left = { shape: msArm(983, 18, final), pivot: [16, 56, 0], parent: "arm_left" };
+  parts.forearm_right = { shape: msArm(984, 18, final), pivot: [-17, 56, 0], parent: "arm_right" };
+  parts.hand_left = { shape: msHand(985), pivot: [16, 38, 0], parent: "forearm_left" };
+  parts.hand_right = { shape: msHand(986), pivot: [-17, 38, 0], parent: "forearm_right" };
+  parts.leg_left = { shape: leg(), pivot: [5, 46, 0], parent: "hips" };
+  parts.leg_right = { shape: leg(), pivot: [-6, 46, 0], parent: "hips" };
+  parts.shin_left = { shape: leg(), pivot: [5, 26, 0], parent: "leg_left" };
+  parts.shin_right = { shape: leg(), pivot: [-6, 26, 0], parent: "leg_right" };
+  return { parts, palette: MARSHAL_PALETTE };
+}
+// His long-hafted spiked mace (on the grip, y -4.5, pointing +z): a gilt haft wound with crimson,
+// a flanged head bristling with spikes, a violet spore-gem at its heart.
+function marshalMace() {
+  const s = new Shape(), CY = -4.5;
+  for (let z = -16; z <= 46; z++) s.box(-1, CY, z, 0, CY + 1, z, z % 6 < 2 ? ROBE : BRONZE_D);
+  ellipsoid(s, [CX, CY + 0.5, 52], [6, 6, 7], BRONZE);
+  for (let i = 0; i < 16; i++) {
+    const a = (i / 16) * Math.PI * 2, b = (hash(i, 2, 0, 987) - 0.5) * 2.4;
+    const dx = Math.cos(a) * Math.cos(b), dy = Math.sin(a) * Math.cos(b), dz = Math.sin(b);
+    capsule(s, [CX + dx * 5, CY + 0.5 + dy * 5, 52 + dz * 6], [CX + dx * 11, CY + 0.5 + dy * 11, 52 + dz * 12], 1.3, 0.3, BRONZE_D);
+  }
+  capsule(s, [CX, CY + 0.5, 58], [CX, CY + 0.5, 66], 1.4, 0.3, BRONZE_D);
+  ellipsoid(s, [CX, CY + 0.5, 52], [2, 2, 2], GLOW);
+  for (const z of [-17, -18]) s.box(-2, CY - 1, z, 1, CY + 2, z, BRONZE);
+  return mpaint(s, 989);
+}
 export function courtPieces() {
   return {
     weapon_campanero_lantern: { shape: lanternStaff(), part: "hand_right", tag: "weapon", palette: COURT_PALETTE },
     weapon_capitan_maza: { shape: captainMace(), part: "hand_right", tag: "weapon", palette: AGARIC_PALETTE },
     shield_capitan: { shape: captainShield(), part: "hand_left", tag: "weapon", palette: AGARIC_PALETTE },
+    weapon_mariscal_maza: { shape: marshalMace(), part: "hand_right", tag: "weapon", palette: MARSHAL_PALETTE },
   };
 }
 
@@ -383,4 +504,5 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
   writeRig("campanero_hueco", campaneroBody, outDir, res);
   writeRig("madre_zarza", zarzaBody, outDir, res);
   writeRig("capitan_agarico", agaricBody, outDir, res);
+  writeRig("mariscal_esporon", () => marshalBody(false), outDir, res);
 }

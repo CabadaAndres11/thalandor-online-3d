@@ -1,0 +1,9 @@
+{
+	"id": "espora6_orven_encargo",
+	"nodes": {
+		"start": {
+			"lines": [["orven", "DLG_E6_ORVEN_1"], ["orven", "DLG_E6_ORVEN_2"], ["player", "DLG_E6_ORVEN_3"], ["orven", "DLG_E6_ORVEN_4"]],
+			"choices": [{"text": "DLG_E6_ORVEN_ACCEPT", "action": "accept"}, {"text": "DLG_E6_ORVEN_LATER"}]
+		}
+	}
+}

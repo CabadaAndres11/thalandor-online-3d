@@ -1,0 +1,15 @@
+{
+	"id": "hijo_micelio",
+	"name": "NPC_HIJO_MICELIO",
+	"role": "villager",
+	"minor": true,
+	"lines": {"greet": "NPC_HIJO_MICELIO_GREET"},
+	"look": {
+		"class": "warrior",
+		"appearance": {"body": "male", "skin": "skin_4", "eyes": "violet", "hair_style": "short", "hair_color": "chestnut", "beard": "stubble"},
+		"primary": "#5a6a4a",
+		"secondary": "#8a7aa0",
+		"trousers": "#3a3a30",
+		"weapons": []
+	}
+}

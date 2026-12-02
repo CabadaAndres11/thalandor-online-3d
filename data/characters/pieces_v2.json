@@ -457,5 +457,12 @@
 		"offset": [3, -24, -15],
 		"tag": "weapon",
 		"hides": []
+	},
+	"weapon_mariscal_maza": {
+		"file": "res://assets/characters/pieces_v2/weapon_mariscal_maza.vox",
+		"part": "hand_right",
+		"offset": [-10, -13, -18],
+		"tag": "weapon",
+		"hides": []
 	}
 }

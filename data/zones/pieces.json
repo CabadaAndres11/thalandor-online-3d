@@ -2459,5 +2459,111 @@
 		"footprint": [[0, 0], [0, 1], [1, 0], [1, 1], [2, 0], [2, 1]],
 		"shadow": "medium",
 		"range": 90
-	}
+	},
+	"colony_veins": {
+		"vox": "res://assets/world/colony_veins.vox",
+		"scale": 0.5,
+		"offset": [-3, 0, -1],
+		"footprint": [],
+		"flat": true,
+		"shadow": "medium",
+		"range": 90
+	},
+	"vesicle_cluster": {
+		"vox": "res://assets/world/vesicle_cluster.vox",
+		"scale": 0.5,
+		"offset": [1, -1, 1],
+		"footprint": [[0, 0]],
+		"shadow": "medium",
+		"range": 90
+	},
+	"vesicle_small": {"vox": "res://assets/world/vesicle_small.vox", "scale": 0.5, "offset": [2, -2, 0], "footprint": [], "shadow": "medium", "range": 90},
+	"fungal_spire": {
+		"vox": "res://assets/world/fungal_spire.vox",
+		"scale": 0.5,
+		"offset": [-7, -12, -6],
+		"footprint": [[0, 0], [0, 1], [1, 0], [1, 1]],
+		"shadow": "medium",
+		"range": 90
+	},
+	"membrane_wall": {
+		"vox": "res://assets/world/membrane_wall.vox",
+		"scale": 0.5,
+		"offset": [1, -5, 5],
+		"footprint": [[0, 0], [1, 0], [2, 0]],
+		"shadow": "medium",
+		"range": 90
+	},
+	"spore_standard": {
+		"vox": "res://assets/world/spore_standard.vox",
+		"scale": 0.5,
+		"offset": [-5, -1, 2],
+		"footprint": [[0, 0]],
+		"shadow": "medium",
+		"range": 90
+	},
+	"colony_heart": {
+		"vox": "res://assets/world/colony_heart.vox",
+		"scale": 0.5,
+		"offset": [2, -1, 0],
+		"footprint": [
+			[0, 1],
+			[0, 2],
+			[0, 3],
+			[1, 0],
+			[1, 1],
+			[1, 2],
+			[1, 3],
+			[1, 4],
+			[2, 0],
+			[2, 1],
+			[2, 2],
+			[2, 3],
+			[2, 4],
+			[3, 0],
+			[3, 1],
+			[3, 2],
+			[3, 3],
+			[3, 4],
+			[4, 1],
+			[4, 2],
+			[4, 3]
+		],
+		"shadow": "medium",
+		"range": 90
+	},
+	"kin_cottage": {
+		"vox": "res://assets/world/kin_cottage.vox",
+		"scale": 0.5,
+		"offset": [-10, -1, -10],
+		"footprint": [[0, 0], [0, 1], [0, 2], [1, 0], [1, 1], [1, 2], [2, 0], [2, 1], [2, 2]],
+		"shadow": "medium",
+		"range": 90
+	},
+	"kin_cottage_small": {
+		"vox": "res://assets/world/kin_cottage_small.vox",
+		"scale": 0.5,
+		"offset": [-4, -1, -4],
+		"footprint": [[0, 0], [0, 1], [0, 2], [1, 0], [1, 1], [1, 2], [2, 0], [2, 1], [2, 2]],
+		"shadow": "medium",
+		"range": 90
+	},
+	"mushroom_garden": {
+		"vox": "res://assets/world/mushroom_garden.vox",
+		"scale": 0.5,
+		"offset": [2, 0, 2],
+		"footprint": [],
+		"flat": true,
+		"shadow": "medium",
+		"range": 90
+	},
+	"glow_lantern": {
+		"vox": "res://assets/world/glow_lantern.vox",
+		"scale": 0.5,
+		"offset": [10, 0, 6],
+		"footprint": [[0, 0]],
+		"shadow": "medium",
+		"range": 90
+	},
+	"memory_pool": {"vox": "res://assets/world/memory_pool.vox", "scale": 0.5, "offset": [0, 0, 0], "footprint": [[1, 1]], "shadow": "medium", "range": 90}
 }

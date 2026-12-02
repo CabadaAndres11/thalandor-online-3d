@@ -1,0 +1,14 @@
+{
+	"id": "espora5_orven_entrega",
+	"nodes": {
+		"start": {
+			"lines": [
+				["orven", "DLG_E5_ORVEN_FIN_1"],
+				["player", "DLG_E5_ORVEN_FIN_2"],
+				["orven", "DLG_E5_ORVEN_FIN_3"],
+				["orven", "DLG_E5_ORVEN_FIN_4"]
+			],
+			"choices": [{"text": "DLG_E5_ORVEN_FIN_OK", "action": "turn_in"}]
+		}
+	}
+}

@@ -1601,6 +1601,8 @@ ZONE_VALLE,Valle de los Caídos
 ZONE_TUNELES,Túneles bajo las raíces
 ZONE_SUSURROS,Bosque de los Susurros
 ZONE_BASTION,Bastión de Vhalor
+ZONE_COLONIA,La Colonia
+ZONE_HIJOS,Territorio de los Hijos del Micelio
 MAP_LEGEND_QUEST_ARC,Espora
 NPC_TEODOR,Teodor el leñero
 NPC_TEODOR_GREET,"El Valle de los Caídos queda al sur, siguiendo el sendero entre los árboles."
@@ -1790,3 +1792,114 @@ SCN_E4_CAP_5,Me arrodillaré cuando te hayas caído tú.
 SCN_E4_MUERTE_1,"La espora... me deja... Oigo otra vez... a mis hombres..."
 SCN_E4_MUERTE_2,"Perdonadme... Ella canta bajo la montaña... y su canto... llega lejos..."
 SCN_E4_MUERTE_3,"Descansa, capitán. El Bastión vuelve a ser de los vivos."
+NPC_ORVEN,Maese Orven
+NPC_ORVEN_GREET,"Fascinante. Terrible, pero fascinante. ¿Has visto cómo laten las raíces cuando nadie las mira?"
+NPC_YSOLDE,Ysolde
+NPC_YSOLDE_GREET,"Bienvenido, caminante. Aquí nadie te hará daño. Nosotros también fuimos de fuera, una vez."
+NPC_HIJO_MICELIO,Hijo del Micelio
+NPC_HIJO_MICELIO_GREET,"Mi abuela murió hace veinte años. Anoche soñé su risa... y era su risa de verdad. La red la recuerda."
+NPC_HIJA_MICELIO,Hija del Micelio
+NPC_HIJA_MICELIO_GREET,"Tus soldados nos miran como a enfermos. ¿Tú también? Aquí nadie pasa hambre, ni frío, ni está solo."
+MON_MARISCAL_ESPORON,El Mariscal Esporón
+AB_MARISCAL_SMITE,Golpe del mariscal
+AB_MARISCAL_SMITE_DESC,Un barrido de su maza larga: las espinas desgarran y hacen sangrar.
+AB_MARISCAL_LUNGE,Embestida
+AB_MARISCAL_LUNGE_DESC,"Tras un aviso, carga en línea recta y aturde a quien arrolla."
+AB_MARISCAL_QUAKE,Juicio de la red
+AB_MARISCAL_QUAKE_DESC,"Hunde la maza en el suelo: tras un aviso, el micelio brota a su alrededor y enraíza a quien esté cerca."
+AB_MARISCAL_SPORES,Nube de mando
+AB_MARISCAL_SPORES_DESC,Señala un punto y la red lo cubre de esporas que envenenan a quien las pisa.
+QUEST_ESPORA_5,El corazón de la colonia
+QUEST_ESPORA_5_SUM,"Maese Orven cree que la Colonia, más allá de la brecha del Bastión, late alrededor de un Corazón de Micelio. Quiere un fragmento."
+QUEST_E5_S1,Cruza la brecha de la muralla este del Bastión y entra en la Colonia.
+QUEST_E5_S2,La Colonia se defiende. Abre paso entre su hueste.
+QUEST_E5_S3,Examina los conductos que llevan la savia de la red.
+QUEST_E5_S4,Los conductos llevan a una hondonada. Llega al Corazón y extrae un fragmento.
+QUEST_E5_O_LINDE,Entra en la Colonia
+QUEST_E5_O_CONDUCTO1,Examina el primer conducto
+QUEST_E5_O_CONDUCTO2,Examina el segundo conducto
+QUEST_E5_O_CONDUCTO3,Examina el tercer conducto
+QUEST_E5_O_CORAZON,Extrae un fragmento del Corazón
+QUEST_E5_CONDUCTO1_TXT,"Una raíz gruesa como un brazo, caliente al tacto. Por dentro corre algo que brilla, siempre en la misma dirección: hacia el centro."
+QUEST_E5_CONDUCTO2_TXT,"Al apoyar la mano oyes voces lejanas, muchas a la vez, como un mercado visto desde una colina. Ninguna te habla a ti."
+QUEST_E5_CONDUCTO3_TXT,"Este conducto no va al centro: se hunde en la tierra, hacia el norte y hacia abajo, muy abajo."
+QUEST_E5_CORAZON_TXT,"El Corazón late más deprisa cuando te acercas. Cortas un fragmento del tamaño de un puño; sigue latiendo en tu mano, unido a algo que está muy lejos."
+QUEST_ESPORA_6,El Mariscal Esporón
+QUEST_ESPORA_6_SUM,"El fragmento del Corazón apunta al linde norte de la Colonia, donde acampa el comandante de la hueste. Orven quiere saber quién es."
+QUEST_E6_S1,Llega al puesto de mando del linde norte de la Colonia.
+QUEST_E6_S2,Acaba con la guardia del puesto.
+QUEST_E6_S3,Derrota al Mariscal Esporón.
+QUEST_E6_S4,El Mariscal se ha retirado bajo tierra.
+QUEST_E6_O_PUESTO,Llega al puesto de mando
+QUEST_E6_O_MARISCAL,Derrota al Mariscal Esporón
+QUEST_ESPORA_7,Los Hijos del Micelio
+QUEST_ESPORA_7_SUM,"Al este de la Colonia vive gente unida a la red por voluntad propia. Kaela quiere evacuarlos; Orven, entenderlos. La llave de Mycathra podría estar allí."
+QUEST_E7_S1,Sigue el camino del este de la Colonia hasta el territorio de los Hijos.
+QUEST_E7_S2,Habla con Ysolde.
+QUEST_E7_S3,"Conoce el asentamiento: los huertos, el estanque y las casas."
+QUEST_E7_S4,Una colonia salvaje ataca el asentamiento desde el noreste. Defiéndelo.
+QUEST_E7_S5,Vuelve con Ysolde.
+QUEST_E7_O_ENTRADA,Llega al territorio de los Hijos
+QUEST_E7_O_HUERTOS,Examina los huertos
+QUEST_E7_O_ESTANQUE,Examina el estanque de los recuerdos
+QUEST_E7_O_CASAS,Examina las casas
+QUEST_E7_HUERTOS_TXT,"Hileras de setas cuidadas a mano, sin una mala hierba. Alguien ha clavado un cartel: «Para todos». Debajo, con otra letra: «Gracias»."
+QUEST_E7_ESTANQUE_TXT,"Al mirar el agua ves una cocina que no conoces, una fiesta, un niño aprendiendo a nadar. No son tus recuerdos. Por un momento, lo parecen."
+QUEST_E7_CASAS_TXT,"Las setas crecen sobre las casas sin romperlas: sostienen las vigas, tapan las goteras. Dentro hay camas hechas y pan sobre la mesa."
+DLG_E5_ORVEN_1,"Ah, el que recuperó el Bastión. Soy Orven, y llevo semanas estudiando lo que la Resistencia prefiere quemar."
+DLG_E5_ORVEN_2,"Más allá de la brecha de la muralla este hay una colonia entera. Todo en ella fluye hacia un centro: un órgano, un Corazón de Micelio."
+DLG_E5_ORVEN_3,¿Y quieres que lo destruya?
+DLG_E5_ORVEN_4,"Todavía no. Quiero un fragmento. Si entiendo cómo se conecta, sabremos adónde lleva la red... y quién está al otro lado."
+DLG_E5_ORVEN_ACCEPT,Te traeré ese fragmento.
+DLG_E5_ORVEN_LATER,Ahora no.
+DLG_E5_ORVEN_ESPERA,"Cruza la brecha del este. Y no toques el Corazón con las manos desnudas... o mejor sí, y luego me cuentas qué se siente."
+DLG_E5_ORVEN_FIN_1,"¿Lo tienes? Por todos los... sigue latiendo. Mira: late al compás de algo. De algo que no está aquí."
+DLG_E5_ORVEN_FIN_2,Al tocar los conductos oí voces. Muchas.
+DLG_E5_ORVEN_FIN_3,"Porque no es una plaga, es una civilización. Antigua. Mycathra. Leí ese nombre en las ruinas del bosque y creí que era una leyenda."
+DLG_E5_ORVEN_FIN_4,"Este fragmento señala al norte. Ahí acampa alguien que da órdenes a la hueste. Descansa: pronto lo buscaremos."
+DLG_E5_ORVEN_FIN_OK,Aquí tienes el fragmento.
+DLG_E6_ORVEN_1,"El fragmento no deja de girar hacia el linde norte de la Colonia. Los exploradores hablan de estandartes y de un caballero que manda la hueste."
+DLG_E6_ORVEN_2,Kaela lo llama el Mariscal Esporón. Dicen que antes fue un campeón del reino.
+DLG_E6_ORVEN_3,¿Un hombre?
+DLG_E6_ORVEN_4,"Lo fue. Ve al linde norte, derrota a su guardia y averigua qué queda de él. Y si puedes... que no se escape."
+DLG_E6_ORVEN_ACCEPT,Iré a por el Mariscal.
+DLG_E6_ORVEN_LATER,Todavía no.
+DLG_E6_ORVEN_ESPERA,"El Mariscal sigue en el linde norte. Lleva el mando de toda la hueste: si cae, la Colonia se queda sorda."
+DLG_E6_ORVEN_FIN_1,"Lo vencí, pero el micelio se lo llevó bajo tierra. Dijo que Micelia me espera."
+DLG_E6_ORVEN_FIN_2,"Micelia... la reina de Mycathra. Si te conoce por tu nombre, es que la red habla de ti allá abajo."
+DLG_E6_ORVEN_FIN_3,"Kaela quiere lanzar un ataque ya. Yo no. Hay algo al este de la Colonia que no entendemos: gente que vive con la red... y está bien."
+DLG_E6_ORVEN_FIN_4,Descansa. Después iremos a verlos.
+DLG_E6_ORVEN_FIN_OK,Volverá a por mí.
+DLG_E7_ORVEN_1,"Al este de la Colonia hay un asentamiento: los Hijos del Micelio. Humanos, conectados a la red. Por elección."
+DLG_E7_ORVEN_2,"Kaela quiere evacuarlos por la fuerza. Yo necesito entender cómo viven unidos sin perderse. Ahí puede estar la forma de cruzar a Mycathra."
+DLG_E7_ORVEN_3,¿Y si no quieren que los salvemos?
+DLG_E7_ORVEN_4,"Entonces escúchalos. Habla con su portavoz, Ysolde. Y procura que nadie desenvaine primero."
+DLG_E7_ORVEN_ACCEPT,Iré a hablar con ellos.
+DLG_E7_ORVEN_LATER,Todavía no.
+DLG_E7_ORVEN_ESPERA,"Los Hijos están al este de la Colonia, siguiendo el camino. Ve con calma: no son enemigos."
+DLG_E7_ORVEN_FIN_1,Ysolde me dio esto. Dice que abre la frontera de Mycathra.
+DLG_E7_ORVEN_FIN_2,"Una semilla-llave... la red reconoce a quien la lleva como uno de los suyos. Nos dejarán pasar."
+DLG_E7_ORVEN_FIN_3,"Defendí su asentamiento. No son víctimas, Orven. Saben lo que han elegido."
+DLG_E7_ORVEN_FIN_4,"Lo sé. Y Kaela tendrá que aceptarlo. Ahora el camino a la capital está abierto. Lo que haya allí abajo... lo veremos juntos."
+DLG_E7_ORVEN_FIN_OK,Mycathra nos espera.
+DLG_E7_YSOLDE_1,Así que tú eres Thal An Dor. La red murmura tu nombre desde hace semanas.
+DLG_E7_YSOLDE_2,La Resistencia teme que estéis presos. Quiere sacaros de aquí.
+DLG_E7_YSOLDE_3,"Presos... Antes estaba sola, vieja y con frío. Ahora recuerdo la infancia de cien personas y nadie de los míos muere del todo."
+DLG_E7_YSOLDE_4,"No te pido que lo entiendas. Te pido que mires antes de juzgar: los huertos, el estanque, nuestras casas."
+DLG_E7_YSOLDE_5,"Miraré. Pero la reina que os escucha quiere el mundo entero, lo quiera el mundo o no."
+DLG_E7_YSOLDE_6,Lo sé. Por eso aún hablo contigo.
+DLG_E7_YSOLDE_LLAVE_1,Defendiste nuestras casas de una colonia que ya no obedece a nadie. Ni siquiera a la reina.
+DLG_E7_YSOLDE_LLAVE_2,"Toma: una semilla-llave. Con ella, la frontera de Mycathra te tomará por uno de nosotros."
+DLG_E7_YSOLDE_LLAVE_3,¿Por qué me ayudas?
+DLG_E7_YSOLDE_LLAVE_4,"Porque una unión que se impone no es una unión. Dile eso a Micelia, de parte de sus Hijos."
+SCN_E6_MAR_1,"Thal An Dor. Llegas tarde, como todos los que aún caminan solos."
+SCN_E6_MAR_2,¿Quién eres?
+SCN_E6_MAR_3,"Fui Aldren, campeón de Vhalor. Gané torneos, guerras... y lo perdí todo igual. Hasta que la red me ofreció algo mejor que la gloria."
+SCN_E6_MAR_4,"Unidad. Mil voces, ningún miedo. Ningún hombre vuelve a morir solo."
+SCN_E6_MAR_5,La reina me pidió que te pusiera a prueba. No me pidió que te dejara vivir.
+SCN_E6_MAR_6,Que lo intente ella.
+SCN_E6_RET_1,Bien... muy bien. Pocos me han hecho arrodillarme.
+SCN_E6_RET_2,Pero esto no termina aquí. La red no deja caer a los suyos.
+SCN_E6_RET_3,¡No huyas!
+SCN_E6_RET_4,"Micelia te espera, Thal An Dor. En su ciudad. Ve... y verás lo que pretendes destruir."
+SCN_E6_RET_5,Se lo ha tragado la tierra. Volverá. Tengo que contárselo a Orven.

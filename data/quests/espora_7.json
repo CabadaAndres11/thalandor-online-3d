@@ -1,0 +1,34 @@
+{
+	"id": "espora_7",
+	"name": "QUEST_ESPORA_7",
+	"summary": "QUEST_ESPORA_7_SUM",
+	"story": false,
+	"arc": "espora",
+	"auto": false,
+	"giver": "orven",
+	"turn_in": "orven",
+	"requires": {"level": 38, "quests": ["espora_6"]},
+	"dialogues": {"offer": "espora7_orven_encargo", "progress": "espora7_orven_espera", "turn_in": "espora7_orven_entrega"},
+	"steps": [
+		{"text": "QUEST_E7_S1", "objectives": [{"type": "reach", "zone": "hijos", "point": "hijos_entrada", "label": "QUEST_E7_O_ENTRADA"}]},
+		{"text": "QUEST_E7_S2", "objectives": [{"type": "talk", "npc": "ysolde", "dialogue": "espora7_ysolde_hablar"}]},
+		{
+			"text": "QUEST_E7_S3",
+			"objectives": [
+				{"type": "interact", "zone": "hijos", "point": "huertos", "label": "QUEST_E7_O_HUERTOS"},
+				{"type": "interact", "zone": "hijos", "point": "estanque", "label": "QUEST_E7_O_ESTANQUE"},
+				{"type": "interact", "zone": "hijos", "point": "casas", "label": "QUEST_E7_O_CASAS"}
+			]
+		},
+		{
+			"text": "QUEST_E7_S4",
+			"objectives": [
+				{"type": "kill", "monster": "myconid_warrior", "count": 6, "zone": "hijos"},
+				{"type": "kill", "monster": "setilla", "count": 6, "zone": "hijos"},
+				{"type": "kill", "monster": "mycelial_colossus", "count": 1, "zone": "hijos"}
+			]
+		},
+		{"text": "QUEST_E7_S5", "objectives": [{"type": "talk", "npc": "ysolde", "dialogue": "espora7_ysolde_llave"}]}
+	],
+	"rewards": {"levels": 1, "gold": 1200}
+}

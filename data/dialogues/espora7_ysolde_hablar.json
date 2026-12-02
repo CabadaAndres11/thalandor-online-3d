@@ -1,0 +1,15 @@
+{
+	"id": "espora7_ysolde_hablar",
+	"nodes": {
+		"start": {
+			"lines": [
+				["ysolde", "DLG_E7_YSOLDE_1"],
+				["player", "DLG_E7_YSOLDE_2"],
+				["ysolde", "DLG_E7_YSOLDE_3"],
+				["ysolde", "DLG_E7_YSOLDE_4"],
+				["player", "DLG_E7_YSOLDE_5"],
+				["ysolde", "DLG_E7_YSOLDE_6"]
+			]
+		}
+	}
+}

@@ -38,7 +38,6 @@
 		{"id": "bastion_wall", "at": [0, 23], "rot": 90},
 		{"id": "bastion_wall", "at": [59, 23], "rot": 270},
 		{"id": "bastion_wall", "at": [0, 27], "rot": 90},
-		{"id": "bastion_wall", "at": [59, 27], "rot": 270},
 		{"id": "bastion_wall", "at": [0, 31], "rot": 90},
 		{"id": "bastion_wall", "at": [59, 31], "rot": 270},
 		{"id": "bastion_wall", "at": [0, 35], "rot": 90},
@@ -125,12 +124,22 @@
 		{"id": "purple_growth", "at": [48, 36], "rot": 0},
 		{"id": "shroom_glow", "at": [12, 34], "rot": 0},
 		{"id": "shroom_glow", "at": [44, 38], "rot": 0},
-		{"id": "shroom_glow", "at": [24, 40], "rot": 0}
+		{"id": "shroom_glow", "at": [24, 40], "rot": 0},
+		{"id": "rubble", "at": [57, 26], "rot": 0},
+		{"id": "rubble", "at": [57, 31], "rot": 0},
+		{"id": "roots_ground", "at": [54, 26], "rot": 0}
 	],
-	"npcs": [{"id": "brom_hale", "at": [27, 47], "facing": 0}, {"id": "resistencia_vigia", "at": [33, 47], "facing": 0}],
-	"entries": {"default": [29, 48], "from_susurros": [29, 48]},
+	"npcs": [
+		{"id": "brom_hale", "at": [27, 47], "facing": 0},
+		{"id": "resistencia_vigia", "at": [33, 47], "facing": 0},
+		{"id": "orven", "at": [34, 44], "facing": 0}
+	],
+	"entries": {"default": [29, 48], "from_susurros": [29, 48], "from_colonia": [55, 28]},
 	"respawn": [29, 47],
-	"exits": [{"area": [29, 51, 1, 1], "to": "susurros", "entry": "from_bastion"}],
+	"exits": [
+		{"area": [29, 51, 1, 1], "to": "susurros", "entry": "from_bastion"},
+		{"area": [59, 27, 1, 4], "to": "colonia", "entry": "from_bastion"}
+	],
 	"hordes": [
 		{
 			"area": [14, 36, 32, 8],
