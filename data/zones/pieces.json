@@ -2451,5 +2451,13 @@
 		"footprint": [[0, 0]],
 		"shadow": "medium",
 		"range": 90
+	},
+	"cell_block": {
+		"vox": "res://assets/world/cell_block.vox",
+		"scale": 0.5,
+		"offset": [0, 0, 0],
+		"footprint": [[0, 0], [0, 1], [1, 0], [1, 1], [2, 0], [2, 1]],
+		"shadow": "medium",
+		"range": 90
 	}
 }

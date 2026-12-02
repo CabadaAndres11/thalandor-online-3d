@@ -280,9 +280,12 @@
 		}
 	],
 	"npcs": [],
-	"entries": {"default": [56, 133], "from_valle": [56, 133]},
+	"entries": {"default": [56, 133], "from_valle": [56, 133], "from_bastion": [53, 32]},
 	"respawn": [56, 130],
-	"exits": [{"area": [53, 142, 6, 2], "to": "valle", "entry": "from_susurros"}],
+	"exits": [
+		{"area": [53, 142, 6, 2], "to": "valle", "entry": "from_susurros"},
+		{"area": [53, 28, 1, 1], "to": "bastion", "entry": "from_susurros"}
+	],
 	"hordes": [
 		{
 			"area": [36, 112, 40, 16],

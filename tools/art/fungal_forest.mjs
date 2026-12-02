@@ -339,4 +339,23 @@ export function fungalForestPieces(addAny) {
     for (let y = 40; y <= 85; y++) for (let x = 5; x <= 15; x++) { const tear = y < 48 && (x + y) % 4 === 0; if (!tear) b.put(x, y, 11, (y % 9 === 0) ? GLOW : (x === 5 || x === 15 ? PURP_D : PURP)); }
     add("spore_banner", b, { footprint: [[0, 0]], range: 140 });
   }
+  // The bastion's cells (3 cells along x, 2 deep): a stone back wall and partitions, iron bars
+  // in front with one door hanging open, straw and chains inside, mycelium creeping in.
+  {
+    const s = new Shape();
+    for (let y = 0; y < 64; y++) for (let x = 0; x < 60; x++) for (let z = 0; z < 40; z++) {
+      const wall = z < 6 || x < 4 || x > 55 || (x >= 18 && x < 22) || (x >= 38 && x < 42);
+      if (wall && z < 34) s.put(x, y, z, masonry(x, y, z, 951, FORTS));
+      else if (y > 58 && z < 36) s.put(x, y, z, FORT_D);
+    }
+    for (let x = 4; x < 56; x++) for (let y = 0; y < 58; y++) {
+      if ((x >= 18 && x < 22) || (x >= 38 && x < 42)) continue;
+      if (x % 4 === 0 || y === 2 || y === 56 || y === 30) { if (!(x > 44 && x < 54 && y < 58)) s.put(x, y, 34, IRON); }
+    }
+    for (let k = 0; k < 9; k++) s.box(44 + k, k < 1 ? 0 : 2, 35 + k, 44 + k, 56, 35 + k, IRON); // the door swung out
+    for (const x0 of [6, 24, 44]) { for (let k = 0; k < 30; k++) s.put(x0 + (k * 7) % 12, 0, 10 + (k * 5) % 20, SAND); s.box(x0 + 4, 20, 6, x0 + 4, 40, 7, IRON); }
+    for (const v of s.cells.values()) if (v[1] < 3 && [FORT, FORT_D, FORT_L].includes(v[3]) && h(v[0] >> 1, 0, v[2] >> 1, 953) < 0.4) v[3] = MYC;
+    blight(s, [[50, 20, 4, 14]]);
+    add("cell_block", s, { footprint: cells(3, 2), range: 140 });
+  }
 }
