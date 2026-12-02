@@ -2,7 +2,7 @@
 // hanging moss, giant trees with buttress roots, roots that arch over the way, slabs of an old
 // road, the ruins of an older people (walls, an arch, columns, a tower stump), the violet foci
 // of the blight, the Resistance's outpost (barricade, watchtower) and the fortress taken by the
-// spore (walls, towers, the gatehouse, the keep), with the fungal pylons and banners that line
+// spore (walls, towers, the gatehouse, the keep), with the rows of cultivated mushrooms that line
 // its causeway. 20 voxels per cell (scale 0.5), like the rest of the world.
 import { Shape, GLOW } from "./vox.mjs";
 import { ellipsoid, capsule, cylinder } from "./sculpt.mjs";
@@ -323,21 +323,27 @@ export function fungalForestPieces(addAny) {
     fortify(k, 935, [[50, 140, 99, 30], [0, 90, 50, 30], [99, 60, 40, 24], [50, 190, 50, 30]]);
     add("bastion_keep", k, { footprint: cells(5, 5), range: 320 });
   }
-  // The order of Mycathra along the causeway: a fungal pylon (1 cell, about 5 m) of stacked
-  // glowing rings, and a banner of membrane on a bone-pale pole.
-  {
+  // The order of Mycathra along the causeway: tall mushrooms grown in rows, all alike (1 cell):
+  // a slender pale stem with a ring, a bell cap of dull violet with glowing gills beneath.
+  for (const [id, top, R, seed] of [["mushroom_row", 86, 17, 941], ["mushroom_row_small", 50, 11, 943]]) {
     const s = new Shape();
-    cylinder(s, [10, 0, 10], [10, 96, 10], 2.6, PALE);
-    for (let k = 0; k < 6; k++) { const y = 14 + k * 15, R = 8 - k * 0.9; for (let a = 0; a < 70; a++) { const t = (a / 70) * Math.PI * 2; for (let d = 2; d <= R; d++) s.put(r(10 + Math.cos(t) * d), y - (d > R - 1.5 ? 1 : 0), r(10 + Math.sin(t) * d), d > R - 1.5 ? GLOW : (k % 2 ? PURP : PURP_D)); } }
-    ellipsoid(s, [10, 100, 10], [4, 5, 4], GLOW);
-    roots(s, 10, 10, 5, 16, 2, 941);
+    capsule(s, [10, 0, 10], [10, top, 10], 3.6, 2.6, PALE);
+    for (const v of s.cells.values()) if (v[1] < 8 || h(v[0], v[1] >> 2, v[2], seed) < 0.12) v[3] = MYC_D;
+    for (let a = 0; a < 60; a++) { const t = (a / 60) * Math.PI * 2; for (let d = 2; d <= 5; d++) s.put(r(10 + Math.cos(t) * d), r(top * 0.62) - (d > 4 ? 1 : 0), r(10 + Math.sin(t) * d), MYC); } // the ring
+    const H = R * 0.55;
+    for (let y = -1; y <= H; y++) {
+      const k = Math.max(0, y) / H, rr = R * Math.sqrt(1 - k ** 2.2);
+      for (let dx = -R; dx <= R; dx++) for (let dz = -R; dz <= R; dz++) {
+        const d = Math.hypot(dx, dz);
+        if (d > rr) continue;
+        if (y === -1) { s.put(10 + dx, top - 1, 10 + dz, d < R - 2 && (r(Math.atan2(dz, dx) * 8) % 2 === 0) ? GLOW : PURP_D); continue; }
+        if (d < rr - 3 && rr > 4 && y < H - 2) continue;
+        s.put(10 + dx, top + y - (d > R - 3 ? 2 : 0), 10 + dz, y < 2 || d > R - 3 ? PURP_D : (h(dx >> 1, y >> 1, dz >> 1, seed) < 0.15 ? PURP_L : (h(dx >> 2, y, dz >> 2, seed + 2) < 0.5 ? PURP_D : PURP)));
+      }
+    }
+    roots(s, 10, 10, 4, 12, 1.6, seed + 1);
     for (const v of s.cells.values()) if (v[3] === ROOT || v[3] === BARK_D || v[3] === ROOT_D) v[3] = v[3] === ROOT ? MYC : MYC_D;
-    add("spore_pylon", s, { footprint: [[0, 0]], range: 160 });
-    const b = new Shape();
-    cylinder(b, [10, 0, 10], [10, 90, 10], 1.2, PALE);
-    capsule(b, [4, 86, 10], [16, 86, 10], 1, 1, PALE);
-    for (let y = 40; y <= 85; y++) for (let x = 5; x <= 15; x++) { const tear = y < 48 && (x + y) % 4 === 0; if (!tear) b.put(x, y, 11, (y % 9 === 0) ? GLOW : (x === 5 || x === 15 ? PURP_D : PURP)); }
-    add("spore_banner", b, { footprint: [[0, 0]], range: 140 });
+    add(id, s, { footprint: [[0, 0]], range: 160 });
   }
   // The bastion's cells (3 cells along x, 2 deep): a stone back wall and partitions, iron bars
   // in front with one door hanging open, straw and chains inside, mycelium creeping in.

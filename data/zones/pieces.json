@@ -2436,18 +2436,18 @@
 		"shadow": "medium",
 		"range": 90
 	},
-	"spore_pylon": {
-		"vox": "res://assets/world/spore_pylon.vox",
+	"mushroom_row": {
+		"vox": "res://assets/world/mushroom_row.vox",
 		"scale": 0.5,
-		"offset": [0, 0, -3],
+		"offset": [-7, -3, -7],
 		"footprint": [[0, 0]],
 		"shadow": "medium",
 		"range": 90
 	},
-	"spore_banner": {
-		"vox": "res://assets/world/spore_banner.vox",
+	"mushroom_row_small": {
+		"vox": "res://assets/world/mushroom_row_small.vox",
 		"scale": 0.5,
-		"offset": [3, 0, 9],
+		"offset": [-1, -3, -1],
 		"footprint": [[0, 0]],
 		"shadow": "medium",
 		"range": 90
