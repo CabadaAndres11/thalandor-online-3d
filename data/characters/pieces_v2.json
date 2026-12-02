@@ -443,5 +443,12 @@
 		"offset": [-5, -18, -14],
 		"tag": "weapon",
 		"hides": []
+	},
+	"weapon_capitan_espada": {
+		"file": "res://assets/characters/pieces_v2/weapon_capitan_espada.vox",
+		"part": "hand_right",
+		"offset": [-8, -6, -14],
+		"tag": "weapon",
+		"hides": []
 	}
 }

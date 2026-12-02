@@ -1385,5 +1385,103 @@
 				"statuses": [{"kind": "poison", "duration_s": 5, "magnitude": 3, "every_s": 1, "max_stacks": 3}]
 			}
 		]
+	},
+	{
+		"id": "agarico_cleave",
+		"monster": "capitan_agarico",
+		"name": "AB_AGARICO_CLEAVE",
+		"desc": "AB_AGARICO_CLEAVE_DESC",
+		"kind": "active",
+		"level": 1,
+		"cost": 0,
+		"gcd": false,
+		"icon": "brutal",
+		"cooldown_s": 2.4,
+		"range": 3.2,
+		"anim": "heavy",
+		"effects": [
+			{
+				"type": "melee_arc",
+				"angle_deg": 130,
+				"range": 3.4,
+				"damage": {"base": 40, "coef": 0, "kind": "physical"},
+				"statuses": [{"kind": "armor_break", "duration_s": 5, "magnitude": 0.2}]
+			}
+		]
+	},
+	{
+		"id": "agarico_charge",
+		"monster": "capitan_agarico",
+		"name": "AB_AGARICO_CHARGE",
+		"desc": "AB_AGARICO_CHARGE_DESC",
+		"kind": "active",
+		"level": 1,
+		"cost": 0,
+		"gcd": false,
+		"icon": "brutal",
+		"cooldown_s": 11,
+		"range": 9,
+		"anim": "dash",
+		"effects": [
+			{
+				"type": "charge",
+				"distance": 9,
+				"width": 2,
+				"windup_s": 1,
+				"speed": 15,
+				"damage": {"base": 50, "coef": 0, "kind": "physical"},
+				"statuses": [{"kind": "stun", "duration_s": 1}]
+			}
+		]
+	},
+	{
+		"id": "agarico_bloom",
+		"monster": "capitan_agarico",
+		"name": "AB_AGARICO_BLOOM",
+		"desc": "AB_AGARICO_BLOOM_DESC",
+		"kind": "active",
+		"level": 1,
+		"cost": 0,
+		"gcd": false,
+		"icon": "holy_nova",
+		"cooldown_s": 14,
+		"range": 0,
+		"anim": "cast",
+		"effects": [
+			{
+				"type": "area",
+				"at": "self",
+				"radius": 5,
+				"delay_s": 1.4,
+				"telegraph": true,
+				"damage": {"base": 46, "coef": 0, "kind": "magic", "element": "poison"},
+				"statuses": [{"kind": "poison", "duration_s": 5, "magnitude": 4, "every_s": 1, "max_stacks": 3}]
+			}
+		]
+	},
+	{
+		"id": "agarico_rain",
+		"monster": "capitan_agarico",
+		"name": "AB_AGARICO_RAIN",
+		"desc": "AB_AGARICO_RAIN_DESC",
+		"kind": "active",
+		"level": 1,
+		"cost": 0,
+		"gcd": false,
+		"icon": "contagion",
+		"cooldown_s": 9,
+		"range": 14,
+		"anim": "cast",
+		"effects": [
+			{
+				"type": "area",
+				"at": "cursor",
+				"radius": 3,
+				"delay_s": 1.1,
+				"telegraph": true,
+				"damage": {"base": 52, "coef": 0, "kind": "physical"},
+				"statuses": [{"kind": "slow", "duration_s": 3, "magnitude": 0.4}]
+			}
+		]
 	}
 ]

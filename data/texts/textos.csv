@@ -1730,3 +1730,63 @@ SCN_E3_ZARZA_5,Prefiero arrancarlas.
 SCN_E3_MUERTE_1,"Mis hijos... se secan... El bosque... se queda sin voz..."
 SCN_E3_MUERTE_2,"Pero el Capitán... guarda la puerta... y Ella... ya está despierta..."
 SCN_E3_MUERTE_3,"El Capitán. El Bastión. Volvamos al puesto con Edda."
+NPC_BROM_HALE,Sargento Brom Hale
+NPC_BROM_HALE_GREET,"Este patio costó mucha sangre. Ahora es nuestro, y no lo vamos a soltar."
+MON_CAPITAN_AGARICO,El Capitán Agárico
+AB_AGARICO_CLEAVE,Tajo del capitán
+AB_AGARICO_CLEAVE_DESC,Un tajo amplio con su espadón: abolla la armadura de quien lo recibe.
+AB_AGARICO_CHARGE,Carga de Vhalor
+AB_AGARICO_CHARGE_DESC,"Tras un aviso, carga en línea recta y aturde a quien arrolla."
+AB_AGARICO_BLOOM,Floración
+AB_AGARICO_BLOOM_DESC,"La amanita de su yelmo estalla en esporas a su alrededor: envenenan a quien esté cerca."
+AB_AGARICO_RAIN,Golpe de asedio
+AB_AGARICO_RAIN_DESC,"Hunde el espadón en el suelo: tras un aviso, la tierra revienta bajo un punto y ralentiza a quien la pisa."
+QUEST_ESPORA_4,El bastión caído
+QUEST_ESPORA_4_SUM,"La teniente Edda Rook quiere recuperar el Bastión de Vhalor: liberar a los prisioneros, rescatar los suministros y volver a encender sus defensas."
+QUEST_E4_S1,Cruza la puerta del Bastión de Vhalor y entra en el patio.
+QUEST_E4_S2,Libera a los prisioneros de los calabozos del oeste.
+QUEST_E4_S3,Recupera los suministros de los almacenes del este.
+QUEST_E4_S4,Vuelve a encender los braseros de las defensas.
+QUEST_E4_S5,El patio está despejado. Acércate a la torre principal.
+QUEST_E4_S6,Derrota al Capitán Agárico.
+QUEST_E4_S7,El Bastión vuelve a ser del reino.
+QUEST_E4_O_PATIO,Entra en el patio del Bastión
+QUEST_E4_O_CELDA1,Libera al prisionero de la primera celda
+QUEST_E4_O_CELDA2,Libera al prisionero de la segunda celda
+QUEST_E4_O_CELDA3,Libera al prisionero de la tercera celda
+QUEST_E4_O_ARMAS,Recupera las armas
+QUEST_E4_O_VIVERES,Recupera los víveres
+QUEST_E4_O_MEDICINAS,Recupera las medicinas
+QUEST_E4_O_BRASERO1,Enciende el brasero oeste de la puerta
+QUEST_E4_O_BRASERO2,Enciende el brasero este de la puerta
+QUEST_E4_O_BRASERO3,Enciende el brasero de la esquina suroeste
+QUEST_E4_O_BRASERO4,Enciende el brasero de la esquina sureste
+QUEST_E4_O_TORRE,Acércate a la torre principal
+QUEST_E4_O_CAPITAN,Derrota al Capitán Agárico
+QUEST_E4_CELDA1_TXT,"Fuerzas los barrotes. Un soldado de la Resistencia sale a gatas, pálido, con hilos blancos en el pelo. «Sabía que vendríais.»"
+QUEST_E4_CELDA2_TXT,"Una aldeana del Valle, dormida sobre un lecho de musgo. Despierta al tocarla y no recuerda su nombre... todavía."
+QUEST_E4_CELDA3_TXT,"Un explorador con la pierna atada a una raíz. La cortas. «El capitán... era uno de los nuestros. Él abrió la puerta.»"
+QUEST_E4_ARMAS_TXT,"Cajas de lanzas y flechas con el sello de Vhalor, intactas bajo una lona. Las cargas para la Resistencia."
+QUEST_E4_VIVERES_TXT,"Sacos de grano y barriles de agua limpia. Las setas no los han tocado: no les interesa lo que comen los vivos."
+QUEST_E4_MEDICINAS_TXT,"Un cofre de hierbas y vendas. Entre ellas, un frasco de aceite de cedro que mantiene a raya las esporas."
+QUEST_E4_BRASERO_TXT,"Raspas el micelio del brasero, echas leña seca y le prendes fuego. La llama aparta la niebla violeta."
+DLG_E4_EDDA_1,"Has hecho callar al bosque. Ahora nos toca el Bastión."
+DLG_E4_EDDA_2,"Dentro hay prisioneros, nuestros suministros y braseros que mantenían a raya las esporas. Si los encendemos, las setas no podrán volver a entrar."
+DLG_E4_EDDA_3,¿Y quién manda ahí dentro?
+DLG_E4_EDDA_4,"El Capitán Agárico. Antes fue el capitán de la guarnición. Abrió la puerta desde dentro. Yo lo conocía."
+DLG_E4_EDDA_ACCEPT,Recuperaremos el Bastión.
+DLG_E4_EDDA_LATER,Todavía no estoy listo.
+DLG_E4_EDDA_ESPERA,"Brom y sus hombres te esperan en la puerta del Bastión. No los hagas esperar mucho."
+DLG_E4_BROM_1,"¿Lo has visto caer? Entonces se acabó. Los braseros arden y el patio es nuestro."
+DLG_E4_BROM_2,Antes de morir habló de «Ella». De que está despierta.
+DLG_E4_BROM_3,"Los prisioneros la oyen cantar en sueños. Dicen que el canto llega de la Colonia, al norte... y de más lejos aún, de Mycathra."
+DLG_E4_BROM_4,"Desde hoy este bastión es un puesto de la Resistencia. Avisaré a Ser Kaela. Y tú... descansa. Lo vas a necesitar."
+DLG_E4_BROM_OK,El Bastión es vuestro.
+SCN_E4_CAP_1,"Alto. Nadie cruza este patio sin la venia del capitán de Vhalor."
+SCN_E4_CAP_2,"Tú abriste la puerta. Vendiste a tus propios hombres."
+SCN_E4_CAP_3,"Los salvé. Ya no sienten hambre, ni miedo, ni frío. Sirven a una reina que nunca los abandonará."
+SCN_E4_CAP_4,"Arrodíllate, Thal An Dor, y te daré un sitio en mi guardia."
+SCN_E4_CAP_5,Me arrodillaré cuando te hayas caído tú.
+SCN_E4_MUERTE_1,"La espora... me deja... Oigo otra vez... a mis hombres..."
+SCN_E4_MUERTE_2,"Perdonadme... Ella canta bajo la montaña... y su canto... llega lejos..."
+SCN_E4_MUERTE_3,"Descansa, capitán. El Bastión vuelve a ser de los vivos."

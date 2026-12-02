@@ -100,7 +100,13 @@ static func _held(world: SimWorld, d: Dictionary) -> bool:
 ## True when a horde or spawn point has no "requires", or some player here has all its flags.
 ## Plan 9.2: "requires": {"quest": id, "steps": [...]} opens it while some player here is on one
 ## of those steps of the quest or has finished it (the Goblin King waits for his scene).
+## Plan 9.5: "until": {"quest": id} closes it once every player here has finished that quest
+## (the Bastion of Vhalor, taken back, keeps no host).
 static func _story_open(world: SimWorld, d: Dictionary) -> bool:
+	var until: Dictionary = d.get("until", {}) if d.get("until") is Dictionary else {}
+	if until.has("quest") and not world.players.is_empty():
+		if world.players.values().all(func(p: PlayerState) -> bool: return p.quests.is_done(str(until.quest))):
+			return false
 	var req: Dictionary = d.get("requires", {}) if d.get("requires") is Dictionary else {}
 	if req.has("quest"):
 		var qid := str(req.quest)

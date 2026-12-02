@@ -1,0 +1,9 @@
+{
+	"id": "espora4_brom_entrega",
+	"nodes": {
+		"start": {
+			"lines": [["brom_hale", "DLG_E4_BROM_1"], ["player", "DLG_E4_BROM_2"], ["brom_hale", "DLG_E4_BROM_3"], ["brom_hale", "DLG_E4_BROM_4"]],
+			"choices": [{"text": "DLG_E4_BROM_OK", "action": "turn_in"}]
+		}
+	}
+}

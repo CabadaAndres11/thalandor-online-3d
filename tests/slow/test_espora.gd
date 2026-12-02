@@ -210,3 +210,65 @@ func test_mission_3() -> void:
 	_near("edda_rook")
 	_act("turn_in", [Q3, ""])
 	assert_true(_p().quests.is_done(Q3))
+
+
+func _alive(type_id: String) -> Array:
+	return host.world_of(1).monsters.values().filter(func(m: CombatEntity) -> bool: return m.type_id == type_id and m.is_alive())
+
+
+func test_mission_4_and_the_bastion_kept() -> void:
+	const Q4 := "espora_4"
+	_p().quests.done.append_array(["espora_1", "espora_2", "espora_3"])
+	_p().progress.level = 20
+	_go("susurros")
+	assert_eq(str(NpcTalk.mark("edda_rook", _p().quests, 20, "warrior", QuestDB.load_default())), "!arc")
+	_near("edda_rook")
+	_act("accept", [Q4])
+	assert_true(_p().quests.is_active(Q4))
+	var step := func() -> int: return int(_p().quests.active[Q4].step)
+	_go("bastion")
+	var map := host.world_of(1).map
+	for n: String in map.quest_points:
+		var at: Vector2i = map.quest_points[n].at
+		assert_false(map.is_solid(at), n + " stands on open ground")
+	_calm()
+	_reach("bastion_patio")
+	assert_eq(step.call(), 1, "in the courtyard")
+	for g: String in ["celda_1", "celda_2", "celda_3"]:
+		_calm()
+		_examine(g)
+	for t: Array in [["myconid_warrior", 6], ["myconid_shaman", 3]]:
+		for i in int(t[1]):
+			_kill(str(t[0]))
+	assert_eq(step.call(), 2, "the prisoners free")
+	for g: String in ["suministros_1", "suministros_2", "suministros_3"]:
+		_calm()
+		_examine(g)
+	assert_eq(step.call(), 3, "the supplies back")
+	for g: String in ["brasero_1", "brasero_2", "brasero_3", "brasero_4"]:
+		_calm()
+		_examine(g)
+	assert_eq(step.call(), 4, "the braziers lit")
+	for i in host.balance.tick_rate * 2:
+		host.tick()
+	assert_eq(_alive("capitan_agarico").size(), 0, "no Captain before his step")
+	_calm()
+	_reach("torre")
+	_watch("capitan_agarico")
+	assert_eq(step.call(), 5)
+	for i in host.balance.tick_rate * 2:
+		host.tick()
+	assert_eq(_alive("capitan_agarico").size(), 1, "the Captain before his keep")
+	_calm()
+	_kill("capitan_agarico")
+	host.tick()
+	_calm()
+	_watch("capitan_agarico_muerte")
+	host.tick()
+	_near("brom_hale")
+	_act("turn_in", [Q4, ""])
+	assert_true(_p().quests.is_done(Q4))
+	var horde: Dictionary = ZoneLayout.load_id("bastion").hordes[0]
+	assert_false(Spawner._story_open(host.world_of(1), horde), "the Bastion, taken back, keeps no host")
+	_p().quests.done.erase(Q4)
+	assert_true(Spawner._story_open(host.world_of(1), horde), "while it is not taken back")

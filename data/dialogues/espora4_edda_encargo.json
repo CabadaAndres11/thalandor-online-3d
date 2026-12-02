@@ -1,0 +1,9 @@
+{
+	"id": "espora4_edda_encargo",
+	"nodes": {
+		"start": {
+			"lines": [["edda_rook", "DLG_E4_EDDA_1"], ["edda_rook", "DLG_E4_EDDA_2"], ["player", "DLG_E4_EDDA_3"], ["edda_rook", "DLG_E4_EDDA_4"]],
+			"choices": [{"text": "DLG_E4_EDDA_ACCEPT", "action": "accept"}, {"text": "DLG_E4_EDDA_LATER"}]
+		}
+	}
+}

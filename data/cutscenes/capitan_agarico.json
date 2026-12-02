@@ -1,0 +1,23 @@
+{
+	"id": "capitan_agarico",
+	"skippable": true,
+	"stage": "here",
+	"actors": {"yo": {"player": true, "at": [30.5, 25.5], "facing": 180}, "capitan": {"monster": "capitan_agarico", "at": [30.5, 19.5], "facing": 0}},
+	"tracks": [
+		[
+			{"camera": {"at": [37, 6.5, 29], "look": [30.5, 3.2, 20.5], "fov": 46}, "time": 0},
+			{"camera": {"at": [34.5, 5, 26], "look": [30.5, 3.6, 20]}, "time": 24, "ease": "in_out"}
+		],
+		[
+			{"fade": "in", "time": 0.6},
+			{"line": ["capitan", "SCN_E4_CAP_1"], "time": 3.8},
+			{"line": ["player", "SCN_E4_CAP_2"], "time": 2.4},
+			{"line": ["capitan", "SCN_E4_CAP_3"], "time": 4},
+			{"pose": ["capitan", "cast"], "time": 0.8},
+			{"shake": "", "time": 0.6},
+			{"line": ["capitan", "SCN_E4_CAP_4"], "time": 3.6},
+			{"line": ["player", "SCN_E4_CAP_5"], "time": 2},
+			{"fade": "out", "time": 0.8}
+		]
+	]
+}

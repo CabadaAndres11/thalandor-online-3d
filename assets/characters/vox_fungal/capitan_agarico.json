@@ -1,0 +1,185 @@
+{
+	"parts": {
+		"hips": {
+			"file": "res://assets/characters/vox_fungal/capitan_agarico_hips.vox",
+			"pivot": [
+				0,
+				46,
+				0
+			],
+			"offset": [
+				-12,
+				-10,
+				-8
+			]
+		},
+		"torso": {
+			"file": "res://assets/characters/vox_fungal/capitan_agarico_torso.vox",
+			"pivot": [
+				0,
+				53,
+				0
+			],
+			"offset": [
+				-21,
+				-30,
+				-12
+			],
+			"parent": "hips"
+		},
+		"head": {
+			"file": "res://assets/characters/vox_fungal/capitan_agarico_head.vox",
+			"pivot": [
+				0,
+				81,
+				0
+			],
+			"offset": [
+				-15,
+				-2,
+				-15
+			],
+			"parent": "torso"
+		},
+		"arm_left": {
+			"file": "res://assets/characters/vox_fungal/capitan_agarico_arm_left.vox",
+			"pivot": [
+				18,
+				76,
+				0
+			],
+			"offset": [
+				-6,
+				-23,
+				-6
+			],
+			"parent": "torso"
+		},
+		"arm_right": {
+			"file": "res://assets/characters/vox_fungal/capitan_agarico_arm_right.vox",
+			"pivot": [
+				-19,
+				76,
+				0
+			],
+			"offset": [
+				-6,
+				-23,
+				-6
+			],
+			"parent": "torso"
+		},
+		"forearm_left": {
+			"file": "res://assets/characters/vox_fungal/capitan_agarico_forearm_left.vox",
+			"pivot": [
+				18,
+				56,
+				0
+			],
+			"offset": [
+				-5,
+				-21,
+				-5
+			],
+			"parent": "arm_left"
+		},
+		"forearm_right": {
+			"file": "res://assets/characters/vox_fungal/capitan_agarico_forearm_right.vox",
+			"pivot": [
+				-19,
+				56,
+				0
+			],
+			"offset": [
+				-5,
+				-21,
+				-5
+			],
+			"parent": "arm_right"
+		},
+		"hand_left": {
+			"file": "res://assets/characters/vox_fungal/capitan_agarico_hand_left.vox",
+			"pivot": [
+				18,
+				38,
+				0
+			],
+			"offset": [
+				-4,
+				-8,
+				-3
+			],
+			"parent": "forearm_left"
+		},
+		"hand_right": {
+			"file": "res://assets/characters/vox_fungal/capitan_agarico_hand_right.vox",
+			"pivot": [
+				-19,
+				38,
+				0
+			],
+			"offset": [
+				-4,
+				-8,
+				-3
+			],
+			"parent": "forearm_right"
+		},
+		"leg_left": {
+			"file": "res://assets/characters/vox_fungal/capitan_agarico_leg_left.vox",
+			"pivot": [
+				6,
+				46,
+				0
+			],
+			"offset": [
+				-6,
+				-23,
+				-6
+			],
+			"parent": "hips"
+		},
+		"leg_right": {
+			"file": "res://assets/characters/vox_fungal/capitan_agarico_leg_right.vox",
+			"pivot": [
+				-7,
+				46,
+				0
+			],
+			"offset": [
+				-6,
+				-23,
+				-6
+			],
+			"parent": "hips"
+		},
+		"shin_left": {
+			"file": "res://assets/characters/vox_fungal/capitan_agarico_shin_left.vox",
+			"pivot": [
+				6,
+				26,
+				0
+			],
+			"offset": [
+				-6,
+				-26,
+				-5
+			],
+			"parent": "leg_left"
+		},
+		"shin_right": {
+			"file": "res://assets/characters/vox_fungal/capitan_agarico_shin_right.vox",
+			"pivot": [
+				-7,
+				26,
+				0
+			],
+			"offset": [
+				-6,
+				-26,
+				-5
+			],
+			"parent": "leg_right"
+		}
+	}
+}

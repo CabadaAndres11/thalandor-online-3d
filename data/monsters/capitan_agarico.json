@@ -1,0 +1,32 @@
+{
+	"id": "capitan_agarico",
+	"name": "MON_CAPITAN_AGARICO",
+	"model": "humanoid:capitan_agarico",
+	"tint": "#b8302a",
+	"scale": 1.7,
+	"radius": 0.85,
+	"speed": 3.4,
+	"stats": {"max_hp": 2400, "armor": 40, "attack_power": 30, "crit_chance": 0.08},
+	"aggro_range": 12,
+	"leash_range": 26,
+	"attack_range": 3.2,
+	"behavior": "boss",
+	"boss": true,
+	"abilities": ["agarico_cleave"],
+	"specials": [
+		{"ability": "agarico_charge", "from_phase": 1, "min_range": 4, "max_range": 9},
+		{"ability": "agarico_bloom", "from_phase": 2, "max_range": 5},
+		{"ability": "agarico_rain", "from_phase": 3, "max_range": 14}
+	],
+	"summon": {"type": "myconid_warrior", "count": 2, "every_s": 22, "from_phase": 2, "max_alive": 4},
+	"look": {
+		"skin": "#c4ab92",
+		"eyes": "#ffb04a",
+		"hair": "#b8302a",
+		"primary": "#7c7e82",
+		"secondary": "#5a1a22",
+		"trousers": "#4e5054",
+		"pieces": ["weapon_capitan_espada"],
+		"body": "capitan_agarico"
+	}
+}

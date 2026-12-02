@@ -1,0 +1,57 @@
+{
+	"id": "espora_4",
+	"name": "QUEST_ESPORA_4",
+	"summary": "QUEST_ESPORA_4_SUM",
+	"story": false,
+	"arc": "espora",
+	"auto": false,
+	"giver": "edda_rook",
+	"turn_in": "brom_hale",
+	"requires": {"level": 20, "quests": ["espora_3"]},
+	"dialogues": {"offer": "espora4_edda_encargo", "progress": "espora4_edda_espera", "turn_in": "espora4_brom_entrega"},
+	"steps": [
+		{"text": "QUEST_E4_S1", "objectives": [{"type": "reach", "zone": "bastion", "point": "bastion_patio", "label": "QUEST_E4_O_PATIO"}]},
+		{
+			"text": "QUEST_E4_S2",
+			"objectives": [
+				{"type": "interact", "zone": "bastion", "point": "celda_1", "label": "QUEST_E4_O_CELDA1"},
+				{"type": "interact", "zone": "bastion", "point": "celda_2", "label": "QUEST_E4_O_CELDA2"},
+				{"type": "interact", "zone": "bastion", "point": "celda_3", "label": "QUEST_E4_O_CELDA3"},
+				{"type": "kill", "monster": "myconid_warrior", "count": 6, "zone": "bastion"},
+				{"type": "kill", "monster": "myconid_shaman", "count": 3, "zone": "bastion"}
+			]
+		},
+		{
+			"text": "QUEST_E4_S3",
+			"objectives": [
+				{"type": "interact", "zone": "bastion", "point": "suministros_1", "label": "QUEST_E4_O_ARMAS"},
+				{"type": "interact", "zone": "bastion", "point": "suministros_2", "label": "QUEST_E4_O_VIVERES"},
+				{"type": "interact", "zone": "bastion", "point": "suministros_3", "label": "QUEST_E4_O_MEDICINAS"}
+			]
+		},
+		{
+			"text": "QUEST_E4_S4",
+			"objectives": [
+				{"type": "interact", "zone": "bastion", "point": "brasero_1", "label": "QUEST_E4_O_BRASERO1"},
+				{"type": "interact", "zone": "bastion", "point": "brasero_2", "label": "QUEST_E4_O_BRASERO2"},
+				{"type": "interact", "zone": "bastion", "point": "brasero_3", "label": "QUEST_E4_O_BRASERO3"},
+				{"type": "interact", "zone": "bastion", "point": "brasero_4", "label": "QUEST_E4_O_BRASERO4"}
+			]
+		},
+		{
+			"text": "QUEST_E4_S5",
+			"objectives": [{"type": "reach", "zone": "bastion", "point": "torre", "label": "QUEST_E4_O_TORRE"}],
+			"on_done": {"scene": "capitan_agarico"}
+		},
+		{
+			"text": "QUEST_E4_S6",
+			"objectives": [
+				{"type": "scene", "scene": "capitan_agarico"},
+				{"type": "kill", "monster": "capitan_agarico", "count": 1, "zone": "bastion", "label": "QUEST_E4_O_CAPITAN"}
+			],
+			"on_done": {"scene": "capitan_agarico_muerte"}
+		},
+		{"text": "QUEST_E4_S7", "objectives": [{"type": "scene", "scene": "capitan_agarico_muerte"}]}
+	],
+	"rewards": {"levels": 1, "gold": 600}
+}

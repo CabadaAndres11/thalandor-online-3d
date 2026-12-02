@@ -127,7 +127,7 @@
 		{"id": "shroom_glow", "at": [44, 38], "rot": 0},
 		{"id": "shroom_glow", "at": [24, 40], "rot": 0}
 	],
-	"npcs": [],
+	"npcs": [{"id": "brom_hale", "at": [27, 47], "facing": 0}, {"id": "resistencia_vigia", "at": [33, 47], "facing": 0}],
 	"entries": {"default": [29, 48], "from_susurros": [29, 48]},
 	"respawn": [29, 47],
 	"exits": [{"area": [29, 51, 1, 1], "to": "susurros", "entry": "from_bastion"}],
@@ -138,7 +138,8 @@
 			"levels": [20, 22],
 			"count": 7,
 			"respawn_s": 60,
-			"elite_chance": 0.05
+			"elite_chance": 0.05,
+			"until": {"quest": "espora_4"}
 		},
 		{
 			"area": [10, 8, 10, 30],
@@ -146,7 +147,8 @@
 			"levels": [21, 23],
 			"count": 5,
 			"respawn_s": 60,
-			"elite_chance": 0.05
+			"elite_chance": 0.05,
+			"until": {"quest": "espora_4"}
 		},
 		{
 			"area": [40, 24, 14, 14],
@@ -154,10 +156,46 @@
 			"levels": [22, 24],
 			"count": 6,
 			"respawn_s": 60,
-			"elite_chance": 0.06
+			"elite_chance": 0.06,
+			"until": {"quest": "espora_4"}
 		}
 	],
-	"spawns": [{"type": "mycelial_colossus", "level": 25, "at": [30, 26], "count": 1, "radius": 1, "respawn_s": 300, "elite_chance": 1}],
+	"spawns": [
+		{
+			"type": "mycelial_colossus",
+			"level": 25,
+			"at": [30, 26],
+			"count": 1,
+			"radius": 1,
+			"respawn_s": 300,
+			"elite_chance": 1,
+			"until": {"quest": "espora_4"}
+		},
+		{
+			"type": "capitan_agarico",
+			"level": 24,
+			"at": [30, 19],
+			"count": 1,
+			"radius": 0,
+			"boss_respawn_s": 300,
+			"elite_chance": 0,
+			"requires": {"quest": "espora_4", "steps": [5]},
+			"until": {"quest": "espora_4"}
+		}
+	],
 	"torches": [],
-	"quest_points": []
+	"quest_points": [
+		{"id": "bastion_patio", "at": [29, 44], "radius": 4},
+		{"id": "celda_1", "at": [7, 11], "radius": 2, "look": "sparkle", "text": "QUEST_E4_CELDA1_TXT"},
+		{"id": "celda_2", "at": [7, 19], "radius": 2, "look": "sparkle", "text": "QUEST_E4_CELDA2_TXT"},
+		{"id": "celda_3", "at": [7, 27], "radius": 2, "look": "sparkle", "text": "QUEST_E4_CELDA3_TXT"},
+		{"id": "suministros_1", "at": [41, 14], "radius": 2, "look": "sparkle", "text": "QUEST_E4_ARMAS_TXT"},
+		{"id": "suministros_2", "at": [45, 20], "radius": 2, "look": "sparkle", "text": "QUEST_E4_VIVERES_TXT"},
+		{"id": "suministros_3", "at": [50, 24], "radius": 2, "look": "sparkle", "text": "QUEST_E4_MEDICINAS_TXT"},
+		{"id": "brasero_1", "at": [24, 45], "radius": 2, "look": "sparkle", "text": "QUEST_E4_BRASERO_TXT"},
+		{"id": "brasero_2", "at": [35, 45], "radius": 2, "look": "sparkle", "text": "QUEST_E4_BRASERO_TXT"},
+		{"id": "brasero_3", "at": [7, 45], "radius": 2, "look": "sparkle", "text": "QUEST_E4_BRASERO_TXT"},
+		{"id": "brasero_4", "at": [52, 45], "radius": 2, "look": "sparkle", "text": "QUEST_E4_BRASERO_TXT"},
+		{"id": "torre", "at": [30, 24], "radius": 4}
+	]
 }
