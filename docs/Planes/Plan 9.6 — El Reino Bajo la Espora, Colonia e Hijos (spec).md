@@ -9,7 +9,7 @@ estado: aprobada
 Tercer tramo del arco ([[D-023 Arco de la Espora en zonas propias]]), niveles 28–44, a partir del documento de desarrollo del arco. Se hace ya, antes de que la historia principal llegue a esos niveles.
 
 ## Zonas (diseñadas por Claude, sin referencia)
-- **La Colonia** (zona grande, 28–38): se entra por una poterna nueva en la muralla norte del Bastión. Suelo de micelio, túneles y arcos de raíces, vesículas que laten, torres fúngicas y membranas; cada vez más orgánica hacia el centro. En una hondonada central, el **Corazón de Micelio**: un órgano gigante que late y brilla. En el linde norte, el puesto de mando del Mariscal. Una salida al Territorio de los Hijos.
+- **La Colonia** (zona grande, 28–38): se entra por una brecha en la muralla este del Bastión. Suelo de micelio, túneles y arcos de raíces, vesículas que laten, torres fúngicas y membranas; cada vez más orgánica hacia el centro. En una hondonada central, el **Corazón de Micelio**: un órgano gigante que late y brilla. En el linde norte, el puesto de mando del Mariscal. Una salida al Territorio de los Hijos.
 - **Territorio de los Hijos del Micelio** (zona pequeña, 34–44): un asentamiento humano unido a la red, tranquilo: casas tomadas con cuidado por los hongos, huertos de setas, faroles de bioluminiscencia, un estanque de recuerdos compartidos. Pocos enemigos y solo en sus bordes.
 
 ## Personajes
