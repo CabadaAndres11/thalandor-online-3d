@@ -106,6 +106,12 @@ func show_for(inv: Inventory, class_id: String, level: int) -> void:
 		slot.class_id = class_id
 		slot.level = level
 		slot.worn = _worn_for(it, inv, db)
+		# An empty off hand is no reason to mark (it stays empty under a two-hander, or by choice).
+		slot.mark_upgrades = not (it != null and str(db.base(it.base_id).get("slot", "")) == "offhand" and slot.worn == null)
+		# A weapon is weighed against both hands; an empty off hand does not count.
+		var off: Item = inv.equipment.get("offhand")
+		var is_weapon := it != null and str(db.base(it.base_id).get("slot", "")) == "main"
+		slot.worn_alt = off if is_weapon and off != null and str(db.base(off.base_id).get("slot", "")) == "main" else null
 		slot.set_item(it)
 	_gold.text = tr("INV_GOLD") % inv.gold
 	if selected >= inv.bag.size() or (selected >= 0 and inv.bag[selected] == null):

@@ -62,10 +62,14 @@ func test_upgrade_mark() -> void:
 	s.level = 10
 	s.worn = null
 	s.set_item(ItemRoll.new_item("sword_t1", 3))
+	assert_false(s.upgrade(), "the character window's slots never mark")
+	s.mark_upgrades = true
 	assert_true(s.upgrade(), "nothing worn there: an upgrade")
 	s.worn = ItemRoll.new_item("sword_t3", 10)
 	s.set_item(ItemRoll.new_item("sword_t1", 3))
 	assert_false(s.upgrade(), "weaker than what is worn")
+	s.worn_alt = ItemRoll.new_item("sword_t1", 1)
+	assert_true(s.upgrade(), "better than the weapon in the off hand")
 
 
 func test_item_card() -> void:

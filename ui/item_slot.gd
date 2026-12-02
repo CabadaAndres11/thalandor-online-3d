@@ -21,6 +21,10 @@ var item: Item
 var class_id: String = ""
 var level: int = 1
 var worn: Item
+## Plan 9.3: a second worn item to weigh (a weapon in the off hand; null when it is empty).
+var worn_alt: Item
+## Only bag slots mark upgrades (not the character window's worn gear).
+var mark_upgrades: bool = false
 var _icon: TextureRect
 var _count: Label
 var _hint: Label
@@ -115,13 +119,16 @@ func set_selected(on: bool) -> void:
 ## they leave empty, or with more in its stats than what they wear there.
 func upgrade() -> bool:
 	var db := ItemDB.load_default()
-	if item == null or class_id == "" or unusable() or db.is_consumable(item.base_id) or db.is_quest(item.base_id):
+	if not mark_upgrades or item == null or class_id == "" or unusable() or db.is_consumable(item.base_id) or db.is_quest(item.base_id):
 		return false
 	if str(db.base(item.base_id).get("slot", "")) in ["", "material", "junk"]:
 		return false
 	if worn == null:
 		return true
-	return _score(item, db) > _score(worn, db) + 0.001
+	var weakest := _score(worn, db)
+	if worn_alt != null:
+		weakest = minf(weakest, _score(worn_alt, db))
+	return _score(item, db) > weakest + 0.001
 
 
 static func _score(it: Item, db: ItemDB) -> float:
