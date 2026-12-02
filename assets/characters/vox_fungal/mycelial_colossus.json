@@ -1,0 +1,185 @@
+{
+	"parts": {
+		"hips": {
+			"file": "res://assets/characters/vox_fungal/mycelial_colossus_hips.vox",
+			"pivot": [
+				0,
+				46,
+				0
+			],
+			"offset": [
+				-16,
+				-16,
+				-12
+			]
+		},
+		"torso": {
+			"file": "res://assets/characters/vox_fungal/mycelial_colossus_torso.vox",
+			"pivot": [
+				0,
+				53,
+				0
+			],
+			"offset": [
+				-25,
+				-4,
+				-25
+			],
+			"parent": "hips"
+		},
+		"head": {
+			"file": "res://assets/characters/vox_fungal/mycelial_colossus_head.vox",
+			"pivot": [
+				0,
+				80,
+				8
+			],
+			"offset": [
+				-28,
+				-3,
+				-25
+			],
+			"parent": "torso"
+		},
+		"arm_left": {
+			"file": "res://assets/characters/vox_fungal/mycelial_colossus_arm_left.vox",
+			"pivot": [
+				22,
+				76,
+				0
+			],
+			"offset": [
+				-10,
+				-26,
+				-10
+			],
+			"parent": "torso"
+		},
+		"arm_right": {
+			"file": "res://assets/characters/vox_fungal/mycelial_colossus_arm_right.vox",
+			"pivot": [
+				-23,
+				76,
+				0
+			],
+			"offset": [
+				-10,
+				-26,
+				-9
+			],
+			"parent": "torso"
+		},
+		"forearm_left": {
+			"file": "res://assets/characters/vox_fungal/mycelial_colossus_forearm_left.vox",
+			"pivot": [
+				22,
+				55,
+				0
+			],
+			"offset": [
+				-9,
+				-24,
+				-9
+			],
+			"parent": "arm_left"
+		},
+		"forearm_right": {
+			"file": "res://assets/characters/vox_fungal/mycelial_colossus_forearm_right.vox",
+			"pivot": [
+				-23,
+				55,
+				0
+			],
+			"offset": [
+				-9,
+				-24,
+				-9
+			],
+			"parent": "arm_right"
+		},
+		"hand_left": {
+			"file": "res://assets/characters/vox_fungal/mycelial_colossus_hand_left.vox",
+			"pivot": [
+				22,
+				36,
+				0
+			],
+			"offset": [
+				-5,
+				-18,
+				-4
+			],
+			"parent": "forearm_left"
+		},
+		"hand_right": {
+			"file": "res://assets/characters/vox_fungal/mycelial_colossus_hand_right.vox",
+			"pivot": [
+				-23,
+				36,
+				0
+			],
+			"offset": [
+				-5,
+				-10,
+				-4
+			],
+			"parent": "forearm_right"
+		},
+		"leg_left": {
+			"file": "res://assets/characters/vox_fungal/mycelial_colossus_leg_left.vox",
+			"pivot": [
+				9,
+				46,
+				0
+			],
+			"offset": [
+				-10,
+				-25,
+				-10
+			],
+			"parent": "hips"
+		},
+		"leg_right": {
+			"file": "res://assets/characters/vox_fungal/mycelial_colossus_leg_right.vox",
+			"pivot": [
+				-10,
+				46,
+				0
+			],
+			"offset": [
+				-10,
+				-25,
+				-9
+			],
+			"parent": "hips"
+		},
+		"shin_left": {
+			"file": "res://assets/characters/vox_fungal/mycelial_colossus_shin_left.vox",
+			"pivot": [
+				9,
+				26,
+				0
+			],
+			"offset": [
+				-9,
+				-26,
+				-6
+			],
+			"parent": "leg_left"
+		},
+		"shin_right": {
+			"file": "res://assets/characters/vox_fungal/mycelial_colossus_shin_right.vox",
+			"pivot": [
+				-10,
+				26,
+				0
+			],
+			"offset": [
+				-9,
+				-26,
+				-6
+			],
+			"parent": "leg_right"
+		}
+	}
+}

@@ -1,0 +1,29 @@
+{
+	"id": "mycelial_colossus",
+	"name": "MON_MYCELIAL_COLOSSUS",
+	"model": "humanoid:mycelial_colossus",
+	"tint": "#b8402e",
+	"scale": 1.9,
+	"radius": 0.9,
+	"speed": 3.2,
+	"stats": {"max_hp": 520, "armor": 28, "attack_power": 22, "crit_chance": 0.05},
+	"aggro_range": 9,
+	"leash_range": 22,
+	"attack_range": 3,
+	"behavior": "charger",
+	"charge": {"ability": "colossus_charge", "min_range": 3, "max_range": 8},
+	"pack": true,
+	"pack_group": "fungal",
+	"pack_radius": 10,
+	"abilities": ["colossus_slam"],
+	"look": {
+		"skin": "#cdd6da",
+		"eyes": "#8fe8ff",
+		"hair": "#b8402e",
+		"primary": "#b8402e",
+		"secondary": "#3f6c92",
+		"trousers": "#5e8a5a",
+		"pieces": ["weapon_colossus_trunk"],
+		"body": "mycelial_colossus"
+	}
+}

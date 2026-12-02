@@ -1,0 +1,29 @@
+{
+	"id": "myconid_shaman",
+	"name": "MON_MYCONID_SHAMAN",
+	"model": "humanoid:myconid_shaman",
+	"tint": "#b8402e",
+	"scale": 1.05,
+	"radius": 0.4,
+	"speed": 3.4,
+	"stats": {"max_hp": 80, "armor": 4, "attack_power": 12, "crit_chance": 0.05},
+	"aggro_range": 12,
+	"leash_range": 24,
+	"attack_range": 10,
+	"behavior": "ranged_kite",
+	"kite_range": 5,
+	"pack": true,
+	"pack_group": "fungal",
+	"pack_radius": 10,
+	"abilities": ["myconid_spore_bolt"],
+	"look": {
+		"skin": "#cdd6da",
+		"eyes": "#8fe8ff",
+		"hair": "#b8402e",
+		"primary": "#b8402e",
+		"secondary": "#3f6c92",
+		"trousers": "#5e8a5a",
+		"pieces": ["weapon_myconid_staff"],
+		"body": "myconid_shaman"
+	}
+}

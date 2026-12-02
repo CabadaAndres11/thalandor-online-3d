@@ -67,9 +67,12 @@ static func tick(world: SimWorld, m: MonsterState) -> void:
 		return
 	m.target_id = target.id
 	var gap := Effects.flat(m.position).distance_to(Effects.flat(target.position)) - target.radius
+	var rooted := bool(m.def.get("rooted", false))
+	if m.def.has("summon") and str(m.def.get("behavior", "")) != "boss":
+		_maybe_summon(world, m) # Plan 9.4: the fungal maw grows sproutlings while it fights
 	match str(m.def.get("behavior", "melee")):
 		"ranged_kite":
-			if gap < float(m.def.get("kite_range", 5.0)) and _back_away(world, m, target):
+			if not rooted and gap < float(m.def.get("kite_range", 5.0)) and _back_away(world, m, target):
 				m.ai = MonsterState.CHASE
 				return
 		"boss":
@@ -89,8 +92,18 @@ static func tick(world: SimWorld, m: MonsterState) -> void:
 		if to.length() > 0.01:
 			m.facing = atan2(to.x, to.y)
 		for ab: String in m.def.get("abilities", []):
+			# Plan 9.4: an ability with a shorter reach than the gap is skipped (the maw bites
+			# close and grabs from afar).
+			if gap > float(world.abilities.resolved(ab, "", world.upgrades).get("range", 999.0)) + 0.5:
+				continue
 			if Combat.try_cast(world, m, ab, target.position):
 				break
+		return
+	if rooted:
+		# Plan 9.4: rooted in the ground, it never walks; a foe that keeps well away is let go.
+		m.ai = MonsterState.ATTACK
+		if gap > float(m.def.get("aggro_range", 8.0)) * 1.5:
+			m.threat.erase(target.id)
 		return
 	m.ai = MonsterState.CHASE
 	if not _move_toward(world, m, target.position):
@@ -404,7 +417,7 @@ static func _maybe_summon(world: SimWorld, m: MonsterState) -> void:
 			pos = m.position
 		var g_type := str(s.get("type", "cultist"))
 		var g := MonsterDB.load_default().make(g_type, world.next_monster_id(), pos, world,
-			world.monster_level({}, MonsterDB.load_default().get_type(g_type)))
+			m.level if m.level > 1 else world.monster_level({}, MonsterDB.load_default().get_type(g_type)))
 		Spawner.scale_health(world, g, 1.0)
 		g.summoned_by = m.id
 		for pid: int in m.threat:

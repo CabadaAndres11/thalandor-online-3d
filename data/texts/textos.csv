@@ -1575,3 +1575,25 @@ CARD_FLAVOUR_LEATHER,"Cuero curtido que protege sin restar agilidad."
 CARD_FLAVOUR_MAIL,"Anillas de hierro entrelazadas: un término medio entre peso y protección."
 CARD_FLAVOUR_PLATE,"Placas de acero forjado; pesadas, pero detienen casi cualquier golpe."
 CARD_FLAVOUR_JEWELRY,"Una joya trabajada con mimo; dicen que guarda algo de quien la llevó antes."
+MON_SETILLA,Setilla
+MON_ESPORERO,Esporero
+MON_MYCONID_WARRIOR,Guerrero micélido
+MON_MYCONID_SHAMAN,Chamán micélido
+MON_FAUCE_FUNGICA,Fauce fúngica
+MON_MYCELIAL_COLOSSUS,Coloso micélido
+AB_SETILLA_HEADBUTT,Cabezazo
+AB_SETILLA_HEADBUTT_DESC,"Salta y te golpea con el sombrero."
+AB_ESPORERO_CLOUD,Nube de esporas
+AB_ESPORERO_CLOUD_DESC,"Suelta una nube de esporas que daña y ralentiza a quien la pisa."
+AB_MYCONID_THRUST,Lanzada
+AB_MYCONID_THRUST_DESC,"Te atraviesa con su lanza de hueso."
+AB_MYCONID_SPORE_BOLT,Proyectil de esporas
+AB_MYCONID_SPORE_BOLT_DESC,"Lanza un puñado de esporas que te envenena."
+AB_FAUCE_BITE,Dentellada
+AB_FAUCE_BITE_DESC,"Cierra las fauces sobre todo lo que tiene delante."
+AB_FAUCE_ROOTS,Raíces atrapadoras
+AB_FAUCE_ROOTS_DESC,"Te atrapa con sus raíces y te deja inmóvil."
+AB_COLOSSUS_SLAM,Aplastamiento
+AB_COLOSSUS_SLAM_DESC,"Descarga su tronco podrido en un arco amplio y te infecta."
+AB_COLOSSUS_CHARGE,Embestida micélida
+AB_COLOSSUS_CHARGE_DESC,"Carga contra ti arrollando lo que encuentra."

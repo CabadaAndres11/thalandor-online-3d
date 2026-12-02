@@ -1,0 +1,21 @@
+{
+	"id": "fauce_fungica",
+	"name": "MON_FAUCE_FUNGICA",
+	"model": "rig:fauce_fungica",
+	"tint": "#b8402e",
+	"scale": 1.5,
+	"radius": 1,
+	"speed": 0,
+	"rooted": true,
+	"bar_height": 3,
+	"stats": {"max_hp": 260, "armor": 14, "attack_power": 16, "crit_chance": 0.05},
+	"aggro_range": 9,
+	"leash_range": 20,
+	"attack_range": 8,
+	"behavior": "melee",
+	"pack": true,
+	"pack_group": "fungal",
+	"pack_radius": 10,
+	"abilities": ["fauce_bite", "fauce_roots"],
+	"summon": {"type": "setilla", "count": 2, "every_s": 15, "from_phase": 1, "max_alive": 4}
+}

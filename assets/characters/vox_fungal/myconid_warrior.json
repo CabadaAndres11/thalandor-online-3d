@@ -1,0 +1,185 @@
+{
+	"parts": {
+		"hips": {
+			"file": "res://assets/characters/vox_fungal/myconid_warrior_hips.vox",
+			"pivot": [
+				0,
+				46,
+				0
+			],
+			"offset": [
+				-11,
+				-13,
+				-8
+			]
+		},
+		"torso": {
+			"file": "res://assets/characters/vox_fungal/myconid_warrior_torso.vox",
+			"pivot": [
+				0,
+				53,
+				0
+			],
+			"offset": [
+				-17,
+				-4,
+				-7
+			],
+			"parent": "hips"
+		},
+		"head": {
+			"file": "res://assets/characters/vox_fungal/myconid_warrior_head.vox",
+			"pivot": [
+				0,
+				81,
+				0
+			],
+			"offset": [
+				-23,
+				0,
+				-23
+			],
+			"parent": "torso"
+		},
+		"arm_left": {
+			"file": "res://assets/characters/vox_fungal/myconid_warrior_arm_left.vox",
+			"pivot": [
+				17,
+				76,
+				0
+			],
+			"offset": [
+				-4,
+				-23,
+				-4
+			],
+			"parent": "torso"
+		},
+		"arm_right": {
+			"file": "res://assets/characters/vox_fungal/myconid_warrior_arm_right.vox",
+			"pivot": [
+				-18,
+				76,
+				0
+			],
+			"offset": [
+				-4,
+				-23,
+				-4
+			],
+			"parent": "torso"
+		},
+		"forearm_left": {
+			"file": "res://assets/characters/vox_fungal/myconid_warrior_forearm_left.vox",
+			"pivot": [
+				17,
+				56,
+				0
+			],
+			"offset": [
+				-5,
+				-21,
+				-5
+			],
+			"parent": "arm_left"
+		},
+		"forearm_right": {
+			"file": "res://assets/characters/vox_fungal/myconid_warrior_forearm_right.vox",
+			"pivot": [
+				-18,
+				56,
+				0
+			],
+			"offset": [
+				-6,
+				-21,
+				-4
+			],
+			"parent": "arm_right"
+		},
+		"hand_left": {
+			"file": "res://assets/characters/vox_fungal/myconid_warrior_hand_left.vox",
+			"pivot": [
+				17,
+				38,
+				0
+			],
+			"offset": [
+				-4,
+				-10,
+				-3
+			],
+			"parent": "forearm_left"
+		},
+		"hand_right": {
+			"file": "res://assets/characters/vox_fungal/myconid_warrior_hand_right.vox",
+			"pivot": [
+				-18,
+				38,
+				0
+			],
+			"offset": [
+				-4,
+				-10,
+				-3
+			],
+			"parent": "forearm_right"
+		},
+		"leg_left": {
+			"file": "res://assets/characters/vox_fungal/myconid_warrior_leg_left.vox",
+			"pivot": [
+				5,
+				46,
+				0
+			],
+			"offset": [
+				-7,
+				-23,
+				-6
+			],
+			"parent": "hips"
+		},
+		"leg_right": {
+			"file": "res://assets/characters/vox_fungal/myconid_warrior_leg_right.vox",
+			"pivot": [
+				-6,
+				46,
+				0
+			],
+			"offset": [
+				-5,
+				-23,
+				-7
+			],
+			"parent": "hips"
+		},
+		"shin_left": {
+			"file": "res://assets/characters/vox_fungal/myconid_warrior_shin_left.vox",
+			"pivot": [
+				5,
+				26,
+				0
+			],
+			"offset": [
+				-6,
+				-26,
+				-4
+			],
+			"parent": "leg_left"
+		},
+		"shin_right": {
+			"file": "res://assets/characters/vox_fungal/myconid_warrior_shin_right.vox",
+			"pivot": [
+				-6,
+				26,
+				0
+			],
+			"offset": [
+				-6,
+				-26,
+				-4
+			],
+			"parent": "leg_right"
+		}
+	}
+}

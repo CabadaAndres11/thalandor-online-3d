@@ -415,5 +415,26 @@
 		"offset": [-2, -20, -14],
 		"tag": "weapon",
 		"hides": []
+	},
+	"weapon_myconid_spear": {
+		"file": "res://assets/characters/pieces_v2/weapon_myconid_spear.vox",
+		"part": "hand_right",
+		"offset": [-3, -7.5, -13],
+		"tag": "weapon",
+		"hides": []
+	},
+	"weapon_myconid_staff": {
+		"file": "res://assets/characters/pieces_v2/weapon_myconid_staff.vox",
+		"part": "hand_right",
+		"offset": [-4, -8, -12],
+		"tag": "weapon",
+		"hides": []
+	},
+	"weapon_colossus_trunk": {
+		"file": "res://assets/characters/pieces_v2/weapon_colossus_trunk.vox",
+		"part": "hand_right",
+		"offset": [-9, -13, -10],
+		"tag": "weapon",
+		"hides": []
 	}
 }

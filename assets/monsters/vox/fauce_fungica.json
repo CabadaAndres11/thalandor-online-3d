@@ -1,0 +1,85 @@
+{
+	"voxel_scale": 0.25,
+	"gait": "rooted",
+	"parts": {
+		"body": {
+			"file": "res://assets/monsters/vox/fauce_fungica_body.vox",
+			"pivot": [
+				0,
+				0,
+				0
+			],
+			"offset": [
+				-22,
+				0,
+				-22
+			]
+		},
+		"head": {
+			"file": "res://assets/monsters/vox/fauce_fungica_head.vox",
+			"pivot": [
+				0,
+				34,
+				-4
+			],
+			"offset": [
+				-25,
+				-4,
+				-21
+			],
+			"parent": "body"
+		},
+		"leg_front_left": {
+			"file": "res://assets/monsters/vox/fauce_fungica_leg_front_left.vox",
+			"pivot": [
+				-10,
+				4,
+				8
+			],
+			"offset": [
+				-27,
+				-5,
+				-3
+			]
+		},
+		"leg_front_right": {
+			"file": "res://assets/monsters/vox/fauce_fungica_leg_front_right.vox",
+			"pivot": [
+				10,
+				4,
+				8
+			],
+			"offset": [
+				-3,
+				-5,
+				-3
+			]
+		},
+		"leg_back_left": {
+			"file": "res://assets/monsters/vox/fauce_fungica_leg_back_left.vox",
+			"pivot": [
+				-10,
+				4,
+				-8
+			],
+			"offset": [
+				-26,
+				-5,
+				-26
+			]
+		},
+		"leg_back_right": {
+			"file": "res://assets/monsters/vox/fauce_fungica_leg_back_right.vox",
+			"pivot": [
+				10,
+				4,
+				-8
+			],
+			"offset": [
+				-3,
+				-5,
+				-26
+			]
+		}
+	}
+}

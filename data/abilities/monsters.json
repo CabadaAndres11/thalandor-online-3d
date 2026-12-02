@@ -1058,5 +1058,165 @@
 				"statuses": [{"kind": "root", "duration_s": 1.5}]
 			}
 		]
+	},
+	{
+		"id": "setilla_headbutt",
+		"monster": "setilla",
+		"name": "AB_SETILLA_HEADBUTT",
+		"desc": "AB_SETILLA_HEADBUTT_DESC",
+		"icon": "brutal",
+		"kind": "active",
+		"level": 1,
+		"cost": 0,
+		"cooldown_s": 1.6,
+		"gcd": false,
+		"range": 1.3,
+		"anim": "melee",
+		"effects": [{"type": "melee_arc", "angle_deg": 70, "range": 1.3, "damage": {"base": 4, "coef": 0, "kind": "physical"}}]
+	},
+	{
+		"id": "esporero_cloud",
+		"monster": "esporero",
+		"name": "AB_ESPORERO_CLOUD",
+		"desc": "AB_ESPORERO_CLOUD_DESC",
+		"icon": "contagion",
+		"kind": "active",
+		"level": 1,
+		"cost": 0,
+		"cooldown_s": 4,
+		"gcd": false,
+		"range": 8,
+		"anim": "cast",
+		"effects": [
+			{
+				"type": "area",
+				"at": "cursor",
+				"radius": 2.5,
+				"delay_s": 0.8,
+				"telegraph": true,
+				"pulses": 3,
+				"interval_s": 1,
+				"damage": {"base": 5, "coef": 0, "kind": "magic", "element": "poison"},
+				"statuses": [{"kind": "slow", "duration_s": 2, "magnitude": 0.35}]
+			}
+		]
+	},
+	{
+		"id": "myconid_thrust",
+		"monster": "myconid_warrior",
+		"name": "AB_MYCONID_THRUST",
+		"desc": "AB_MYCONID_THRUST_DESC",
+		"icon": "brutal",
+		"kind": "active",
+		"level": 1,
+		"cost": 0,
+		"cooldown_s": 2,
+		"gcd": false,
+		"range": 2.2,
+		"anim": "thrust",
+		"effects": [{"type": "melee_arc", "angle_deg": 60, "range": 2.2, "damage": {"base": 14, "coef": 0, "kind": "physical"}}]
+	},
+	{
+		"id": "myconid_spore_bolt",
+		"monster": "myconid_shaman",
+		"name": "AB_MYCONID_SPORE_BOLT",
+		"desc": "AB_MYCONID_SPORE_BOLT_DESC",
+		"icon": "contagion",
+		"kind": "active",
+		"level": 1,
+		"cost": 0,
+		"cooldown_s": 2.4,
+		"gcd": false,
+		"range": 10,
+		"anim": "cast",
+		"effects": [
+			{
+				"type": "projectile",
+				"speed": 11,
+				"radius": 0.3,
+				"range": 11,
+				"pierce": false,
+				"damage": {"base": 10, "coef": 0, "kind": "magic", "element": "poison"},
+				"statuses": [{"kind": "poison", "duration_s": 6, "magnitude": 2, "every_s": 1, "max_stacks": 3}]
+			}
+		]
+	},
+	{
+		"id": "fauce_bite",
+		"monster": "fauce_fungica",
+		"name": "AB_FAUCE_BITE",
+		"desc": "AB_FAUCE_BITE_DESC",
+		"icon": "brutal",
+		"kind": "active",
+		"level": 1,
+		"cost": 0,
+		"cooldown_s": 2.2,
+		"gcd": false,
+		"range": 3.2,
+		"anim": "melee",
+		"effects": [{"type": "melee_arc", "angle_deg": 110, "range": 3.2, "damage": {"base": 22, "coef": 0, "kind": "physical"}}]
+	},
+	{
+		"id": "fauce_roots",
+		"monster": "fauce_fungica",
+		"name": "AB_FAUCE_ROOTS",
+		"desc": "AB_FAUCE_ROOTS_DESC",
+		"icon": "contagion",
+		"kind": "active",
+		"level": 1,
+		"cost": 0,
+		"cooldown_s": 7,
+		"gcd": false,
+		"range": 8,
+		"anim": "cast",
+		"effects": [
+			{
+				"type": "projectile",
+				"speed": 10,
+				"radius": 0.45,
+				"range": 9,
+				"pierce": false,
+				"damage": {"base": 8, "coef": 0, "kind": "physical"},
+				"statuses": [{"kind": "root", "duration_s": 2, "magnitude": 1}]
+			}
+		]
+	},
+	{
+		"id": "colossus_slam",
+		"monster": "mycelial_colossus",
+		"name": "AB_COLOSSUS_SLAM",
+		"desc": "AB_COLOSSUS_SLAM_DESC",
+		"icon": "brutal",
+		"kind": "active",
+		"level": 1,
+		"cost": 0,
+		"cooldown_s": 2.6,
+		"gcd": false,
+		"range": 3,
+		"anim": "heavy",
+		"effects": [
+			{
+				"type": "melee_arc",
+				"angle_deg": 120,
+				"range": 3,
+				"damage": {"base": 32, "coef": 0, "kind": "physical"},
+				"statuses": [{"kind": "poison", "duration_s": 5, "magnitude": 3, "every_s": 1, "max_stacks": 2}]
+			}
+		]
+	},
+	{
+		"id": "colossus_charge",
+		"monster": "mycelial_colossus",
+		"name": "AB_COLOSSUS_CHARGE",
+		"desc": "AB_COLOSSUS_CHARGE_DESC",
+		"icon": "charge",
+		"kind": "active",
+		"level": 1,
+		"cost": 0,
+		"cooldown_s": 10,
+		"gcd": false,
+		"range": 8,
+		"anim": "dash",
+		"effects": [{"type": "charge", "distance": 8, "width": 1.8, "windup_s": 1, "speed": 14, "damage": {"base": 34, "coef": 0, "kind": "physical"}}]
 	}
 ]

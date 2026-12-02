@@ -17,7 +17,8 @@ var _time: float = 0.0
 var biting: bool = false
 ## The size of this rig's voxels relative to VoxMesher.VOXEL_SIZE.
 var voxel_scale: float = 1.0
-## How it moves: "" (legs) or "slime" (Plan 9.3: it squashes and hops, wobbling at rest).
+## How it moves: "" (legs), "slime" (Plan 9.3: it squashes and hops, wobbling at rest) or
+## "rooted" (Plan 9.4: fixed in the ground; it breathes, its cap sways, its root legs writhe).
 var gait: String = ""
 ## How far the tail is tipped (radians about x; Plan 9.3: the crocodile's lies flat, 0).
 var tail_tilt: float = -0.35
@@ -72,6 +73,9 @@ func animate(speed: float, delta: float) -> void:
 	_time += delta
 	_phase += speed * delta / STRIDE * TAU
 	var amount := clampf(speed / 3.0, 0.0, 1.0)
+	if gait == "rooted":
+		_animate_rooted()
+		return
 	var swing := sin(_phase) * LEG_SWING * amount
 	_set_rot("leg_front_left", swing)
 	_set_rot("leg_back_right", swing)
@@ -94,6 +98,22 @@ func animate(speed: float, delta: float) -> void:
 		return
 	if body != null:
 		body.position.y = absf(sin(_phase)) * 0.04 * amount + sin(_time * 1.6) * 0.008
+
+
+func _animate_rooted() -> void:
+	var i := 0
+	for leg: String in ["leg_front_left", "leg_front_right", "leg_back_left", "leg_back_right"]:
+		var p := part(leg)
+		if p != null:
+			p.rotation = Vector3(sin(_time * 1.7 + i * 1.3) * 0.12, sin(_time * 1.1 + i * 2.1) * 0.22, sin(_time * 1.4 + i) * 0.1)
+		i += 1
+	var head := part("head")
+	if head != null and not biting:
+		head.rotation = Vector3(sin(_time * 0.9) * 0.05, 0, sin(_time * 0.7) * 0.06)
+	var body := part("body")
+	if body != null:
+		var breath := 1.0 + sin(_time * 2.0) * 0.025
+		body.scale = Vector3(breath, 1.0 / breath, breath)
 
 
 func _set_rot(part_name: String, angle: float) -> void:

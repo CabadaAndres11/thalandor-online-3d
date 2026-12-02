@@ -1,0 +1,33 @@
+{
+	"voxel_scale": 0.25,
+	"gait": "rooted",
+	"parts": {
+		"body": {
+			"file": "res://assets/monsters/vox/esporero_body.vox",
+			"pivot": [
+				0,
+				0,
+				0
+			],
+			"offset": [
+				-22,
+				-1,
+				-22
+			]
+		},
+		"head": {
+			"file": "res://assets/monsters/vox/esporero_head.vox",
+			"pivot": [
+				0,
+				26,
+				0
+			],
+			"offset": [
+				-20,
+				-4,
+				-20
+			],
+			"parent": "body"
+		}
+	}
+}

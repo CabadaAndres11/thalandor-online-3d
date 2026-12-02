@@ -25,6 +25,10 @@ const BODIES := {
 	"trasgo_shaman": {"rig": "res://assets/characters/vox_goblin/trasgo_shaman.json", "scale": 0.18},
 	"ogre": {"rig": "res://assets/characters/vox_goblin/ogre.json", "scale": 0.18},
 	"goblin_king": {"rig": "res://assets/characters/vox_goblin/goblin_king.json", "scale": 0.18},
+	# Plan 9.4: the fungal host (tools/art/fungal.mjs).
+	"myconid_warrior": {"rig": "res://assets/characters/vox_fungal/myconid_warrior.json", "scale": 0.18},
+	"myconid_shaman": {"rig": "res://assets/characters/vox_fungal/myconid_shaman.json", "scale": 0.18},
+	"mycelial_colossus": {"rig": "res://assets/characters/vox_fungal/mycelial_colossus.json", "scale": 0.18},
 }
 const DEFAULT_BODY := "v1"
 const PARTS := ["hips", "torso", "head", "arm_left", "arm_right", "forearm_left", "forearm_right",

@@ -9,6 +9,7 @@
 import fs from "node:fs";
 import { write } from "./vox.mjs";
 import { beastsV2 } from "./beasts_v2.mjs";
+import { fungalBeasts } from "./fungal.mjs";
 
 // --- Single bodies ------------------------------------------------------------------
 
@@ -27,7 +28,7 @@ for (const [name, build] of Object.entries(BODIES)) {
   write(`${outDir}/${name}.vox`, shape.size(), shape.voxels(), palette);
   console.log(`wrote monster ${name} ${shape.size().join("x")} (${shape.voxels().length} voxels)`);
 }
-for (const [name, { parts, palette, gait, voxel_scale, tail_tilt }] of Object.entries(beastsV2())) {
+for (const [name, { parts, palette, gait, voxel_scale, tail_tilt }] of Object.entries({ ...beastsV2(), ...fungalBeasts() })) {
   const rig = { ...(voxel_scale ? { voxel_scale } : {}), ...(gait ? { gait } : {}), ...(tail_tilt !== undefined ? { tail_tilt } : {}), parts: {} };
   for (const [part, { shape, pivot, parent }] of Object.entries(parts)) {
     const file = `${name}_${part}.vox`;

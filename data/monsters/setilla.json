@@ -1,0 +1,19 @@
+{
+	"id": "setilla",
+	"name": "MON_SETILLA",
+	"model": "rig:setilla",
+	"tint": "#b8402e",
+	"scale": 1,
+	"radius": 0.4,
+	"speed": 3,
+	"bar_height": 1.3,
+	"stats": {"max_hp": 28, "armor": 0, "attack_power": 5, "crit_chance": 0.02},
+	"aggro_range": 6,
+	"leash_range": 16,
+	"attack_range": 1.3,
+	"behavior": "melee",
+	"pack": true,
+	"pack_group": "fungal",
+	"pack_radius": 8,
+	"abilities": ["setilla_headbutt"]
+}

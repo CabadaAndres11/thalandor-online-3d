@@ -1,0 +1,20 @@
+{
+	"id": "esporero",
+	"name": "MON_ESPORERO",
+	"model": "rig:esporero",
+	"tint": "#b8402e",
+	"scale": 1.2,
+	"radius": 0.6,
+	"speed": 0,
+	"rooted": true,
+	"bar_height": 1.9,
+	"stats": {"max_hp": 70, "armor": 6, "attack_power": 9, "crit_chance": 0.03},
+	"aggro_range": 9,
+	"leash_range": 20,
+	"attack_range": 8,
+	"behavior": "ranged_kite",
+	"pack": true,
+	"pack_group": "fungal",
+	"pack_radius": 10,
+	"abilities": ["esporero_cloud"]
+}
