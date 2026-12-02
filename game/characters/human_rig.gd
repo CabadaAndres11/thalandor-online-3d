@@ -29,6 +29,7 @@ const BODIES := {
 	"myconid_warrior": {"rig": "res://assets/characters/vox_fungal/myconid_warrior.json", "scale": 0.18},
 	"myconid_shaman": {"rig": "res://assets/characters/vox_fungal/myconid_shaman.json", "scale": 0.18},
 	"mycelial_colossus": {"rig": "res://assets/characters/vox_fungal/mycelial_colossus.json", "scale": 0.18},
+	"campanero_hueco": {"rig": "res://assets/characters/vox_fungal/campanero_hueco.json", "scale": 0.18},
 }
 const DEFAULT_BODY := "v1"
 const PARTS := ["hips", "torso", "head", "arm_left", "arm_right", "forearm_left", "forearm_right",

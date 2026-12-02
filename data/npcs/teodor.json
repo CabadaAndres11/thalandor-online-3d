@@ -1,0 +1,14 @@
+{
+	"id": "teodor",
+	"name": "NPC_TEODOR",
+	"role": "villager",
+	"lines": {"greet": "NPC_TEODOR_GREET"},
+	"look": {
+		"class": "villager",
+		"appearance": {"body": "male", "skin": "skin_3", "eyes": "brown", "hair_style": "short", "hair_color": "dark_brown", "beard": "full"},
+		"primary": "#6a4a2e",
+		"secondary": "#8a7a5a",
+		"trousers": "#3a3026",
+		"weapons": []
+	}
+}

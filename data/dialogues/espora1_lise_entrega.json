@@ -1,0 +1,9 @@
+{
+	"id": "espora1_lise_entrega",
+	"nodes": {
+		"start": {
+			"lines": [["lise", "DLG_E1_LISE_1"], ["player", "DLG_E1_LISE_2"], ["lise", "DLG_E1_LISE_3"], ["lise", "DLG_E1_LISE_4"]],
+			"choices": [{"text": "DLG_E1_LISE_OK", "action": "turn_in"}]
+		}
+	}
+}

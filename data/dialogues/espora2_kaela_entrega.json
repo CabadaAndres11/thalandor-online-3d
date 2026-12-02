@@ -1,0 +1,16 @@
+{
+	"id": "espora2_kaela_entrega",
+	"nodes": {
+		"start": {
+			"lines": [
+				["kaela_vorn", "DLG_E2_KAELA_1"],
+				["player", "DLG_E2_KAELA_2"],
+				["kaela_vorn", "DLG_E2_KAELA_3"],
+				["kaela_vorn", "DLG_E2_KAELA_4"],
+				["player", "DLG_E2_KAELA_5"],
+				["kaela_vorn", "DLG_E2_KAELA_6"]
+			],
+			"choices": [{"text": "DLG_E2_KAELA_OK", "action": "turn_in"}]
+		}
+	}
+}

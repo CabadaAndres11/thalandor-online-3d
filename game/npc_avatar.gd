@@ -83,7 +83,7 @@ func set_mark(kind: String) -> void:
 	if _mark == null:
 		return
 	_mark.text = "!" if kind.begins_with("!") else ("?" if kind.begins_with("?") else "")
-	_mark.modulate = Color(0.6, 0.6, 0.6) if kind == "!grey" else (QuestText.SIDE_COLOR if kind.ends_with("side") else QuestText.STORY_COLOR)
+	_mark.modulate = QuestText.sign_color(kind)
 
 
 func mark_color() -> Color:

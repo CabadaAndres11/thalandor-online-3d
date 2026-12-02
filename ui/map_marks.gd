@@ -4,10 +4,10 @@ extends RefCounted
 
 const COLORS := {
 	"self": Color("#ffd27a"), "partner": Color("#7cc4ff"), "npc": Color("#9be36b"),
-	"exit": Color("#f2ece0"), "dungeon": Color("#d05ad8"), "quest": Color("#ffcc33"), "quest_side": Color("#5cc8ff"), "foe": Color("#e8433a"),
+	"exit": Color("#f2ece0"), "dungeon": Color("#d05ad8"), "quest": Color("#ffcc33"), "quest_side": Color("#5cc8ff"), "quest_arc": Color("#c98bff"), "foe": Color("#e8433a"),
 }
 const LEGEND := [["self", "MAP_LEGEND_YOU"], ["partner", "MAP_LEGEND_PARTY"], ["npc", "MAP_LEGEND_NPC"],
-	["exit", "MAP_LEGEND_EXIT"], ["dungeon", "MAP_LEGEND_DUNGEON"], ["quest", "MAP_LEGEND_QUEST"], ["quest_side", "MAP_LEGEND_QUEST_SIDE"], ["foe", "MAP_LEGEND_FOE"]]
+	["exit", "MAP_LEGEND_EXIT"], ["dungeon", "MAP_LEGEND_DUNGEON"], ["quest", "MAP_LEGEND_QUEST"], ["quest_side", "MAP_LEGEND_QUEST_SIDE"], ["quest_arc", "MAP_LEGEND_QUEST_ARC"], ["foe", "MAP_LEGEND_FOE"]]
 
 
 ## Draws one mark at `at` (canvas coordinates); `turn` is the map's rotation on screen.
@@ -22,7 +22,7 @@ static func draw(ci: CanvasItem, m: Dictionary, at: Vector2, radius: float, turn
 			var pts := PackedVector2Array([at + dir * radius * 1.6, at - dir * radius + side * radius, at - dir * radius * 0.4, at - dir * radius - side * radius])
 			ci.draw_colored_polygon(pts, col)
 			ci.draw_polyline(pts + PackedVector2Array([pts[0]]), Color.BLACK, 1.0)
-		"quest", "quest_side":
+		"quest", "quest_side", "quest_arc":
 			# A star: the tracked objective (Plan 8.2).
 			var star := PackedVector2Array()
 			for i in 10:
@@ -33,7 +33,7 @@ static func draw(ci: CanvasItem, m: Dictionary, at: Vector2, radius: float, turn
 		"npc_quest":
 			# Plan 9.1: the NPC's quest sign, "!" or "?", gold for the story, sky blue for a side quest.
 			var sign := str(m.get("sign", "!"))
-			var c := Color(0.6, 0.6, 0.6) if sign == "!grey" else (QuestText.SIDE_COLOR if sign.ends_with("side") else QuestText.STORY_COLOR)
+			var c := QuestText.sign_color(sign)
 			var font := ThemeDB.fallback_font
 			var size := int(radius * 4.2)
 			var glyph := sign.left(1)

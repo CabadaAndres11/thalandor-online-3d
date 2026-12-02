@@ -66,7 +66,7 @@ static func markers(layout: ZoneLayout, client: ClientSession) -> Array:
 		out.append({"kind": "dungeon" if _is_instanced(to) else "exit", "cell": Vector2(r.position) + Vector2(r.size) / 2.0,
 			"label": tr_key("ZONE_" + to.to_upper()), "yaw": 0.0})
 	if client != null:
-		var star := "quest_side" if QuestText.is_side(QuestDB.load_default(), client.quests.tracked) else "quest" # Plan 9
+		var star: String = {"side": "quest_side", "arc": "quest_arc"}.get(QuestText.kind_of(QuestDB.load_default(), client.quests.tracked), "quest") # Plan 9
 		for target: Dictionary in quest_targets(layout, client.quests, QuestDB.load_default()):
 			out.append({"kind": star, "cell": target.get("at", target.get("exit", Vector2.ZERO)), "label": "", "yaw": 0.0})
 		var wanted := QuestText.target_monsters(client.quests, QuestDB.load_default())

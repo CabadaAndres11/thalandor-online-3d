@@ -51,7 +51,7 @@ static func shown(log: QuestLog, quests: QuestDB) -> Array:
 		if not quests.quest(id).is_empty():
 			ids.append(id)
 	var rank := func(id: String) -> int:
-		return (2 if QuestText.is_side(quests, id) else 0) + (0 if id == log.tracked else 1)
+		return {"story": 0, "arc": 2, "side": 4}[QuestText.kind_of(quests, id)] + (0 if id == log.tracked else 1)
 	ids.sort_custom(func(a: String, b: String) -> bool: return rank.call(a) < rank.call(b))
 	return ids.slice(0, MAX)
 
@@ -66,7 +66,7 @@ func refresh(log: QuestLog, quests: QuestDB, bag: Inventory) -> void:
 		var id: String = ids[i]
 		var l: Array = _labels[i]
 		(l[0] as Label).text = tr(str(quests.quest(id).name))
-		(l[0] as Label).add_theme_color_override("font_color", QuestText.SIDE_COLOR if QuestText.is_side(quests, id) else Color("#ffd27a")) # Plan 9
+		(l[0] as Label).add_theme_color_override("font_color", Color("#ffd27a") if QuestText.kind_of(quests, id) == "story" else QuestText.color_of(quests, id)) # Plan 9
 		(l[1] as Label).text = QuestText.step_text(log, quests, id)
 		(l[2] as Label).text = "\n".join(QuestText.objective_lines(log, quests, id, bag))
 

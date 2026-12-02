@@ -1,0 +1,15 @@
+{
+	"id": "resistencia_vigia",
+	"name": "NPC_RESISTENCIA_VIGIA",
+	"role": "villager",
+	"minor": true,
+	"lines": {"greet": "NPC_RESISTENCIA_VIGIA_GREET"},
+	"look": {
+		"class": "archer",
+		"appearance": {"body": "male", "skin": "skin_5", "eyes": "dark", "hair_style": "short", "hair_color": "black", "beard": "stubble"},
+		"primary": "#3e4a32",
+		"secondary": "#6a5a42",
+		"trousers": "#2a2a22",
+		"weapons": []
+	}
+}

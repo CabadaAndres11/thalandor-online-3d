@@ -1,0 +1,131 @@
+// The named bosses of «El Reino Bajo la Espora» (Plan 9.4), from the user's reference sheets:
+// the court of Mycathra in its own palette (wine-red and magenta caps with pale spots, purple
+// robes, bronze, glowing eyes). Same parts as the human, so every animation works.
+//   El Campanero Hueco: a hooded bell-ringer under a tattered magenta cap, two yellow eyes in
+//   the dark of the hood, a long ragged purple robe (no legs seen), a small bell at the chest,
+//   bony stem hands; he carries a crooked staff with a lantern hanging from its hook.
+//   node tools/art/fungal_bosses.mjs assets/characters/vox_fungal
+import { fileURLToPath } from "node:url";
+import { Shape, GLOW } from "./vox.mjs";
+import { ellipsoid, capsule, cylinder, roundBox, tone, shadeByFacing } from "./sculpt.mjs";
+import { F, cap, sprout, writeRig } from "./fungal.mjs";
+
+const { CAP, CAP_D, CAP_L, SPOT, STEM, STEM_D, STEM_L, BLUE, BLUE_D, ROOT, ROOT_D, GILL, EYE, WOOD, WOOD_D, IRON, IRON_D, MOSS } = F;
+const ROBE = 121, ROBE_D = 122, ROBE_L = 123, BRONZE = 124, BRONZE_D = 125, VOID = 126, ROPE = 127;
+export const COURT_PALETTE = {
+  [CAP]: "#8e2450", [CAP_D]: "#5e1634", [CAP_L]: "#b43a6a", [SPOT]: "#efcab4", [STEM]: "#c4ab92", [STEM_D]: "#957c66",
+  [STEM_L]: "#dcc6ae", [BLUE]: "#6a3a8a", [BLUE_D]: "#4a2866", [ROOT]: "#4a3a52", [ROOT_D]: "#30263a", [GILL]: "#4a2438",
+  [EYE]: "#141014", [WOOD]: "#5a4030", [WOOD_D]: "#3e2c20", [IRON]: "#9a7a4a", [IRON_D]: "#6a5232", [MOSS]: "#4e6a3a",
+  [ROBE]: "#3e2a4e", [ROBE_D]: "#2a1c36", [ROBE_L]: "#5a3e6e", [BRONZE]: "#a8844a", [BRONZE_D]: "#74592e", [VOID]: "#08060a",
+  [ROPE]: "#8a7458", [GLOW]: "#ffc84a",
+};
+const MATS = {
+  [CAP]: [CAP, CAP_D, CAP_L], [STEM]: [STEM, STEM_D, STEM_L], [BLUE]: [BLUE, BLUE_D, BLUE], [ROOT]: [ROOT, ROOT_D, ROOT],
+  [WOOD]: [WOOD, WOOD_D, WOOD], [ROBE]: [ROBE, ROBE_D, ROBE_L], [BRONZE]: [BRONZE, BRONZE_D, BRONZE],
+};
+function cpaint(s, seed) {
+  const idxs = [], map = {};
+  for (const [m, t] of Object.entries(MATS).map(([k, v]) => [Number(k), v])) {
+    tone(s, m, t, seed + m, [0.72, 0.2, 0.08]);
+    for (const i of t) { if (!idxs.includes(i)) idxs.push(i); map[i] = { light: t[2], shade: t[1] }; }
+  }
+  return shadeByFacing(s, idxs, map);
+}
+const r = Math.round, CX = -0.5;
+const hash = (x, y, z, s = 0) => ((((x * 73856093) ^ (y * 19349663) ^ (z * 83492791) ^ (s * 2654435)) >>> 0) % 1000) / 1000;
+// Tatters: knock out voxels of a robe's lower edge below `y0`, more the lower they are.
+function tatter(s, y0, y1, seed) {
+  for (const [k, v] of [...s.cells.entries()]) if (v[1] < y0 && (v[3] === ROBE || v[3] === ROBE_D || v[3] === ROBE_L)) {
+    const t = (y0 - v[1]) / Math.max(1, y0 - y1);
+    if (hash(v[0] >> 1, 0, v[2] >> 1, seed) < t * 0.8) s.cells.delete(k);
+  }
+}
+
+// --- El Campanero Hueco ---------------------------------------------------------------------
+function cbHead() {
+  const s = new Shape();
+  ellipsoid(s, [CX, 7, -1], [10, 11, 10], ROBE); // the hood
+  ellipsoid(s, [CX, 6, 4], [7, 8, 7], VOID); // its dark mouth
+  for (const v of [...s.cells.values()]) if (v[2] > 7 && v[3] === VOID) v[3] = VOID;
+  for (const [k, v] of [...s.cells.entries()]) if (v[2] > 6 && Math.abs(v[0] - CX) < 6 && v[1] > -1 && v[1] < 13) s.cells.delete(k); // open the front
+  for (let x = -6; x <= 5; x++) for (let y = -1; y <= 12; y++) s.put(x, y, 5, VOID); // the dark inside
+  for (const x of [-4, 2]) s.box(x, 6, 6, x + 1, 7, 6, GLOW); // two yellow eyes
+  for (let y = 12; y <= 14; y++) for (let a = 0; a < 50; a++) { const t = (a / 50) * Math.PI * 2; s.put(r(CX + Math.cos(t) * 10.5), y, r(-1 + Math.sin(t) * 10.5), ROBE_D); }
+  cap(s, [CX, 15, -1], 21, 12, { jag: 2, seed: 801, spots: 9 });
+  return cpaint(s, 801);
+}
+function cbTorso() {
+  const s = new Shape();
+  ellipsoid(s, [CX, 8, -0.5], [10, 13, 7], ROBE);
+  ellipsoid(s, [CX, 20, 0], [13, 8, 8], ROBE);
+  for (let i = 0; i < 9; i++) { const x = CX - 12 + i * 3; capsule(s, [x, 24, 6], [x + (hash(i, 0, 0, 803) - 0.5) * 3, 9 - hash(i, 1, 0, 803) * 6, 9], 1.6, 1.1, i % 2 ? ROBE_L : ROBE_D); } // a ragged mantle
+  for (let y = 0; y <= 1; y++) for (let a = 0; a < 60; a++) { const t = (a / 60) * Math.PI * 2; s.put(r(CX + Math.cos(t) * 10.5), y + 2, r(-0.5 + Math.sin(t) * 7.5), ROPE); } // the rope belt
+  for (let y = 10; y <= 15; y++) { const rr = 1 + (15 - y) * 0.5; for (let a = 0; a < 24; a++) { const t = (a / 24) * Math.PI * 2; s.put(r(CX + Math.cos(t) * rr), y, r(9 + Math.sin(t) * rr), BRONZE); } } // the little bell
+  s.put(-1, 9, 9, BRONZE_D).put(0, 9, 9, BRONZE_D);
+  for (const [x, y, z, h, R] of [[-11, 26, -4, 3, 3], [10, 27, -5, 4, 3], [-4, 27, -8, 2, 2]]) sprout(s, [x, y, z], h, R, 805 + x);
+  return cpaint(s, 807);
+}
+function cbHips() {
+  const s = new Shape();
+  for (let y = 4; y >= -44; y--) { // a long robe flaring to the ground
+    const k = (4 - y) / 48, rx = 10 + k * 7, rz = 7 + k * 6;
+    for (let x = -18; x <= 18; x++) for (let z = -14; z <= 14; z++) {
+      const d = ((x + 0.5) / rx) ** 2 + ((z + 0.5) / rz) ** 2;
+      if (d <= 1 && d >= (y > -40 ? 0.7 : 0)) s.put(x, y, z, (x + 40) % 6 === 0 ? ROBE_D : ROBE);
+    }
+  }
+  tatter(s, -34, -44, 809);
+  for (let i = 0; i < 9; i++) { const t = (i / 9) * Math.PI * 2; capsule(s, [CX + Math.cos(t) * 14, -42, Math.sin(t) * 11], [CX + Math.cos(t) * 20, -46, Math.sin(t) * 16], 1.4, 0.6, ROOT); } // roots from under the hem
+  return cpaint(s, 809);
+}
+function cbSleeve(seed, len) {
+  const s = new Shape();
+  for (let y = 0; y >= -len; y--) { const rr = 3.6 + (-y / len) * 2.6; for (let a = 0; a < 40; a++) { const t = (a / 40) * Math.PI * 2; for (const d of [rr, rr - 1]) s.put(r(CX + Math.cos(t) * d), y, r(-0.5 + Math.sin(t) * d), y < -len + 2 ? ROBE_D : ROBE); } }
+  tatter(s, -len + 4, -len, seed);
+  return cpaint(s, seed);
+}
+function cbHand(seed) {
+  const s = new Shape();
+  roundBox(s, [-3, -6, -2], [2, 0, 3], 1.2, STEM);
+  for (const x of [-3, -1, 1]) capsule(s, [x, -5, 2], [x, -10, 3], 0.8, 0.4, STEM_D);
+  return cpaint(s, seed);
+}
+export function campaneroBody() {
+  const parts = {};
+  const leg = () => { const s = new Shape(); s.put(0, 0, 0, ROBE_D); return s; }; // hidden under the robe
+  parts.hips = { shape: cbHips(), pivot: [0, 46, 0] };
+  parts.torso = { shape: cbTorso(), pivot: [0, 53, 0], parent: "hips" };
+  parts.head = { shape: cbHead(), pivot: [0, 80, 0], parent: "torso" };
+  parts.arm_left = { shape: cbSleeve(811, 20), pivot: [15, 76, 0], parent: "torso" };
+  parts.arm_right = { shape: cbSleeve(812, 20), pivot: [-16, 76, 0], parent: "torso" };
+  parts.forearm_left = { shape: cbSleeve(813, 18), pivot: [15, 56, 0], parent: "arm_left" };
+  parts.forearm_right = { shape: cbSleeve(814, 18), pivot: [-16, 56, 0], parent: "arm_right" };
+  parts.hand_left = { shape: cbHand(815), pivot: [15, 38, 0], parent: "forearm_left" };
+  parts.hand_right = { shape: cbHand(816), pivot: [-16, 38, 0], parent: "forearm_right" };
+  parts.leg_left = { shape: leg(), pivot: [5, 46, 0], parent: "hips" };
+  parts.leg_right = { shape: leg(), pivot: [-6, 46, 0], parent: "hips" };
+  parts.shin_left = { shape: leg(), pivot: [5, 26, 0], parent: "leg_left" };
+  parts.shin_right = { shape: leg(), pivot: [-6, 26, 0], parent: "leg_right" };
+  return { parts, palette: COURT_PALETTE };
+}
+// The lantern staff (on the hand's grip, y -4.5, pointing +z): a crooked shaft, a hook at its
+// head and a bronze lantern hanging from it, its flame glowing.
+function lanternStaff() {
+  const s = new Shape(), CY = -4.5;
+  for (let z = -14; z <= 52; z++) { const y = CY + r(Math.sin(z / 7) * 0.8); s.box(-1, y, z, 0, y, z, z % 8 < 1 ? ROPE : WOOD); }
+  for (let t = 0; t <= 14; t++) { const a = (t / 14) * Math.PI; s.box(-1, r(CY + Math.sin(a) * 7), r(52 + Math.cos(a) * -1 + Math.sin(a) * 6), 0, r(CY + Math.sin(a) * 7), r(52 + Math.sin(a) * 6), WOOD_D); } // the hook
+  for (let y = CY + 6; y >= CY - 2; y--) s.put(-1, y, 58, IRON_D); // the chain
+  roundBox(s, [-5, CY - 14, 54], [4, CY - 3, 63], 1, BRONZE); // the lantern's cage
+  for (let y = CY - 12; y <= CY - 5; y++) for (let x = -3; x <= 2; x++) for (let z = 56; z <= 61; z++) s.put(x, y, z, (x === -3 || x === 2 || z === 56 || z === 61) && (y + x + z) % 3 === 0 ? BRONZE_D : GLOW);
+  roundBox(s, [-4, CY - 2, 55], [3, CY, 62], 1, BRONZE_D); // its lid
+  return cpaint(s, 821);
+}
+export function courtPieces() {
+  return { weapon_campanero_lantern: { shape: lanternStaff(), part: "hand_right", tag: "weapon", palette: COURT_PALETTE } };
+}
+void CAP_L; void SPOT; void BLUE; void BLUE_D; void GILL; void EYE; void IRON; void MOSS; void cylinder; void ROOT_D;
+
+if (process.argv[1] === fileURLToPath(import.meta.url)) {
+  const outDir = process.argv[2] ?? "assets/characters/vox_fungal", res = "res://assets/characters/vox_fungal";
+  writeRig("campanero_hueco", campaneroBody, outDir, res);
+}

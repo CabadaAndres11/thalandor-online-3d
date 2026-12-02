@@ -2061,5 +2061,80 @@
 		"footprint": [[-1, 0], [-1, 1], [0, -1], [0, 0], [0, 1], [0, 2], [1, -1], [1, 0], [1, 1], [1, 2], [2, 0], [2, 1], [2, 2]],
 		"shadow": "medium",
 		"range": 90
+	},
+	"bell_tower": {
+		"vox": "res://assets/world/bell_tower.vox",
+		"scale": 0.5,
+		"offset": [-9, -4, 0],
+		"footprint": [[0, 0], [1, 0], [0, 1], [1, 1]],
+		"shadow": "medium",
+		"range": 90
+	},
+	"mushroom_giant": {
+		"vox": "res://assets/world/mushroom_giant.vox",
+		"scale": 0.5,
+		"offset": [-3, -5, -3],
+		"footprint": [[0, 0]],
+		"shadow": "medium",
+		"range": 90
+	},
+	"mushroom_court": {
+		"vox": "res://assets/world/mushroom_court.vox",
+		"scale": 0.5,
+		"offset": [-3, -5, -5],
+		"footprint": [[0, 0]],
+		"shadow": "medium",
+		"range": 90
+	},
+	"mushroom_cluster": {
+		"vox": "res://assets/world/mushroom_cluster.vox",
+		"scale": 0.5,
+		"offset": [-1, -4, -1],
+		"footprint": [[0, 0]],
+		"shadow": "medium",
+		"range": 90
+	},
+	"shroom_glow": {"vox": "res://assets/world/shroom_glow.vox", "scale": 0.5, "offset": [4, 0, 7], "footprint": [], "shadow": "medium", "range": 90},
+	"mycelium_ground": {
+		"vox": "res://assets/world/mycelium_ground.vox",
+		"scale": 0.5,
+		"offset": [-16, 0, -14],
+		"footprint": [],
+		"flat": true,
+		"shadow": "medium",
+		"range": 90
+	},
+	"root_pillar": {
+		"vox": "res://assets/world/root_pillar.vox",
+		"scale": 0.5,
+		"offset": [-1, -2, -1],
+		"footprint": [[0, 0]],
+		"shadow": "medium",
+		"range": 90
+	},
+	"root_wall": {
+		"vox": "res://assets/world/root_wall.vox",
+		"scale": 0.5,
+		"offset": [0, 0, 2],
+		"footprint": [[0, 0], [1, 0]],
+		"shadow": "medium",
+		"range": 90
+	},
+	"root_curtain": {"vox": "res://assets/world/root_curtain.vox", "scale": 0.5, "offset": [5, 19, 4], "footprint": [], "shadow": "medium", "range": 90},
+	"spore_crystals": {
+		"vox": "res://assets/world/spore_crystals.vox",
+		"scale": 0.5,
+		"offset": [3, -2, 3],
+		"footprint": [[0, 0]],
+		"shadow": "medium",
+		"range": 90
+	},
+	"stake_palisade": {
+		"vox": "res://assets/world/stake_palisade.vox",
+		"scale": 0.5,
+		"offset": [0, 0, 9],
+		"footprint": [[0, 0], [1, 0]],
+		"shadow": "medium",
+		"range": 90
 	}
 }

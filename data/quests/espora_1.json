@@ -1,0 +1,45 @@
+{
+	"id": "espora_1",
+	"name": "QUEST_ESPORA_1",
+	"summary": "QUEST_ESPORA_1_SUM",
+	"story": false,
+	"arc": "espora",
+	"auto": false,
+	"giver": "teodor",
+	"turn_in": "lise",
+	"requires": {"level": 5},
+	"dialogues": {"offer": "espora1_teodor_encargo", "progress": "espora1_teodor_espera", "turn_in": "espora1_lise_entrega"},
+	"steps": [
+		{"text": "QUEST_E1_S1", "objectives": [{"type": "reach", "zone": "valle", "point": "valle_aldea", "label": "QUEST_E1_O_ALDEA"}]},
+		{
+			"text": "QUEST_E1_S2",
+			"objectives": [
+				{"type": "interact", "zone": "valle", "point": "casa_vacia", "label": "QUEST_E1_O_CASA"},
+				{"type": "interact", "zone": "valle", "point": "rastros", "label": "QUEST_E1_O_RASTROS"},
+				{"type": "interact", "zone": "valle", "point": "pozo", "label": "QUEST_E1_O_POZO"}
+			]
+		},
+		{
+			"text": "QUEST_E1_S3",
+			"objectives": [
+				{"type": "kill", "monster": "setilla", "count": 10, "zone": "valle"},
+				{"type": "kill", "monster": "esporero", "count": 3, "zone": "valle"}
+			]
+		},
+		{
+			"text": "QUEST_E1_S4",
+			"objectives": [{"type": "reach", "zone": "valle", "point": "campanario", "label": "QUEST_E1_O_CAMPANARIO"}],
+			"on_done": {"scene": "campanero"}
+		},
+		{
+			"text": "QUEST_E1_S5",
+			"objectives": [
+				{"type": "scene", "scene": "campanero"},
+				{"type": "kill", "monster": "campanero_hueco", "count": 1, "zone": "valle", "label": "QUEST_E1_O_CAMPANERO"}
+			],
+			"on_done": {"scene": "campanero_muerte"}
+		},
+		{"text": "QUEST_E1_S6", "objectives": [{"type": "scene", "scene": "campanero_muerte"}]}
+	],
+	"rewards": {"levels": 1, "gold": 150}
+}

@@ -1,0 +1,15 @@
+{
+	"id": "espora1_teodor_encargo",
+	"nodes": {
+		"start": {
+			"lines": [
+				["teodor", "DLG_E1_TEO_1"],
+				["teodor", "DLG_E1_TEO_2"],
+				["player", "DLG_E1_TEO_3"],
+				["teodor", "DLG_E1_TEO_4"],
+				["teodor", "DLG_E1_TEO_5"]
+			],
+			"choices": [{"text": "DLG_E1_TEO_ACCEPT", "action": "accept"}, {"text": "DLG_E1_TEO_LATER"}]
+		}
+	}
+}

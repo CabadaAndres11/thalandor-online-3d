@@ -1,0 +1,23 @@
+{
+	"id": "campanero",
+	"skippable": true,
+	"stage": "here",
+	"actors": {"yo": {"player": true, "at": [71.5, 51], "facing": 180}, "campanero": {"monster": "campanero_hueco", "at": [71.5, 45], "facing": 0}},
+	"tracks": [
+		[
+			{"camera": {"at": [78, 6, 54], "look": [71.5, 2.5, 46], "fov": 46}, "time": 0},
+			{"camera": {"at": [75, 4.6, 51], "look": [71.5, 2.8, 45.5]}, "time": 22, "ease": "in_out"}
+		],
+		[
+			{"fade": "in", "time": 0.6},
+			{"line": ["campanero", "SCN_E1_CAMP_1"], "time": 3.6},
+			{"line": ["player", "SCN_E1_CAMP_2"], "time": 2.4},
+			{"line": ["campanero", "SCN_E1_CAMP_3"], "time": 3.8},
+			{"pose": ["campanero", "cast"], "time": 0.8},
+			{"shake": "", "time": 0.6},
+			{"line": ["campanero", "SCN_E1_CAMP_4"], "time": 3.4},
+			{"line": ["player", "SCN_E1_CAMP_5"], "time": 2},
+			{"fade": "out", "time": 0.8}
+		]
+	]
+}

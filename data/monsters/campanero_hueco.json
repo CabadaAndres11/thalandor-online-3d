@@ -1,0 +1,32 @@
+{
+	"id": "campanero_hueco",
+	"name": "MON_CAMPANERO_HUECO",
+	"model": "humanoid:campanero_hueco",
+	"tint": "#8e2450",
+	"scale": 1.6,
+	"radius": 0.8,
+	"speed": 2.8,
+	"hide_parts": ["leg_left", "leg_right", "shin_left", "shin_right"],
+	"stats": {"max_hp": 900, "armor": 20, "attack_power": 16, "crit_chance": 0.05},
+	"aggro_range": 11,
+	"leash_range": 24,
+	"attack_range": 3,
+	"behavior": "boss",
+	"boss": true,
+	"abilities": ["campanero_lantern"],
+	"specials": [
+		{"ability": "campanero_toll", "from_phase": 1, "max_range": 5},
+		{"ability": "campanero_flare", "from_phase": 3, "min_range": 3, "max_range": 12}
+	],
+	"summon": {"type": "setilla", "count": 3, "every_s": 18, "from_phase": 2, "max_alive": 5},
+	"look": {
+		"skin": "#c4ab92",
+		"eyes": "#ffc84a",
+		"hair": "#3e2a4e",
+		"primary": "#3e2a4e",
+		"secondary": "#8e2450",
+		"trousers": "#2a1c36",
+		"pieces": ["weapon_campanero_lantern"],
+		"body": "campanero_hueco"
+	}
+}

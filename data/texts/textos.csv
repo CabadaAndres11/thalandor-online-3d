@@ -1006,7 +1006,7 @@ UI_QUEST_DONE_NOTICE,"Misión completada: %s"
 UI_QUEST_BAG_FULL,"Bolsa llena"
 UI_QUEST_EXAMINE_PROMPT,"[E] Investigar"
 MAP_LEGEND_QUEST,"Objetivo"
-MAP_LEGEND_QUEST_SIDE,"Objetivo secundario"
+MAP_LEGEND_QUEST_SIDE,"Secundaria"
 DLG_TRAIN,"Quiero entrenar."
 DLG_BYE,"Hasta luego."
 MON_TRAINING_DUMMY,"Muñeco de práctica"
@@ -1302,7 +1302,7 @@ SCN_P_SECUESTRO_0,"Los vecinos se defienden como pueden. Desde la puerta, Brann 
 MENU_QUIT,"Cerrar juego"
 ASK_QUIT,"¿Cerrar el juego? Tu personaje se guarda antes de salir."
 UI_LEVEL_UP,"¡Nivel %s!"
-MAP_LEGEND_FOE,"Enemigo de misión"
+MAP_LEGEND_FOE,"Enemigo"
 QUEST_CRIPTA_1,"La cripta de los acólitos"
 QUEST_CRIPTA_1_SUM,"El rey te ha pedido limpiar la cripta bajo el palacio de los sectarios que se esconden en ella. Al caer su líder, la cripta se sellará."
 QUEST_CR1_S1,"Abate a los sectarios que rondan por la cripta."
@@ -1597,3 +1597,84 @@ AB_COLOSSUS_SLAM,Aplastamiento
 AB_COLOSSUS_SLAM_DESC,"Descarga su tronco podrido en un arco amplio y te infecta."
 AB_COLOSSUS_CHARGE,Embestida micélida
 AB_COLOSSUS_CHARGE_DESC,"Carga contra ti arrollando lo que encuentra."
+ZONE_VALLE,Valle de los Caídos
+ZONE_TUNELES,Túneles bajo las raíces
+MAP_LEGEND_QUEST_ARC,Espora
+NPC_TEODOR,Teodor el leñero
+NPC_TEODOR_GREET,"El Valle de los Caídos queda al sur, siguiendo el sendero entre los árboles."
+NPC_LISE,Lise
+NPC_LISE_GREET,(Una joven tiembla entre los escombros.) ¡No hagas ruido! El campanero vigila desde la torre.
+NPC_KAELA_VORN,Ser Kaela Vorn
+NPC_KAELA_VORN_GREET,"Si no traes noticias de los túneles, no me hagas perder el tiempo."
+NPC_RESISTENCIA_VIGIA,Vigía de la Resistencia
+NPC_RESISTENCIA_VIGIA_GREET,Bienvenido al último fuego libre bajo el valle. No apartes la vista de las raíces.
+QUEST_ESPORA_1,La aldea que no duerme
+QUEST_ESPORA_1_SUM,"Teodor, un leñero del Valle de los Caídos, volvió del monte y encontró su aldea vacía. Su hermana Lise se quedó allí."
+QUEST_E1_S1,Baja al Valle de los Caídos y llega a la aldea.
+QUEST_E1_S2,Busca señales de lo que pasó con los aldeanos.
+QUEST_E1_S3,Las patrullas de setas recorren las calles. Acaba con ellas.
+QUEST_E1_S4,Los rastros llevan al campanario. Acércate.
+QUEST_E1_S5,Derrota al Campanero Hueco.
+QUEST_E1_S6,El campanario queda en silencio.
+QUEST_E1_O_ALDEA,Llega a la aldea del valle
+QUEST_E1_O_CASA,Examina la casa vacía
+QUEST_E1_O_RASTROS,Examina los rastros
+QUEST_E1_O_POZO,Examina el pozo
+QUEST_E1_O_CAMPANARIO,Acércate al campanario
+QUEST_E1_O_CAMPANERO,Derrota al Campanero Hueco
+QUEST_E1_CASA_TXT,"La mesa está servida y la cena, fría. Las sillas, volcadas, como si todos se hubieran levantado a la vez."
+QUEST_E1_RASTROS_TXT,"Surcos en el barro: alguien arrastró cuerpos hacia el campanario... y desde allí, hacia el sur."
+QUEST_E1_POZO_TXT,El agua del pozo está cubierta de una capa blanca y blanda. Huele a tierra mojada y a algo dulce.
+QUEST_ESPORA_2,Bajo las raíces
+QUEST_ESPORA_2_SUM,Lise vio cómo se llevaban a los aldeanos hacia los túneles del sur. Allí abajo alguien lucha contra las setas.
+QUEST_E2_S1,Entra en los túneles al sur del valle.
+QUEST_E2_S2,Libera a los cautivos y abre paso entre los soldados seta.
+QUEST_E2_S3,Hay luz de hogueras al fondo de los túneles. Llega hasta ella.
+QUEST_E2_O_ENTRADA,Entra en los túneles
+QUEST_E2_O_CAUTIVO1,Libera al primer cautivo
+QUEST_E2_O_CAUTIVO2,Libera al segundo cautivo
+QUEST_E2_O_CAUTIVO3,Libera al tercer cautivo
+QUEST_E2_O_CAMPAMENTO,Llega al campamento del fondo
+QUEST_E2_CAUTIVO_TXT,"Rasgas el capullo de micelio. Dentro, alguien respira todavía. Abre los ojos, tose esporas y echa a correr hacia el fondo de los túneles."
+DLG_E1_TEO_1,"¡Eh, tú! ¿Vienes de la aldea? Entonces todavía no lo sabes."
+DLG_E1_TEO_2,"Soy Teodor, leñero del Valle de los Caídos, al sur. Hace tres noches la campana del pueblo empezó a sonar sola. Por la mañana no quedaba nadie."
+DLG_E1_TEO_3,¿Nadie? ¿Qué le pasó a la gente?
+DLG_E1_TEO_4,Yo estaba en el monte. Al volver vi setas del tamaño de un niño caminando por la plaza... y arrastrando a mis vecinos.
+DLG_E1_TEO_5,"Mi hermana Lise se quedó allí. Por favor, baja al valle y averigua qué ha pasado. Yo no tengo valor para volver."
+DLG_E1_TEO_ACCEPT,Bajaré al valle.
+DLG_E1_TEO_LATER,Ahora no puedo.
+DLG_E1_TEO_ESPERA,La campana sigue sonando cada noche. Lise tiene que estar viva... tiene que estarlo.
+DLG_E1_LISE_1,¿Se ha callado? La campana... se ha callado.
+DLG_E1_LISE_2,El campanero ha caído. ¿Eres Lise? Tu hermano Teodor te busca.
+DLG_E1_LISE_3,¿Teodor está vivo? ¡Gracias a los dioses! Me escondí en el sótano de la torre cuando empezaron a sonar las campanadas.
+DLG_E1_LISE_4,"Vi cómo se los llevaban a todos hacia el sur, a la boca de los túneles, entre las raíces. Nadie gritaba. Iban... como dormidos."
+DLG_E1_LISE_OK,Estás a salvo. Le diré a Teodor dónde estás.
+DLG_E2_LISE_1,"Los túneles bajan muy hondo, bajo todo el valle. De noche se ven luces allí abajo."
+DLG_E2_LISE_2,Hace unos días vi bajar a soldados con un estandarte. No eran del rey. Luchaban contra las setas.
+DLG_E2_LISE_3,Entonces alguien más sabe lo que está pasando.
+DLG_E2_LISE_4,"Por favor, busca a los que se llevaron. Si alguien sigue vivo ahí abajo, sácalo."
+DLG_E2_LISE_ACCEPT,Bajaré a los túneles.
+DLG_E2_LISE_LATER,Todavía no.
+DLG_E2_LISE_ESPERA,Ten cuidado en los túneles. Dicen que las raíces escuchan.
+DLG_E2_KAELA_1,Alto. Nadie llega hasta aquí sin que lo sepamos... y tú has llegado. Los cautivos que liberaste dicen que vienes del valle.
+DLG_E2_KAELA_2,Las setas se llevaron a toda una aldea. Busco a quien sepa por qué.
+DLG_E2_KAELA_3,"Ser Kaela Vorn, comandante de la Resistencia. Lo que se llevó a tu aldea no es una plaga: se mueve como un ejército y obedece a alguien a quien aún no hemos visto."
+DLG_E2_KAELA_4,"Perdí mi hogar igual que ellos. Desde entonces solo hago una cosa: recuperar terreno, palmo a palmo. Y necesito a alguien que abra camino donde mis soldados no llegan."
+DLG_E2_KAELA_5,"Si eso sirve para traer de vuelta a esa gente, cuenta conmigo."
+DLG_E2_KAELA_6,"Bien. Descansa junto al fuego. Cuando estés listo, hay un bosque al este que susurra... y quiero saber qué dice."
+DLG_E2_KAELA_OK,Cuenta conmigo.
+SCN_E1_CAMP_1,"Tan... tan... ¿Oyes la campana, caminante? Llama a los que aún duermen solos."
+SCN_E1_CAMP_2,¿Dónde están los aldeanos?
+SCN_E1_CAMP_3,"Bajo las raíces, cantando con nosotros. Ya no tienen frío, ni miedo... ni nombre."
+SCN_E1_CAMP_4,"Tu nombre también pesa, Thal An Dor. Deja que la espora te lo quite."
+SCN_E1_CAMP_5,Ni lo sueñes.
+SCN_E1_MUERTE_1,La campana... se quiebra... pero el canto sigue... bajo tierra...
+SCN_E1_MUERTE_2,Ella... ya conoce... tu nombre...
+SCN_E1_MUERTE_3,"¿Ella? Las huellas siguen hacia el sur. Antes, buscaré a Lise."
+MON_CAMPANERO_HUECO,El Campanero Hueco
+AB_CAMPANERO_LANTERN,Golpe de farol
+AB_CAMPANERO_LANTERN_DESC,Descarga el báculo del farol en un arco amplio.
+AB_CAMPANERO_TOLL,Tañido
+AB_CAMPANERO_TOLL_DESC,"Hace sonar la campana: tras un aviso, aturde a quien esté cerca."
+AB_CAMPANERO_FLARE,Luz de esporas
+AB_CAMPANERO_FLARE_DESC,Abre el farol sobre un punto: una nube de esporas envenena a quien la pisa.

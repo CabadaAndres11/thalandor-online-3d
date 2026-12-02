@@ -24,7 +24,8 @@
 		{"points": [[120, 70], [122, 40]], "width": 2, "terrain": "dirt"},
 		{"points": [[22, 65], [30, 80], [36, 96], [38, 104]], "width": 2, "terrain": "dirt"},
 		{"points": [[120, 70], [159, 70]], "width": 3, "terrain": "road"},
-		{"points": [[14, 63], [14, 30], [13, 2]], "width": 2, "terrain": "dirt"}
+		{"points": [[14, 63], [14, 30], [13, 2]], "width": 2, "terrain": "dirt"},
+		{"points": [[16, 66], [12, 90], [10, 127]], "width": 2, "terrain": "dirt"}
 	],
 	"pieces": [
 		{"id": "bridge", "at": [108, 100], "rot": 90},
@@ -162,12 +163,13 @@
 			"skip": [[103, 19, 42, 38], [123, 71, 8, 6]]
 		}
 	],
-	"entries": {"default": [12, 64], "from_aldea": [12, 64], "from_camino": [147, 70], "from_cementerio": [13, 5]},
+	"entries": {"default": [12, 64], "from_aldea": [12, 64], "from_camino": [147, 70], "from_cementerio": [13, 5], "from_valle": [10, 118]},
 	"respawn": [13, 64],
 	"exits": [
 		{"area": [0, 62, 2, 5], "to": "aldea", "entry": "from_bosque"},
 		{"area": [158, 68, 2, 5], "to": "camino", "entry": "from_bosque"},
-		{"area": [11, 0, 5, 2], "to": "cementerio", "entry": "from_bosque"}
+		{"area": [11, 0, 5, 2], "to": "cementerio", "entry": "from_bosque"},
+		{"area": [8, 126, 5, 2], "to": "valle", "entry": "from_bosque"}
 	],
 	"hordes": [
 		{"area": [20, 51, 10, 6], "monsters": [["slime", 1]], "levels": [3, 5], "count": 7, "respawn_s": 45, "elite_chance": 0.03},
@@ -203,7 +205,11 @@
 		{"id": "botin_2", "at": [137, 37], "radius": 2, "look": "sparkle", "text": "QUEST_AG_BOTIN2_TXT"},
 		{"id": "botin_3", "at": [114, 49], "radius": 2, "look": "sparkle", "text": "QUEST_AG_BOTIN3_TXT"}
 	],
-	"npcs": [{"id": "noble_herido", "at": [16, 58], "facing": 270}, {"id": "sargento_holt", "at": [128, 72], "facing": 180}],
+	"npcs": [
+		{"id": "noble_herido", "at": [16, 58], "facing": 270},
+		{"id": "sargento_holt", "at": [128, 72], "facing": 180},
+		{"id": "teodor", "at": [17, 70], "facing": 270}
+	],
 	"spawns": [
 		{"type": "ogre", "at": [113, 36], "count": 1, "radius": 2, "respawn_s": 120, "elite_chance": 0, "level": 19},
 		{"type": "ogre", "at": [133, 30], "count": 1, "radius": 2, "respawn_s": 120, "elite_chance": 0, "level": 19},

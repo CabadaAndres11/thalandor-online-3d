@@ -52,7 +52,9 @@ static func mark(npc_id: String, log: QuestLog, level: int, class_id: String, qu
 	var p := pick(npc_id, log, level, class_id, quests)
 	var k := str(p.kind)
 	# Plan 9: a side quest (not story) gets its own colour: "!side", "?side".
-	var side := "side" if str(p.quest) != "" and not bool(quests.quest(str(p.quest)).get("story", true)) else ""
+	var side := ""
+	if str(p.quest) != "" and not bool(quests.quest(str(p.quest)).get("story", true)):
+		side = "arc" if str(quests.quest(str(p.quest)).get("arc", "")) != "" else "side" # Plan 9.4: "!arc", "?arc"
 	if k in ["turn_in", "talk"]:
 		return "?" + side
 	if k == "offer":

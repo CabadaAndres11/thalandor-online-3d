@@ -1,0 +1,9 @@
+{
+	"id": "espora2_lise_encargo",
+	"nodes": {
+		"start": {
+			"lines": [["lise", "DLG_E2_LISE_1"], ["lise", "DLG_E2_LISE_2"], ["player", "DLG_E2_LISE_3"], ["lise", "DLG_E2_LISE_4"]],
+			"choices": [{"text": "DLG_E2_LISE_ACCEPT", "action": "accept"}, {"text": "DLG_E2_LISE_LATER"}]
+		}
+	}
+}

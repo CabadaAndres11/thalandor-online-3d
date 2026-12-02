@@ -32,6 +32,7 @@ Cada decisión importante tiene su nota (plantilla **Decisión**). Las pendiente
 - [[D-020 WebRTC como red definitiva]]
 - [[D-021 Kit elemental del mago y Detonar toxinas del Venenero]]
 - [[D-022 Acólito sin nombre y Vaelthar]]
+- [[D-023 Arco de la Espora en zonas propias]]
 
 ---
 ← [[00 Inicio|Inicio]]

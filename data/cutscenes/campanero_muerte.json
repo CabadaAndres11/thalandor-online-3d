@@ -1,0 +1,23 @@
+{
+	"id": "campanero_muerte",
+	"skippable": true,
+	"stage": "here",
+	"actors": {"yo": {"player": true, "at": [71.5, 50], "facing": 180}, "campanero": {"monster": "campanero_hueco", "at": [71.5, 45.5], "facing": 0}},
+	"tracks": [
+		[
+			{"camera": {"at": [77, 5, 52], "look": [71.5, 1.8, 46], "fov": 44}, "time": 0},
+			{"camera": {"at": [74.5, 3.4, 49.5], "look": [71.5, 1.6, 45.5]}, "time": 13, "ease": "in_out"}
+		],
+		[
+			{"fade": "in", "time": 0.6},
+			{"pose": ["campanero", "kneel"], "time": 0.4},
+			{"line": ["campanero", "SCN_E1_MUERTE_1"], "time": 3.4},
+			{"line": ["campanero", "SCN_E1_MUERTE_2"], "time": 3.2},
+			{"pose": ["campanero", "die"], "time": 1.4},
+			{"shake": "", "time": 0.6},
+			{"wait": "", "time": 0.6},
+			{"line": ["player", "SCN_E1_MUERTE_3"], "time": 2.8},
+			{"fade": "out", "time": 0.8}
+		]
+	]
+}

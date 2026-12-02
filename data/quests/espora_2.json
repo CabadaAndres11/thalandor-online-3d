@@ -1,0 +1,33 @@
+{
+	"id": "espora_2",
+	"name": "QUEST_ESPORA_2",
+	"summary": "QUEST_ESPORA_2_SUM",
+	"story": false,
+	"arc": "espora",
+	"auto": false,
+	"giver": "lise",
+	"turn_in": "kaela_vorn",
+	"requires": {"level": 8, "quests": ["espora_1"]},
+	"dialogues": {"offer": "espora2_lise_encargo", "progress": "espora2_lise_espera", "turn_in": "espora2_kaela_entrega"},
+	"steps": [
+		{
+			"text": "QUEST_E2_S1",
+			"objectives": [{"type": "reach", "zone": "tuneles", "point": "tuneles_entrada", "label": "QUEST_E2_O_ENTRADA"}]
+		},
+		{
+			"text": "QUEST_E2_S2",
+			"objectives": [
+				{"type": "interact", "zone": "tuneles", "point": "cautivo_1", "label": "QUEST_E2_O_CAUTIVO1"},
+				{"type": "interact", "zone": "tuneles", "point": "cautivo_2", "label": "QUEST_E2_O_CAUTIVO2"},
+				{"type": "interact", "zone": "tuneles", "point": "cautivo_3", "label": "QUEST_E2_O_CAUTIVO3"},
+				{"type": "kill", "monster": "myconid_warrior", "count": 6, "zone": "tuneles"},
+				{"type": "kill", "monster": "myconid_shaman", "count": 3, "zone": "tuneles"}
+			]
+		},
+		{
+			"text": "QUEST_E2_S3",
+			"objectives": [{"type": "reach", "zone": "tuneles", "point": "campamento", "label": "QUEST_E2_O_CAMPAMENTO"}]
+		}
+	],
+	"rewards": {"levels": 1, "gold": 250}
+}

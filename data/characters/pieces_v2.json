@@ -436,5 +436,12 @@
 		"offset": [-9, -13, -10],
 		"tag": "weapon",
 		"hides": []
+	},
+	"weapon_campanero_lantern": {
+		"file": "res://assets/characters/pieces_v2/weapon_campanero_lantern.vox",
+		"part": "hand_right",
+		"offset": [-5, -18, -14],
+		"tag": "weapon",
+		"hides": []
 	}
 }

@@ -1218,5 +1218,72 @@
 		"range": 8,
 		"anim": "dash",
 		"effects": [{"type": "charge", "distance": 8, "width": 1.8, "windup_s": 1, "speed": 14, "damage": {"base": 34, "coef": 0, "kind": "physical"}}]
+	},
+	{
+		"id": "campanero_lantern",
+		"monster": "campanero_hueco",
+		"name": "AB_CAMPANERO_LANTERN",
+		"desc": "AB_CAMPANERO_LANTERN_DESC",
+		"icon": "brutal",
+		"kind": "active",
+		"level": 1,
+		"cost": 0,
+		"cooldown_s": 2.2,
+		"gcd": false,
+		"range": 3,
+		"anim": "heavy",
+		"effects": [{"type": "melee_arc", "angle_deg": 120, "range": 3, "damage": {"base": 22, "coef": 0, "kind": "physical"}}]
+	},
+	{
+		"id": "campanero_toll",
+		"monster": "campanero_hueco",
+		"name": "AB_CAMPANERO_TOLL",
+		"desc": "AB_CAMPANERO_TOLL_DESC",
+		"icon": "holy_nova",
+		"kind": "active",
+		"level": 1,
+		"cost": 0,
+		"cooldown_s": 13,
+		"gcd": false,
+		"range": 0,
+		"anim": "cast",
+		"effects": [
+			{
+				"type": "area",
+				"at": "self",
+				"radius": 5,
+				"delay_s": 1.3,
+				"telegraph": true,
+				"damage": {"base": 30, "coef": 0, "kind": "magic"},
+				"statuses": [{"kind": "stun", "duration_s": 1}]
+			}
+		]
+	},
+	{
+		"id": "campanero_flare",
+		"monster": "campanero_hueco",
+		"name": "AB_CAMPANERO_FLARE",
+		"desc": "AB_CAMPANERO_FLARE_DESC",
+		"icon": "contagion",
+		"kind": "active",
+		"level": 1,
+		"cost": 0,
+		"cooldown_s": 9,
+		"gcd": false,
+		"range": 12,
+		"anim": "cast",
+		"effects": [
+			{
+				"type": "area",
+				"at": "cursor",
+				"radius": 3,
+				"delay_s": 1,
+				"telegraph": true,
+				"pulses": 3,
+				"interval_s": 1,
+				"damage": {"base": 9, "coef": 0, "kind": "magic", "element": "poison"},
+				"statuses": [{"kind": "poison", "duration_s": 5, "magnitude": 2, "every_s": 1, "max_stacks": 3}]
+			}
+		]
 	}
 ]

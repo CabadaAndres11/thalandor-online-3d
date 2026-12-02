@@ -1,0 +1,14 @@
+{
+	"id": "kaela_vorn",
+	"name": "NPC_KAELA_VORN",
+	"role": "villager",
+	"lines": {"greet": "NPC_KAELA_VORN_GREET"},
+	"look": {
+		"class": "warrior",
+		"appearance": {"body": "female", "skin": "skin_3", "eyes": "grey", "hair_style": "hair_ponytail", "hair_color": "dark_brown", "beard": "none"},
+		"primary": "#4a3a2a",
+		"secondary": "#8a8a92",
+		"trousers": "#2a2622",
+		"weapons": ["weapon_sword"]
+	}
+}

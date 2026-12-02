@@ -42,7 +42,7 @@ const frontZ = (s, x, y) => { let b = null; for (const [cx, cy, cz] of s.cells.v
 // A mushroom cap: a dome of radius R and height H over (cx, y0, cz), the rim drooping, gills
 // underneath, pale spots (ringed in blue towards the back, as in the sketches). `jag`: a torn,
 // spiky rim and top (the grotesque ones); `tilt`: leans forward (+z) by that many voxels.
-function cap(s, [cx, y0, cz], R, H, { jag = 0, tilt = 0, spots = 7, seed = 1, blueBack = true } = {}) {
+export function cap(s, [cx, y0, cz], R, H, { jag = 0, tilt = 0, spots = 7, seed = 1, blueBack = true } = {}) {
   for (let y = -2; y <= H; y++) {
     const k = Math.max(0, y) / H;
     let rr = R * Math.sqrt(Math.max(0, 1 - k * k)) + (y < 0 ? -1 + y * 0.5 : 0);
@@ -71,19 +71,19 @@ function cap(s, [cx, y0, cz], R, H, { jag = 0, tilt = 0, spots = 7, seed = 1, bl
   if (blueBack) for (const v of s.cells.values()) if (v[3] === CAP && v[2] < cz - R * 0.35 && hash(v[0] >> 2, v[1] >> 2, v[2] >> 2, seed) < 0.6) v[3] = BLUE; // the blue bleed
 }
 // A sad face on a stem's front: two dot eyes (glowing in the warriors) and a frowning mouth.
-function face(s, cx, ey, my, { glow = false, w = 3 } = {}) {
+export function face(s, cx, ey, my, { glow = false, w = 3 } = {}) {
   for (const ex of [cx - w, cx + w - 1]) { const z = frontZ(s, r(ex), ey); if (z !== null) s.put(r(ex), ey, z + 1, glow ? GLOW : EYE).put(r(ex), ey + 1, z + 1, glow ? GLOW : EYE); }
   for (let x = -w + 1; x <= w - 2; x++) { const y = my + (Math.abs(x + 0.5) > w - 2.5 ? -1 : 0); const z = frontZ(s, r(cx + x), y); if (z !== null) s.put(r(cx + x), y, z, MOUTH); }
 }
 // Root strands from a point fanning out over the ground (y 0).
-function roots(s, cx, cz, y0, R, n, seed, c = ROOT) {
+export function roots(s, cx, cz, y0, R, n, seed, c = ROOT) {
   for (let i = 0; i < n; i++) {
     const a = (i / n) * Math.PI * 2 + hash(i, 1, 2, seed);
     capsule(s, [cx, y0, cz], [cx + Math.cos(a) * R, 0, cz + Math.sin(a) * R], 2.2, 0.8, c);
   }
 }
 // A small mushroom sprouting at p (for growths on backs and root tips).
-function sprout(s, p, h, R, seed) {
+export function sprout(s, p, h, R, seed) {
   capsule(s, p, [p[0], p[1] + h, p[2]], 1, 0.9, STEM);
   cap(s, [p[0], p[1] + h, p[2]], R, Math.max(2, R * 0.6), { spots: 2, seed, blueBack: false });
 }
@@ -340,7 +340,7 @@ export function fungalPieces() {
 }
 void STEM_L; void BLUE_D; void IRON_D;
 
-function writeRig(name, build, outDir, resDir) {
+export function writeRig(name, build, outDir, resDir) {
   fs.mkdirSync(outDir, { recursive: true });
   const { parts, palette } = build();
   const rig = { parts: {} };

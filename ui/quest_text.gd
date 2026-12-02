@@ -119,6 +119,35 @@ static func visible_points(points: Dictionary, log: QuestLog, quests: QuestDB, z
 ## Quest signs: the story in gold, side quests (not story) in sky blue (Plan 9).
 const STORY_COLOR := Color("#ffcc33")
 const SIDE_COLOR := Color("#5cc8ff")
+## Plan 9.4: a side story of its own ("arc" in the quest, e.g. "espora"), in violet.
+const ARC_COLOR := Color("#c98bff")
+
+
+## "story", "arc" or "side": which kind of quest this is (story unless it says not).
+static func kind_of(quests: QuestDB, id: String) -> String:
+	var q := quests.quest(id)
+	if q.is_empty() or bool(q.get("story", true)):
+		return "story"
+	return "arc" if str(q.get("arc", "")) != "" else "side"
+
+
+## The colour of a quest's signs and title.
+static func color_of(quests: QuestDB, id: String) -> Color:
+	match kind_of(quests, id):
+		"arc":
+			return ARC_COLOR
+		"side":
+			return SIDE_COLOR
+	return STORY_COLOR
+
+
+## The colour of a sign kind ("!", "?side", "!arc", "!grey"...).
+static func sign_color(sign: String) -> Color:
+	if sign == "!grey":
+		return Color(0.6, 0.6, 0.6)
+	if sign.ends_with("arc"):
+		return ARC_COLOR
+	return SIDE_COLOR if sign.ends_with("side") else STORY_COLOR
 
 
 static func is_side(quests: QuestDB, id: String) -> bool:
@@ -133,6 +162,15 @@ static func point_is_side(log: QuestLog, quests: QuestDB, point: String) -> bool
 			if str(o.get("point", "")) == point:
 				return is_side(quests, id)
 	return false
+
+
+## The colour of the quest that wants this point (the story's gold if none).
+static func point_color(log: QuestLog, quests: QuestDB, point: String) -> Color:
+	for id: String in log.active:
+		for o: Dictionary in objectives(log, quests, id):
+			if str(o.get("point", "")) == point:
+				return color_of(quests, id)
+	return STORY_COLOR
 
 
 ## An interact point the local player can examine from `pos` ("" if none).
