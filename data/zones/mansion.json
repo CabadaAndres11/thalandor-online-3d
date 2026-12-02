@@ -5,6 +5,7 @@
 	"margin": "garden",
 	"exit_torches": false,
 	"exit_signs": false,
+	"ground_mist": "#b9b6c6",
 	"levels": [10, 15],
 	"terrain": {"base": "planks", "areas": []},
 	"pieces": [
@@ -225,7 +226,7 @@
 		{"area": [18, 20, 12, 15], "monsters": [["plague_rat", 1]], "levels": [12, 14], "count": 4, "respawn_s": 60, "elite_chance": 0},
 		{"area": [10, 42, 28, 10], "monsters": [["plague_rat", 1]], "levels": [11, 13], "count": 4, "respawn_s": 60, "elite_chance": 0}
 	],
-	"spawns": [{"type": "undead_queen", "at": [23, 8], "count": 1, "radius": 0, "boss_respawn_s": 300, "elite_chance": 0}],
+	"spawns": [{"type": "undead_queen", "at": [23, 8], "count": 1, "radius": 0, "boss_respawn_s": 300, "elite_chance": 0, "level": 13}],
 	"torches": [
 		{"at": [16, 1], "wall": 0},
 		{"at": [31, 1], "wall": 0},

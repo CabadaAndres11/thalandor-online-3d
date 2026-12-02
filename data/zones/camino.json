@@ -115,8 +115,8 @@
 		{"type": "bandit", "at": [76, 20], "count": 4, "radius": 1.5, "respawn_s": 30, "level_offset": 4},
 		{"type": "bandit_archer", "at": [84, 17], "count": 2, "radius": 1, "respawn_s": 30, "level_offset": 4},
 		{"type": "bandit_chief", "at": [80, 20], "count": 1, "radius": 0, "respawn_s": 45, "level_offset": 3},
-		{"type": "giant_spider", "at": [139, 45], "count": 1, "radius": 2, "respawn_s": 180, "elite_chance": 0},
-		{"type": "giant_spider", "at": [131, 48], "count": 1, "radius": 2, "respawn_s": 180, "elite_chance": 0}
+		{"type": "giant_spider", "at": [139, 45], "count": 1, "radius": 2, "respawn_s": 180, "elite_chance": 0, "level": 8},
+		{"type": "giant_spider", "at": [131, 48], "count": 1, "radius": 2, "respawn_s": 180, "elite_chance": 0, "level": 8}
 	],
 	"quest_points": [{"id": "caravana", "at": [62, 32], "radius": 3, "look": "sparkle"}, {"id": "emboscada", "at": [80, 33], "radius": 4}],
 	"torches": [],

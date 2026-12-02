@@ -88,6 +88,8 @@ var _house_cells: Dictionary = {} # Vector2i -> house index
 var margin_pieces: Array = []
 ## The kind of outer margin ("forest", "rock", "garden"...): the view picks the ground beyond by it.
 var margin_kind: String = "forest"
+## Plan 9.3: low mist drifting over the floor (its colour; "" none).
+var ground_mist: String = ""
 ## Depth of the edge band (0: none, as in dungeons) and the paths through it.
 var band: int = 0
 var _paths_out: Array = [] # Rect2i
@@ -183,6 +185,7 @@ static func from_dict(zone_id: String, d: Dictionary, pieces_path: String = PIEC
 	for s: Dictionary in d.get("scatter", []):
 		z._scatter(s)
 	z.margin_kind = margin_kind
+	z.ground_mist = str(d.get("ground_mist", ""))
 	if margin_kind != "none":
 		z._add_margin(margin_kind)
 	z._web_over(d.get("webs", []))

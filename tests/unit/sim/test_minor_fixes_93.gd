@@ -86,3 +86,12 @@ func test_item_card() -> void:
 	assert_string_contains(text, tr("CARD_FLAVOUR_HALBERD"))
 	w.select(0)
 	assert_false(w.detail.visible, "picking it again closes it")
+
+
+func test_open_world_spawns_pin_their_level() -> void:
+	var f := _fixture()
+	var herald := MonsterDB.load_default().get_type("undead_herald")
+	assert_eq(f.world.monster_level({"level": 14}, herald), 14)
+	assert_eq(f.world.monster_level({}, herald), f.world.arena_level, "no level: the arena's")
+	var z := ZoneLayout.load_id("mansion")
+	assert_ne(z.ground_mist, "", "the mansion has mist on its floor")

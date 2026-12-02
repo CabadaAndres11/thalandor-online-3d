@@ -205,11 +205,12 @@
 	],
 	"npcs": [{"id": "noble_herido", "at": [16, 58], "facing": 270}, {"id": "sargento_holt", "at": [128, 72], "facing": 180}],
 	"spawns": [
-		{"type": "ogre", "at": [113, 36], "count": 1, "radius": 2, "respawn_s": 120, "elite_chance": 0},
-		{"type": "ogre", "at": [133, 30], "count": 1, "radius": 2, "respawn_s": 120, "elite_chance": 0},
-		{"type": "ogre", "at": [121, 44], "count": 1, "radius": 2, "respawn_s": 120, "elite_chance": 0},
+		{"type": "ogre", "at": [113, 36], "count": 1, "radius": 2, "respawn_s": 120, "elite_chance": 0, "level": 19},
+		{"type": "ogre", "at": [133, 30], "count": 1, "radius": 2, "respawn_s": 120, "elite_chance": 0, "level": 19},
+		{"type": "ogre", "at": [121, 44], "count": 1, "radius": 2, "respawn_s": 120, "elite_chance": 0, "level": 19},
 		{
 			"type": "goblin_king",
+			"level": 18,
 			"at": [121, 27],
 			"count": 1,
 			"radius": 0,
@@ -217,7 +218,7 @@
 			"elite_chance": 0,
 			"requires": {"quest": "aldea_goblin", "steps": [3]}
 		},
-		{"type": "giant_spider", "at": [62, 32], "count": 1, "radius": 3, "respawn_s": 180, "elite_chance": 0},
-		{"type": "giant_spider", "at": [69, 37], "count": 1, "radius": 3, "respawn_s": 180, "elite_chance": 0}
+		{"type": "giant_spider", "at": [62, 32], "count": 1, "radius": 3, "respawn_s": 180, "elite_chance": 0, "level": 9},
+		{"type": "giant_spider", "at": [69, 37], "count": 1, "radius": 3, "respawn_s": 180, "elite_chance": 0, "level": 9}
 	]
 }

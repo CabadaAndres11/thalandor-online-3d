@@ -3,6 +3,7 @@
 	"name": "MON_UNDEAD_QUEEN",
 	"model": "humanoid:undead_queen",
 	"tint": "#a9d6be",
+	"aura": "#4dff5a",
 	"scale": 2,
 	"radius": 0.9,
 	"speed": 3,
@@ -28,6 +29,15 @@
 		"secondary": "#7fae98",
 		"trousers": "#7fae98",
 		"body_scale": {"torso": [0.95, 1, 0.95], "arm": [0.9, 1.05, 0.9]},
-		"pieces": ["queen_mane", "queen_dress", "queen_sleeve_left", "queen_sleeve_right", "queen_cuff_left", "queen_cuff_right", "queen_hips", "queen_book"]
+		"pieces": [
+			"queen_mane",
+			"queen_dress",
+			"queen_sleeve_left",
+			"queen_sleeve_right",
+			"queen_cuff_left",
+			"queen_cuff_right",
+			"queen_hips",
+			"queen_book"
+		]
 	}
 }

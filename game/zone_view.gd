@@ -94,6 +94,7 @@ func build_steps(p_layout: ZoneLayout, quality_level: int = GraphicsQuality.MEDI
 	steps.append(_build_exit_marks)
 	steps.append(func() -> void: _add_torches(layout.torches))
 	steps.append(_add_fountain_jets)
+	steps.append(_add_ground_mist)
 	steps.append(_apply_lighting)
 	return steps
 
@@ -101,6 +102,59 @@ func build_steps(p_layout: ZoneLayout, quality_level: int = GraphicsQuality.MEDI
 ## Plan 9.3: a fountain sprays water: a jet up out of its bowl falling back in drops, and a ring
 ## of drops spilling from the bowl's rim into the basin.
 const FOUNTAIN_TOP := 2.2
+
+
+## Plan 9.3: soft flat patches of mist sliding slowly just above the floor (the mansion).
+func _add_ground_mist() -> void:
+	if layout.ground_mist == "":
+		return
+	var color := Color(layout.ground_mist)
+	var mist := CPUParticles3D.new()
+	mist.name = "GroundMist"
+	var area := float(layout.size.x * layout.size.y)
+	mist.amount = clampi(int(area / 14.0), 40, 260)
+	mist.lifetime = 14.0
+	mist.preprocess = 14.0
+	mist.emission_shape = CPUParticles3D.EMISSION_SHAPE_BOX
+	mist.emission_box_extents = Vector3(layout.size.x * 0.5, 0.15, layout.size.y * 0.5)
+	mist.position = Vector3(layout.size.x * 0.5, 0.35, layout.size.y * 0.5)
+	mist.direction = Vector3(1, 0, 0.3)
+	mist.spread = 180.0
+	mist.gravity = Vector3.ZERO
+	mist.initial_velocity_min = 0.05
+	mist.initial_velocity_max = 0.25
+	mist.angle_min = 0.0
+	mist.angle_max = 360.0
+	mist.scale_amount_min = 0.7
+	mist.scale_amount_max = 1.4
+	var fade := Gradient.new()
+	fade.set_color(0, Color(1, 1, 1, 0))
+	fade.add_point(0.5, Color(1, 1, 1, 1))
+	fade.set_color(fade.get_point_count() - 1, Color(1, 1, 1, 0))
+	mist.color_ramp = fade
+	var quad := QuadMesh.new()
+	quad.size = Vector2(5, 5)
+	quad.orientation = PlaneMesh.FACE_Y
+	var puff := GradientTexture2D.new()
+	puff.fill = GradientTexture2D.FILL_RADIAL
+	puff.fill_from = Vector2(0.5, 0.5)
+	puff.fill_to = Vector2(1.0, 0.5)
+	var g := Gradient.new()
+	g.set_color(0, Color(1, 1, 1, 1))
+	g.set_color(1, Color(1, 1, 1, 0))
+	puff.gradient = g
+	var mat := StandardMaterial3D.new()
+	mat.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+	mat.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+	mat.vertex_color_use_as_albedo = true
+	mat.albedo_texture = puff
+	mat.albedo_color = Color(color.r, color.g, color.b, color.a * 0.28)
+	mat.cull_mode = BaseMaterial3D.CULL_DISABLED
+	mat.no_depth_test = false
+	quad.material = mat
+	mist.mesh = quad
+	mist.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	add_child(mist)
 
 
 func _add_fountain_jets() -> void:

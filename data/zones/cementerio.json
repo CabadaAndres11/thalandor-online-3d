@@ -322,6 +322,7 @@
 	"spawns": [
 		{
 			"type": "undead_herald",
+			"level": 14,
 			"at": [56, 19],
 			"count": 1,
 			"radius": 0,
@@ -331,6 +332,7 @@
 		},
 		{
 			"type": "undead_herald",
+			"level": 14,
 			"at": [64, 19],
 			"count": 1,
 			"radius": 0,

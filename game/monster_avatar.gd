@@ -99,6 +99,10 @@ func setup(type: Dictionary, elite: bool = false, elite_scale: float = 1.3, ally
 	if elite:
 		_aura = _make_aura(float(type.get("radius", 0.5)) * elite_scale)
 		add_child(_aura)
+	if type.has("alpha"): # Plan 9.3: see-through bodies (the slime)
+		_see_through(body, float(type.alpha))
+	if type.has("aura"): # Plan 9.3: a boss wrapped in its own glow (the Queen)
+		add_child(_make_boss_aura(Color(str(type.aura)), float(type.get("radius", 0.5)) * scale_f, _height))
 	_display_name = tr(str(type.get("name", "")))
 	if elite:
 		_display_name = tr("MON_ELITE_NAME") % _display_name
@@ -467,6 +471,62 @@ func _make_aura(radius: float) -> Node3D:
 	light.light_energy = 1.2
 	light.omni_range = radius + 2.5
 	light.position.y = 0.6
+	holder.add_child(light)
+	return holder
+
+
+static func _see_through(node: Node, alpha: float) -> void:
+	var mat := VoxMesher.material().duplicate() as StandardMaterial3D
+	mat.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA_DEPTH_PRE_PASS
+	mat.albedo_color = Color(1, 1, 1, alpha)
+	for c: Node in node.find_children("*", "MeshInstance3D", true, false):
+		(c as MeshInstance3D).material_override = mat
+
+
+## Motes of light rising around the body, a soft halo on the ground and a light of that colour.
+static func _make_boss_aura(color: Color, radius: float, height: float) -> Node3D:
+	var holder := Node3D.new()
+	holder.name = "BossAura"
+	var motes := CPUParticles3D.new()
+	motes.amount = 60
+	motes.lifetime = 2.2
+	motes.emission_shape = CPUParticles3D.EMISSION_SHAPE_SPHERE
+	motes.emission_sphere_radius = radius + 0.8
+	motes.position.y = height * 0.5
+	motes.direction = Vector3.UP
+	motes.spread = 25.0
+	motes.gravity = Vector3(0, 0.6, 0)
+	motes.initial_velocity_min = 0.2
+	motes.initial_velocity_max = 0.6
+	motes.scale_amount_min = 0.6
+	motes.scale_amount_max = 1.2
+	var quad := QuadMesh.new()
+	quad.size = Vector2(0.12, 0.12)
+	var mm := _glow_material(color, 0.85)
+	mm.billboard_mode = BaseMaterial3D.BILLBOARD_ENABLED
+	quad.material = mm
+	motes.mesh = quad
+	var fade := Gradient.new()
+	fade.set_color(0, Color(1, 1, 1, 0))
+	fade.add_point(0.3, Color(1, 1, 1, 1))
+	fade.set_color(fade.get_point_count() - 1, Color(1, 1, 1, 0))
+	motes.color_ramp = fade
+	holder.add_child(motes)
+	var halo := MeshInstance3D.new()
+	var cyl := CylinderMesh.new()
+	cyl.top_radius = radius + 1.2
+	cyl.bottom_radius = radius + 1.2
+	cyl.height = 0.01
+	halo.mesh = cyl
+	halo.position.y = 0.05
+	halo.material_override = _glow_material(color, 0.18)
+	halo.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	holder.add_child(halo)
+	var light := OmniLight3D.new()
+	light.light_color = color
+	light.light_energy = 1.5
+	light.omni_range = radius + 5.0
+	light.position.y = height * 0.6
 	holder.add_child(light)
 	return holder
 
