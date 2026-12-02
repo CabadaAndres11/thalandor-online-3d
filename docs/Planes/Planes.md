@@ -44,7 +44,7 @@ Cada plan de la [[14 Hoja de ruta]] tiene su **spec** (diseño acordado) y su **
 | 9.2 · La aldea goblin (segunda misión secundaria) | Implementado, pendiente de prueba ([[Plan 9.2 — La aldea goblin (spec)|spec]], [[Plan 9.2 — La aldea goblin (plan)|plan]]) |
 | 9.3 · Bestiario y «Hilo de araña» (slime, cocodrilo, arañas; taller de Ilsa y nido del camino) | Implementado, pendiente de prueba |
 | 9.4 · El Reino Bajo la Espora: Valle y Túneles (misiones 1–2 del arco) | Implementado, pendiente de prueba ([[Plan 9.4 — El Reino Bajo la Espora, Valle (spec)|spec]]) |
-| 9.5 · El Reino Bajo la Espora: Bosque de los Susurros y Bastión de Vhalor (misiones 3–4) | En curso ([[Plan 9.5 — El Reino Bajo la Espora, Bosque y Bastión (spec)|spec]]) |
+| 9.5 · El Reino Bajo la Espora: Bosque de los Susurros y Bastión de Vhalor (misiones 3–4) | Implementado, pendiente de prueba ([[Plan 9.5 — El Reino Bajo la Espora, Bosque y Bastión (spec)|spec]]) |
 | 10 · Secretos: clases, habilidades ocultas y títulos | Pendiente |
 | 11 · Oficios y materiales | Pendiente |
 | 12 · Sistema de objetos nuevo | Pendiente |
