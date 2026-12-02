@@ -385,14 +385,14 @@ function marshalAxe() {
   const s = new Shape(), CY = -4.5;
   for (let z = -10; z <= 40; z++) s.box(-1, CY, z, 0, CY + 1, z, z % 7 < 2 ? BRONZE_D : ROBE_D);
   roundBox(s, [-2, CY - 1, 30], [1, CY + 2, 33], 0, BRONZE);
-  for (let z = 26; z <= 46; z++) { // the crescent, out to +y
+  for (let z = 26; z <= 46; z++) { // the crescent, out to -y
     const t = (z - 36) / 10, reach = 15 * Math.sqrt(Math.max(0, 1 - t * t)) + 2;
     for (let y = 2; y <= reach; y++) {
       const edge = y > reach - 1.5;
-      s.box(-1, r(CY + y), z, 0, r(CY + y), z, edge ? GLOW : (y > reach - 4 ? GILL : (hash(y, z, 0, 991) < 0.3 ? BLUE_D : BLUE)));
+      s.box(-1, r(CY - y), z, 0, r(CY - y), z, edge ? GLOW : (y > reach - 4 ? GILL : (hash(y, z, 0, 991) < 0.3 ? BLUE_D : BLUE)));
     }
   }
-  capsule(s, [CX, CY, 36], [CX, CY - 8, 38], 1.4, 0.3, BRONZE_D); // the back spike
+  capsule(s, [CX, CY, 36], [CX, CY + 8, 38], 1.4, 0.3, BRONZE_D); // the back spike
   capsule(s, [CX, CY + 0.5, 40], [CX, CY + 0.5, 46], 1.2, 0.3, BRONZE_D); // the top spike
   return mpaint(s, 993);
 }

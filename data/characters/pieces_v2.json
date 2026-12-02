@@ -468,7 +468,7 @@
 	"weapon_mariscal_hacha": {
 		"file": "res://assets/characters/pieces_v2/weapon_mariscal_hacha.vox",
 		"part": "hand_left",
-		"offset": [-2, -10, -10],
+		"offset": [-2, -21, -10],
 		"tag": "weapon",
 		"hides": []
 	}

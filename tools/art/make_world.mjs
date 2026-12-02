@@ -667,32 +667,66 @@ export function worldPieces() {
     furnace(f, 1, 1, true); furnace(f, 5, 1, false); bellows(f, 3, 1); toolRack(f, 5, 4); barrel(f, 1, 5);
   }, { stone: true, planks: true }));
   addHouse("forge_shed", shedParts(6, 4));
-  // Plan 9.6: the Children of the Mycelium's homes - walkable like any house, walls of pale
-  // mycelium-grown timber with stone footings, roofed by a great soft violet cap whose gills
-  // glow teal under the rim.
-  const kinHouse = (id, w, d, furnish, seed) => {
-    const hp = houseParts(w, d, furnish, { beams: true, planks: true });
-    for (const v of hp.parts.walls.cells.values()) if (v[3] === PLASTER || v[3] === PLASTER_D) v[3] = v[1] < 8 ? STONE_D : (((v[0] * 7 + v[1] * 3 + v[2] * 5 + seed) % 9) < 2 ? 126 : 125);
-    for (const v of hp.parts.walls_cut.cells.values()) if (v[3] === PLASTER || v[3] === PLASTER_D) v[3] = v[1] < 8 ? STONE_D : 125;
-    const W = w * HOUSE_CELL, D = d * HOUSE_CELL, cx = (W - 1) / 2, cz = (D - 1) / 2, R = Math.max(W, D) * 0.56 + 3, y0 = HOUSE_H + 1;
-    const cap = new Shape();
-    for (let x = Math.floor(cx - R); x <= cx + R; x++) for (let z = Math.floor(cz - R); z <= cz + R; z++) {
-      const dd = Math.hypot((x - cx) / R, (z - cz) / R);
-      if (dd > 1) continue;
-      const top = y0 + 2 + Math.round(Math.sqrt(1 - dd * dd) * R * 0.5), bot = y0 + (dd > 0.82 ? -2 : 0);
-      for (let y = bot; y <= top; y++) {
-        const k = (((x >> 2) * 73856093) ^ ((y >> 2) * 19349663) ^ ((z >> 2) * 83492791) ^ seed) >>> 0;
-        cap.put(x, y, z, y === bot ? (dd > 0.6 && (Math.round(Math.atan2(z - cz, x - cx) * 9) % 2 === 0) ? GLOW : 122) : (y === top && k % 9 === 0 ? 125 : (dd > 0.9 ? 155 : (k % 4 === 0 ? 156 : 154))));
+  // Plan 9.6: the Children of the Mycelium's homes - each one the hollow stem of a great
+  // mushroom: a round wall of pale stem tissue with a doorway, windows glowing teal, and a
+  // violet cap far wider than the stem; inside, a moss bed, cap stools and a glowing basin.
+  // n x n cells: the ring of the wall blocks its cells, the cells inside it are the interior.
+  const kinHouse = (id, n, items, seed) => {
+    const C = HOUSE_CELL, W = n * C, c = (W - 1) / 2, RO = W / 2 - 2, RI = RO - 3, HH = HOUSE_H + 2;
+    const floor = new Shape(), walls = new Shape(), cap = new Shape(), lights = [];
+    const door = [[n / 2 - 1, n - 1], [n / 2, n - 1]], dx0 = (n / 2 - 1) * C + 2, dx1 = (n / 2 + 1) * C - 3;
+    const k = (x, y, z, sd) => (((x * 73856093) ^ (y * 19349663) ^ (z * 83492791) ^ sd) >>> 0) % 100;
+    for (let x = 0; x < W; x++) for (let z = 0; z < W; z++) {
+      const d = Math.hypot(x - c, z - c);
+      if (d <= RI + 0.5) floor.put(x, 0, z, k(x >> 2, 0, z >> 2, seed) < 20 ? 124 : 126); // moss on stem flesh
+      for (let y = 1; y <= HH; y++) {
+        const ro = RO + (y < 5 ? (5 - y) * 0.6 : 0);
+        if (d > ro + 0.5 || d < RI - 0.5) continue;
+        const inDoor = z > c && x >= dx0 && x <= dx1 && y <= 22;
+        if (inDoor) continue;
+        const ang = Math.atan2(z - c, x - c), win = y >= 13 && y <= 19 && [0.5, 2.6, -1.2, -2.2].some((t) => Math.abs(ang - t) < 0.09);
+        walls.put(x, y, z, win ? GLOW : (k(x >> 1, y >> 2, z >> 1, seed) < 18 ? 126 : (y % 9 === 0 ? 126 : 125)));
       }
     }
-    // The cap's underside closes over the walls: gable ends become a ring of pale stem tissue.
-    for (let y = y0; y <= y0 + 1; y++) for (let x = 0; x < W; x++) for (let z = 0; z < D; z++) if (x < 3 || z < 3 || x > W - 4 || z > D - 4) cap.put(x, y, z, 126);
-    hp.parts.roof = cap;
-    out[id] = { ...hp, scale: 1, palette: { ...PALETTE, ...KIN_PALETTE } };
+    for (const x of [dx0 - 1, dx1 + 1]) for (let y = 1; y <= 23; y++) for (let z = Math.round(c + RI) - 1; z < W; z++) if (Math.hypot(x - c, z - c) <= RO + 1.5) walls.put(x, y, z, 155);
+    for (let x = dx0 - 1; x <= dx1 + 1; x++) for (let z = Math.round(c + RI) - 1; z < W; z++) if (Math.hypot(x - c, z - c) <= RO + 1.5) walls.put(x, 23, z, 155);
+    const cut = new Shape();
+    for (const v of walls.cells.values()) if (v[1] <= CUT_H) cut.put(v[0], v[1], v[2], v[3]);
+    // The cap: centred on the stem, about 1.5 times as wide, its gills glowing under the rim.
+    const R = RO * 1.55, y0 = HH + 1;
+    for (let x = Math.floor(c - R); x <= c + R; x++) for (let z = Math.floor(c - R); z <= c + R; z++) {
+      const dd = Math.hypot(x - c, z - c) / R;
+      if (dd > 1) continue;
+      const top = y0 + 3 + Math.round(Math.sqrt(1 - dd * dd) * R * 0.42), bot = y0 - Math.round(dd * dd * 6);
+      for (let y = bot; y <= top; y++) {
+        const kk = k(x >> 2, y >> 2, z >> 2, seed);
+        const gill = y === bot && dd > 0.45 && Math.round(Math.atan2(z - c, x - c) * 12) % 2 === 0;
+        cap.put(x, y, z, gill ? GLOW : (y === bot ? 122 : (y === top && kk < 9 ? 125 : (dd > 0.92 ? 155 : (kk < 25 ? 156 : 154)))));
+      }
+    }
+    for (let x = 0; x < W; x++) for (let z = 0; z < W; z++) { const d = Math.hypot(x - c, z - c); if (d <= RO + 0.5) for (let y = HH - 1; y <= y0; y++) cap.put(x, y, z, d >= RI - 0.5 ? 126 : 122); }
+    // Furniture (cell coordinates): bed of moss, a cap table, a cap stool, a glowing basin.
+    const blocked = new Set();
+    for (const [what, cx, cz] of items) {
+      const x0 = cx * C, z0 = cz * C;
+      blocked.add(cx + "," + cz);
+      if (what === "bed") { ellipsoid(floor, [x0 + 5, 2, z0 + 9], [4.5, 2.5, 9], 124); ellipsoid(floor, [x0 + 5, 4, z0 + 3], [3, 1.5, 2.5], 156); blocked.add(cx + "," + (cz + 1)); }
+      if (what === "table") { capsule(floor, [x0 + 5, 1, z0 + 5], [x0 + 5, 8, z0 + 5], 1.6, 1.2, 126); ellipsoid(floor, [x0 + 5, 9, z0 + 5], [5, 1.2, 5], 154); }
+      if (what === "stool") { capsule(floor, [x0 + 5, 1, z0 + 5], [x0 + 5, 4, z0 + 5], 1.2, 1, 126); ellipsoid(floor, [x0 + 5, 5, z0 + 5], [3, 1, 3], 156); }
+      if (what === "basin") { ellipsoid(floor, [x0 + 5, 2, z0 + 5], [4.5, 3, 4.5], 126); floor.remove(x0 + 2, 4, z0 + 2, x0 + 8, 5, z0 + 8); for (let x = x0 + 2; x <= x0 + 8; x++) for (let z = z0 + 2; z <= z0 + 8; z++) if (Math.hypot(x - x0 - 5, z - z0 - 5) < 3.2) floor.put(x, 4, z, GLOW); lights.push([cx, cz]); }
+    }
+    const footprint = [], interior = [];
+    for (let x = 0; x < n; x++) for (let z = 0; z < n; z++) {
+      const d = Math.hypot(x + 0.5 - n / 2, z + 0.5 - n / 2), isDoor = door.some(([p, q]) => p === x && q === z);
+      if (d <= n / 2 - 1.1) { interior.push([x, z]); if (blocked.has(x + "," + z)) footprint.push([x, z]); }
+      else if (d <= n / 2 + 0.3 && !isDoor) footprint.push([x, z]);
+    }
+    if (!lights.length) lights.push([n / 2, n / 2 - 1]);
+    out[id] = { parts: { floor, walls, walls_cut: cut, roof: cap }, footprint, interior, door, lights, scale: 1, palette: { ...PALETTE, ...KIN_PALETTE } };
   };
-  kinHouse("kin_house", 7, 6, (f) => { bed(f, 1, 1); table(f, 3, 2, 2); hearth(f, 5, 1); }, 3);
-  kinHouse("kin_house_b", 6, 6, (f) => { bed(f, 1, 1); shelf(f, 4, 1); chest(f, 4, 3); }, 5);
-  kinHouse("kin_house_small", 5, 5, (f) => { table(f, 1, 1); chest(f, 3, 1); }, 7);
+  kinHouse("kin_house", 8, [["bed", 2, 2], ["table", 4, 3], ["stool", 5, 4], ["basin", 5, 2]], 3);
+  kinHouse("kin_house_b", 8, [["bed", 5, 2], ["table", 3, 4], ["stool", 2, 3], ["basin", 2, 5]], 5);
+  kinHouse("kin_house_small", 6, [["bed", 1, 2], ["basin", 3, 2]], 7);
   add("grass_tuft", grassTuft(3), { footprint: [] });
   add("flower_blue", flower(FLOWER_B), { footprint: [] });
   add("flower_white", flower(FLOWER_W), { footprint: [] });
