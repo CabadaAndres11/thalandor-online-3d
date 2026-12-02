@@ -1483,11 +1483,11 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
     if (p.parts) {
       const parts = {};
       for (const [part, sh] of Object.entries(p.parts)) {
-        write(`${outDir}/${id}_${part}.vox`, sh.size(), sh.voxels(), PALETTE);
+        write(`${outDir}/${id}_${part}.vox`, sh.size(), sh.voxels(), p.palette ?? PALETTE);
         parts[part] = { vox: `res://assets/world/${id}_${part}.vox`, offset: sh.min() };
       }
-      table[id] = { parts, scale: 1.0, footprint: p.footprint, interior: p.interior, door: p.door, lights: p.lights,
-        shadow: "medium", range: 90 };
+      table[id] = { parts, scale: p.scale ?? 1.0, footprint: p.footprint, interior: p.interior, door: p.door, lights: p.lights,
+        shadow: "medium", range: p.range ?? 90 };
       continue;
     }
     write(`${outDir}/${id}.vox`, p.shape.size(), p.shape.voxels(), p.palette ?? PALETTE);

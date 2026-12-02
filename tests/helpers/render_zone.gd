@@ -1,12 +1,14 @@
 extends SceneTree
 ## Screenshots of a zone (Plan 8.1), from above and from the game's camera angle:
-##   Godot --path . -s tests/helpers/render_zone.gd -- --zone=aldea [--view=top|iso|game] [--at=x,z]
+##   Godot --path . -s tests/helpers/render_zone.gd -- --zone=aldea [--view=top|iso|game] [--at=x,z] [--open]
+## --open opens the house standing at --at (its roof fades, its walls are cut).
 ## Saves user://render/zone_<zone>_<view>.png.
 
 var _zone := "aldea"
 var _view := "iso"
 var _at := Vector2(-1, -1)
 var _frames := 0
+var _open := false
 
 
 func _initialize() -> void:
@@ -15,6 +17,8 @@ func _initialize() -> void:
 			_zone = arg.trim_prefix("--zone=")
 		elif arg.begins_with("--view="):
 			_view = arg.trim_prefix("--view=")
+		elif arg == "--open":
+			_open = true
 		elif arg.begins_with("--at="):
 			var p := arg.trim_prefix("--at=").split(",")
 			_at = Vector2(float(p[0]), float(p[1]))
@@ -23,6 +27,11 @@ func _initialize() -> void:
 	var view := ZoneView.new()
 	root.add_child(view)
 	view.build(layout, GraphicsQuality.HIGH)
+	if _open:
+		var cell := Vector2i(floori(_at.x), floori(_at.y))
+		for h: Dictionary in layout.houses:
+			if cell in (h.cells as Array):
+				view.open_houses([int(h.index)])
 	var cam := Camera3D.new()
 	root.add_child(cam)
 	var size := Vector2(layout.size)

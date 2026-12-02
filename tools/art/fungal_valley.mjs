@@ -57,64 +57,106 @@ const inArch = (u, y, c, w, spring) => Math.abs(u - c) < w / 2 && (y < spring ||
 export function fungalValleyPieces(addAny) {
   const add = (id, shape, opts = {}) => addAny(id, shape, { palette: VALLEY_PALETTE, ...opts });
 
-  // The church (5 x 9 cells): a nave with a steep slate roof, fallen in at the back, and in front
-  // the bell tower, its belfry open on arches with the bell inside, a spire and an iron cross;
-  // a round-arched door over three steps. Blight veins the tower and crystals burst from it.
-  const ch = new Shape();
-  for (let y = 0; y < 72; y++) for (let x = 10; x < 90; x++) for (let z = 0; z < 122; z++) { // nave walls
-    const wall = x < 15 || x > 84 || z < 5;
-    if (!wall) continue;
-    const u = x < 15 || x > 84 ? z : x, win = (x < 15 || x > 84) ? [22, 52, 82] : [50];
-    if (win.some((c) => inArch(u, y, c, 9, 46)) && y > 26) { if (x === 12 || x === 87 || z === 2) ch.put(x, y, z, VOID); continue; }
-    ch.put(x, y, z, stone(x, y, z, 11));
-  }
-  for (let x = 6; x < 94; x += 1) for (let z = -2; z < 124; z += 1) if ((x < 12 || x > 87) && (z % 30 < 6)) for (let y = 0; y < 50 - Math.abs(x - 50) * 0 - (x < 12 ? (12 - x) * 4 : (x - 87) * 4); y++) if (z >= 0) ch.put(x, y, z, stone(x, y, z, 12)); // buttresses
-  for (let y = 72; y < 120; y++) { // the roof: steep gable along z
-    const half = (120 - y) * 0.98;
-    for (let x = r(50 - half) - 3; x <= r(50 + half) + 3; x++) for (let z = -3; z < 124; z++) {
-      const edge = Math.abs(Math.abs(x - 50) - half) < 3.5;
-      if (!edge && !(z < 0 || z > 121)) continue;
-      if (z > 0 && z < 121 && !edge) continue;
-      if (z < 46 && z > 4 && x < 50 && h(x >> 3, y >> 3, z >> 3, 13) < 0.7 && y < 108) continue; // the hole
-      ch.put(x, y, z, z < 0 || z > 121 ? stone(x, y, z, 14) : ((x + z) % 5 === 0 ? ROOF_L : ROOF));
+  // The church (5 x 9 cells), walkable like the houses: floor (flags, pews, the blighted altar),
+  // walls, the walls cut at 1 m, and the "roof" (the slate roof with its fallen hole, the upper
+  // tower with its open belfry, bell, spire and cross), which fades when someone goes in.
+  // The nave fills cells x 0-4, z 0-5; the tower cells x 1-3, z 6-8, its door at (2, 8).
+  {
+    const floor = new Shape(), walls = new Shape(), roofS = new Shape(), lit = [];
+    const WH = 72, T0 = 20, T1 = 79, TZ0 = 120, TZ1 = 179;
+    // Flagstones, cracked, the blight seeping through them by the altar.
+    for (let x = 0; x < 100; x++) for (let z = 0; z < 180; z++) {
+      if (z >= 120 && (x < T0 || x > T1)) continue;
+      floor.put(x, 0, z, (x % 10 === 0 || z % 10 === 0) ? STONE_D : (h(x >> 2, 0, z >> 2, 21) < 0.2 ? STONE_L : STONE));
     }
-  }
-  for (let z = 6; z < 46; z += 8) cylinder(ch, [16, 74, z], [50, 108, z], 1.3, WOOD_D); // bare rafters in the hole
-  const T0 = 25, T1 = 75, TZ0 = 112, TZ1 = 162; // the tower
-  for (let y = 0; y < 176; y++) for (let x = T0; x < T1; x++) for (let z = TZ0; z < TZ1; z++) {
-    const wall = x < T0 + 6 || x >= T1 - 6 || z < TZ0 + 6 || z >= TZ1 - 6;
-    if (!wall) continue;
-    const u = (x < T0 + 6 || x >= T1 - 6) ? z - TZ0 : x - T0;
-    if (y > 120 && y < 162 && inArch(u, y, 25, 18, 146)) continue; // belfry arches
-    if (y > 70 && y < 96 && inArch(u, y, 25, 7, 86) && !(z < TZ0 + 6)) { ch.put(x, y, z, VOID); continue; } // a slit
-    if (z >= TZ1 - 6 && inArch(x - T0, y, 25, 16, 30)) { if (z === TZ1 - 6) ch.put(x, y, z, VOID); continue; } // the door
-    ch.put(x, y, z, stone(x, y, z, 15));
-  }
-  for (const y of [118, 162]) for (let x = T0 - 3; x < T1 + 3; x++) for (let z = TZ0 - 3; z < TZ1 + 3; z++) for (let k = 0; k < 4; k++) if (x < T0 + 3 || x >= T1 - 3 || z < TZ0 + 3 || z >= TZ1 - 3 || y === 162) if (!(y === 162 && k > 2)) ch.put(x, y + k, z, k === 0 ? STONE_D : STONE_L); // string courses and the belfry floor of the spire
-  for (let y = 166; y < 214; y++) { // the spire
-    const half = (214 - y) * 0.55;
-    for (let x = r(50 - half); x <= r(50 + half); x++) for (let z = r(137 - half); z <= r(137 + half); z++) {
-      if (Math.abs(x - 50) < half - 2 && Math.abs(z - 137) < half - 2) continue;
-      ch.put(x, y, z, (x + y) % 4 === 0 ? ROOF_L : ROOF);
+    for (let k = 0; k < 3; k++) floor.box(36 - k * 3, 0, 180 + k * 4, 63 + k * 3, 2 - k, 183 + k * 4, k === 0 ? STONE_L : STONE); // the steps
+    const wall = (x, y, z, seed) => walls.put(x, y, z, stone(x, y, z, seed));
+    for (let y = 1; y <= WH; y++) for (let x = 0; x < 100; x++) for (let z = 0; z < 120; z++) { // the nave
+      const side = x < 5 || x > 94, back = z < 5, front = z > 114 && (x < T0 + 5 || x > T1 - 5);
+      if (!side && !back && !front) continue;
+      const u = side ? z : x, win = side ? [30, 70, 100] : [50];
+      if (!front && win.some((c) => inArch(u, y, c, 9, 46)) && y > 26) { if (x === 2 || x === 97 || z === 2) walls.put(x, y, z, VOID); continue; }
+      wall(x, y, z, 11);
     }
+    for (const x of [-5, 100]) for (const z of [0, 50, 90]) for (let y = 1; y <= 44; y++) { // buttresses
+      const out = Math.max(0, Math.floor((y - 20) / 6));
+      for (let dx = 0; dx < 5 - Math.min(out, 4); dx++) for (let dz = 0; dz < 7; dz++) wall(x < 0 ? -1 - dx : 100 + dx, y, z + dz, 12);
+    }
+    const tower = (y0, y1, part) => { for (let y = y0; y <= y1; y++) for (let x = T0; x <= T1; x++) for (let z = TZ0; z <= TZ1; z++) {
+      if (!(x < T0 + 6 || x > T1 - 6 || z > TZ1 - 6)) continue; // open to the nave at the back
+      const u = (x < T0 + 6 || x > T1 - 6) ? z - TZ0 : x - T0;
+      if (y > 120 && y < 162 && inArch(u, y, 30, 18, 146)) continue; // belfry arches
+      if (y > 70 && y < 96 && inArch(u, y, 30, 7, 86)) { if (x === T0 + 3 || x === T1 - 3 || z === TZ1 - 3) part.put(x, y, z, VOID); continue; } // slits
+      if (z > TZ1 - 6 && inArch(x - T0, y, 30, 18, 30)) continue; // the doorway
+      part.put(x, y, z, stone(x, y, z, 15));
+    } };
+    tower(1, WH, walls); tower(WH + 1, 176, roofS);
+    for (let y = WH + 1; y <= 176; y++) for (let x = T0; x <= T1; x++) for (const z of [TZ0, TZ0 + 1, TZ0 + 2, TZ0 + 3, TZ0 + 4, TZ0 + 5]) { // its back wall, above the nave roof
+      if (y > 120 && y < 162 && inArch(x - T0, y, 30, 18, 146)) continue;
+      roofS.put(x, y, z, stone(x, y, z, 15));
+    }
+    for (const y of [118, 162]) for (let x = T0 - 3; x <= T1 + 3; x++) for (let z = TZ0 - 3; z <= TZ1 + 3; z++) for (let k = 0; k < 4; k++)
+      if (x < T0 + 3 || x > T1 - 3 || z < TZ0 + 3 || z > TZ1 - 3 || y === 162) if (!(y === 162 && k > 2)) roofS.put(x, y + k, z, k === 0 ? STONE_D : STONE_L); // string courses, belfry floor
+    for (let y = 166; y < 214; y++) { // the spire
+      const half = (214 - y) * 0.6;
+      for (let x = r(49.5 - half); x <= r(49.5 + half); x++) for (let z = r(149.5 - half); z <= r(149.5 + half); z++) {
+        if (Math.abs(x - 49.5) < half - 2 && Math.abs(z - 149.5) < half - 2) continue;
+        roofS.put(x, y, z, (x + y) % 4 === 0 ? ROOF_L : ROOF);
+      }
+    }
+    roofS.box(49, 214, 149, 51, 240, 151, IRON); roofS.box(42, 228, 149, 58, 230, 151, IRON); // the cross
+    for (let y = 124; y <= 146; y++) { const rr = 4 + (146 - y) * 0.42; for (let a = 0; a < 70; a++) { const t = (a / 70) * Math.PI * 2; roofS.put(r(50 + Math.cos(t) * rr), y, r(150 + Math.sin(t) * rr), y < 127 ? BRONZE_D : BRONZE); } }
+    cylinder(roofS, [T0 + 4, 148, 150], [T1 - 4, 148, 150], 1.5, WOOD_D);
+    for (let y = WH + 1; y < 120; y++) { // the roof: a steep gable along z, its end walls, fallen in over the altar
+      const half = (120 - y) * 1.1;
+      for (let x = r(49.5 - half) - 3; x <= r(49.5 + half) + 3; x++) for (let z = -3; z < 123; z++) {
+        const edge = Math.abs(Math.abs(x - 49.5) - half) < 3.5, end = z < 5 || z > 114;
+        if (!edge && !end) continue;
+        if (end && !edge && (z < 0 || z > 4) && (z < 115 || z > 119)) continue;
+        if (end && !edge && (x < 0 || x > 99)) continue;
+        if (z < 52 && z > 6 && x < 50 && h(x >> 3, y >> 3, z >> 3, 13) < 0.7 && y < 108) continue; // the hole
+        roofS.put(x, y, z, end && !edge ? stone(x, y, z, 14) : ((x + z) % 5 === 0 ? ROOF_L : ROOF));
+      }
+    }
+    for (let z = 10; z < 52; z += 8) cylinder(roofS, [8, WH + 2, z], [49, 112, z], 1.3, WOOD_D); // bare rafters in the hole
+    // Inside: pews either side of the aisle (one overturned), the altar under the hole, choked
+    // with blight and crystals, rubble from the roof, a pale mushroom, the bell rope.
+    const block = [];
+    for (const z of [44, 62, 80, 98]) for (const [x0, x1] of [[22, 37], [62, 77]]) {
+      if (z === 80 && x0 === 62) { floor.box(x0, 1, z, x1, 3, z + 9, WOOD_D); continue; } // overturned
+      floor.box(x0, 1, z + 2, x1, 5, z + 6, WOOD).box(x0, 6, z + 6, x1, 12, z + 7, WOOD_D);
+      for (const x of [x0, x1]) floor.box(x, 1, z + 2, x, 6, z + 6, WOOD_D);
+    }
+    for (const z of [2, 3, 4]) block.push([1, z], [3, z]);
+    floor.box(38, 1, 22, 61, 4, 36, STONE_D).box(40, 5, 24, 59, 16, 34, STONE).box(37, 17, 21, 62, 19, 37, STONE_L); // the altar
+    for (let x = 37; x <= 62; x++) for (let z = 18; z <= 40; z++) if (h(x >> 1, 0, z >> 1, 31) < 0.5 && Math.hypot(x - 50, z - 29) < 13) floor.put(x, 0, z, h(x, 0, z, 32) < 0.4 ? PURP : PURP_D);
+    clump(floor, 50, 19, 29, 6, 18, 120, [0, 0]); clump(floor, 39, 1, 37, 3, 10, 121, [-0.5, 0.5]);
+    block.push([2, 1]); lit.push([2, 2]);
+    for (let k = 0; k < 14; k++) { const x = 22 + r(h(k, 4, 0, 33) * 16), z = 22 + r(h(k, 5, 0, 33) * 16); ellipsoid(floor, [x, 2, z], [2 + h(k, 6, 0, 33) * 3, 2 + h(k, 7, 0, 33) * 2, 2 + h(k, 8, 0, 33) * 3], k % 3 ? STONE : ROOF); } // rubble
+    block.push([1, 1]);
+    mushroom(floor, 70, 1, 28, 7, 108); block.push([3, 1]);
+    clump(floor, 8, 1, 108, 3, 12, 122, [0.5, -0.5]); clump(floor, 92, 1, 12, 3, 12, 123, [-0.5, 0.5]);
+    cylinder(floor, [50, 1, 150], [50, 30, 150], 0.8, PALE_D); // the bell rope, fallen
+    lit.push([2, 6]);
+    // Outside: the blight veins the walls, crystals burst at the foot of the tower and the nave.
+    for (const s of [walls, roofS]) blight(s, [[T0, 20, TZ1, 34], [T1, 60, TZ1 - 10, 22], [T0 + 4, 110, TZ0 + 30, 18], [0, 10, 60, 26], [99, 30, 100, 20], [50, 140, TZ1, 14]]);
+    moss(roofS, 16, 0.45);
+    for (const s of [walls, floor]) moss(s, 17, 0.3);
+    clump(floor, 12, 0, 172, 8, 30, 101, [-0.7, 0.7]); clump(floor, 88, 0, 172, 5, 22, 110, [0.6, 0.8]);
+    clump(walls, T0 - 1, 40, TZ1 - 14, 4, 14, 102, [-1, 0]); clump(walls, T1 + 1, 50, TZ1 - 8, 4, 12, 103, [1, 0]);
+    clump(floor, -3, 0, 72, 6, 24, 104, [-1, 0]); clump(floor, 103, 0, 104, 4, 14, 106, [1, 0]);
+    clump(roofS, T0 + 8, 118, TZ1 + 1, 3, 10, 105, [0, 1]);
+    const cut = new Shape();
+    for (const v of walls.cells.values()) if (v[1] <= 20) cut.put(v[0], v[1], v[2], v[3]);
+    const footprint = [], interior = [], door = [[2, 8]];
+    for (let x = 0; x < 5; x++) for (let z = 0; z < 9; z++) {
+      const nave = z <= 5, inside = nave ? (x >= 1 && x <= 3 && z >= 1) : x === 2;
+      if (x === 2 && z === 8) continue;
+      if (!nave && (x === 0 || x === 4)) { if (z === 8) footprint.push([x, z]); continue; } // the crystals at the tower's foot
+      if (inside) { interior.push([x, z]); if (block.some(([a, b]) => a === x && b === z)) footprint.push([x, z]); } else footprint.push([x, z]);
+    }
+    addAny("valley_church", null, { palette: VALLEY_PALETTE, scale: 0.5, range: 220, parts: { floor, walls, walls_cut: cut, roof: roofS }, footprint, interior, door, lights: lit });
   }
-  ch.box(49, 214, 136, 51, 240, 138, IRON); ch.box(42, 228, 136, 58, 230, 138, IRON); // the cross
-  for (let y = 124; y <= 146; y++) { const rr = 4 + (146 - y) * 0.42; for (let a = 0; a < 70; a++) { const t = (a / 70) * Math.PI * 2; ch.put(r(50 + Math.cos(t) * rr), y, r(137 + Math.sin(t) * rr), y < 127 ? BRONZE_D : BRONZE); } }
-  cylinder(ch, [T0 + 4, 148, 137], [T1 - 4, 148, 137], 1.5, WOOD_D);
-  for (let k = 0; k < 3; k++) ch.box(36 - k * 3, 0, TZ1 + k * 5, 64 + k * 3, 5 - k * 2 + 1, TZ1 + k * 5 + 5, k === 0 ? STONE_L : STONE); // the steps
-  for (let x = 41; x < 59; x++) for (let y = 0; y < 30; y++) if (inArch(x, y, 50, 14, 22)) ch.put(x, y, TZ1 - 5, (x - 41) % 6 === 0 ? WOOD_D : WOOD); // the door, ajar
-  blight(ch, [[T0, 20, TZ1, 34], [T1, 60, TZ1 - 10, 22], [T0 + 4, 110, TZ0 + 20, 18], [10, 10, 60, 26], [90, 30, 100, 20], [50, 140, TZ1, 14]]);
-  moss(ch, 16, 0.45);
-  clump(ch, T0 - 2, 0, TZ1 - 4, 10, 34, 101, [-0.7, 0.7]); clump(ch, T0 + 4, 0, TZ1 + 2, 6, 26, 110, [0, 1]);
-  clump(ch, T0 - 1, 40, TZ1 - 14, 4, 14, 102, [-1, 0]);
-  clump(ch, T1 + 1, 64, TZ1 - 8, 4, 12, 103, [1, 0]);
-  clump(ch, 9, 0, 62, 7, 28, 104, [-1, 0]);
-  clump(ch, T0 + 8, 118, TZ1 + 1, 3, 10, 105, [0, 1]);
-  clump(ch, 91, 0, 98, 4, 14, 106, [1, 0]);
-  clump(ch, 62, 2, TZ1 + 10, 3, 10, 107, [0.5, 1]);
-  mushroom(ch, 82, 12, 20, 8, 108); mushroom(ch, 22, 20, 128, 7, 109);
-  const fp = []; for (let x = 0; x < 5; x++) for (let z = 0; z < 9; z++) fp.push([x, z]);
-  add("valley_church", ch, { footprint: fp, range: 220 });
 
   // A low stone bridge (8 x 3 cells; the deck is walkable over the water): worn flags, broken
   // parapets with fallen blocks, moss and a crystal growth at one end.
