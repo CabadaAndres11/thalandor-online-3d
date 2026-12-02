@@ -671,8 +671,8 @@ export function worldPieces() {
   // mushroom: a round wall of pale stem tissue with a doorway, windows glowing teal, and a
   // violet cap far wider than the stem; inside, a moss bed, cap stools and a glowing basin.
   // n x n cells: the ring of the wall blocks its cells, the cells inside it are the interior.
-  const kinHouse = (id, n, items, seed) => {
-    const C = HOUSE_CELL, W = n * C, c = (W - 1) / 2, RO = W / 2 - 2, RI = RO - 3, HH = HOUSE_H + 2;
+  const kinHouse = (id, n, items, seed, tall = 1) => {
+    const C = HOUSE_CELL, W = n * C, c = (W - 1) / 2, RO = W / 2 - 2, RI = RO - 3, HH = Math.round((HOUSE_H + 2) * tall);
     const floor = new Shape(), walls = new Shape(), cap = new Shape(), lights = [];
     const door = [[n / 2 - 1, n - 1], [n / 2, n - 1]], dx0 = (n / 2 - 1) * C + 2, dx1 = (n / 2 + 1) * C - 3;
     const k = (x, y, z, sd) => (((x * 73856093) ^ (y * 19349663) ^ (z * 83492791) ^ sd) >>> 0) % 100;
@@ -684,7 +684,7 @@ export function worldPieces() {
         if (d > ro + 0.5 || d < RI - 0.5) continue;
         const inDoor = z > c && x >= dx0 && x <= dx1 && y <= 22;
         if (inDoor) continue;
-        const ang = Math.atan2(z - c, x - c), win = y >= 13 && y <= 19 && [0.5, 2.6, -1.2, -2.2].some((t) => Math.abs(ang - t) < 0.09);
+        const ang = Math.atan2(z - c, x - c), win = (y - 13) % 30 <= 6 && y >= 13 && [0.5, 2.6, -1.2, -2.2].some((t) => Math.abs(ang - t) < 0.09);
         walls.put(x, y, z, win ? GLOW : (k(x >> 1, y >> 2, z >> 1, seed) < 18 ? 126 : (y % 9 === 0 ? 126 : 125)));
       }
     }
@@ -727,6 +727,8 @@ export function worldPieces() {
   kinHouse("kin_house", 8, [["bed", 2, 2], ["table", 4, 3], ["stool", 5, 4], ["basin", 5, 2]], 3);
   kinHouse("kin_house_b", 8, [["bed", 5, 2], ["table", 3, 4], ["stool", 2, 3], ["basin", 2, 5]], 5);
   kinHouse("kin_house_small", 6, [["bed", 1, 2], ["basin", 3, 2]], 7);
+  kinHouse("myc_tower", 8, [["table", 4, 3], ["stool", 5, 4], ["basin", 2, 4]], 11, 2.4); // Plan 9.7: the hollow towers of Mycathra
+  kinHouse("myc_tower_small", 6, [["basin", 3, 2]], 13, 1.8);
   add("grass_tuft", grassTuft(3), { footprint: [] });
   add("flower_blue", flower(FLOWER_B), { footprint: [] });
   add("flower_white", flower(FLOWER_W), { footprint: [] });

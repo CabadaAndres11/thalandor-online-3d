@@ -66,6 +66,10 @@ static func look_of(look: Dictionary) -> Dictionary:
 			if not catalog.piece_v2(id).is_empty():
 				kept.append(catalog.piece_entry(id))
 		out["pieces"] = kept
+	# "body": a rig of its own instead of the human one (Plan 9.7: Mycathra's fungal folk).
+	if look.has("body"):
+		out["body"] = str(look.body)
+		out["pieces"] = []
 	if look.has("weapons"):
 		var pieces: Array = (out.pieces as Array).filter(
 			func(p: Dictionary) -> bool: return str(catalog.piece(p.id).get("tag", "")) != "weapon")

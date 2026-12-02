@@ -184,5 +184,97 @@ export function fungalColonyPieces(addAny) {
     for (let k = 0; k < 8; k++) { const a = (k / 8) * Math.PI * 2 + 0.2, x = r(29.5 + Math.cos(a) * 27), z = r(29.5 + Math.sin(a) * 27); capsule(s, [x, 4, z], [x, 9, z], 0.9, 0.7, PALE); ellipsoid(s, [x, 10, z], [3, 1.5, 3], KCAP); }
     add("memory_pool", s, { footprint: [[1, 1]], range: 160, palette: KIN });
   }
+
+  // --- Mycathra (Plan 9.7) -------------------------------------------------------------------
+  // A braid of roots: three strands twisting from a to b.
+  const braid = (s, a, b, R, seed, cols = [ROOT, ROOT_D, WOOD_D]) => {
+    for (let k = 0; k < 3; k++) {
+      const ph = (k / 3) * Math.PI * 2;
+      let p = null;
+      for (let i = 0; i <= 12; i++) {
+        const t = i / 12, q = [a[0] + (b[0] - a[0]) * t + Math.cos(ph + t * 7) * R * 0.5, a[1] + (b[1] - a[1]) * t, a[2] + (b[2] - a[2]) * t + Math.sin(ph + t * 7) * R * 0.5];
+        if (p) capsule(s, p, q, R * 0.55, R * 0.55, cols[k]);
+        p = q;
+      }
+    }
+    for (const v of s.cells.values()) if (v[3] === ROOT && h(v[0] >> 2, v[1] >> 2, v[2] >> 2, seed) < 0.06) v[3] = GLOW;
+  };
+  // A pillar of braided roots rising into the dark (2 x 2 cells, about 14 m), knots glowing,
+  // flaring into roots at its foot and spreading at its top.
+  {
+    const s = new Shape();
+    braid(s, [20, 0, 20], [20, 280, 20], 14, 1301);
+    for (let k = 0; k < 7; k++) { const a = (k / 7) * Math.PI * 2; capsule(s, [20, 14, 20], [20 + Math.cos(a) * 26, 0, 20 + Math.sin(a) * 26], 5, 2, k % 2 ? ROOT : ROOT_D); capsule(s, [20, 260, 20], [20 + Math.cos(a + 0.4) * 34, 300, 20 + Math.sin(a + 0.4) * 34], 4, 1.5, ROOT_D); }
+    add("root_pillar", s, { footprint: cells(2, 2), range: 300 });
+  }
+  // An arch of roots over a road (4 cells along x, about 6 m), little caps along its crown.
+  {
+    const s = new Shape();
+    for (let i = 0; i < 16; i++) {
+      const t0 = (i / 16) * Math.PI, t1 = ((i + 1) / 16) * Math.PI;
+      const p = (t) => [40 - Math.cos(t) * 32, Math.sin(t) * 150, 10];
+      capsule(s, p(t0), p(t1), 7, 7, i % 2 ? ROOT : ROOT_D);
+    }
+    braid(s, [8, 0, 10], [8, 40, 10], 12, 1303); braid(s, [72, 0, 10], [72, 40, 10], 12, 1304);
+    for (let i = 1; i < 10; i++) { const t = (i / 10) * Math.PI; capsule(s, [40 - Math.cos(t) * 32, Math.sin(t) * 150 + 6, 10], [40 - Math.cos(t) * 32, Math.sin(t) * 150 + 12, 10], 1, 1, PALE); ellipsoid(s, [40 - Math.cos(t) * 32, Math.sin(t) * 150 + 13, 10], [4, 2, 4], i % 3 ? KCAP : GLOW); }
+    for (let i = 0; i < 6; i++) { const t = 0.5 + i * 0.4; capsule(s, [40 - Math.cos(t) * 32, Math.sin(t) * 150 - 6, 10], [40 - Math.cos(t) * 32, Math.sin(t) * 150 - 26, 10], 0.8, 0.5, VEIN); } // hanging threads
+    add("root_arch", s, { footprint: [[0, 0], [3, 0]], range: 220 });
+  }
+  // A market stall (2 x 1 cells): a counter of stem-wood under a wide cap canopy on one stem,
+  // baskets of glowing mushrooms, spore-pods in a net.
+  {
+    const s = new Shape();
+    s.box(2, 0, 4, 37, 12, 15, WOOD).box(1, 13, 3, 38, 14, 16, WOOD_D);
+    capsule(s, [20, 0, 2], [20, 52, 2], 2.5, 2, PALE);
+    for (let x = -6; x <= 46; x++) for (let z = -18; z <= 26; z++) { const d = Math.hypot((x - 20) / 26, (z - 4) / 22); if (d <= 1) { const y = 50 + Math.round((1 - d * d) * 8); s.box(x, y - 1, z, x, y, z, d > 0.9 ? KCAP_D : (h(x >> 2, 0, z >> 2, 1305) < 0.2 ? KCAP_L : KCAP)); if (d > 0.7 && (Math.round(Math.atan2(z - 4, x - 20) * 10) % 2 === 0)) s.put(x, y - 2, z, GLOW); } }
+    for (const x of [7, 19, 31]) { s.box(x - 4, 15, 6, x + 4, 18, 13, ROOT_D); for (let k = 0; k < 6; k++) ellipsoid(s, [x - 3 + (k % 3) * 3, 20, 7 + (k >> 1) * 2], [1.6, 1.4, 1.6], k % 2 ? GLOW : PURP_L); }
+    add("market_stall", s, { footprint: cells(2, 1), range: 140, palette: KIN });
+  }
+  // The spore archive (3 x 1 cells, about 5 m): a wall of honeycomb cells grown from the stem of a
+  // shelf fungus, each holding a glowing pod - Mycathra's memories, kept like books.
+  {
+    const s = new Shape();
+    for (let x = 0; x < 60; x++) for (let y = 0; y < 96; y++) for (let z = 4; z < 16; z++) {
+      const hx = x % 10, hy = (y + (Math.floor(x / 10) % 2) * 5) % 10, wall = hx < 2 || hy < 2 || z === 4;
+      if (wall) s.put(x, y, z, (hx + hy) % 3 ? PALE_D : PALE);
+      else if (z > 6 && z < 13 && Math.hypot(hx - 5.5, hy - 5.5) < 3) s.put(x, y, z, h(x >> 3, y >> 3, 0, 1307) < 0.55 ? GLOW : SAC);
+    }
+    for (let x = -4; x < 64; x++) for (let z = -2; z < 22; z++) s.box(x, 96, z, x, 99, z, KCAP_D);
+    add("spore_archive", s, { footprint: cells(3, 1), range: 180, palette: KIN });
+  }
+  // The palace gate (8 x 2 cells, about 15 m): two great towers of braided roots, an arch of roots
+  // overhead knotted round a glowing eye of mycelium, the passage between them 4 cells wide.
+  {
+    const s = new Shape();
+    for (const x0 of [20, 140]) { braid(s, [x0, 0, 20], [x0, 230, 20], 34, 1309 + x0); ellipsoid(s, [x0, 240, 20], [30, 22, 30], ROOT_D); for (let k = 0; k < 5; k++) { const a = (k / 5) * Math.PI * 2; capsule(s, [x0, 250, 20], [x0 + Math.cos(a) * 16, 290 + k * 4, 20 + Math.sin(a) * 16], 3, 1, ROOT); } }
+    for (let i = 0; i < 20; i++) { const t0 = (i / 20) * Math.PI, t1 = ((i + 1) / 20) * Math.PI, p = (t) => [80 - Math.cos(t) * 60, 160 + Math.sin(t) * 70, 20]; capsule(s, p(t0), p(t1), 12, 12, i % 2 ? ROOT : ROOT_D); }
+    ellipsoid(s, [80, 226, 26], [16, 16, 10], FLESH_D); ellipsoid(s, [80, 226, 30], [9, 9, 8], GLOW); ellipsoid(s, [80, 226, 36], [4, 4, 3], VOID);
+    for (let k = 0; k < 14; k++) { const x = 30 + h(k, 0, 0, 1311) * 100; capsule(s, [x, 170 + h(k, 1, 0, 1311) * 40, 20], [x, 120 + h(k, 2, 0, 1311) * 30, 22], 0.9, 0.5, VEIN); }
+    const fp = []; for (const x of [0, 1, 6, 7]) for (const z of [0, 1]) fp.push([x, z]);
+    add("palace_gate", s, { footprint: fp, range: 320 });
+  }
+  // The queen's throne (4 x 3 cells, about 7 m): a dais of pale stem, a seat whose back is a great
+  // fan of glowing gills, caps crowning it, threads of mycelium running from it into the floor.
+  {
+    const s = new Shape();
+    for (let y = 0; y < 14; y++) for (let x = 0; x < 80; x++) for (let z = 0; z < 60; z++) { const k = y / 14; if (x >= k * 8 && x < 80 - k * 8 && z >= k * 8 && z < 60 - k * 4) s.put(x, y, z, y === 13 ? PALE : (y % 4 === 0 ? PALE_D : STONE_L)); }
+    s.box(28, 14, 28, 51, 26, 46, PALE_D).box(28, 27, 26, 51, 29, 46, KCAP);
+    for (let i = 0; i < 17; i++) { const a = Math.PI * (0.1 + 0.8 * (i / 16)); for (let d = 4; d < 64; d++) { const x = 40 + Math.cos(a) * d * 0.7, y = 26 + Math.sin(a) * d; s.box(Math.round(x), Math.round(y), 22, Math.round(x), Math.round(y), 25, d > 58 ? GLOW : (i % 2 ? PURP : PURP_D)); } }
+    for (let k = 0; k < 5; k++) { const a = Math.PI * (0.2 + 0.15 * k); ellipsoid(s, [40 + Math.cos(a) * 44, 26 + Math.sin(a) * 64, 23], [5, 3, 5], KCAP_L); }
+    veins(s, [40, 8, 30], 14, 40, 1313, 0.5);
+    add("queen_throne", s, { footprint: cells(4, 3), range: 260 });
+  }
+  // The core (4 x 4 cells, about 6 m): the mechanism under the throne that drives the spread - a
+  // glowing organ held in turning rings of pale bone-stem, arteries running out into the floor.
+  {
+    const s = new Shape();
+    ellipsoid(s, [40, 56, 40], [26, 30, 26], FLESH); flesh(s, 1315);
+    ellipsoid(s, [40, 56, 40], [16, 18, 16], GLOW);
+    for (const [k, v] of [...s.cells.entries()]) if (v[3] !== GLOW && v[2] > 52 && Math.abs(v[0] - 40) < 10 && Math.abs(v[1] - 56) < 12) s.cells.delete(k); // a window onto its light
+    for (const [tilt, R] of [[0, 36], [0.9, 32], [-0.9, 30]]) for (let a = 0; a < 240; a++) { const t = (a / 240) * Math.PI * 2, x = 40 + Math.cos(t) * R, y = 56 + Math.sin(t) * Math.sin(tilt) * R, z = 40 + Math.sin(t) * Math.cos(tilt) * R; ellipsoid(s, [x, y, z], [2.5, 2.5, 2.5], a % 20 < 3 ? GLOW : PALE_D); }
+    for (let k = 0; k < 10; k++) { const a = (k / 10) * Math.PI * 2; capsule(s, [40 + Math.cos(a) * 18, 30, 40 + Math.sin(a) * 18], [40 + Math.cos(a) * 40, 1, 40 + Math.sin(a) * 40], 5, 2, k % 2 ? FLESH_D : PURP_D); }
+    veins(s, [40, 56, 40], 16, 50, 1317, 0.5);
+    add("queen_core", s, { footprint: cells(4, 4), range: 260 });
+  }
 }
 void MYC_D; void ROOT; void MOSS; void VOID; void STONE_D;

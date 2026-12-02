@@ -403,6 +403,7 @@ export function courtPieces() {
     shield_capitan: { shape: captainShield(), part: "hand_left", tag: "weapon", palette: AGARIC_PALETTE },
     weapon_mariscal_maza: { shape: marshalMace(), part: "hand_right", tag: "weapon", palette: MARSHAL_PALETTE },
     weapon_mariscal_hacha: { shape: marshalAxe(), part: "hand_left", tag: "weapon", palette: AXE_PALETTE },
+    weapon_reina_cetro: { shape: queenSceptre(), part: "hand_right", tag: "weapon", palette: QUEEN_PALETTE },
   };
 }
 
@@ -516,6 +517,212 @@ export function zarzaBody() {
   parts.shin_right = { shape: leg(), pivot: [-6, 26, 0], parent: "leg_right" };
   return { parts, palette: BRIAR_PALETTE };
 }
+// --- Plan 9.7: Mycathra ---------------------------------------------------------------------
+// El Mariscal Esporón, forma definitiva: the same champion, the mycelium breaking through him -
+// roots bursting out of the cracked gilt, a larger cap, a green-violet glow where his heart was.
+export const MARSHAL_FINAL_PALETTE = { ...MARSHAL_PALETTE, [GLOW]: "#a8ff9a", [ROOT]: "#5a4a3a", [ROOT_D]: "#3a2e24", [MOSS]: "#7aa05a", [GILL]: "#8a4aaa" };
+function burst(s, n, [cx, cy, cz], [ry, rr], seed) {
+  for (let i = 0; i < n; i++) {
+    const a = hash(i, 0, 0, seed) * Math.PI * 2, y = cy + (hash(i, 1, 0, seed) - 0.5) * ry;
+    const p0 = [cx + Math.cos(a) * rr * 0.6, y, cz + Math.sin(a) * rr * 0.6];
+    const p1 = [cx + Math.cos(a) * (rr + 6 + hash(i, 2, 0, seed) * 6), y + (hash(i, 3, 0, seed) - 0.3) * 8, cz + Math.sin(a) * (rr + 6)];
+    capsule(s, p0, p1, 1.6, 0.4, i % 3 ? ROOT : ROOT_D);
+    if (i % 4 === 0) s.put(r(p1[0]), r(p1[1]), r(p1[2]), GLOW);
+  }
+  for (const v of s.cells.values()) if ((v[3] === BRONZE || v[3] === BRONZE_D) && hash(v[0] >> 1, v[1] >> 1, v[2] >> 1, seed + 5) < 0.07) v[3] = GILL; // cracks glowing through
+}
+export function marshalFinalBody() {
+  const b = marshalBody(true);
+  burst(b.parts.torso.shape, 22, [CX, 12, 0], [22, 11], 1101);
+  burst(b.parts.hips.shape, 16, [CX, -20, 0], [40, 12], 1103);
+  for (const p of ["arm_left", "arm_right", "forearm_left", "forearm_right"]) burst(b.parts[p].shape, 4, [CX, -9, 0], [16, 4], 1105 + p.length);
+  ellipsoid(b.parts.torso.shape, [CX, 12, 7], [3, 4, 2], GLOW); // the heart-gem now burns green
+  const h = b.parts.head.shape;
+  for (let i = 0; i < 7; i++) sprout(h, [CX + (hash(i, 0, 0, 1107) - 0.5) * 26, 16 + hash(i, 1, 0, 1107) * 4, (hash(i, 2, 0, 1107) - 0.5) * 22], 3, 2, 1108 + i);
+  return { parts: b.parts, palette: MARSHAL_FINAL_PALETTE };
+}
+
+// El Guardián de las Mil Raíces: a colossus of braided roots, broad and stooped, moss in its
+// joints, a glowing knot of a heart in a cage of roots, a crown of little caps on a faceless head
+// with two deep green eyes; legs like trunks, fists like stumps.
+export const GUARDIAN_PALETTE = {
+  ...COURT_PALETTE,
+  [ROBE]: "#5a4632", [ROBE_D]: "#3c2e20", [ROBE_L]: "#76604a", [ROOT]: "#4a3a2a", [ROOT_D]: "#2e241a",
+  [BRONZE]: "#8a7a5a", [BRONZE_D]: "#5e5240", [MOSS]: "#5a7a3a", [GLOW]: "#7affc8", [CAP]: "#8a3a6a", [CAP_D]: "#5e2448", [CAP_L]: "#b25a8e",
+};
+function braid(s, a, b, R, seed, n = 3) {
+  for (let k = 0; k < n; k++) {
+    const ph = (k / n) * Math.PI * 2, pts = [];
+    for (let i = 0; i <= 8; i++) {
+      const t = i / 8, w = R * 0.55;
+      pts.push([a[0] + (b[0] - a[0]) * t + Math.cos(ph + t * 5) * w, a[1] + (b[1] - a[1]) * t, a[2] + (b[2] - a[2]) * t + Math.sin(ph + t * 5) * w]);
+    }
+    for (let i = 1; i < pts.length; i++) capsule(s, pts[i - 1], pts[i], R * 0.55, R * 0.55, k === 0 ? ROBE_L : (k === 1 ? ROBE : ROBE_D));
+  }
+  for (const v of s.cells.values()) if (v[3] === ROBE && hash(v[0] >> 1, v[1] >> 1, v[2] >> 1, seed) < 0.12) v[3] = MOSS;
+}
+function gdHead() {
+  const s = new Shape();
+  braid(s, [CX, -2, 0], [CX, 14, 0], 9, 1121, 4);
+  ellipsoid(s, [CX, 6, 2], [8, 9, 7], ROBE_D);
+  for (const x of [-4, 3]) { s.box(x - 1, 6, 8, x + 1, 8, 9, VOID); s.box(x, 7, 9, x, 7, 9, GLOW); }
+  for (let i = 0; i < 8; i++) { const t = (i / 8) * Math.PI * 2; sprout(s, [CX + Math.cos(t) * 7, 13, Math.sin(t) * 6], 2 + (i % 3), 2 + (i % 2), 1122 + i); }
+  return cpaint(s, 1129);
+}
+function gdTorso() {
+  const s = new Shape();
+  for (let i = 0; i < 7; i++) { const x = CX - 15 + i * 5; braid(s, [x * 0.6, -2, 0], [x * 1.25, 26, (i % 2) * 2 - 1], 6, 1131 + i, 3); }
+  ellipsoid(s, [CX, 14, 0], [16, 15, 11], ROBE); // the mass of the chest
+  for (const [k, v] of [...s.cells.entries()]) if (v[2] > 6 && Math.hypot(v[0] - CX, v[1] - 14) < 6) s.cells.delete(k); // the cage open over the heart
+  ellipsoid(s, [CX, 14, 4], [4.5, 5, 4], GLOW);
+  for (let i = 0; i < 6; i++) capsule(s, [CX - 7 + i * 2.8, 8, 9], [CX - 7 + i * 2.8, 20, 9], 1, 1, ROOT_D); // the bars of the cage
+  for (const side of [-1, 1]) { ellipsoid(s, [CX + side * 18, 24, 0], [8, 7, 9], ROBE_D); for (let i = 0; i < 3; i++) sprout(s, [CX + side * (16 + i * 3), 30, -4 + i * 4], 3 + i, 3, 1140 + i + side); }
+  for (let i = 0; i < 10; i++) { const a = hash(i, 0, 0, 1145) * Math.PI - Math.PI; capsule(s, [CX + Math.cos(a) * 12, 18 + i, -8], [CX + Math.cos(a) * 18, 30 + i * 1.5, -16], 1.2, 0.4, ROOT); } // roots trailing up its back
+  return cpaint(s, 1149);
+}
+function gdHips() {
+  const s = new Shape();
+  ellipsoid(s, [CX, 0, 0], [14, 8, 10], ROBE);
+  braid(s, [CX - 12, 2, 0], [CX + 12, 2, 0], 6, 1151, 3);
+  return cpaint(s, 1153);
+}
+function gdLimb(len, R, seed) {
+  const s = new Shape();
+  braid(s, [CX, 0, 0], [CX, -len, 0], R, seed, 3);
+  for (let i = 0; i < 4; i++) {
+    const y = -hash(i, 0, 0, seed) * len;
+    capsule(s, [CX, y, 0], [CX + (hash(i, 1, 0, seed) - 0.5) * R * 3, y - 6, (hash(i, 2, 0, seed) - 0.5) * R * 3], 0.9, 0.3, ROOT);
+  }
+  return cpaint(s, seed);
+}
+function gdFist(seed) {
+  const s = new Shape();
+  ellipsoid(s, [CX, -5, 0], [7, 7, 7], ROBE_D);
+  for (let i = 0; i < 5; i++) { const a = (i / 5) * Math.PI * 2; capsule(s, [CX + Math.cos(a) * 5, -9, Math.sin(a) * 5], [CX + Math.cos(a) * 8, -15, Math.sin(a) * 8], 1.6, 0.5, ROOT); }
+  return cpaint(s, seed);
+}
+function gdFoot(seed) {
+  const s = new Shape();
+  braid(s, [CX, 0, 0], [CX, -22, 0], 8, seed, 3);
+  for (let i = 0; i < 6; i++) { const a = (i / 6) * Math.PI * 2; capsule(s, [CX, -20, 0], [CX + Math.cos(a) * 10, -27, Math.sin(a) * 10 + 2], 2, 0.8, ROOT); }
+  return cpaint(s, seed);
+}
+export function guardianBody() {
+  const parts = {};
+  parts.hips = { shape: gdHips(), pivot: [0, 46, 0] };
+  parts.torso = { shape: gdTorso(), pivot: [0, 50, 0], parent: "hips" };
+  parts.head = { shape: gdHead(), pivot: [0, 78, 4], parent: "torso" };
+  parts.arm_left = { shape: gdLimb(22, 8, 1161), pivot: [22, 74, 0], parent: "torso" };
+  parts.arm_right = { shape: gdLimb(22, 8, 1162), pivot: [-23, 74, 0], parent: "torso" };
+  parts.forearm_left = { shape: gdLimb(22, 9, 1163), pivot: [22, 52, 0], parent: "arm_left" };
+  parts.forearm_right = { shape: gdLimb(22, 9, 1164), pivot: [-23, 52, 0], parent: "arm_right" };
+  parts.hand_left = { shape: gdFist(1165), pivot: [22, 30, 0], parent: "forearm_left" };
+  parts.hand_right = { shape: gdFist(1166), pivot: [-23, 30, 0], parent: "forearm_right" };
+  parts.leg_left = { shape: gdLimb(22, 9, 1167), pivot: [8, 44, 0], parent: "hips" };
+  parts.leg_right = { shape: gdLimb(22, 9, 1168), pivot: [-9, 44, 0], parent: "hips" };
+  parts.shin_left = { shape: gdFoot(1169), pivot: [8, 24, 0], parent: "leg_left" };
+  parts.shin_right = { shape: gdFoot(1170), pivot: [-9, 24, 0], parent: "leg_right" };
+  return { parts, palette: GUARDIAN_PALETTE };
+}
+
+// La Reina Micelia: tall and serene, a pale face with violet eyes under a vast frilled crown-cap
+// ringed with little caps; a high collar of gills, a gown of violet gill-pleats flaring to the
+// ground and trailing behind, veins of light running down it; long sleeves, slender hands.
+export const QUEEN_PALETTE = {
+  ...COURT_PALETTE,
+  [CAP]: "#9a3a8a", [CAP_D]: "#6a2462", [CAP_L]: "#c062b0", [SPOT]: "#f4e0f0",
+  [ROBE]: "#5a3a8a", [ROBE_D]: "#3a2462", [ROBE_L]: "#7e5ab0", [BRONZE]: "#e0d0f0", [BRONZE_D]: "#a896c0",
+  [STEM]: "#e8dcd4", [STEM_D]: "#bcaaa4", [STEM_L]: "#f8f0ea", [GLOW]: "#d8a0ff", [GILL]: "#e0b0f0",
+};
+function qnHead() {
+  const s = new Shape();
+  ellipsoid(s, [CX, 5, 1], [5.5, 7.5, 5.5], STEM); // a serene pale face
+  for (const x of [-3, 2]) { s.box(x - 1, 6, 5, x + 1, 6, 6, VOID); s.box(x, 6, 6, x, 6, 6, GLOW); }
+  for (let x = -2; x <= 1; x++) s.put(x, 1, 6, CAP_D); // the lips
+  for (let y = -4; y <= 4; y++) for (let a = 0; a < 70; a++) { // the high collar of gills behind
+    const t = (a / 70) * Math.PI * 2, R = 8 + (y + 4) * 0.7;
+    if (Math.sin(t) < 0.3) s.put(r(CX + Math.cos(t) * R), y, r(1 + Math.sin(t) * R), a % 3 ? GILL : ROBE_L);
+  }
+  cap(s, [CX, 11, 0], 22, 9, { jag: 3, seed: 1181, spots: 14, blueBack: false });
+  for (let i = 0; i < 9; i++) { const t = Math.PI * (i / 8) * 1.2 - Math.PI * 1.1; sprout(s, [CX + Math.cos(t) * 10, 18, Math.sin(t) * 9], 4 + (i % 2) * 3, 2.5, 1182 + i); } // the crown
+  for (const v of s.cells.values()) if (v[3] === SPOT && hash(v[0], v[1], v[2], 1191) < 0.4) v[3] = GLOW;
+  return cpaint(s, 1193);
+}
+function qnTorso() {
+  const s = new Shape();
+  ellipsoid(s, [CX, 10, 0], [8, 12, 6], ROBE); // a slender bodice
+  ellipsoid(s, [CX, 20, 0], [11, 5, 6], ROBE_L);
+  for (let y = 2; y <= 22; y++) { const c = y % 3 ? BRONZE : GLOW; s.put(-1, y, 6, c).put(0, y, 6, c); } // a line of light
+  ellipsoid(s, [CX, 14, 5], [3, 3, 2], GLOW); // a spore-jewel
+  for (const side of [-1, 1]) for (let i = 0; i < 5; i++) capsule(s, [CX + side * 9, 22, -2 + i], [CX + side * (15 + i), 28 + i * 2, -4 + i * 2], 1, 0.3, i % 2 ? GILL : ROBE_L); // gill-fans at the shoulders
+  return cpaint(s, 1195);
+}
+function qnHips() {
+  const s = new Shape();
+  for (let y = 4; y >= -44; y--) { // the gown of gill-pleats, wide at the hem, trailing behind
+    const k = (4 - y) / 48, rx = 8 + k * k * 18, rz = 6 + k * k * 14;
+    for (let x = -28; x <= 28; x++) for (let z = -34; z <= 22; z++) {
+      const zz = z < 0 ? z / (1 + k * 0.8) : z;
+      const d = ((x + 0.5) / rx) ** 2 + ((zz + 0.5) / rz) ** 2;
+      if (d > 1 || d < (y > -40 ? 0.7 : 0)) continue;
+      const pleat = Math.round(Math.atan2(zz, x) * 9);
+      s.put(x, y, z, pleat % 2 ? ROBE : (hash(x, y >> 2, z, 1201) < 0.15 ? GLOW : ROBE_D));
+    }
+  }
+  for (let i = 0; i < 12; i++) { // veins of light
+    const t = (i / 12) * Math.PI * 2;
+    for (let y = -6; y >= -42; y -= 2) { const k = (4 - y) / 48, zf = Math.sin(t) < 0 ? 1 + k * 0.8 : 1; s.put(r(CX + Math.cos(t) * (8 + k * k * 18)), y, r(Math.sin(t) * (6 + k * k * 14) * zf), GILL); }
+  }
+  for (let y = 4; y >= 1; y--) for (let a = 0; a < 60; a++) { const t = (a / 60) * Math.PI * 2; s.put(r(CX + Math.cos(t) * 8.5), y, r(Math.sin(t) * 6.5), BRONZE); }
+  return cpaint(s, 1203);
+}
+function qnArm(seed, len, sleeve) {
+  const s = new Shape();
+  capsule(s, [CX, 0, 0], [CX, -len, 0], 2.8, sleeve ? 4.5 : 2.4, sleeve ? ROBE_L : ROBE);
+  if (sleeve) for (let y = -len + 2; y > -len - 10; y--) for (let a = 0; a < 40; a++) { // a long open sleeve
+    const t = (a / 40) * Math.PI * 2, R = 5 + (-len + 2 - y) * 0.3;
+    s.put(r(CX + Math.cos(t) * R), y, r(Math.sin(t) * R - (-len - y) * 0.3), a % 4 ? ROBE_L : GILL);
+  }
+  return cpaint(s, seed);
+}
+function qnHand(seed) {
+  const s = new Shape();
+  roundBox(s, [-2, -5, -2], [1, 0, 2], 1, STEM);
+  for (const x of [-2, -1, 0, 1]) capsule(s, [x, -4, 1], [x * 1.2, -9, 2], 0.6, 0.4, STEM_L);
+  return cpaint(s, seed);
+}
+export function queenBody() {
+  const parts = {};
+  const leg = () => { const s = new Shape(); s.put(0, 0, 0, ROBE_D); return s; };
+  parts.hips = { shape: qnHips(), pivot: [0, 46, 0] };
+  parts.torso = { shape: qnTorso(), pivot: [0, 53, 0], parent: "hips" };
+  parts.head = { shape: qnHead(), pivot: [0, 79, 0], parent: "torso" };
+  parts.arm_left = { shape: qnArm(1211, 20, false), pivot: [11, 75, 0], parent: "torso" };
+  parts.arm_right = { shape: qnArm(1212, 20, false), pivot: [-12, 75, 0], parent: "torso" };
+  parts.forearm_left = { shape: qnArm(1213, 18, true), pivot: [11, 55, 0], parent: "arm_left" };
+  parts.forearm_right = { shape: qnArm(1214, 18, true), pivot: [-12, 55, 0], parent: "arm_right" };
+  parts.hand_left = { shape: qnHand(1215), pivot: [11, 37, 0], parent: "forearm_left" };
+  parts.hand_right = { shape: qnHand(1216), pivot: [-12, 37, 0], parent: "forearm_right" };
+  parts.leg_left = { shape: leg(), pivot: [5, 46, 0], parent: "hips" };
+  parts.leg_right = { shape: leg(), pivot: [-6, 46, 0], parent: "hips" };
+  parts.shin_left = { shape: leg(), pivot: [5, 26, 0], parent: "leg_left" };
+  parts.shin_right = { shape: leg(), pivot: [-6, 26, 0], parent: "leg_right" };
+  return { parts, palette: QUEEN_PALETTE };
+}
+// Her sceptre (on the grip, y -4.5, pointing +z): a pale twisting stem crowned by an orb of
+// glowing spores in a cage of gills.
+function queenSceptre() {
+  const s = new Shape(), CY = -4.5;
+  for (let z = -14; z <= 50; z++) { const w = Math.sin(z * 0.3) * 0.8; s.box(r(-1 + w), CY, z, r(w), CY + 1, z, z % 9 < 2 ? BRONZE_D : STEM); }
+  ellipsoid(s, [CX, CY + 0.5, 58], [5, 5, 5], GLOW);
+  for (let i = 0; i < 8; i++) {
+    const a = (i / 8) * Math.PI * 2, p = [CX + Math.cos(a) * 7, CY + 0.5 + Math.sin(a) * 7, 58];
+    capsule(s, [CX, CY + 0.5, 50], p, 0.8, 0.8, GILL);
+    capsule(s, p, [CX, CY + 0.5, 67], 0.8, 0.5, BRONZE);
+  }
+  return cpaint(s, 1221);
+}
+
 void CAP_L; void SPOT; void BLUE; void BLUE_D; void GILL; void EYE; void IRON; void MOSS; void cylinder; void ROOT_D;
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
@@ -524,4 +731,7 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
   writeRig("madre_zarza", zarzaBody, outDir, res);
   writeRig("capitan_agarico", agaricBody, outDir, res);
   writeRig("mariscal_esporon", () => marshalBody(false), outDir, res);
+  writeRig("mariscal_definitivo", marshalFinalBody, outDir, res);
+  writeRig("guardian_raices", guardianBody, outDir, res);
+  writeRig("reina_micelia", queenBody, outDir, res);
 }

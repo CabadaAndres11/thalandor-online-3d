@@ -1,0 +1,185 @@
+{
+	"parts": {
+		"hips": {
+			"file": "res://assets/characters/vox_fungal/guardian_raices_hips.vox",
+			"pivot": [
+				0,
+				46,
+				0
+			],
+			"offset": [
+				-17,
+				-7,
+				-9
+			]
+		},
+		"torso": {
+			"file": "res://assets/characters/vox_fungal/guardian_raices_torso.vox",
+			"pivot": [
+				0,
+				50,
+				0
+			],
+			"offset": [
+				-26,
+				-5,
+				-16
+			],
+			"parent": "hips"
+		},
+		"head": {
+			"file": "res://assets/characters/vox_fungal/guardian_raices_head.vox",
+			"pivot": [
+				0,
+				78,
+				4
+			],
+			"offset": [
+				-10,
+				-6,
+				-9
+			],
+			"parent": "torso"
+		},
+		"arm_left": {
+			"file": "res://assets/characters/vox_fungal/guardian_raices_arm_left.vox",
+			"pivot": [
+				22,
+				74,
+				0
+			],
+			"offset": [
+				-9,
+				-26,
+				-8
+			],
+			"parent": "torso"
+		},
+		"arm_right": {
+			"file": "res://assets/characters/vox_fungal/guardian_raices_arm_right.vox",
+			"pivot": [
+				-23,
+				74,
+				0
+			],
+			"offset": [
+				-10,
+				-28,
+				-8
+			],
+			"parent": "torso"
+		},
+		"forearm_left": {
+			"file": "res://assets/characters/vox_fungal/guardian_raices_forearm_left.vox",
+			"pivot": [
+				22,
+				52,
+				0
+			],
+			"offset": [
+				-10,
+				-26,
+				-13
+			],
+			"parent": "arm_left"
+		},
+		"forearm_right": {
+			"file": "res://assets/characters/vox_fungal/guardian_raices_forearm_right.vox",
+			"pivot": [
+				-23,
+				52,
+				0
+			],
+			"offset": [
+				-10,
+				-26,
+				-10
+			],
+			"parent": "arm_right"
+		},
+		"hand_left": {
+			"file": "res://assets/characters/vox_fungal/guardian_raices_hand_left.vox",
+			"pivot": [
+				22,
+				30,
+				0
+			],
+			"offset": [
+				-7,
+				-15,
+				-8
+			],
+			"parent": "forearm_left"
+		},
+		"hand_right": {
+			"file": "res://assets/characters/vox_fungal/guardian_raices_hand_right.vox",
+			"pivot": [
+				-23,
+				30,
+				0
+			],
+			"offset": [
+				-7,
+				-15,
+				-8
+			],
+			"parent": "forearm_right"
+		},
+		"leg_left": {
+			"file": "res://assets/characters/vox_fungal/guardian_raices_leg_left.vox",
+			"pivot": [
+				8,
+				44,
+				0
+			],
+			"offset": [
+				-10,
+				-26,
+				-9
+			],
+			"parent": "hips"
+		},
+		"leg_right": {
+			"file": "res://assets/characters/vox_fungal/guardian_raices_leg_right.vox",
+			"pivot": [
+				-9,
+				44,
+				0
+			],
+			"offset": [
+				-10,
+				-27,
+				-9
+			],
+			"parent": "hips"
+		},
+		"shin_left": {
+			"file": "res://assets/characters/vox_fungal/guardian_raices_shin_left.vox",
+			"pivot": [
+				8,
+				24,
+				0
+			],
+			"offset": [
+				-11,
+				-27,
+				-8
+			],
+			"parent": "leg_left"
+		},
+		"shin_right": {
+			"file": "res://assets/characters/vox_fungal/guardian_raices_shin_right.vox",
+			"pivot": [
+				-9,
+				24,
+				0
+			],
+			"offset": [
+				-11,
+				-27,
+				-8
+			],
+			"parent": "leg_right"
+		}
+	}
+}

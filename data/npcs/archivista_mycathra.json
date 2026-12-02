@@ -1,0 +1,8 @@
+{
+	"id": "archivista_mycathra",
+	"name": "NPC_ARCHIVISTA_MYCATHRA",
+	"role": "villager",
+	"minor": true,
+	"lines": {"greet": "NPC_ARCHIVISTA_MYCATHRA_GREET"},
+	"look": {"class": "warrior", "body": "myconid_shaman", "weapons": []}
+}

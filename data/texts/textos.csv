@@ -1903,3 +1903,144 @@ SCN_E6_RET_2,Pero esto no termina aquí. La red no deja caer a los suyos.
 SCN_E6_RET_3,¡No huyas!
 SCN_E6_RET_4,"Micelia te espera, Thal An Dor. En su ciudad. Ve... y verás lo que pretendes destruir."
 SCN_E6_RET_5,Se lo ha tragado la tierra. Volverá. Tengo que contárselo a Orven.
+ZONE_MYCATHRA,"Mycathra, la ciudad de los mil hongos"
+ZONE_PALACIO_REINA,El Palacio de la Reina
+NPC_MERCADER_MYCATHRA,Mercader fúngico
+NPC_MERCADER_MYCATHRA_GREET,"¿Setas de luz? ¿Esporas de sueño? Aquí no se paga con oro, caminante. Se paga con recuerdos."
+NPC_CIUDADANO_MYCATHRA,Habitante de Mycathra
+NPC_CIUDADANO_MYCATHRA_GREET,"Hueles a sol y a soledad. Hace siglos que no subo a la superficie. No la echo de menos."
+NPC_CIUDADANA_MYCATHRA,Habitante de Mycathra
+NPC_CIUDADANA_MYCATHRA_GREET,"Mis hijos brotan en el criadero. Todos ellos me conocerán antes de abrir los ojos. ¿Los tuyos te conocen?"
+NPC_ARCHIVISTA_MYCATHRA,Archivista de esporas
+NPC_ARCHIVISTA_MYCATHRA_GREET,"Cada vaina guarda una vida entera. Las más viejas son anteriores a vuestros reyes. Mycathra no olvida."
+MON_GUARDIAN_RAICES,El Guardián de las Mil Raíces
+MON_MARISCAL_DEFINITIVO,"El Mariscal Esporón, forma definitiva"
+MON_REINA_MICELIA,La Reina Micelia
+AB_GUARDIAN_SLAM,Puño de raíz
+AB_GUARDIAN_SLAM_DESC,Descarga un puño de raíces trenzadas que aturde por un instante.
+AB_GUARDIAN_ROOTS,Raíces del suelo
+AB_GUARDIAN_ROOTS_DESC,"Las raíces brotan bajo los pies del enemigo, lo hieren y lo atrapan."
+AB_GUARDIAN_QUAKE,Temblor de las mil raíces
+AB_GUARDIAN_QUAKE_DESC,Golpea la tierra y la red entera tiembla a su alrededor.
+AB_GUARDIAN_SPORES,Nube de esporas
+AB_GUARDIAN_SPORES_DESC,Suelta una nube de esporas venenosas que daña varias veces.
+AB_MARISCAL2_SMITE,Golpe de la red
+AB_MARISCAL2_SMITE_DESC,"Maza y hacha, más rápidas que nunca: las espinas desgarran y hacen sangrar."
+AB_MARISCAL2_LUNGE,Embestida
+AB_MARISCAL2_LUNGE_DESC,Carga en línea recta y aturde a quien encuentra.
+AB_MARISCAL2_QUAKE,Torbellino de la red
+AB_MARISCAL2_QUAKE_DESC,Gira con las dos armas y las raíces atrapan a quien queda cerca.
+AB_MARISCAL2_SPORES,Esporas del mariscal
+AB_MARISCAL2_SPORES_DESC,Una nube de esporas venenosas que daña varias veces.
+AB_MARISCAL2_ROOTS,Raíces del mariscal
+AB_MARISCAL2_ROOTS_DESC,"La red responde a su voz: un círculo de raíces brota, hiere y atrapa."
+AB_REINA_BOLT,Espora de la reina
+AB_REINA_BOLT_DESC,Una espora ardiente que estalla donde cae.
+AB_REINA_BLOOM,Floración
+AB_REINA_BLOOM_DESC,Hace florecer un campo de esporas venenosas que daña varias veces.
+AB_REINA_NOVA,Pulso del núcleo
+AB_REINA_NOVA_DESC,La luz del núcleo estalla a su alrededor y aturde.
+AB_REINA_ROOTS,Abrazo de la red
+AB_REINA_ROOTS_DESC,"Las raíces abrazan al enemigo, lo hieren y lo atrapan."
+AB_REINA_COMMUNION,Comunión
+AB_REINA_COMMUNION_DESC,"Llama a toda la red: una ola enorme de esporas cae sobre una zona amplia. Hay que salir de ella."
+QUEST_ESPORA_8,La ciudad de los mil hongos
+QUEST_ESPORA_8_SUM,"Con la semilla-llave, la grieta del Territorio de los Hijos se abre a Mycathra. Ysolde te pide que mires la ciudad antes de juzgarla; la Resistencia, que abras paso hasta el palacio."
+QUEST_E8_S1,Cruza la grieta del Territorio de los Hijos y baja a Mycathra.
+QUEST_E8_S2,"Recorre la ciudad: el mercado, el criadero y el archivo de esporas."
+QUEST_E8_S3,Llega a la puerta del palacio y acaba con su guardia.
+QUEST_E8_S4,Derrota al Guardián de las Mil Raíces.
+QUEST_E8_S5,La puerta del palacio está abierta.
+QUEST_E8_O_GRIETA,Baja a Mycathra
+QUEST_E8_O_MERCADO,Examina el mercado
+QUEST_E8_O_CRIADERO,Examina el criadero
+QUEST_E8_O_ARCHIVO,Examina el archivo de esporas
+QUEST_E8_O_PUERTA,Llega a la puerta del palacio
+QUEST_E8_O_GUARDIAN,Derrota al Guardián de las Mil Raíces
+QUEST_E8_MERCADO_TXT,"Puestos bajo sombreros que brillan, cestas de setas de luz, vainas de esporas en redes. Nadie regatea: cada cual toma lo que necesita y la red recuerda quién dio qué."
+QUEST_E8_CRIADERO_TXT,"Sacos que laten en hileras, cada uno con una forma pequeña dentro. Hilos de micelio los unen a la ciudad entera: nacen sabiendo lo que sabe Mycathra."
+QUEST_E8_ARCHIVO_TXT,"Un muro de celdas, cada una con una vaina que brilla. Al tocar una ves un día de alguien que murió hace mil años: el olor del pan, una canción, una pena. Mycathra es antigua."
+DLG_E8_YSOLDE_1,"La semilla te abrirá la grieta al sur del asentamiento. Debajo está Mycathra, la ciudad de la que venimos todos los que estamos en la red."
+DLG_E8_YSOLDE_2,"Kaela ya ha bajado con los suyos; acampan junto a la grieta, dentro. Quieren llegar al palacio. Un guardián antiguo vigila su puerta."
+DLG_E8_YSOLDE_3,¿Y tú qué quieres?
+DLG_E8_YSOLDE_4,"Que mires la ciudad antes de luchar en ella: el mercado, el criadero, el archivo. Lo que vayas a destruir, conócelo primero."
+DLG_E8_YSOLDE_ACCEPT,Bajaré a Mycathra.
+DLG_E8_YSOLDE_LATER,Todavía no.
+DLG_E8_YSOLDE_ESPERA,"La grieta está al sur, pasado el arco de raíces. La semilla te abrirá el paso. Kaela te espera abajo."
+DLG_E8_KAELA_FIN_1,"Así que el guardián ha caído. Mis exploradores no creían que viviera nadie capaz de hacerlo."
+DLG_E8_KAELA_FIN_2,"La puerta está abierta. Detrás, la corte y el palacio. Y el Mariscal: lo han visto entrar esta mañana."
+DLG_E8_KAELA_FIN_3,"Es una ciudad, Kaela. Con mercados, niños y memoria."
+DLG_E8_KAELA_FIN_4,"Y una reina que quiere convertir el mundo en eso. Descansa. Mañana marchamos."
+DLG_E8_KAELA_FIN_OK,Mañana marchamos.
+QUEST_ESPORA_9,La última marcha
+QUEST_ESPORA_9_SUM,"La Resistencia lanza su ofensiva final. Mientras Kaela y los suyos contienen a la corte en la ciudad, tú debes abrirte paso en el palacio. El Mariscal te espera allí."
+QUEST_E9_S1,Cruza la puerta del palacio.
+QUEST_E9_S2,Acaba con la guardia de la corte en la gran avenida.
+QUEST_E9_S3,Llega al salón de la corte.
+QUEST_E9_S4,Derrota al Mariscal Esporón.
+QUEST_E9_S5,El Mariscal ha caído.
+QUEST_E9_O_ENTRADA,Entra en el palacio
+QUEST_E9_O_SALON,Llega al salón de la corte
+QUEST_E9_O_MARISCAL,Derrota al Mariscal Esporón
+DLG_E9_KAELA_1,"Es la hora. La corte saldrá a la ciudad en cuanto nos vea; mis soldados la contendrán todo lo que puedan."
+DLG_E9_KAELA_2,"Tú entra en el palacio. Limpia la avenida y busca al Mariscal. Si cae, a la reina no le quedará espada."
+DLG_E9_KAELA_3,¿Y si no aguantáis?
+DLG_E9_KAELA_4,"Aguantaremos. Llevamos diez años aguantando. Ve, Thal An Dor."
+DLG_E9_KAELA_ACCEPT,Voy al palacio.
+DLG_E9_KAELA_LATER,Todavía no.
+DLG_E9_KAELA_ESPERA,"La puerta del palacio está al norte de la avenida. Nosotros contenemos a la corte aquí. ¡Ve!"
+DLG_E9_KAELA_FIN_1,El Mariscal ha muerto. Se llamaba Aldren.
+DLG_E9_KAELA_FIN_2,"Aldren de Vhalor... Lo vi ganar un torneo cuando era niña. Nunca supe qué fue de él."
+DLG_E9_KAELA_FIN_3,"Murió libre, al final. Eso dijo."
+DLG_E9_KAELA_FIN_4,"Entonces que sea lo que recordemos. Hemos perdido a buena gente hoy. Solo queda ella."
+DLG_E9_KAELA_FIN_OK,Solo queda ella.
+SCN_E9_MAR_1,"Otra vez tú. La red me devolvió a la vida para esto, Thal An Dor. Para ti."
+SCN_E9_MAR_2,"Ya no eres tú, Aldren. Mírate."
+SCN_E9_MAR_3,"Soy más de lo que fui. Siento a cada soldado de esta ciudad, a cada brote. No hay miedo aquí dentro. Solo la red."
+SCN_E9_MAR_4,"La reina me lo dio todo. Hoy se lo devuelvo."
+SCN_E9_MAR_5,Entonces terminemos.
+SCN_E9_MUE_1,"Ah... la red se calla. Hacía años que no oía mi propia voz."
+SCN_E9_MUE_2,Aldren...
+SCN_E9_MUE_3,"Ella no es cruel, ¿sabes? Solo cree que nadie debería estar solo. Díselo... antes de matarla. Muero solo. Y muero libre."
+SCN_E9_MUE_4,"Descansa, campeón de Vhalor. Solo queda la reina."
+QUEST_ESPORA_10,La Reina de la Espora Eterna
+QUEST_ESPORA_10_SUM,"La reina Micelia espera en su sala del trono. Bajo él late el núcleo que dirige la expansión de Mycathra. Detenla, y detén la red."
+QUEST_E10_S1,Llega a la sala del trono.
+QUEST_E10_S2,Derrota a la Reina Micelia.
+QUEST_E10_S3,La reina ha caído.
+QUEST_E10_S4,Examina el núcleo bajo el trono y desactívalo.
+QUEST_E10_S5,El núcleo se ha apagado.
+QUEST_E10_O_TRONO,Llega a la sala del trono
+QUEST_E10_O_REINA,Derrota a la Reina Micelia
+QUEST_E10_O_NUCLEO,Desactiva el núcleo
+QUEST_E10_NUCLEO_TXT,"Un órgano de luz dentro de anillos de hueso que giran. Mil hilos salen de él hacia la ciudad y más allá. Arrancas el corazón de los anillos y la luz se apaga, despacio, como un suspiro."
+DLG_E10_KAELA_1,"La corte se ha retirado. Ya no queda nadie entre tú y ella."
+DLG_E10_KAELA_2,"Orven dice que bajo el trono hay un núcleo: lo que dirige la expansión. Si lo apagas, la red dejará de avanzar."
+DLG_E10_KAELA_3,¿Y lo que ya ha crecido?
+DLG_E10_KAELA_4,"Se quedará. No podemos curarlo todo. Pero podemos impedir que vaya a más. Termínalo, Thal An Dor."
+DLG_E10_KAELA_ACCEPT,Lo terminaré.
+DLG_E10_KAELA_LATER,Todavía no.
+DLG_E10_KAELA_ESPERA,La sala del trono está al fondo del palacio. El núcleo debajo del trono. Acaba con esto.
+DLG_E10_KAELA_FIN_1,"Lo has hecho. Los exploradores dicen que las colonias han dejado de crecer. Solo... se han quedado quietas."
+DLG_E10_KAELA_FIN_2,"Micelia no se creía malvada. Quería que nadie sufriera solo."
+DLG_E10_KAELA_FIN_3,"Lo sé. Y aun así había que pararla. Los Hijos seguirán unidos a la red; nadie los obligará a dejarla."
+DLG_E10_KAELA_FIN_4,"La Resistencia vigilará las colonias que quedan. Hay mucho trabajo por delante, pero ya no es una guerra."
+DLG_E10_KAELA_FIN_5,"Gracias, Thal An Dor. El reino bajo la espora ya no se expande. Eso te lo debemos a ti."
+DLG_E10_KAELA_FIN_OK,Ha terminado.
+SCN_E10_REI_1,"Thal An Dor. Por fin. Te he oído llegar desde que pisaste la Hondonada: cada raíz me habló de ti."
+SCN_E10_REI_2,"Mataste a Aldren. Lo sentí morir. Todos lo sentimos. Eso es lo que te ofrezco: que nadie vuelva a morir sin que otro lo sienta."
+SCN_E10_REI_3,Lo ofreces a la fuerza.
+SCN_E10_REI_4,"¿A la fuerza? Vuestras guerras, vuestro hambre, vuestra soledad... ¿eso lo elegisteis? Yo solo quiero acabar con el sufrimiento."
+SCN_E10_REI_5,"Los Hijos te mandan un recado: una unión que se impone no es una unión."
+SCN_E10_REI_6,"Mis Hijos... Entonces lo entenderás desde dentro."
+SCN_E10_CAI_1,"Duele... Hacía siglos que no sentía un dolor solo mío."
+SCN_E10_CAI_2,Se acabó. Nadie más será unido a la fuerza.
+SCN_E10_CAI_3,"El núcleo seguirá llamando sin mí... Apágalo, si de verdad eso quieres. Pero lo que ya está unido no se desata."
+SCN_E10_NUC_1,"La luz se apaga. Los hilos dejan de latir, uno a uno."
+SCN_E10_NUC_2,"La red ya no avanzará. Lo que ha crecido seguirá aquí... pero ya no conquistará nada más."
+SCN_E8_GUA_1,"Mil raíces... un solo nombre... ninguno pasa..."
+SCN_E8_GUA_2,"Apártate. No he venido a por ti."
+SCN_E8_GUA_3,"Yo era el bosque... antes de la ciudad... Guardo la puerta de la reina desde que tu gente aprendió a hablar."
+SCN_E8_GUA_4,"Las mil raíces te han oído... y dicen que no."
+SCN_E8_CAI_1,"Las raíces... se sueltan... Hacía tanto que no dormía..."
+SCN_E8_CAI_2,La puerta del palacio está abierta. Kaela tiene que saberlo.

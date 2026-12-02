@@ -1,7 +1,7 @@
 ---
 tags: [gdd]
 estado: en curso
-actualizado: 2026-12-02
+actualizado: 2026-12-03
 ---
 
 # 7. Misiones **[En curso]** (motor implementado en la 0.12.0, Plan 8.2; prólogo en la 0.13.0 y la 0.14.0, Plan 8.3a y Plan 8.3b; el arco 1 en la 8.4–8.5)
@@ -47,6 +47,9 @@ actualizado: 2026-12-02
 - **M5 «El corazón de la colonia»** (`espora_5`, nivel 28): **Maese Orven**, en el Bastión → la Colonia (por la brecha de la muralla este): entrar, abrir paso (8 guerreros, 2 chamanes, 4 esporeros), examinar 3 conductos y extraer un fragmento del **Corazón de Micelio**. Sin jefe. 800 de oro.
 - **M6 «El Mariscal Esporón»** (`espora_6`, nivel 32): llegar al puesto de mando del linde norte de la Colonia, acabar con su guardia (escena), vencer al **Mariscal Esporón** (Aldren, antiguo campeón de Vhalor) y escena en la que el micelio se lo lleva bajo tierra (vuelve en la M9). 1000 de oro.
 - **M7 «Los Hijos del Micelio»** (`espora_7`, nivel 38): el Territorio de los Hijos, al este de la Colonia: hablar con **Ysolde**, examinar huertos, estanque y casas, defender el asentamiento de una colonia salvaje y recibir la semilla-llave de Mycathra. Sin jefe. 1200 de oro.
+- **M8 «La ciudad de los mil hongos»** (`espora_8`, nivel 44, Ysolde → Kaela): cruzar con la semilla-llave la grieta del sur del Territorio de los Hijos y bajar a **Mycathra**, la capital subterránea (torres-hongo huecas que se pueden recorrer, habitantes fúngicos no hostiles); examinar el mercado, el criadero y el archivo de esporas; acabar con la guardia de la puerta del palacio y vencer al **Guardián de las Mil Raíces**, que la abre. 1400 de oro.
+- **M9 «La última marcha»** (`espora_9`, nivel 48, Kaela → Kaela): la ofensiva final de la Resistencia; entrar en el **Palacio de la Reina**, limpiar la avenida de la guardia de la corte y, en el salón, vencer al **Mariscal Esporón en su forma definitiva**, que esta vez muere. 1600 de oro.
+- **M10 «La Reina de la Espora Eterna»** (`espora_10`, nivel 52, Kaela → Kaela): en la sala del trono, la **Reina Micelia** expone su propósito y combate; después hay que desactivar el **núcleo** bajo el trono. La red deja de expandirse, pero el micelio sigue: las zonas del arco quedan abiertas con sus enemigos. 2400 de oro.
 - Todas las da y recoge Orven; un nivel cada una.
 - Pendiente: M8–10 (Mycathra, 44–60, plan 9.7).
 

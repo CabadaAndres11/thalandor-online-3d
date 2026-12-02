@@ -1,0 +1,21 @@
+{
+	"id": "guardian_caida",
+	"skippable": true,
+	"stage": "here",
+	"actors": {"yo": {"player": true, "at": [56.5, 24.5], "facing": 180}, "guardian": {"monster": "guardian_raices", "at": [56.5, 19.5], "facing": 0}},
+	"tracks": [
+		[
+			{"camera": {"at": [63, 6.5, 28.5], "look": [56.5, 3.4, 20.5], "fov": 46}, "time": 0},
+			{"camera": {"at": [60.5, 5, 25.5], "look": [56.5, 3.6, 20]}, "time": 26, "ease": "in_out"}
+		],
+		[
+			{"fade": "in", "time": 0.6},
+			{"pose": ["guardian", "kneel"], "time": 0.6},
+			{"line": ["guardian", "SCN_E8_CAI_1"], "time": 3.6},
+			{"pose": ["guardian", "die"], "time": 1.4},
+			{"shake": "", "time": 0.8},
+			{"line": ["player", "SCN_E8_CAI_2"], "time": 3},
+			{"fade": "out", "time": 0.8}
+		]
+	]
+}

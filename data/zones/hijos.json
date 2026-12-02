@@ -27,7 +27,7 @@
 			"terrain": "dirt"
 		}
 	],
-	"margin_skip": [[0, 34, 10, 10]],
+	"margin_skip": [[0, 34, 10, 10], [76, 70, 12, 10]],
 	"pieces": [
 		{"id": "memory_pool", "at": [44, 36], "rot": 0},
 		{"id": "kin_house", "at": [76, 40], "rot": 90},
@@ -74,7 +74,8 @@
 		{"id": "vesicle_cluster", "at": [76, 4], "rot": 0},
 		{"id": "fungal_spire", "at": [86, 6], "rot": 0},
 		{"id": "blight_focus", "at": [78, 16], "rot": 0},
-		{"id": "colony_veins", "at": [76, 8], "rot": 0}
+		{"id": "colony_veins", "at": [76, 8], "rot": 0},
+		{"id": "root_arch", "at": [80, 74], "rot": 0}
 	],
 	"scatter": [
 		{
@@ -90,9 +91,12 @@
 		{"id": "hijo_micelio", "at": [38, 37], "facing": 90},
 		{"id": "hija_micelio", "at": [52, 40], "facing": 270}
 	],
-	"entries": {"default": [8, 39], "from_colonia": [8, 39]},
+	"entries": {"default": [8, 39], "from_colonia": [8, 39], "from_mycathra": [82, 74]},
 	"respawn": [9, 39],
-	"exits": [{"area": [0, 37, 2, 5], "to": "colonia", "entry": "from_hijos"}],
+	"exits": [
+		{"area": [0, 37, 2, 5], "to": "colonia", "entry": "from_hijos"},
+		{"area": [80, 78, 5, 2], "to": "mycathra", "entry": "from_hijos", "requires": {"flags": ["semilla_llave"]}}
+	],
 	"hordes": [
 		{
 			"area": [74, 11, 10, 9],

@@ -1,0 +1,34 @@
+{
+	"id": "mariscal_definitivo",
+	"name": "MON_MARISCAL_DEFINITIVO",
+	"model": "humanoid:mariscal_definitivo",
+	"tint": "#5a8a3a",
+	"scale": 2,
+	"radius": 0.95,
+	"speed": 3.8,
+	"hide_parts": ["leg_left", "leg_right", "shin_left", "shin_right"],
+	"stats": {"max_hp": 6400, "armor": 56, "attack_power": 46, "crit_chance": 0.12},
+	"aggro_range": 12,
+	"leash_range": 26,
+	"attack_range": 3.8,
+	"behavior": "boss",
+	"boss": true,
+	"abilities": ["mariscal2_smite"],
+	"specials": [
+		{"ability": "mariscal2_lunge", "from_phase": 1, "min_range": 4, "max_range": 10},
+		{"ability": "mariscal2_quake", "from_phase": 2, "max_range": 6},
+		{"ability": "mariscal2_spores", "from_phase": 2, "max_range": 14},
+		{"ability": "mariscal2_roots", "from_phase": 3, "max_range": 14}
+	],
+	"summon": {"type": "myconid_warrior", "count": 2, "every_s": 18, "from_phase": 2, "max_alive": 4},
+	"look": {
+		"skin": "#d8c4a8",
+		"eyes": "#a8ff9a",
+		"hair": "#8a1a2e",
+		"primary": "#c8a060",
+		"secondary": "#7a1428",
+		"trousers": "#4e0c1a",
+		"pieces": ["weapon_mariscal_maza", "weapon_mariscal_hacha"],
+		"body": "mariscal_definitivo"
+	}
+}

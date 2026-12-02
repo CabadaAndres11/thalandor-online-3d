@@ -1,0 +1,185 @@
+{
+	"parts": {
+		"hips": {
+			"file": "res://assets/characters/vox_fungal/mariscal_definitivo_hips.vox",
+			"pivot": [
+				0,
+				46,
+				0
+			],
+			"offset": [
+				-22,
+				-46,
+				-18
+			]
+		},
+		"torso": {
+			"file": "res://assets/characters/vox_fungal/mariscal_definitivo_torso.vox",
+			"pivot": [
+				0,
+				53,
+				0
+			],
+			"offset": [
+				-24,
+				-37,
+				-17
+			],
+			"parent": "hips"
+		},
+		"head": {
+			"file": "res://assets/characters/vox_fungal/mariscal_definitivo_head.vox",
+			"pivot": [
+				0,
+				80,
+				0
+			],
+			"offset": [
+				-23,
+				-4,
+				-23
+			],
+			"parent": "torso"
+		},
+		"arm_left": {
+			"file": "res://assets/characters/vox_fungal/mariscal_definitivo_arm_left.vox",
+			"pivot": [
+				16,
+				76,
+				0
+			],
+			"offset": [
+				-12,
+				-23,
+				-6
+			],
+			"parent": "torso"
+		},
+		"arm_right": {
+			"file": "res://assets/characters/vox_fungal/mariscal_definitivo_arm_right.vox",
+			"pivot": [
+				-17,
+				76,
+				0
+			],
+			"offset": [
+				-13,
+				-23,
+				-10
+			],
+			"parent": "torso"
+		},
+		"forearm_left": {
+			"file": "res://assets/characters/vox_fungal/mariscal_definitivo_forearm_left.vox",
+			"pivot": [
+				16,
+				56,
+				0
+			],
+			"offset": [
+				-14,
+				-21,
+				-6
+			],
+			"parent": "arm_left"
+		},
+		"forearm_right": {
+			"file": "res://assets/characters/vox_fungal/mariscal_definitivo_forearm_right.vox",
+			"pivot": [
+				-17,
+				56,
+				0
+			],
+			"offset": [
+				-8,
+				-21,
+				-8
+			],
+			"parent": "arm_right"
+		},
+		"hand_left": {
+			"file": "res://assets/characters/vox_fungal/mariscal_definitivo_hand_left.vox",
+			"pivot": [
+				16,
+				38,
+				0
+			],
+			"offset": [
+				-4,
+				-9,
+				-3
+			],
+			"parent": "forearm_left"
+		},
+		"hand_right": {
+			"file": "res://assets/characters/vox_fungal/mariscal_definitivo_hand_right.vox",
+			"pivot": [
+				-17,
+				38,
+				0
+			],
+			"offset": [
+				-4,
+				-9,
+				-3
+			],
+			"parent": "forearm_right"
+		},
+		"leg_left": {
+			"file": "res://assets/characters/vox_fungal/mariscal_definitivo_leg_left.vox",
+			"pivot": [
+				5,
+				46,
+				0
+			],
+			"offset": [
+				0,
+				0,
+				0
+			],
+			"parent": "hips"
+		},
+		"leg_right": {
+			"file": "res://assets/characters/vox_fungal/mariscal_definitivo_leg_right.vox",
+			"pivot": [
+				-6,
+				46,
+				0
+			],
+			"offset": [
+				0,
+				0,
+				0
+			],
+			"parent": "hips"
+		},
+		"shin_left": {
+			"file": "res://assets/characters/vox_fungal/mariscal_definitivo_shin_left.vox",
+			"pivot": [
+				5,
+				26,
+				0
+			],
+			"offset": [
+				0,
+				0,
+				0
+			],
+			"parent": "leg_left"
+		},
+		"shin_right": {
+			"file": "res://assets/characters/vox_fungal/mariscal_definitivo_shin_right.vox",
+			"pivot": [
+				-6,
+				26,
+				0
+			],
+			"offset": [
+				0,
+				0,
+				0
+			],
+			"parent": "leg_right"
+		}
+	}
+}

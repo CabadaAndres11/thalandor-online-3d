@@ -33,6 +33,9 @@ const BODIES := {
 	"madre_zarza": {"rig": "res://assets/characters/vox_fungal/madre_zarza.json", "scale": 0.18},
 	"capitan_agarico": {"rig": "res://assets/characters/vox_fungal/capitan_agarico.json", "scale": 0.18},
 	"mariscal_esporon": {"rig": "res://assets/characters/vox_fungal/mariscal_esporon.json", "scale": 0.18},
+	"mariscal_definitivo": {"rig": "res://assets/characters/vox_fungal/mariscal_definitivo.json", "scale": 0.18},
+	"guardian_raices": {"rig": "res://assets/characters/vox_fungal/guardian_raices.json", "scale": 0.18},
+	"reina_micelia": {"rig": "res://assets/characters/vox_fungal/reina_micelia.json", "scale": 0.18},
 }
 const DEFAULT_BODY := "v1"
 const PARTS := ["hips", "torso", "head", "arm_left", "arm_right", "forearm_left", "forearm_right",

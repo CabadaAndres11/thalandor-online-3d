@@ -1,0 +1,8 @@
+{
+	"id": "ciudadano_mycathra",
+	"name": "NPC_CIUDADANO_MYCATHRA",
+	"role": "villager",
+	"minor": true,
+	"lines": {"greet": "NPC_CIUDADANO_MYCATHRA_GREET"},
+	"look": {"class": "warrior", "body": "myconid_warrior", "weapons": []}
+}

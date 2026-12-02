@@ -1,0 +1,45 @@
+{
+	"id": "espora_8",
+	"name": "QUEST_ESPORA_8",
+	"summary": "QUEST_ESPORA_8_SUM",
+	"story": false,
+	"arc": "espora",
+	"auto": false,
+	"giver": "ysolde",
+	"turn_in": "kaela_vorn",
+	"requires": {"level": 44, "quests": ["espora_7"]},
+	"dialogues": {"offer": "espora8_ysolde_encargo", "progress": "espora8_ysolde_espera", "turn_in": "espora8_kaela_entrega"},
+	"steps": [
+		{
+			"text": "QUEST_E8_S1",
+			"objectives": [{"type": "reach", "zone": "mycathra", "point": "mycathra_grieta", "label": "QUEST_E8_O_GRIETA"}]
+		},
+		{
+			"text": "QUEST_E8_S2",
+			"objectives": [
+				{"type": "interact", "zone": "mycathra", "point": "mercado", "label": "QUEST_E8_O_MERCADO"},
+				{"type": "interact", "zone": "mycathra", "point": "criadero", "label": "QUEST_E8_O_CRIADERO"},
+				{"type": "interact", "zone": "mycathra", "point": "archivo", "label": "QUEST_E8_O_ARCHIVO"}
+			]
+		},
+		{
+			"text": "QUEST_E8_S3",
+			"objectives": [
+				{"type": "reach", "zone": "mycathra", "point": "puerta", "label": "QUEST_E8_O_PUERTA"},
+				{"type": "kill", "monster": "myconid_warrior", "count": 8, "zone": "mycathra"},
+				{"type": "kill", "monster": "myconid_shaman", "count": 2, "zone": "mycathra"}
+			],
+			"on_done": {"scene": "guardian"}
+		},
+		{
+			"text": "QUEST_E8_S4",
+			"objectives": [
+				{"type": "scene", "scene": "guardian"},
+				{"type": "kill", "monster": "guardian_raices", "count": 1, "zone": "mycathra", "label": "QUEST_E8_O_GUARDIAN"}
+			],
+			"on_done": {"scene": "guardian_caida", "flags": ["puerta_palacio"]}
+		},
+		{"text": "QUEST_E8_S5", "objectives": [{"type": "scene", "scene": "guardian_caida"}]}
+	],
+	"rewards": {"levels": 1, "gold": 1400}
+}

@@ -1,0 +1,41 @@
+{
+	"id": "espora_9",
+	"name": "QUEST_ESPORA_9",
+	"summary": "QUEST_ESPORA_9_SUM",
+	"story": false,
+	"arc": "espora",
+	"auto": false,
+	"giver": "kaela_vorn",
+	"turn_in": "kaela_vorn",
+	"requires": {"level": 48, "quests": ["espora_8"]},
+	"dialogues": {"offer": "espora9_kaela_encargo", "progress": "espora9_kaela_espera", "turn_in": "espora9_kaela_entrega"},
+	"steps": [
+		{
+			"text": "QUEST_E9_S1",
+			"objectives": [{"type": "reach", "zone": "palacio_reina", "point": "palacio_entrada", "label": "QUEST_E9_O_ENTRADA"}]
+		},
+		{
+			"text": "QUEST_E9_S2",
+			"objectives": [
+				{"type": "kill", "monster": "myconid_warrior", "count": 10, "zone": "palacio_reina"},
+				{"type": "kill", "monster": "myconid_shaman", "count": 4, "zone": "palacio_reina"},
+				{"type": "kill", "monster": "esporero", "count": 3, "zone": "palacio_reina"}
+			]
+		},
+		{
+			"text": "QUEST_E9_S3",
+			"objectives": [{"type": "reach", "zone": "palacio_reina", "point": "salon_corte", "label": "QUEST_E9_O_SALON"}],
+			"on_done": {"scene": "mariscal_final"}
+		},
+		{
+			"text": "QUEST_E9_S4",
+			"objectives": [
+				{"type": "scene", "scene": "mariscal_final"},
+				{"type": "kill", "monster": "mariscal_definitivo", "count": 1, "zone": "palacio_reina", "label": "QUEST_E9_O_MARISCAL"}
+			],
+			"on_done": {"scene": "mariscal_muerte"}
+		},
+		{"text": "QUEST_E9_S5", "objectives": [{"type": "scene", "scene": "mariscal_muerte"}]}
+	],
+	"rewards": {"levels": 1, "gold": 1600}
+}

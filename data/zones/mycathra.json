@@ -1,0 +1,158 @@
+{
+	"name": "ZONE_MYCATHRA",
+	"size": [112, 100],
+	"ambience": "mycathra",
+	"margin": "colony",
+	"levels": [44, 50],
+	"terrain": {
+		"base": "colony",
+		"areas": [
+			{"kind": "whisper", "area": [30, 54, 20, 18]},
+			{"kind": "blight", "area": [76, 50, 24, 18]},
+			{"kind": "stone", "area": [44, 6, 24, 22]}
+		]
+	},
+	"paths": [
+		{"points": [[56, 100], [56, 70], [56, 40], [56, 12]], "width": 3, "terrain": "stone"},
+		{"points": [[56, 64], [40, 64]], "width": 2, "terrain": "dirt"},
+		{"points": [[56, 58], [84, 58]], "width": 2, "terrain": "dirt"},
+		{"points": [[56, 34], [26, 34]], "width": 2, "terrain": "dirt"},
+		{"points": [[56, 78], [20, 78]], "width": 2, "terrain": "dirt"},
+		{"points": [[56, 78], [92, 78]], "width": 2, "terrain": "dirt"}
+	],
+	"margin_skip": [[50, 90, 14, 10], [48, 0, 18, 10]],
+	"pieces": [
+		{"id": "palace_gate", "at": [52, 8], "rot": 0},
+		{"id": "root_arch", "at": [54, 82], "rot": 0},
+		{"id": "root_arch", "at": [54, 52], "rot": 0},
+		{"id": "root_arch", "at": [54, 24], "rot": 0},
+		{"id": "myc_tower", "at": [17, 88], "rot": 270},
+		{"id": "myc_tower_small", "at": [35, 89], "rot": 180},
+		{"id": "myc_tower", "at": [11, 74], "rot": 270},
+		{"id": "myc_tower_small", "at": [22, 61], "rot": 270},
+		{"id": "myc_tower", "at": [11, 50], "rot": 270},
+		{"id": "myc_tower_small", "at": [38, 45], "rot": 270},
+		{"id": "myc_tower", "at": [41, 32], "rot": 270},
+		{"id": "myc_tower_small", "at": [10, 24], "rot": 0},
+		{"id": "myc_tower", "at": [96, 81], "rot": 90},
+		{"id": "myc_tower_small", "at": [83, 89], "rot": 180},
+		{"id": "myc_tower", "at": [102, 67], "rot": 90},
+		{"id": "myc_tower_small", "at": [73, 70], "rot": 90},
+		{"id": "myc_tower", "at": [74, 37], "rot": 90},
+		{"id": "myc_tower_small", "at": [101, 38], "rot": 90},
+		{"id": "myc_tower", "at": [74, 23], "rot": 90},
+		{"id": "myc_tower_small", "at": [94, 20], "rot": 0},
+		{"id": "market_stall", "at": [36, 60], "rot": 0},
+		{"id": "market_stall", "at": [42, 60], "rot": 0},
+		{"id": "market_stall", "at": [36, 67], "rot": 0},
+		{"id": "market_stall", "at": [44, 67], "rot": 0},
+		{"id": "glow_lantern", "at": [40, 63], "rot": 0},
+		{"id": "mushroom_garden", "at": [32, 70], "rot": 0},
+		{"id": "vesicle_cluster", "at": [80, 54], "rot": 0},
+		{"id": "vesicle_cluster", "at": [84, 60], "rot": 0},
+		{"id": "vesicle_cluster", "at": [90, 55], "rot": 0},
+		{"id": "vesicle_cluster", "at": [88, 64], "rot": 0},
+		{"id": "vesicle_cluster", "at": [78, 63], "rot": 0},
+		{"id": "colony_veins", "at": [82, 56], "rot": 0},
+		{"id": "colony_veins", "at": [86, 60], "rot": 0},
+		{"id": "fungal_spire", "at": [94, 58], "rot": 0},
+		{"id": "spore_archive", "at": [22, 32], "rot": 0},
+		{"id": "spore_archive", "at": [26, 32], "rot": 0},
+		{"id": "spore_archive", "at": [22, 38], "rot": 0},
+		{"id": "spore_archive", "at": [26, 38], "rot": 0},
+		{"id": "root_pillar", "at": [46, 90], "rot": 0},
+		{"id": "root_pillar", "at": [64, 90], "rot": 0},
+		{"id": "root_pillar", "at": [46, 70], "rot": 0},
+		{"id": "root_pillar", "at": [64, 70], "rot": 0},
+		{"id": "root_pillar", "at": [48, 46], "rot": 0},
+		{"id": "root_pillar", "at": [62, 46], "rot": 0},
+		{"id": "root_pillar", "at": [30, 50], "rot": 0},
+		{"id": "root_pillar", "at": [84, 46], "rot": 0},
+		{"id": "root_pillar", "at": [34, 16], "rot": 0},
+		{"id": "root_pillar", "at": [78, 14], "rot": 0},
+		{"id": "spore_standard", "at": [50, 16], "rot": 0},
+		{"id": "spore_standard", "at": [61, 16], "rot": 0},
+		{"id": "membrane_wall", "at": [44, 12], "rot": 0},
+		{"id": "membrane_wall", "at": [65, 12], "rot": 0},
+		{"id": "glow_lantern", "at": [52, 94], "rot": 0},
+		{"id": "glow_lantern", "at": [60, 94], "rot": 0},
+		{"id": "glow_lantern", "at": [52, 74], "rot": 0},
+		{"id": "glow_lantern", "at": [60, 74], "rot": 0},
+		{"id": "glow_lantern", "at": [52, 60], "rot": 0},
+		{"id": "glow_lantern", "at": [60, 60], "rot": 0},
+		{"id": "glow_lantern", "at": [52, 40], "rot": 0},
+		{"id": "glow_lantern", "at": [60, 40], "rot": 0},
+		{"id": "glow_lantern", "at": [52, 30], "rot": 0},
+		{"id": "glow_lantern", "at": [60, 30], "rot": 0},
+		{"id": "mushroom_giant", "at": [8, 8], "rot": 0},
+		{"id": "mushroom_giant", "at": [100, 92], "rot": 0},
+		{"id": "mushroom_giant", "at": [8, 92], "rot": 0},
+		{"id": "mushroom_giant", "at": [104, 8], "rot": 0}
+	],
+	"scatter": [
+		{
+			"area": [4, 4, 104, 92],
+			"pieces": ["shroom_glow", "mushroom_pale", "purple_growth", "rock_small"],
+			"density": 0.04,
+			"seed": 971,
+			"skip": [[50, 0, 12, 100]]
+		}
+	],
+	"npcs": [
+		{"id": "kaela_vorn", "at": [60, 86], "facing": 0},
+		{"id": "edda_rook", "at": [62, 85], "facing": 270},
+		{"id": "brom_hale", "at": [58, 85], "facing": 90},
+		{"id": "mercader_mycathra", "at": [39, 66], "facing": 0},
+		{"id": "ciudadano_mycathra", "at": [33, 64], "facing": 90},
+		{"id": "ciudadana_mycathra", "at": [26, 80], "facing": 90},
+		{"id": "ciudadano_mycathra", "at": [88, 80], "facing": 270},
+		{"id": "archivista_mycathra", "at": [25, 35], "facing": 180}
+	],
+	"entries": {"default": [56, 92], "from_hijos": [56, 92], "from_palacio_reina": [56, 14]},
+	"respawn": [56, 88],
+	"exits": [
+		{"area": [54, 98, 5, 2], "to": "hijos", "entry": "from_mycathra"},
+		{"area": [54, 0, 4, 4], "to": "palacio_reina", "entry": "from_mycathra", "requires": {"flags": ["puerta_palacio"]}}
+	],
+	"hordes": [
+		{
+			"area": [46, 18, 20, 8],
+			"monsters": [["myconid_warrior", 3], ["myconid_shaman", 1], ["esporero", 1]],
+			"levels": [44, 47],
+			"count": 9,
+			"respawn_s": 60,
+			"elite_chance": 0.12,
+			"until": {"quest": "espora_8"}
+		},
+		{
+			"area": [80, 66, 14, 8],
+			"monsters": [["setilla", 2], ["fauce_fungica", 1], ["esporero", 1]],
+			"levels": [44, 46],
+			"count": 6,
+			"respawn_s": 60,
+			"elite_chance": 0.06
+		}
+	],
+	"spawns": [
+		{
+			"type": "guardian_raices",
+			"level": 46,
+			"at": [56, 18],
+			"count": 1,
+			"radius": 1,
+			"respawn_s": 300,
+			"elite_chance": 0,
+			"requires": {"quest": "espora_8", "steps": [3]},
+			"until": {"quest": "espora_8"}
+		}
+	],
+	"torches": [],
+	"quest_points": [
+		{"id": "mycathra_grieta", "at": [56, 88], "radius": 4},
+		{"id": "mercado", "at": [40, 64], "radius": 2, "look": "sparkle", "text": "QUEST_E8_MERCADO_TXT"},
+		{"id": "criadero", "at": [83, 58], "radius": 2, "look": "sparkle", "text": "QUEST_E8_CRIADERO_TXT"},
+		{"id": "archivo", "at": [24, 35], "radius": 2, "look": "sparkle", "text": "QUEST_E8_ARCHIVO_TXT"},
+		{"id": "puerta", "at": [56, 22], "radius": 4},
+		{"id": "mycathra_campamento", "at": [60, 85], "radius": 4}
+	]
+}

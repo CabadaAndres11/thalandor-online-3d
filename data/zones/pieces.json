@@ -381,6 +381,111 @@
 		"shadow": "medium",
 		"range": 90
 	},
+	"myc_tower": {
+		"parts": {
+			"floor": {"vox": "res://assets/world/myc_tower_floor.vox", "offset": [5, -1, 5]},
+			"walls": {"vox": "res://assets/world/myc_tower_walls.vox", "offset": [0, 1, 0]},
+			"walls_cut": {"vox": "res://assets/world/myc_tower_walls_cut.vox", "offset": [0, 1, 0]},
+			"roof": {"vox": "res://assets/world/myc_tower_roof.vox", "offset": [-19, 72, -19]}
+		},
+		"scale": 1,
+		"footprint": [
+			[0, 2],
+			[0, 3],
+			[0, 4],
+			[0, 5],
+			[1, 1],
+			[1, 2],
+			[1, 5],
+			[1, 6],
+			[2, 0],
+			[2, 1],
+			[2, 4],
+			[2, 6],
+			[2, 7],
+			[3, 0],
+			[4, 0],
+			[4, 3],
+			[5, 0],
+			[5, 1],
+			[5, 4],
+			[5, 6],
+			[5, 7],
+			[6, 1],
+			[6, 2],
+			[6, 5],
+			[6, 6],
+			[7, 2],
+			[7, 3],
+			[7, 4],
+			[7, 5]
+		],
+		"interior": [
+			[1, 3],
+			[1, 4],
+			[2, 2],
+			[2, 3],
+			[2, 4],
+			[2, 5],
+			[3, 1],
+			[3, 2],
+			[3, 3],
+			[3, 4],
+			[3, 5],
+			[3, 6],
+			[4, 1],
+			[4, 2],
+			[4, 3],
+			[4, 4],
+			[4, 5],
+			[4, 6],
+			[5, 2],
+			[5, 3],
+			[5, 4],
+			[5, 5],
+			[6, 3],
+			[6, 4]
+		],
+		"door": [[3, 7], [4, 7]],
+		"lights": [[2, 4]],
+		"shadow": "medium",
+		"range": 90
+	},
+	"myc_tower_small": {
+		"parts": {
+			"floor": {"vox": "res://assets/world/myc_tower_small_floor.vox", "offset": [5, -1, 5]},
+			"walls": {"vox": "res://assets/world/myc_tower_small_walls.vox", "offset": [0, 1, 0]},
+			"walls_cut": {"vox": "res://assets/world/myc_tower_small_walls_cut.vox", "offset": [0, 1, 0]},
+			"roof": {"vox": "res://assets/world/myc_tower_small_roof.vox", "offset": [-13, 53, -13]}
+		},
+		"scale": 1,
+		"footprint": [
+			[0, 1],
+			[0, 2],
+			[0, 3],
+			[0, 4],
+			[1, 0],
+			[1, 1],
+			[1, 4],
+			[1, 5],
+			[2, 0],
+			[3, 0],
+			[3, 2],
+			[4, 0],
+			[4, 1],
+			[4, 4],
+			[4, 5],
+			[5, 1],
+			[5, 2],
+			[5, 3],
+			[5, 4]
+		],
+		"interior": [[1, 2], [1, 3], [2, 1], [2, 2], [2, 3], [2, 4], [3, 1], [3, 2], [3, 3], [3, 4], [4, 2], [4, 3]],
+		"door": [[2, 5], [3, 5]],
+		"lights": [[3, 2]],
+		"shadow": "medium",
+		"range": 90
+	},
 	"grass_tuft": {"vox": "res://assets/world/grass_tuft.vox", "scale": 0.5, "offset": [3, 0, 3], "footprint": [], "shadow": "never", "range": 30},
 	"flower_blue": {"vox": "res://assets/world/flower_blue.vox", "scale": 0.5, "offset": [3, 0, 3], "footprint": [], "shadow": "never", "range": 30},
 	"flower_white": {"vox": "res://assets/world/flower_white.vox", "scale": 0.5, "offset": [3, 0, 3], "footprint": [], "shadow": "never", "range": 30},
@@ -791,7 +896,7 @@
 	"market_stall": {
 		"vox": "res://assets/world/market_stall.vox",
 		"scale": 0.5,
-		"offset": [0, 0, 0],
+		"offset": [-6, -2, -18],
 		"footprint": [[0, 0], [1, 0]],
 		"shadow": "medium",
 		"range": 90
@@ -2288,8 +2393,8 @@
 	"root_pillar": {
 		"vox": "res://assets/world/root_pillar.vox",
 		"scale": 0.5,
-		"offset": [-1, -2, -1],
-		"footprint": [[0, 0]],
+		"offset": [-15, -7, -14],
+		"footprint": [[0, 0], [0, 1], [1, 0], [1, 1]],
 		"shadow": "medium",
 		"range": 90
 	},
@@ -2479,7 +2584,7 @@
 	"root_arch": {
 		"vox": "res://assets/world/root_arch.vox",
 		"scale": 0.5,
-		"offset": [-1, -5, -1],
+		"offset": [-4, -7, -2],
 		"footprint": [[0, 0], [3, 0]],
 		"shadow": "medium",
 		"range": 90
@@ -2730,5 +2835,37 @@
 		"shadow": "medium",
 		"range": 90
 	},
-	"memory_pool": {"vox": "res://assets/world/memory_pool.vox", "scale": 0.5, "offset": [0, 0, 0], "footprint": [[1, 1]], "shadow": "medium", "range": 90}
+	"memory_pool": {"vox": "res://assets/world/memory_pool.vox", "scale": 0.5, "offset": [0, 0, 0], "footprint": [[1, 1]], "shadow": "medium", "range": 90},
+	"spore_archive": {
+		"vox": "res://assets/world/spore_archive.vox",
+		"scale": 0.5,
+		"offset": [-4, 0, -2],
+		"footprint": [[0, 0], [1, 0], [2, 0]],
+		"shadow": "medium",
+		"range": 90
+	},
+	"palace_gate": {
+		"vox": "res://assets/world/palace_gate.vox",
+		"scale": 0.5,
+		"offset": [-15, -18, -15],
+		"footprint": [[0, 0], [0, 1], [1, 0], [1, 1], [6, 0], [6, 1], [7, 0], [7, 1]],
+		"shadow": "medium",
+		"range": 90
+	},
+	"queen_throne": {
+		"vox": "res://assets/world/queen_throne.vox",
+		"scale": 0.5,
+		"offset": [-2, 0, 0],
+		"footprint": [[0, 0], [0, 1], [0, 2], [1, 0], [1, 1], [1, 2], [2, 0], [2, 1], [2, 2], [3, 0], [3, 1], [3, 2]],
+		"shadow": "medium",
+		"range": 90
+	},
+	"queen_core": {
+		"vox": "res://assets/world/queen_core.vox",
+		"scale": 0.5,
+		"offset": [-2, -1, 0],
+		"footprint": [[0, 0], [0, 1], [0, 2], [0, 3], [1, 0], [1, 1], [1, 2], [1, 3], [2, 0], [2, 1], [2, 2], [2, 3], [3, 0], [3, 1], [3, 2], [3, 3]],
+		"shadow": "medium",
+		"range": 90
+	}
 }

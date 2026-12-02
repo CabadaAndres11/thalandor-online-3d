@@ -2,7 +2,7 @@ extends GutTest
 
 
 func test_load_both_ambiences() -> void:
-	assert_eq(Ambience.ids(), PackedStringArray(["alba", "atardecer", "bosque_susurros", "cementerio_noche", "colonia", "exterior_dia", "hijos", "mansion", "mazmorra_noche", "noche_fuego", "palacio", "tuneles", "valle_espora"]))
+	assert_eq(Ambience.ids(), PackedStringArray(["alba", "atardecer", "bosque_susurros", "cementerio_noche", "colonia", "exterior_dia", "hijos", "mansion", "mazmorra_noche", "mycathra", "noche_fuego", "palacio", "palacio_reina", "tuneles", "valle_espora"]))
 	var night := Ambience.load_id("mazmorra_noche")
 	assert_eq(night.id, "mazmorra_noche")
 	assert_eq(night.particles, "embers")

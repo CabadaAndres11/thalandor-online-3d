@@ -1,0 +1,14 @@
+{
+	"id": "espora10_kaela_encargo",
+	"nodes": {
+		"start": {
+			"lines": [
+				["kaela_vorn", "DLG_E10_KAELA_1"],
+				["kaela_vorn", "DLG_E10_KAELA_2"],
+				["player", "DLG_E10_KAELA_3"],
+				["kaela_vorn", "DLG_E10_KAELA_4"]
+			],
+			"choices": [{"text": "DLG_E10_KAELA_ACCEPT", "action": "accept"}, {"text": "DLG_E10_KAELA_LATER"}]
+		}
+	}
+}

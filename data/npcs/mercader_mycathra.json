@@ -1,0 +1,8 @@
+{
+	"id": "mercader_mycathra",
+	"name": "NPC_MERCADER_MYCATHRA",
+	"role": "villager",
+	"minor": true,
+	"lines": {"greet": "NPC_MERCADER_MYCATHRA_GREET"},
+	"look": {"class": "warrior", "body": "myconid_shaman", "weapons": []}
+}

@@ -1583,5 +1583,356 @@
 				"statuses": [{"kind": "poison", "duration_s": 5, "magnitude": 5, "every_s": 1, "max_stacks": 3}]
 			}
 		]
+	},
+	{
+		"id": "guardian_slam",
+		"monster": "guardian_raices",
+		"name": "AB_GUARDIAN_SLAM",
+		"desc": "AB_GUARDIAN_SLAM_DESC",
+		"kind": "active",
+		"level": 1,
+		"cost": 0,
+		"gcd": false,
+		"icon": "brutal",
+		"cooldown_s": 2.6,
+		"range": 4,
+		"anim": "overhead",
+		"effects": [
+			{
+				"type": "melee_arc",
+				"angle_deg": 110,
+				"range": 4.4,
+				"damage": {"base": 64, "coef": 0, "kind": "physical"},
+				"statuses": [{"kind": "stun", "duration_s": 0.6}]
+			}
+		]
+	},
+	{
+		"id": "guardian_roots",
+		"monster": "guardian_raices",
+		"name": "AB_GUARDIAN_ROOTS",
+		"desc": "AB_GUARDIAN_ROOTS_DESC",
+		"kind": "active",
+		"level": 1,
+		"cost": 0,
+		"gcd": false,
+		"icon": "contagion",
+		"cooldown_s": 9,
+		"range": 14,
+		"anim": "cast",
+		"effects": [
+			{
+				"type": "area",
+				"at": "cursor",
+				"radius": 3,
+				"delay_s": 1.1,
+				"telegraph": true,
+				"damage": {"base": 58, "coef": 0, "kind": "physical"},
+				"statuses": [{"kind": "root", "duration_s": 2}]
+			}
+		]
+	},
+	{
+		"id": "guardian_quake",
+		"monster": "guardian_raices",
+		"name": "AB_GUARDIAN_QUAKE",
+		"desc": "AB_GUARDIAN_QUAKE_DESC",
+		"kind": "active",
+		"level": 1,
+		"cost": 0,
+		"gcd": false,
+		"icon": "holy_nova",
+		"cooldown_s": 13,
+		"range": 0,
+		"anim": "overhead",
+		"effects": [
+			{
+				"type": "area",
+				"at": "self",
+				"radius": 7,
+				"delay_s": 1.4,
+				"telegraph": true,
+				"damage": {"base": 84, "coef": 0, "kind": "physical"},
+				"statuses": [{"kind": "stun", "duration_s": 1}]
+			}
+		]
+	},
+	{
+		"id": "guardian_spores",
+		"monster": "guardian_raices",
+		"name": "AB_GUARDIAN_SPORES",
+		"desc": "AB_GUARDIAN_SPORES_DESC",
+		"kind": "active",
+		"level": 1,
+		"cost": 0,
+		"gcd": false,
+		"icon": "contagion",
+		"cooldown_s": 10,
+		"range": 14,
+		"anim": "cast",
+		"effects": [
+			{
+				"type": "area",
+				"at": "cursor",
+				"radius": 4,
+				"delay_s": 1,
+				"telegraph": true,
+				"pulses": 3,
+				"interval_s": 1,
+				"damage": {"base": 24, "coef": 0, "kind": "magic", "element": "poison"},
+				"statuses": [{"kind": "poison", "duration_s": 5, "magnitude": 7, "every_s": 1, "max_stacks": 3}]
+			}
+		]
+	},
+	{
+		"id": "mariscal2_smite",
+		"monster": "mariscal_definitivo",
+		"name": "AB_MARISCAL2_SMITE",
+		"desc": "AB_MARISCAL2_SMITE_DESC",
+		"kind": "active",
+		"level": 1,
+		"cost": 0,
+		"gcd": false,
+		"icon": "brutal",
+		"cooldown_s": 2,
+		"range": 3.8,
+		"anim": "dual",
+		"effects": [
+			{
+				"type": "melee_arc",
+				"angle_deg": 140,
+				"range": 4,
+				"damage": {"base": 68, "coef": 0, "kind": "physical"},
+				"statuses": [{"kind": "bleed", "duration_s": 4, "coef": 0.3, "every_s": 1}]
+			}
+		]
+	},
+	{
+		"id": "mariscal2_lunge",
+		"monster": "mariscal_definitivo",
+		"name": "AB_MARISCAL2_LUNGE",
+		"desc": "AB_MARISCAL2_LUNGE_DESC",
+		"kind": "active",
+		"level": 1,
+		"cost": 0,
+		"gcd": false,
+		"icon": "brutal",
+		"cooldown_s": 9,
+		"range": 10,
+		"anim": "dash",
+		"effects": [
+			{
+				"type": "charge",
+				"distance": 10,
+				"width": 2,
+				"windup_s": 0.8,
+				"speed": 18,
+				"damage": {"base": 80, "coef": 0, "kind": "physical"},
+				"statuses": [{"kind": "stun", "duration_s": 1}]
+			}
+		]
+	},
+	{
+		"id": "mariscal2_quake",
+		"monster": "mariscal_definitivo",
+		"name": "AB_MARISCAL2_QUAKE",
+		"desc": "AB_MARISCAL2_QUAKE_DESC",
+		"kind": "active",
+		"level": 1,
+		"cost": 0,
+		"gcd": false,
+		"icon": "holy_nova",
+		"cooldown_s": 12,
+		"range": 0,
+		"anim": "spin",
+		"effects": [
+			{
+				"type": "area",
+				"at": "self",
+				"radius": 6.5,
+				"delay_s": 1.2,
+				"telegraph": true,
+				"damage": {"base": 90, "coef": 0, "kind": "physical"},
+				"statuses": [{"kind": "root", "duration_s": 1.5}]
+			}
+		]
+	},
+	{
+		"id": "mariscal2_spores",
+		"monster": "mariscal_definitivo",
+		"name": "AB_MARISCAL2_SPORES",
+		"desc": "AB_MARISCAL2_SPORES_DESC",
+		"kind": "active",
+		"level": 1,
+		"cost": 0,
+		"gcd": false,
+		"icon": "contagion",
+		"cooldown_s": 8,
+		"range": 14,
+		"anim": "cast",
+		"effects": [
+			{
+				"type": "area",
+				"at": "cursor",
+				"radius": 3.5,
+				"delay_s": 1,
+				"telegraph": true,
+				"pulses": 3,
+				"interval_s": 1,
+				"damage": {"base": 26, "coef": 0, "kind": "magic", "element": "poison"},
+				"statuses": [{"kind": "poison", "duration_s": 5, "magnitude": 7, "every_s": 1, "max_stacks": 3}]
+			}
+		]
+	},
+	{
+		"id": "mariscal2_roots",
+		"monster": "mariscal_definitivo",
+		"name": "AB_MARISCAL2_ROOTS",
+		"desc": "AB_MARISCAL2_ROOTS_DESC",
+		"kind": "active",
+		"level": 1,
+		"cost": 0,
+		"gcd": false,
+		"icon": "contagion",
+		"cooldown_s": 11,
+		"range": 14,
+		"anim": "cast",
+		"effects": [
+			{
+				"type": "area",
+				"at": "cursor",
+				"radius": 5,
+				"delay_s": 1.4,
+				"telegraph": true,
+				"damage": {"base": 76, "coef": 0, "kind": "physical"},
+				"statuses": [{"kind": "root", "duration_s": 2}]
+			}
+		]
+	},
+	{
+		"id": "reina_bolt",
+		"monster": "reina_micelia",
+		"name": "AB_REINA_BOLT",
+		"desc": "AB_REINA_BOLT_DESC",
+		"kind": "active",
+		"level": 1,
+		"cost": 0,
+		"gcd": false,
+		"icon": "contagion",
+		"cooldown_s": 1.8,
+		"range": 8,
+		"anim": "cast",
+		"effects": [
+			{
+				"type": "area",
+				"at": "cursor",
+				"radius": 1.6,
+				"delay_s": 0.6,
+				"telegraph": true,
+				"damage": {"base": 56, "coef": 0, "kind": "magic", "element": "poison"}
+			}
+		]
+	},
+	{
+		"id": "reina_bloom",
+		"monster": "reina_micelia",
+		"name": "AB_REINA_BLOOM",
+		"desc": "AB_REINA_BLOOM_DESC",
+		"kind": "active",
+		"level": 1,
+		"cost": 0,
+		"gcd": false,
+		"icon": "contagion",
+		"cooldown_s": 8,
+		"range": 14,
+		"anim": "cast",
+		"effects": [
+			{
+				"type": "area",
+				"at": "cursor",
+				"radius": 4,
+				"delay_s": 1,
+				"telegraph": true,
+				"pulses": 4,
+				"interval_s": 1,
+				"damage": {"base": 28, "coef": 0, "kind": "magic", "element": "poison"},
+				"statuses": [{"kind": "poison", "duration_s": 5, "magnitude": 7, "every_s": 1, "max_stacks": 3}]
+			}
+		]
+	},
+	{
+		"id": "reina_nova",
+		"monster": "reina_micelia",
+		"name": "AB_REINA_NOVA",
+		"desc": "AB_REINA_NOVA_DESC",
+		"kind": "active",
+		"level": 1,
+		"cost": 0,
+		"gcd": false,
+		"icon": "holy_nova",
+		"cooldown_s": 12,
+		"range": 0,
+		"anim": "cast",
+		"effects": [
+			{
+				"type": "area",
+				"at": "self",
+				"radius": 6,
+				"delay_s": 1.3,
+				"telegraph": true,
+				"damage": {"base": 96, "coef": 0, "kind": "magic", "element": "poison"},
+				"statuses": [{"kind": "stun", "duration_s": 1}]
+			}
+		]
+	},
+	{
+		"id": "reina_roots",
+		"monster": "reina_micelia",
+		"name": "AB_REINA_ROOTS",
+		"desc": "AB_REINA_ROOTS_DESC",
+		"kind": "active",
+		"level": 1,
+		"cost": 0,
+		"gcd": false,
+		"icon": "contagion",
+		"cooldown_s": 10,
+		"range": 14,
+		"anim": "cast",
+		"effects": [
+			{
+				"type": "area",
+				"at": "cursor",
+				"radius": 3.5,
+				"delay_s": 1.1,
+				"telegraph": true,
+				"damage": {"base": 70, "coef": 0, "kind": "physical"},
+				"statuses": [{"kind": "root", "duration_s": 2}]
+			}
+		]
+	},
+	{
+		"id": "reina_communion",
+		"monster": "reina_micelia",
+		"name": "AB_REINA_COMMUNION",
+		"desc": "AB_REINA_COMMUNION_DESC",
+		"kind": "active",
+		"level": 1,
+		"cost": 0,
+		"gcd": false,
+		"icon": "holy_nova",
+		"cooldown_s": 16,
+		"range": 18,
+		"anim": "cast",
+		"effects": [
+			{
+				"type": "area",
+				"at": "cursor",
+				"radius": 7,
+				"delay_s": 2,
+				"telegraph": true,
+				"damage": {"base": 130, "coef": 0, "kind": "magic", "element": "poison"},
+				"statuses": [{"kind": "poison", "duration_s": 5, "magnitude": 7, "every_s": 1, "max_stacks": 3}]
+			}
+		]
 	}
 ]

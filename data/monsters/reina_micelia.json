@@ -1,0 +1,34 @@
+{
+	"id": "reina_micelia",
+	"name": "MON_REINA_MICELIA",
+	"model": "humanoid:reina_micelia",
+	"tint": "#9a3a8a",
+	"scale": 2.1,
+	"radius": 1,
+	"speed": 3.2,
+	"hide_parts": ["leg_left", "leg_right", "shin_left", "shin_right"],
+	"stats": {"max_hp": 8000, "armor": 40, "attack_power": 50, "crit_chance": 0.1},
+	"aggro_range": 14,
+	"leash_range": 28,
+	"attack_range": 8,
+	"behavior": "boss",
+	"boss": true,
+	"abilities": ["reina_bolt"],
+	"specials": [
+		{"ability": "reina_bloom", "from_phase": 1, "max_range": 14},
+		{"ability": "reina_nova", "from_phase": 2, "max_range": 6},
+		{"ability": "reina_roots", "from_phase": 2, "max_range": 14},
+		{"ability": "reina_communion", "from_phase": 3, "max_range": 18}
+	],
+	"summon": {"type": "myconid_shaman", "count": 2, "every_s": 20, "from_phase": 2, "max_alive": 4},
+	"look": {
+		"skin": "#e8dcd4",
+		"eyes": "#d8a0ff",
+		"hair": "#9a3a8a",
+		"primary": "#5a3a8a",
+		"secondary": "#e0d0f0",
+		"trousers": "#3a2462",
+		"pieces": ["weapon_reina_cetro"],
+		"body": "reina_micelia"
+	}
+}

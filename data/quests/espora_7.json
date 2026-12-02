@@ -28,7 +28,11 @@
 				{"type": "kill", "monster": "mycelial_colossus", "count": 1, "zone": "hijos"}
 			]
 		},
-		{"text": "QUEST_E7_S5", "objectives": [{"type": "talk", "npc": "ysolde", "dialogue": "espora7_ysolde_llave"}]}
+		{
+			"text": "QUEST_E7_S5",
+			"objectives": [{"type": "talk", "npc": "ysolde", "dialogue": "espora7_ysolde_llave"}],
+			"on_done": {"flags": ["semilla_llave"]}
+		}
 	],
 	"rewards": {"levels": 1, "gold": 1200}
 }

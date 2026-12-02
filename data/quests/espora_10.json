@@ -1,0 +1,35 @@
+{
+	"id": "espora_10",
+	"name": "QUEST_ESPORA_10",
+	"summary": "QUEST_ESPORA_10_SUM",
+	"story": false,
+	"arc": "espora",
+	"auto": false,
+	"giver": "kaela_vorn",
+	"turn_in": "kaela_vorn",
+	"requires": {"level": 52, "quests": ["espora_9"]},
+	"dialogues": {"offer": "espora10_kaela_encargo", "progress": "espora10_kaela_espera", "turn_in": "espora10_kaela_entrega"},
+	"steps": [
+		{
+			"text": "QUEST_E10_S1",
+			"objectives": [{"type": "reach", "zone": "palacio_reina", "point": "sala_trono", "label": "QUEST_E10_O_TRONO"}],
+			"on_done": {"scene": "micelia"}
+		},
+		{
+			"text": "QUEST_E10_S2",
+			"objectives": [
+				{"type": "scene", "scene": "micelia"},
+				{"type": "kill", "monster": "reina_micelia", "count": 1, "zone": "palacio_reina", "label": "QUEST_E10_O_REINA"}
+			],
+			"on_done": {"scene": "micelia_caida"}
+		},
+		{"text": "QUEST_E10_S3", "objectives": [{"type": "scene", "scene": "micelia_caida"}]},
+		{
+			"text": "QUEST_E10_S4",
+			"objectives": [{"type": "interact", "zone": "palacio_reina", "point": "nucleo", "label": "QUEST_E10_O_NUCLEO"}],
+			"on_done": {"scene": "nucleo", "flags": ["espora_fin"]}
+		},
+		{"text": "QUEST_E10_S5", "objectives": [{"type": "scene", "scene": "nucleo"}]}
+	],
+	"rewards": {"levels": 1, "gold": 2400}
+}

@@ -471,5 +471,12 @@
 		"offset": [-2, -21, -10],
 		"tag": "weapon",
 		"hides": []
+	},
+	"weapon_reina_cetro": {
+		"file": "res://assets/characters/pieces_v2/weapon_reina_cetro.vox",
+		"part": "hand_right",
+		"offset": [-8, -11, -14],
+		"tag": "weapon",
+		"hides": []
 	}
 }

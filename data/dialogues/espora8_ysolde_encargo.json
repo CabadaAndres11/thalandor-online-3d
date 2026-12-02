@@ -1,0 +1,9 @@
+{
+	"id": "espora8_ysolde_encargo",
+	"nodes": {
+		"start": {
+			"lines": [["ysolde", "DLG_E8_YSOLDE_1"], ["ysolde", "DLG_E8_YSOLDE_2"], ["player", "DLG_E8_YSOLDE_3"], ["ysolde", "DLG_E8_YSOLDE_4"]],
+			"choices": [{"text": "DLG_E8_YSOLDE_ACCEPT", "action": "accept"}, {"text": "DLG_E8_YSOLDE_LATER"}]
+		}
+	}
+}
