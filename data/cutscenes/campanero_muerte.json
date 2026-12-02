@@ -2,11 +2,11 @@
 	"id": "campanero_muerte",
 	"skippable": true,
 	"stage": "here",
-	"actors": {"yo": {"player": true, "at": [71.5, 50], "facing": 180}, "campanero": {"monster": "campanero_hueco", "at": [71.5, 45.5], "facing": 0}},
+	"actors": {"yo": {"player": true, "at": [70.5, 41], "facing": 180}, "campanero": {"monster": "campanero_hueco", "at": [70.5, 36.5], "facing": 0}},
 	"tracks": [
 		[
-			{"camera": {"at": [77, 5, 52], "look": [71.5, 1.8, 46], "fov": 44}, "time": 0},
-			{"camera": {"at": [74.5, 3.4, 49.5], "look": [71.5, 1.6, 45.5]}, "time": 13, "ease": "in_out"}
+			{"camera": {"at": [76, 5, 43], "look": [70.5, 1.8, 37.5], "fov": 44}, "time": 0},
+			{"camera": {"at": [73.5, 3.4, 40.5], "look": [70.5, 1.6, 37]}, "time": 13, "ease": "in_out"}
 		],
 		[
 			{"fade": "in", "time": 0.6},

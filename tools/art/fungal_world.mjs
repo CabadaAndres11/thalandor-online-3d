@@ -10,7 +10,7 @@ const CAP = 100, CAP_D = 101, SPOT = 102, STEM = 103, STEM_D = 104, MAG = 105, M
   MYC = 108, MYC_D = 109, ROOT = 110, ROOT_D = 111, STONE = 112, STONE_D = 113, WOOD = 114, WOOD_D = 115,
   BRONZE = 116, BRONZE_D = 117, GLOWC = 118, ROOF = 119, BLUE = 120;
 export const FUNGAL_WORLD_PALETTE = {
-  [CAP]: "#b8402e", [CAP_D]: "#8a2a22", [SPOT]: "#ece4d4", [STEM]: "#c4ccd0", [STEM_D]: "#93a4b2", [MAG]: "#a8306a",
+  [CAP]: "#a4503e", [CAP_D]: "#7c3a2e", [SPOT]: "#d6c4ac", [STEM]: "#c4ccd0", [STEM_D]: "#93a4b2", [MAG]: "#a8306a",
   [MAG_D]: "#6e1f48", [GILL]: "#7a5866", [MYC]: "#dfe6e8", [MYC_D]: "#a9c2cc", [ROOT]: "#5a4a3a", [ROOT_D]: "#3a2e24",
   [STONE]: "#7a7670", [STONE_D]: "#55524d", [WOOD]: "#6e5136", [WOOD_D]: "#4a3624", [BRONZE]: "#9a7a3a",
   [BRONZE_D]: "#6a5226", [GLOWC]: "#d8a0ff", [ROOF]: "#4a3a36", [BLUE]: "#3f6c92",
@@ -22,7 +22,7 @@ const h = (x, y, z, s = 0) => ((((x * 73856093) ^ (y * 19349663) ^ (z * 83492791
 const r = Math.round;
 
 // A mushroom: a stem from (x, 0, z) up to `top`, a cap of radius R; `court` for the magenta ones.
-function mushroom(s, x, z, top, R, seed, court = false, lean = 0) {
+export function mushroom(s, x, z, top, R, seed, court = false, lean = 0) {
   capsule(s, [x, 0, z], [x + lean, top, z], R * 0.28 + 1.5, R * 0.2 + 1, STEM);
   for (const v of s.cells.values()) if (v[3] === STEM && v[1] < top * 0.3 && h(v[0] >> 2, v[1] >> 2, v[2] >> 2, seed) < 0.4) v[3] = BLUE;
   const H = R * 0.55, C = court ? MAG : CAP, CD = court ? MAG_D : CAP_D;

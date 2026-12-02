@@ -2,11 +2,11 @@
 	"id": "campanero",
 	"skippable": true,
 	"stage": "here",
-	"actors": {"yo": {"player": true, "at": [71.5, 51], "facing": 180}, "campanero": {"monster": "campanero_hueco", "at": [71.5, 45], "facing": 0}},
+	"actors": {"yo": {"player": true, "at": [70.5, 42], "facing": 180}, "campanero": {"monster": "campanero_hueco", "at": [70.5, 36], "facing": 0}},
 	"tracks": [
 		[
-			{"camera": {"at": [78, 6, 54], "look": [71.5, 2.5, 46], "fov": 46}, "time": 0},
-			{"camera": {"at": [75, 4.6, 51], "look": [71.5, 2.8, 45.5]}, "time": 22, "ease": "in_out"}
+			{"camera": {"at": [77, 6, 45], "look": [70.5, 3, 37], "fov": 46}, "time": 0},
+			{"camera": {"at": [74, 4.6, 42], "look": [70.5, 3.2, 36.5]}, "time": 22, "ease": "in_out"}
 		],
 		[
 			{"fade": "in", "time": 0.6},

@@ -15,6 +15,7 @@ const GROUND := {
 	"marble": Color("#a39a8a"), "cobble": Color("#8c867b"), # the palace floor and the capital's streets (Plan 8.3f)
 	"planks": Color("#6a4c34"), "grave": Color("#3c3a30"), # the mansion floor and the graveyard earth (Plan 9)
 	"forest": Color("#3f5530"), # the floor under the edge band (Plan 8.1.2)
+	"blight": Color("#636b3e"), # olive, withered grass of the spore lands (Plan 9.4)
 }
 const WATER_DEPTH := 0.12
 ## Pixels per cell of the ground texture (Plan 8.1.3).
@@ -238,7 +239,7 @@ static func ground_cells_of(layout: ZoneLayout) -> Dictionary:
 		for x in layout.size.x:
 			for z in layout.size.y:
 				if layout.in_band(Vector2i(x, z)):
-					kinds[Vector2i(x, z)] = "forest"
+					kinds[Vector2i(x, z)] = "blight" if layout.margin_kind == "blight" else "forest"
 	for x in layout.size.x:
 		for z in layout.size.y:
 			var c := Vector2i(x, z)
@@ -258,6 +259,8 @@ func _build_ground() -> void:
 	var beyond: Color = GROUND.crypt if layout.instanced else GROUND.forest
 	if layout.margin_kind == "garden":
 		beyond = GROUND.grass # the mansion's lawn (Plan 9.1)
+	elif layout.margin_kind == "blight":
+		beyond = GROUND.blight.darkened(0.2)
 	outer_mat.albedo_color = beyond.darkened(0.15)
 	outer_mat.roughness = 1.0
 	plane.material = outer_mat
