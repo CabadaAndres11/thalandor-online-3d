@@ -1,0 +1,14 @@
+{
+	"sun": {"color": "#d8dcc6", "energy": 0.7, "elevation": 34, "azimuth": -60, "shadows": true},
+	"sky": {"color": "#343a36"},
+	"ambient": {"color": "#86907e", "energy": 1.05},
+	"fog": {"color": "#4a5248", "density": 0.009, "height": 1.5, "height_density": 0.5, "volumetric_density": 0.008, "volumetric_albedo": "#b8c0b0"},
+	"tonemap": {"mode": "aces", "exposure": 1.1},
+	"glow": {"intensity": 0.9, "threshold": 0.85, "bloom": 0.06},
+	"ssao": {"radius": 1.4, "intensity": 1.8},
+	"color": {"brightness": 1, "contrast": 1.1, "saturation": 0.88},
+	"ssr": false,
+	"dof": {"distance": 26, "amount": 0.05},
+	"particles": {"type": "dust", "amount": 110, "color": "#d0d8c0"},
+	"torches": {"energy": 0.9}
+}

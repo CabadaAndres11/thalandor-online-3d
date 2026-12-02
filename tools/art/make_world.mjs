@@ -14,6 +14,7 @@ import { villagePieces } from "./goblin_village.mjs";
 import { nestPieces } from "./spider_nest.mjs";
 import { fungalWorldPieces } from "./fungal_world.mjs";
 import { fungalValleyPieces } from "./fungal_valley.mjs";
+import { fungalForestPieces } from "./fungal_forest.mjs";
 import { armorV2 } from "./gear_armor_v2.mjs";
 import { gearWeaponsV2 } from "./gear_weapons_v2.mjs";
 
@@ -1113,6 +1114,7 @@ export function worldPieces() {
   nestPieces(add); // Plan 9.3
   fungalWorldPieces(add); // Plan 9.4
   fungalValleyPieces(add); // Plan 9.4, the Valley from its reference
+  fungalForestPieces(add); // Plan 9.5, the Whispering Wood and the Bastion
   return out;
 }
 

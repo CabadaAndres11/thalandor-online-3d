@@ -1599,6 +1599,7 @@ AB_COLOSSUS_CHARGE,Embestida micélida
 AB_COLOSSUS_CHARGE_DESC,"Carga contra ti arrollando lo que encuentra."
 ZONE_VALLE,Valle de los Caídos
 ZONE_TUNELES,Túneles bajo las raíces
+ZONE_SUSURROS,Bosque de los Susurros
 MAP_LEGEND_QUEST_ARC,Espora
 NPC_TEODOR,Teodor el leñero
 NPC_TEODOR_GREET,"El Valle de los Caídos queda al sur, siguiendo el sendero entre los árboles."

@@ -2270,5 +2270,186 @@
 		"footprint": [[0, 0], [0, 1], [0, 2], [1, 0], [1, 1], [1, 2], [4, 0], [4, 1], [4, 2], [5, 0], [5, 1], [5, 2]],
 		"shadow": "medium",
 		"range": 90
+	},
+	"whisper_tree_a": {
+		"vox": "res://assets/world/whisper_tree_a.vox",
+		"scale": 0.5,
+		"offset": [-14, -3, -9],
+		"footprint": [[0, 0]],
+		"shadow": "medium",
+		"range": 90
+	},
+	"whisper_tree_b": {
+		"vox": "res://assets/world/whisper_tree_b.vox",
+		"scale": 0.5,
+		"offset": [-15, -3, -9],
+		"footprint": [[0, 0]],
+		"shadow": "medium",
+		"range": 90
+	},
+	"whisper_tree_giant": {
+		"vox": "res://assets/world/whisper_tree_giant.vox",
+		"scale": 0.5,
+		"offset": [-52, -9, -35],
+		"footprint": [[0, 0], [0, 1], [1, 0], [1, 1]],
+		"shadow": "medium",
+		"range": 90
+	},
+	"root_arch": {
+		"vox": "res://assets/world/root_arch.vox",
+		"scale": 0.5,
+		"offset": [-1, -5, -1],
+		"footprint": [[0, 0], [3, 0]],
+		"shadow": "medium",
+		"range": 90
+	},
+	"roots_ground": {
+		"vox": "res://assets/world/roots_ground.vox",
+		"scale": 0.5,
+		"offset": [-9, 0, -7],
+		"footprint": [],
+		"flat": true,
+		"shadow": "medium",
+		"range": 90
+	},
+	"old_road": {
+		"vox": "res://assets/world/old_road.vox",
+		"scale": 0.5,
+		"offset": [0, 0, 0],
+		"footprint": [],
+		"flat": true,
+		"shadow": "medium",
+		"range": 90
+	},
+	"ruin_wall": {
+		"vox": "res://assets/world/ruin_wall.vox",
+		"scale": 0.5,
+		"offset": [0, 0, 4],
+		"footprint": [[0, 0], [1, 0], [2, 0]],
+		"shadow": "medium",
+		"range": 90
+	},
+	"ruin_arch": {
+		"vox": "res://assets/world/ruin_arch.vox",
+		"scale": 0.5,
+		"offset": [2, 0, 4],
+		"footprint": [[0, 0], [2, 0]],
+		"shadow": "medium",
+		"range": 90
+	},
+	"ruin_column": {"vox": "res://assets/world/ruin_column.vox", "scale": 0.5, "offset": [2, 0, 2], "footprint": [[0, 0]], "shadow": "medium", "range": 90},
+	"ruin_column_fallen": {
+		"vox": "res://assets/world/ruin_column_fallen.vox",
+		"scale": 0.5,
+		"offset": [0, 0, 2],
+		"footprint": [[0, 0], [1, 0], [2, 0]],
+		"shadow": "medium",
+		"range": 90
+	},
+	"ruin_tower": {
+		"vox": "res://assets/world/ruin_tower.vox",
+		"scale": 0.5,
+		"offset": [-3, -3, 2],
+		"footprint": [[0, 0], [0, 1], [0, 2], [1, 0], [2, 0], [2, 1], [2, 2]],
+		"shadow": "medium",
+		"range": 90
+	},
+	"blight_focus": {
+		"vox": "res://assets/world/blight_focus.vox",
+		"scale": 0.5,
+		"offset": [-3, -4, -1],
+		"footprint": [[0, 0], [1, 0], [0, 1], [1, 1]],
+		"shadow": "medium",
+		"range": 90
+	},
+	"barricade": {
+		"vox": "res://assets/world/barricade.vox",
+		"scale": 0.5,
+		"offset": [-3, -1, 3],
+		"footprint": [[0, 0], [1, 0]],
+		"shadow": "medium",
+		"range": 90
+	},
+	"watchtower": {
+		"vox": "res://assets/world/watchtower.vox",
+		"scale": 0.5,
+		"offset": [-2, 0, -2],
+		"footprint": [[0, 0], [1, 0], [0, 1], [1, 1]],
+		"shadow": "medium",
+		"range": 90
+	},
+	"bastion_wall": {
+		"vox": "res://assets/world/bastion_wall.vox",
+		"scale": 0.5,
+		"offset": [0, -3, 2],
+		"footprint": [[0, 0], [1, 0], [2, 0], [3, 0]],
+		"shadow": "medium",
+		"range": 90
+	},
+	"bastion_tower": {
+		"vox": "res://assets/world/bastion_tower.vox",
+		"scale": 0.5,
+		"offset": [2, -3, 2],
+		"footprint": [[0, 0], [0, 1], [0, 2], [1, 0], [1, 1], [1, 2], [2, 0], [2, 1], [2, 2]],
+		"shadow": "medium",
+		"range": 90
+	},
+	"bastion_gate": {
+		"vox": "res://assets/world/bastion_gate.vox",
+		"scale": 0.5,
+		"offset": [0, -3, 0],
+		"footprint": [[0, 0], [0, 1], [0, 2], [1, 0], [1, 1], [1, 2], [2, 0], [2, 1], [3, 0], [3, 1], [3, 2], [4, 0], [4, 1], [4, 2]],
+		"shadow": "medium",
+		"range": 90
+	},
+	"bastion_keep": {
+		"vox": "res://assets/world/bastion_keep.vox",
+		"scale": 0.5,
+		"offset": [0, 0, 0],
+		"footprint": [
+			[0, 0],
+			[0, 1],
+			[0, 2],
+			[0, 3],
+			[0, 4],
+			[1, 0],
+			[1, 1],
+			[1, 2],
+			[1, 3],
+			[1, 4],
+			[2, 0],
+			[2, 1],
+			[2, 2],
+			[2, 3],
+			[2, 4],
+			[3, 0],
+			[3, 1],
+			[3, 2],
+			[3, 3],
+			[3, 4],
+			[4, 0],
+			[4, 1],
+			[4, 2],
+			[4, 3],
+			[4, 4]
+		],
+		"shadow": "medium",
+		"range": 90
+	},
+	"spore_pylon": {
+		"vox": "res://assets/world/spore_pylon.vox",
+		"scale": 0.5,
+		"offset": [0, 0, -3],
+		"footprint": [[0, 0]],
+		"shadow": "medium",
+		"range": 90
+	},
+	"spore_banner": {
+		"vox": "res://assets/world/spore_banner.vox",
+		"scale": 0.5,
+		"offset": [3, 0, 9],
+		"footprint": [[0, 0]],
+		"shadow": "medium",
+		"range": 90
 	}
 }

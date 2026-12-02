@@ -32,6 +32,8 @@ const MARGIN_KINDS := {
 	"garden": ["hedge", "bush", "dead_tree_a", "dead_tree_b"],
 	# The spore-blighted lands (Plan 9.4): dead trees, giant mushrooms and a few pines.
 	"blight": ["dead_tree_a", "tree_pine", "dead_tree_b", "rock_large", "dead_tree_a", "tree_pine", "dead_tree_b", "tree_pine", "rock_large"],
+	# The Whispering Wood (Plan 9.5): grey-green whispering trees, a giant now and then, rocks.
+	"whisper": ["whisper_tree_a", "whisper_tree_b", "whisper_tree_a", "tree_pine", "whisper_tree_b", "rock_large", "whisper_tree_giant", "whisper_tree_a", "whisper_tree_b"],
 }
 ## sim/ does not know the visual Ambience class: the same default id.
 const DEFAULT_AMBIENCE := "exterior_dia"
@@ -181,7 +183,7 @@ static func from_dict(zone_id: String, d: Dictionary, pieces_path: String = PIEC
 		z._place(str(p.get("id", "")), _v2i(p.get("at", [0, 0])), int(p.get("rot", 0)))
 	var margin_kind := str(d.get("margin", "rock" if z.instanced else "forest"))
 	# Zones that say "margin": "forest" end in a band of trees inside the map (Plan 8.1.2).
-	z.band = int(d.get("band", BAND if str(d.get("margin", "")) in ["forest", "blight"] else 0))
+	z.band = int(d.get("band", BAND if str(d.get("margin", "")) in ["forest", "blight", "whisper"] else 0))
 	z._open_paths()
 	z._add_exit_markers()
 	for s: Dictionary in d.get("scatter", []):

@@ -27,7 +27,8 @@
 		},
 		{"points": [[62, 34], [70, 34], [70, 32]], "width": 4, "terrain": "road"},
 		{"points": [[62, 42], [50, 44]], "width": 2, "terrain": "dirt"},
-		{"points": [[66, 44], [84, 46]], "width": 2, "terrain": "dirt"}
+		{"points": [[66, 44], [84, 46]], "width": 2, "terrain": "dirt"},
+		{"points": [[84, 46], [127, 46]], "width": 2, "terrain": "dirt"}
 	],
 	"pieces": [
 		{"id": "valley_church", "at": [68, 22], "rot": 0},
@@ -170,7 +171,6 @@
 		{"id": "mushroom_pale", "at": [46, 20], "rot": 0},
 		{"id": "mushroom_pale", "at": [80, 30], "rot": 0},
 		{"id": "mushroom_pale", "at": [16, 52], "rot": 0},
-		{"id": "mushroom_pale", "at": [110, 48], "rot": 0},
 		{"id": "mushroom_pale", "at": [30, 82], "rot": 0},
 		{"id": "mushroom_pale", "at": [96, 80], "rot": 0},
 		{"id": "dead_tree_a", "at": [38, 56], "rot": 0},
@@ -212,13 +212,17 @@
 			],
 			"density": 0.07,
 			"seed": 947,
-			"skip": [[38, 10, 58, 50], [38, 72, 30, 20], [0, 58, 128, 12]]
+			"skip": [[38, 10, 58, 50], [38, 72, 30, 20], [0, 58, 128, 12], [84, 42, 44, 9]]
 		}
 	],
 	"npcs": [{"id": "lise", "at": [66, 35], "facing": 90}],
-	"entries": {"default": [64, 6], "from_bosque": [64, 6], "from_tuneles": [54, 84]},
+	"entries": {"default": [64, 6], "from_bosque": [64, 6], "from_tuneles": [54, 84], "from_susurros": [117, 46]},
 	"respawn": [64, 7],
-	"exits": [{"area": [62, 0, 5, 2], "to": "bosque", "entry": "from_valle"}, {"area": [53, 79, 2, 2], "to": "tuneles", "entry": "from_valle"}],
+	"exits": [
+		{"area": [62, 0, 5, 2], "to": "bosque", "entry": "from_valle"},
+		{"area": [53, 79, 2, 2], "to": "tuneles", "entry": "from_valle"},
+		{"area": [126, 44, 2, 5], "to": "susurros", "entry": "from_valle"}
+	],
 	"hordes": [
 		{"area": [40, 12, 18, 8], "monsters": [["setilla", 1]], "levels": [5, 7], "count": 8, "respawn_s": 50, "elite_chance": 0.03},
 		{
@@ -277,5 +281,5 @@
 		{"id": "pozo", "at": [58, 41], "radius": 2, "look": "sparkle", "text": "QUEST_E1_POZO_TXT"},
 		{"id": "campanario", "at": [70, 38], "radius": 4}
 	],
-	"margin_skip": [[38, 72, 22, 20], [60, 0, 9, 12]]
+	"margin_skip": [[38, 72, 22, 20], [60, 0, 9, 12], [116, 42, 12, 9]]
 }
