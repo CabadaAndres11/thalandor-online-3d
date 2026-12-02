@@ -444,10 +444,17 @@
 		"tag": "weapon",
 		"hides": []
 	},
-	"weapon_capitan_espada": {
-		"file": "res://assets/characters/pieces_v2/weapon_capitan_espada.vox",
+	"weapon_capitan_maza": {
+		"file": "res://assets/characters/pieces_v2/weapon_capitan_maza.vox",
 		"part": "hand_right",
-		"offset": [-8, -6, -14],
+		"offset": [-12, -16, -10],
+		"tag": "weapon",
+		"hides": []
+	},
+	"shield_capitan": {
+		"file": "res://assets/characters/pieces_v2/shield_capitan.vox",
+		"part": "hand_left",
+		"offset": [3, -24, -15],
 		"tag": "weapon",
 		"hides": []
 	}

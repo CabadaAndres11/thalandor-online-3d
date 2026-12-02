@@ -3,9 +3,9 @@
 	"name": "MON_CAPITAN_AGARICO",
 	"model": "humanoid:capitan_agarico",
 	"tint": "#b8302a",
-	"scale": 1.7,
-	"radius": 0.85,
-	"speed": 3.4,
+	"scale": 1.8,
+	"radius": 1.0,
+	"speed": 3.0,
 	"stats": {"max_hp": 2400, "armor": 40, "attack_power": 30, "crit_chance": 0.08},
 	"aggro_range": 12,
 	"leash_range": 26,
@@ -26,7 +26,7 @@
 		"primary": "#7c7e82",
 		"secondary": "#5a1a22",
 		"trousers": "#4e5054",
-		"pieces": ["weapon_capitan_espada"],
+		"pieces": ["weapon_capitan_maza", "shield_capitan"],
 		"body": "capitan_agarico"
 	}
 }

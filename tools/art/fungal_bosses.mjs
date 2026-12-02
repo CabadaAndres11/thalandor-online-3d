@@ -5,7 +5,7 @@
 //   the dark of the hood, a long ragged purple robe (no legs seen), a small bell at the chest,
 //   bony stem hands; he carries a crooked staff with a lantern hanging from its hook.
 //   La Madre Zarza (Plan 9.5): the forest matriarch of brambles, rooted in a thorny skirt.
-//   El Capitán Agárico (Plan 9.5): Vhalor's fallen captain in rusted plate, a red agaric through his helm.
+//   El Capitán Agárico (Plan 9.5): short and stocky in heavy plate under a huge red cap, mace and shield.
 //   node tools/art/fungal_bosses.mjs assets/characters/vox_fungal
 import { fileURLToPath } from "node:url";
 import { Shape, GLOW } from "./vox.mjs";
@@ -124,121 +124,145 @@ function lanternStaff() {
 }
 
 // --- El Capitán Agárico -----------------------------------------------------------------------
-// Vhalor's fallen captain: rusted plate of the kingdom with its gilt trim, a torn wine-red cape,
-// the mycelium seeping pale out of every joint; a great red agaric with white spots has burst
-// through his helm, the visor's slit glowing. He still carries his greatsword, overgrown.
+// From the user's reference sheet: short and stocky, a huge wine-red cap with cream spots over a
+// dark face with two glowing eyes; heavy dark plate with tan trim, great layered pauldrons, a
+// purple tabard and cape; a spiked mace in the right hand, a heater shield with the mushroom
+// emblem on the left.
 export const AGARIC_PALETTE = {
   ...COURT_PALETTE,
-  [CAP]: "#b8302a", [CAP_D]: "#80201c", [CAP_L]: "#d8483a", [SPOT]: "#f2ece0",
-  [IRON]: "#7c7e82", [IRON_D]: "#4e5054", [MOSS]: "#8a5a3a",
-  [ROBE]: "#5a1a22", [ROBE_D]: "#3a1016", [ROBE_L]: "#7a2a30", [GLOW]: "#ffb04a",
+  [CAP]: "#6a1838", [CAP_D]: "#48102a", [CAP_L]: "#842448", [SPOT]: "#e8d2b0", [STEM]: "#d8c0a0", [STEM_D]: "#a88e72",
+  [IRON]: "#4a4058", [IRON_D]: "#2e2838", [BRONZE]: "#c8a070", [BRONZE_D]: "#8a6a48",
+  [ROBE]: "#4a2a6a", [ROBE_D]: "#2e1a44", [ROBE_L]: "#6a3e8e", [VOID]: "#0c0a10", [GLOW]: "#ffc84a",
 };
 const AMATS = { ...MATS, [IRON]: [IRON, IRON_D, IRON] };
 function apaint(s, seed) {
   const idxs = [], map = {};
   for (const [m, t] of Object.entries(AMATS).map(([k, v]) => [Number(k), v])) {
-    tone(s, m, t, seed + m, [0.72, 0.2, 0.08]);
+    tone(s, m, t, seed + m, [0.8, 0.14, 0.06]);
     for (const i of t) { if (!idxs.includes(i)) idxs.push(i); map[i] = { light: t[2], shade: t[1] }; }
   }
   return shadeByFacing(s, idxs, map);
 }
-// Rust and mycelium on plate: some iron turns rust (MOSS here) and some pale stem.
-function weather(s, seed) {
-  for (const v of s.cells.values()) if (v[3] === IRON || v[3] === IRON_D) {
-    const h = hash(v[0] >> 2, v[1] >> 2, v[2] >> 2, seed);
-    if (h < 0.06) v[3] = MOSS; else if (h > 0.97) v[3] = STEM;
-  }
+// A ring of trim round an ellipse at height y.
+function trim(s, cx, y, cz, rx, rz, c = BRONZE) {
+  for (let a = 0; a < 90; a++) { const t = (a / 90) * Math.PI * 2; s.put(r(cx + Math.cos(t) * rx), y, r(cz + Math.sin(t) * rz), c); }
 }
 function caHead() {
   const s = new Shape();
-  roundBox(s, [-7, -2, -6], [6, 12, 7], 3, IRON); // the helm
-  for (let x = -5; x <= 4; x++) s.put(x, 6, 7, x === -3 || x === 2 ? GLOW : VOID); // the visor slit
-  for (let y = 0; y <= 4; y++) s.put(-1, y, 7, IRON_D).put(0, y, 7, IRON_D); // nasal
-  for (let x = -7; x <= 6; x++) s.put(x, 9, 7, BRONZE); // gilt brow band
-  weather(s, 881);
-  for (let y = 10; y <= 15; y++) { const rr = 3 - (y - 10) * 0.2; for (let a = 0; a < 24; a++) { const t = (a / 24) * Math.PI * 2; s.put(r(CX + Math.cos(t) * rr), y, r(Math.sin(t) * rr), STEM); } } // the stem bursting out
-  cap(s, [CX, 15, 0], 15, 9, { jag: 1, seed: 883, spots: 12, blueBack: false });
-  return apaint(s, 885);
+  ellipsoid(s, [CX, 4, 0], [9, 9, 8], VOID); // the dark face under the cap
+  for (const x of [-5, 3]) s.box(x, 4, 7, x + 1, 5, 8, GLOW); // glowing eyes
+  ellipsoid(s, [CX, 12, 0], [6, 4, 6], STEM); // the stem into the cap
+  for (let y = -4; y <= -1; y++) trim(s, CX, y, 0, 9, 8, IRON); // the gorget
+  trim(s, CX, -1, 0, 9.5, 8.5);
+  cap(s, [CX, 13, 0], 21, 16, { jag: 0, seed: 921, spots: 12, blueBack: false });
+  return apaint(s, 923);
 }
 function caTorso() {
   const s = new Shape();
-  ellipsoid(s, [CX, 10, 0], [12, 13, 8], IRON); // breastplate
-  ellipsoid(s, [CX, 22, 0], [15, 7, 9], IRON);
-  for (const x of [-15, 14]) { ellipsoid(s, [x, 24, 0], [6, 5, 7], IRON_D); for (let k = 0; k < 3; k++) s.box(x - 5, 22 - k * 3, -6, x + 5, 22 - k * 3, 6, BRONZE_D); } // pauldrons
-  for (let y = 6; y <= 18; y++) s.put(-1, y, 8, BRONZE).put(0, y, 8, BRONZE); // the gilt emblem
-  for (let x = -4; x <= 3; x++) s.put(x, 14, 8, BRONZE);
-  weather(s, 887);
-  for (let y = 26; y >= -30; y--) for (let x = -14; x <= 13; x++) { // the cape, torn
-    const z = -9 - (26 - y) * 0.06;
-    if (y < -18 && hash(x >> 1, y >> 1, 0, 889) < (-18 - y) / 14) continue;
+  ellipsoid(s, [CX, 12, 0], [17, 15, 12], IRON); // a barrel breastplate
+  for (const y of [4, 10, 16]) trim(s, CX, y, 0.5, 16.5, 11.5, y === 16 ? BRONZE : IRON_D); // plate bands
+  for (let y = 6; y <= 22; y++) s.put(-1, y, 12, BRONZE).put(0, y, 12, BRONZE); // the ridge
+  for (const side of [-1, 1]) { // great layered pauldrons with spikes
+    const x = CX + side * 20;
+    for (let k = 0; k < 3; k++) { ellipsoid(s, [x + side * k * 1.5, 24 - k * 5, 0], [10 - k, 7, 11 - k], k === 0 ? IRON : IRON_D); trim(s, x + side * k * 1.5, 19 - k * 5, 0, 9 - k, 10 - k); }
+    for (const z of [-5, 0, 5]) capsule(s, [x, 30, z], [x + side * 2, 36, z], 1.4, 0.3, BRONZE);
+  }
+  for (let y = 24; y >= -6; y--) for (let x = -15; x <= 14; x++) { // the purple cape behind
+    const z = -12 - (24 - y) * 0.1;
+    if (y < 0 && hash(x >> 1, y >> 1, 0, 925) < (0 - y) / 8) continue;
     s.put(x, y, r(z), (x + 40) % 5 === 0 ? ROBE_D : ROBE);
   }
-  for (const [x, y, z, h, R] of [[11, 28, -2, 3, 3], [-12, 27, 3, 2, 2]]) sprout(s, [x, y, z], h, R, 891 + x);
-  return apaint(s, 893);
+  return apaint(s, 927);
 }
 function caHips() {
   const s = new Shape();
-  ellipsoid(s, [CX, 4, 0], [10, 5, 7], IRON);
-  for (let i = 0; i < 6; i++) { const t = (i / 6) * Math.PI * 2, cx = r(CX + Math.cos(t) * 9), cz = r(Math.sin(t) * 7); roundBox(s, [cx - 3, -10, cz - 2], [cx + 3, 2, cz + 2], 1, i % 2 ? IRON_D : IRON); } // tassets
-  for (let a = 0; a < 60; a++) { const t = (a / 60) * Math.PI * 2; s.put(r(CX + Math.cos(t) * 10.5), 4, r(Math.sin(t) * 7.5), BRONZE_D); }
-  weather(s, 895);
-  return apaint(s, 895);
+  ellipsoid(s, [CX, 3, 0], [15, 6, 11], IRON);
+  for (let y = 4; y <= 6; y++) trim(s, CX, y, 0, 15.5, 11.5, y === 5 ? BRONZE : IRON_D); // the belt
+  roundBox(s, [-3, 3, 11], [2, 7, 12], 0, BRONZE); // its buckle
+  for (const z of [12, -12]) for (let y = 2; y >= -18; y--) { // the tabard, front and back
+    const w = 7 - (2 - y) * 0.08;
+    if (y < -14 && hash(0, y, z, 929) < 0.4) continue;
+    for (let x = r(CX - w); x <= r(CX + w); x++) s.put(x, y, z, Math.abs(x - CX) > w - 1.2 ? BRONZE_D : ROBE);
+  }
+  for (let y = -6; y >= -12; y--) for (let x = -2; x <= 1; x++) s.put(x, y, 13, BRONZE); // its emblem
+  for (const side of [-1, 1]) roundBox(s, [r(CX + side * 13) - 4, -10, -7], [r(CX + side * 13) + 4, 2, 7], 1.5, IRON_D); // tassets
+  return apaint(s, 931);
 }
-function caLimb(len, ra, rb, seed) {
+function caLimb(len, ra, rb, seed, cop) {
   const s = new Shape();
   capsule(s, [CX, 0, -0.5], [CX, -len, -0.5], ra, rb, IRON);
-  for (let a = 0; a < 30; a++) { const t = (a / 30) * Math.PI * 2; s.put(r(CX + Math.cos(t) * (ra + 0.6)), -2, r(-0.5 + Math.sin(t) * (ra + 0.6)), STEM); } // the mycelium at the joint
-  weather(s, seed);
+  trim(s, CX, -len + 2, -0.5, rb + 0.6, rb + 0.6, IRON_D);
+  if (cop) ellipsoid(s, [CX, -len, 0.5], [ra * 0.9, ra * 0.8, ra * 0.9], IRON_D); // the knee or elbow cop
+  if (cop) trim(s, CX, -len, 0.5, ra * 0.9, ra * 0.9);
   return apaint(s, seed);
 }
 function caHand(seed) {
   const s = new Shape();
-  roundBox(s, [-4, -8, -3], [3, 0, 4], 1.6, IRON_D); // gauntlet
-  weather(s, seed);
+  roundBox(s, [-5, -8, -4], [4, 1, 5], 2, IRON_D); // a heavy gauntlet
+  trim(s, CX, 0, 0.5, 5.5, 5.5);
   return apaint(s, seed);
 }
 function caShin(seed) {
   const s = new Shape();
-  capsule(s, [0, 0, 0], [0, -20, 0], 5, 4.4, IRON);
-  roundBox(s, [-5, -26, -4], [4, -20, 8], 1.5, IRON_D); // sabaton
-  for (let i = 0; i < 4; i++) { const t = (i / 4) * Math.PI * 2 + 0.7; capsule(s, [0, -24, 0], [Math.cos(t) * 8, -26, Math.sin(t) * 7], 1.2, 0.5, STEM); }
-  weather(s, seed);
+  capsule(s, [0, 0, 0], [0, -14, 0], 6.4, 6, IRON);
+  trim(s, 0, -4, 0, 6.8, 6.8, BRONZE);
+  roundBox(s, [-7, -20, -6], [6, -13, 10], 2, IRON_D); // a broad sabaton
   return apaint(s, seed);
 }
 export function agaricBody() {
   const parts = {};
-  parts.hips = { shape: caHips(), pivot: [0, 46, 0] };
-  parts.torso = { shape: caTorso(), pivot: [0, 53, 0], parent: "hips" };
-  parts.head = { shape: caHead(), pivot: [0, 81, 0], parent: "torso" };
-  parts.arm_left = { shape: caLimb(20, 4.6, 4, 901), pivot: [18, 76, 0], parent: "torso" };
-  parts.arm_right = { shape: caLimb(20, 4.6, 4, 902), pivot: [-19, 76, 0], parent: "torso" };
-  parts.forearm_left = { shape: caLimb(18, 4.2, 3.8, 903), pivot: [18, 56, 0], parent: "arm_left" };
-  parts.forearm_right = { shape: caLimb(18, 4.2, 3.8, 904), pivot: [-19, 56, 0], parent: "arm_right" };
-  parts.hand_left = { shape: caHand(905), pivot: [18, 38, 0], parent: "forearm_left" };
-  parts.hand_right = { shape: caHand(906), pivot: [-19, 38, 0], parent: "forearm_right" };
-  parts.leg_left = { shape: caLimb(19, 5.4, 4.8, 907), pivot: [6, 46, 0], parent: "hips" };
-  parts.leg_right = { shape: caLimb(19, 5.4, 4.8, 908), pivot: [-7, 46, 0], parent: "hips" };
-  parts.shin_left = { shape: caShin(909), pivot: [6, 26, 0], parent: "leg_left" };
-  parts.shin_right = { shape: caShin(910), pivot: [-7, 26, 0], parent: "leg_right" };
+  parts.hips = { shape: caHips(), pivot: [0, 34, 0] };
+  parts.torso = { shape: caTorso(), pivot: [0, 41, 0], parent: "hips" };
+  parts.head = { shape: caHead(), pivot: [0, 70, 0], parent: "torso" };
+  parts.arm_left = { shape: caLimb(15, 6.4, 5.6, 941, true), pivot: [24, 64, 0], parent: "torso" };
+  parts.arm_right = { shape: caLimb(15, 6.4, 5.6, 942, true), pivot: [-25, 64, 0], parent: "torso" };
+  parts.forearm_left = { shape: caLimb(14, 6, 5.4, 943, false), pivot: [24, 49, 0], parent: "arm_left" };
+  parts.forearm_right = { shape: caLimb(14, 6, 5.4, 944, false), pivot: [-25, 49, 0], parent: "arm_right" };
+  parts.hand_left = { shape: caHand(945), pivot: [24, 35, 0], parent: "forearm_left" };
+  parts.hand_right = { shape: caHand(946), pivot: [-25, 35, 0], parent: "forearm_right" };
+  parts.leg_left = { shape: caLimb(14, 7.4, 6.6, 947, true), pivot: [8, 34, 0], parent: "hips" };
+  parts.leg_right = { shape: caLimb(14, 7.4, 6.6, 948, true), pivot: [-9, 34, 0], parent: "hips" };
+  parts.shin_left = { shape: caShin(949), pivot: [8, 20, 0], parent: "leg_left" };
+  parts.shin_right = { shape: caShin(950), pivot: [-9, 20, 0], parent: "leg_right" };
   return { parts, palette: AGARIC_PALETTE };
 }
-// His greatsword (on the grip, y -4.5, pointing +z): a long blade gone dull, the mycelium
-// wrapping it, a gilt crossguard and a small red cap sprouting near the tip.
-function captainSword() {
+// His mace (on the grip, y -4.5, pointing +z): a bound haft, a tan flanged head studded with spikes.
+function captainMace() {
   const s = new Shape(), CY = -4.5;
-  for (let z = -12; z <= 2; z++) s.box(-1, CY, z, 0, CY, z, z % 3 ? WOOD_D : BRONZE_D); // the grip
-  roundBox(s, [-2, CY - 1, -14], [1, CY + 1, -12], 0, BRONZE);
-  s.box(-8, CY - 1, 3, 7, CY + 1, 5, BRONZE); // the crossguard
-  for (let z = 6; z <= 62; z++) { const w = z > 54 ? Math.max(0, (62 - z) / 2.6) : 3; s.box(r(CX - w), CY, z, r(CX + w), CY, z, IRON); }
-  for (let z = 8; z <= 50; z++) { const t = z / 3.2; s.put(r(CX + Math.cos(t) * 3.6), r(CY + Math.sin(t) * 1.6), z, STEM); } // mycelium wrapping it
-  sprout(s, [CX + 3, CY + 1, 46], 2, 2.5, 911);
-  weather(s, 913);
-  return apaint(s, 913);
+  for (let z = -8; z <= 30; z++) s.box(-1, CY, z, 0, CY + 1, z, z % 4 ? WOOD_D : BRONZE_D);
+  roundBox(s, [-2, CY - 1, -10], [1, CY + 2, -8], 0, BRONZE);
+  ellipsoid(s, [CX, CY + 0.5, 38], [8, 8, 9], BRONZE);
+  for (let i = 0; i < 14; i++) { // spikes all round
+    const a = (i / 14) * Math.PI * 2, b = (hash(i, 1, 0, 951) - 0.5) * 2.2;
+    const dx = Math.cos(a) * Math.cos(b), dy = Math.sin(a) * Math.cos(b), dz = Math.sin(b);
+    capsule(s, [CX + dx * 7, CY + 0.5 + dy * 7, 38 + dz * 8], [CX + dx * 13, CY + 0.5 + dy * 13, 38 + dz * 14], 1.6, 0.4, BRONZE_D);
+  }
+  capsule(s, [CX, CY + 0.5, 42], [CX, CY + 0.5, 48], 1.4, 0.3, BRONZE_D);
+  return apaint(s, 953);
+}
+// His shield (in the left fist, on the outer side +X): a big heater shield of dark plate with a
+// tan rim and the red mushroom emblem.
+function captainShield() {
+  const s = new Shape(), CY = -2.5, CZ = 0.5, h = 22, w = 16;
+  for (let y = -h; y <= h; y++) {
+    const half = y < 0 ? w * Math.sqrt(Math.max(0, 1 - (y / h) ** 2)) : w;
+    for (let z = Math.ceil(-half); z <= Math.floor(half); z++) {
+      const rim = Math.abs(z) >= half - 2 || y >= h - 2 || y <= -h + 2;
+      const bulge = r(2 * (1 - (z / w) ** 2));
+      for (let x = 4; x <= 6 + bulge; x++) s.put(x, r(CY + y), r(CZ + z), rim ? BRONZE : IRON);
+      if (rim) s.put(7 + bulge, r(CY + y), r(CZ + z), BRONZE_D);
+    }
+  }
+  for (let y = -10; y <= 0; y++) for (let z = -2; z <= 2; z++) s.put(9, r(CY + y), r(CZ + z), STEM); // the emblem's stem
+  for (let y = 0; y <= 8; y++) { const hw = 9 * Math.sqrt(1 - (y / 9) ** 2); for (let z = r(-hw); z <= r(hw); z++) s.put(9, r(CY + y), r(CZ + z), (Math.abs(z) + y) % 5 === 0 && y > 1 ? SPOT : CAP); } // its cap
+  roundBox(s, [3, -7, -2], [3, -2, 3], 0, WOOD_D); // the strap
+  return apaint(s, 955);
 }
 export function courtPieces() {
   return {
     weapon_campanero_lantern: { shape: lanternStaff(), part: "hand_right", tag: "weapon", palette: COURT_PALETTE },
-    weapon_capitan_espada: { shape: captainSword(), part: "hand_right", tag: "weapon", palette: AGARIC_PALETTE },
+    weapon_capitan_maza: { shape: captainMace(), part: "hand_right", tag: "weapon", palette: AGARIC_PALETTE },
+    shield_capitan: { shape: captainShield(), part: "hand_left", tag: "weapon", palette: AGARIC_PALETTE },
   };
 }
 
