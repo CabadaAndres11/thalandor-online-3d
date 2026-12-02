@@ -149,12 +149,12 @@ function trim(s, cx, y, cz, rx, rz, c = BRONZE) {
 }
 function caHead() {
   const s = new Shape();
-  ellipsoid(s, [CX, 4, 0], [9, 9, 8], VOID); // the dark face under the cap
-  for (const x of [-5, 3]) s.box(x, 4, 7, x + 1, 5, 8, GLOW); // glowing eyes
-  ellipsoid(s, [CX, 12, 0], [6, 4, 6], STEM); // the stem into the cap
+  ellipsoid(s, [CX, 3, 0], [8, 7, 7], VOID); // the dark face under the cap
+  for (const x of [-4, 2]) s.box(x, 3, 6, x + 1, 4, 7, GLOW); // glowing eyes
+  ellipsoid(s, [CX, 7, 0], [6, 4, 6], STEM); // the stem into the cap
   for (let y = -4; y <= -1; y++) trim(s, CX, y, 0, 9, 8, IRON); // the gorget
   trim(s, CX, -1, 0, 9.5, 8.5);
-  cap(s, [CX, 13, 0], 21, 16, { jag: 0, seed: 921, spots: 12, blueBack: false });
+  cap(s, [CX, 7, 0], 24, 13, { jag: 2, seed: 921, spots: 14, blueBack: false });
   return apaint(s, 923);
 }
 function caTorso() {
