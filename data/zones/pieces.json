@@ -2867,5 +2867,39 @@
 		"footprint": [[0, 0], [0, 1], [0, 2], [0, 3], [1, 0], [1, 1], [1, 2], [1, 3], [2, 0], [2, 1], [2, 2], [2, 3], [3, 0], [3, 1], [3, 2], [3, 3]],
 		"shadow": "medium",
 		"range": 90
+	},
+	"myc_balustrade": {
+		"vox": "res://assets/world/myc_balustrade.vox",
+		"scale": 0.5,
+		"offset": [-4, 0, 6],
+		"footprint": [[0, 0], [1, 0], [2, 0], [3, 0]],
+		"shadow": "medium",
+		"range": 90
+	},
+	"myc_column": {
+		"vox": "res://assets/world/myc_column.vox",
+		"scale": 0.5,
+		"offset": [-1, 0, -1],
+		"footprint": [[0, 0]],
+		"shadow": "medium",
+		"range": 90
+	},
+	"myc_lamp": {"vox": "res://assets/world/myc_lamp.vox", "scale": 0.5, "offset": [6, 0, 4], "footprint": [[0, 0]], "shadow": "medium", "range": 90},
+	"spore_fountain": {
+		"vox": "res://assets/world/spore_fountain.vox",
+		"scale": 0.5,
+		"offset": [2, -3, 2],
+		"footprint": [[1, 1], [1, 2], [2, 1], [2, 2]],
+		"shadow": "medium",
+		"range": 90
+	},
+	"myc_banner": {"vox": "res://assets/world/myc_banner.vox", "scale": 0.5, "offset": [0, -1, 7], "footprint": [[0, 0]], "shadow": "medium", "range": 90},
+	"myc_planter": {
+		"vox": "res://assets/world/myc_planter.vox",
+		"scale": 0.5,
+		"offset": [1, 0, 3],
+		"footprint": [[0, 0], [1, 0]],
+		"shadow": "medium",
+		"range": 90
 	}
 }

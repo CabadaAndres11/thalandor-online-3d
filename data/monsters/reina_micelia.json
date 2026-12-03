@@ -3,7 +3,7 @@
 	"name": "MON_REINA_MICELIA",
 	"model": "humanoid:reina_micelia",
 	"tint": "#9a3a8a",
-	"scale": 2.1,
+	"scale": 2.5,
 	"radius": 1,
 	"speed": 3.2,
 	"hide_parts": ["leg_left", "leg_right", "shin_left", "shin_right"],

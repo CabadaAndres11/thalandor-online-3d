@@ -276,5 +276,79 @@ export function fungalColonyPieces(addAny) {
     veins(s, [40, 56, 40], 16, 50, 1317, 0.5);
     add("queen_core", s, { footprint: cells(4, 4), range: 260 });
   }
+
+  // --- Mycathra's civic works (Plan 9.7): pale nacre stone, gilt, the queen's magenta ---------
+  const NACRE = 158, NACRE_D = 159, GILT = 160, GILT_D = 161, ROYAL = 162, ROYAL_D = 163;
+  const RP = { ...KIN, [NACRE]: "#d6cce2", [NACRE_D]: "#a094b8", [GILT]: "#d8b45e", [GILT_D]: "#9a7a3a", [ROYAL]: "#9a2a7e", [ROYAL_D]: "#641a54", [GLOW]: "#e8b4ff" };
+  const radd = (id, shape, opts) => add(id, shape, { palette: RP, ...opts });
+  const dome = (s, cx, y, cz, R, H, c, cd) => { for (let x = -R; x <= R; x++) for (let z = -R; z <= R; z++) { const d = Math.hypot(x, z) / R; if (d > 1) continue; const top = y + Math.round(Math.sqrt(1 - d * d) * H); for (let yy = y; yy <= top; yy++) s.put(cx + x, yy, cz + z, d > 0.85 ? cd : c); } };
+  // A balustrade (4 cells along x, about 1.3 m): nacre posts capped by little gilt-ringed glowing
+  // caps, a rail and balusters between.
+  {
+    const s = new Shape();
+    for (let x = 0; x < 80; x++) { s.box(x, 0, 8, x, 3, 12, NACRE_D); s.box(x, 22, 8, x, 25, 12, x % 20 < 2 ? GILT : NACRE); }
+    for (let x = 3; x < 80; x += 4) if (x % 20 > 3 && x % 20 < 17) capsule(s, [x, 4, 10], [x, 21, 10], 1.6, 1.2, NACRE);
+    for (const x of [0, 20, 40, 60, 79]) { s.box(Math.max(0, x - 3), 0, 6, Math.min(79, x + 3), 28, 14, NACRE); s.box(Math.max(0, x - 3), 27, 6, Math.min(79, x + 3), 28, 14, GILT); capsule(s, [x, 29, 10], [x, 32, 10], 1, 1, PALE); dome(s, x, 33, 10, 4, 3, ROYAL, GILT); s.put(x, 37, 10, GLOW); }
+    radd("myc_balustrade", s, { footprint: cells(4, 1), range: 120 });
+  }
+  // A column (1 cell, about 7 m): a slender fluted nacre shaft on a gilt base, a capital of
+  // spreading gills, a glowing ring at its neck and a small cap on top.
+  {
+    const s = new Shape();
+    s.box(2, 0, 2, 17, 5, 17, NACRE_D).box(3, 6, 3, 16, 8, 16, GILT);
+    for (let y = 9; y < 118; y++) for (let a = 0; a < 40; a++) { const t = (a / 40) * Math.PI * 2, R = 5 - (y > 100 ? 0 : 0); s.put(Math.round(9.5 + Math.cos(t) * R), y, Math.round(9.5 + Math.sin(t) * R), a % 5 === 0 ? NACRE_D : NACRE); }
+    for (let a = 0; a < 40; a++) { const t = (a / 40) * Math.PI * 2; for (let y = 104; y <= 106; y++) s.put(Math.round(9.5 + Math.cos(t) * 5.5), y, Math.round(9.5 + Math.sin(t) * 5.5), GLOW); }
+    for (let i = 0; i < 16; i++) { const t = (i / 16) * Math.PI * 2; capsule(s, [9.5, 116, 9.5], [9.5 + Math.cos(t) * 10, 124, 9.5 + Math.sin(t) * 10], 1.2, 0.6, i % 2 ? KCAP_L : GILT); }
+    dome(s, 10, 124, 10, 11, 5, ROYAL, ROYAL_D);
+    radd("myc_column", s, { footprint: [[0, 0]], range: 220 });
+  }
+  // A street lamp (1 cell, about 4 m): a nacre post curling into a gilt hook from which hangs a
+  // glowing cap-lantern.
+  {
+    const s = new Shape();
+    s.box(6, 0, 6, 13, 3, 13, NACRE_D);
+    capsule(s, [10, 3, 10], [10, 70, 10], 1.8, 1.2, NACRE);
+    for (let i = 0; i <= 10; i++) { const t = (i / 10) * Math.PI; s.box(Math.round(10 + Math.sin(t) * 8), Math.round(70 + Math.cos(t - Math.PI / 2) * 0 + Math.sin(t) * 6), 10, Math.round(10 + Math.sin(t) * 8), Math.round(70 + Math.sin(t) * 6), 10, GILT); }
+    capsule(s, [18, 70, 10], [18, 64, 10], 0.6, 0.6, GILT);
+    ellipsoid(s, [18, 58, 10], [4, 5, 4], GLOW); dome(s, 18, 62, 10, 6, 3, ROYAL, GILT);
+    radd("myc_lamp", s, { footprint: [[0, 0]], range: 140 });
+  }
+  // A fountain (4 x 4 cells): a round nacre basin rimmed in gilt, glowing water, and in its middle
+  // a stem bearing three tiers of caps from which light falls like water.
+  {
+    const s = new Shape();
+    for (let x = 0; x < 80; x++) for (let z = 0; z < 80; z++) {
+      const d = Math.hypot(x - 39.5, z - 39.5);
+      if (d > 38) continue;
+      if (d > 34) s.box(x, 0, z, x, 12, z, d > 37 ? NACRE_D : NACRE), s.put(x, 13, z, GILT);
+      else s.box(x, 0, z, x, 7, z, h(x >> 2, 0, z >> 2, 1401) < 0.25 ? GLOW : POOL);
+    }
+    capsule(s, [39.5, 0, 39.5], [39.5, 110, 39.5], 4, 2.5, NACRE);
+    for (const [y, R] of [[44, 18], [76, 12], [104, 7]]) {
+      dome(s, 40, y, 40, R, Math.round(R * 0.4), ROYAL, GILT);
+      for (let a = 0; a < 24; a++) { const t = (a / 24) * Math.PI * 2, x = Math.round(40 + Math.cos(t) * R), z = Math.round(40 + Math.sin(t) * R); for (let yy = y - 1; yy > y - 14 && yy > 7; yy -= 2) s.put(x, yy, z, GLOW); }
+    }
+    ellipsoid(s, [40, 114, 40], [3, 3, 3], GLOW);
+    radd("spore_fountain", s, { footprint: [[1, 1], [1, 2], [2, 1], [2, 2]], range: 220 });
+  }
+  // A royal banner (1 cell, about 7 m): a gilt-tipped pole, a long magenta banner with the queen's
+  // sign - a crowned cap - in gilt.
+  {
+    const s = new Shape();
+    capsule(s, [10, 0, 10], [10, 140, 10], 1.6, 1.2, GILT_D); ellipsoid(s, [10, 142, 10], [3, 3, 3], GILT);
+    s.box(0, 128, 10, 20, 129, 10, GILT);
+    for (let y = 40; y < 128; y++) for (let x = 1; x <= 19; x++) { const tail = y < 52 && Math.abs(x - 10) < (52 - y); if (tail) continue; s.put(x, y, 11, x < 3 || x > 17 ? GILT : ROYAL); }
+    for (let x = -6; x <= 6; x++) for (let y = 0; y <= 6; y++) if (Math.hypot(x, y * 1.4) <= 6) s.put(10 + x, 96 + y, 12, GILT); // the cap
+    for (let x = -4; x <= 4; x++) s.put(10 + x, 95, 12, GILT); for (const x of [-4, 0, 4]) s.box(10 + x, 103, 12, 10 + x, 106, 12, GILT); // the crown
+    capsule(s, [10, 88, 12], [10, 94, 12], 1, 1, GILT);
+    radd("myc_banner", s, { footprint: [[0, 0]], range: 200 });
+  }
+  // A planter (2 x 1 cells): a long nacre box rimmed in gilt, full of glowing mushrooms.
+  {
+    const s = new Shape();
+    s.box(1, 0, 3, 38, 12, 16, NACRE).box(1, 12, 3, 38, 13, 16, GILT).box(3, 12, 5, 36, 12, 14, MOSS);
+    for (let x = 5; x <= 35; x += 5) { const t = 15 + (x * 7) % 9; capsule(s, [x, 12, 9 + (x % 3) - 1], [x, t, 9], 0.8, 0.6, PALE); dome(s, x, t, 9, 3, 2, x % 10 ? KCAP : ROYAL, GLOW); }
+    radd("myc_planter", s, { footprint: cells(2, 1), range: 110 });
+  }
 }
 void MYC_D; void ROOT; void MOSS; void VOID; void STONE_D;

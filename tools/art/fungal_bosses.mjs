@@ -625,26 +625,44 @@ export function guardianBody() {
   return { parts, palette: GUARDIAN_PALETTE };
 }
 
-// La Reina Micelia: tall and serene, a pale face with violet eyes under a vast frilled crown-cap
-// ringed with little caps; a high collar of gills, a gown of violet gill-pleats flaring to the
-// ground and trailing behind, veins of light running down it; long sleeves, slender hands.
+// La Reina Micelia: the sovereign of all her kind, plain at a glance - the greatest cap of any of
+// them, tiered like a crown and ringed with upright gilt spires each tipped with light; behind her
+// head a radiant halo of gills; a pale serene face with violet eyes; a gilt collar and a spore-jewel;
+// great gill-fan mantles at the shoulders; a gown of violet pleats hemmed in gold, and a royal
+// train trailing far behind her; long open sleeves.
 export const QUEEN_PALETTE = {
   ...COURT_PALETTE,
-  [CAP]: "#9a3a8a", [CAP_D]: "#6a2462", [CAP_L]: "#c062b0", [SPOT]: "#f4e0f0",
-  [ROBE]: "#5a3a8a", [ROBE_D]: "#3a2462", [ROBE_L]: "#7e5ab0", [BRONZE]: "#e0d0f0", [BRONZE_D]: "#a896c0",
-  [STEM]: "#e8dcd4", [STEM_D]: "#bcaaa4", [STEM_L]: "#f8f0ea", [GLOW]: "#d8a0ff", [GILL]: "#e0b0f0",
+  [CAP]: "#9a2a7e", [CAP_D]: "#641a54", [CAP_L]: "#c652aa", [SPOT]: "#f8e4f4",
+  [ROBE]: "#4e2c82", [ROBE_D]: "#321a5a", [ROBE_L]: "#7048a8", [BRONZE]: "#e2be64", [BRONZE_D]: "#a8823a",
+  [STEM]: "#ece2da", [STEM_D]: "#c0aea8", [STEM_L]: "#faf4ee", [GLOW]: "#e8b4ff", [GILL]: "#e6b8f4",
 };
 function qnHead() {
   const s = new Shape();
   ellipsoid(s, [CX, 5, 1], [5.5, 7.5, 5.5], STEM); // a serene pale face
   for (const x of [-3, 2]) { s.box(x - 1, 6, 5, x + 1, 6, 6, VOID); s.box(x, 6, 6, x, 6, 6, GLOW); }
   for (let x = -2; x <= 1; x++) s.put(x, 1, 6, CAP_D); // the lips
+  s.box(-1, 10, 6, 0, 11, 6, GLOW); // a jewel on the brow
+  for (let a = 0; a < 90; a++) { const t = (a / 90) * Math.PI * 2; s.put(r(CX + Math.cos(t) * 6), 9, r(1 + Math.sin(t) * 6), BRONZE); } // a gilt circlet
+  // The halo: a great disc of radiating gills standing behind her head.
+  for (let a = 0; a < 48; a++) {
+    const t = (a / 48) * Math.PI * 2;
+    for (let d = 9; d <= 30; d++) { const x = CX + Math.cos(t) * d, y = 12 + Math.sin(t) * d; if (y < -2) continue; s.put(r(x), r(y), -8, d > 28 ? BRONZE : (a % 2 ? GILL : ROBE_L)); if (d > 26 && a % 4 === 0) s.put(r(x), r(y), -7, GLOW); }
+  }
+  // The crown-cap in two tiers, the widest of all her kind.
+  cap(s, [CX, 12, 0], 26, 9, { seed: 1181, spots: 16, blueBack: false });
+  cap(s, [CX, 20, 0], 15, 8, { seed: 1183, spots: 8, blueBack: false });
+  for (let a = 0; a < 140; a++) { const t = (a / 140) * Math.PI * 2; s.put(r(CX + Math.cos(t) * 15.5), 20, r(Math.sin(t) * 15.5), BRONZE).put(r(CX + Math.cos(t) * 26.5), 11, r(Math.sin(t) * 26.5), BRONZE_D); } // gilt bands at the rims
+  // The crown: upright gilt spires round the upper tier, each tipped with a glowing pearl.
+  for (let i = 0; i < 12; i++) {
+    const t = (i / 12) * Math.PI * 2, x = CX + Math.cos(t) * 11, z = Math.sin(t) * 11, hgt = i % 2 ? 9 : 14;
+    capsule(s, [x, 24, z], [x * 1.15, 26 + hgt, z * 1.15], 1.4, 0.6, BRONZE);
+    ellipsoid(s, [x * 1.15, 27 + hgt, z * 1.15], [1.6, 1.6, 1.6], GLOW);
+  }
+  capsule(s, [CX, 27, 0], [CX, 44, 0], 1.8, 0.8, BRONZE); ellipsoid(s, [CX, 46, 0], [3, 3, 3], GLOW); // the high spire
   for (let y = -4; y <= 4; y++) for (let a = 0; a < 70; a++) { // the high collar of gills behind
     const t = (a / 70) * Math.PI * 2, R = 8 + (y + 4) * 0.7;
-    if (Math.sin(t) < 0.3) s.put(r(CX + Math.cos(t) * R), y, r(1 + Math.sin(t) * R), a % 3 ? GILL : ROBE_L);
+    if (Math.sin(t) < 0.3) s.put(r(CX + Math.cos(t) * R), y, r(1 + Math.sin(t) * R), a % 3 ? GILL : BRONZE);
   }
-  cap(s, [CX, 11, 0], 22, 9, { jag: 3, seed: 1181, spots: 14, blueBack: false });
-  for (let i = 0; i < 9; i++) { const t = Math.PI * (i / 8) * 1.2 - Math.PI * 1.1; sprout(s, [CX + Math.cos(t) * 10, 18, Math.sin(t) * 9], 4 + (i % 2) * 3, 2.5, 1182 + i); } // the crown
   for (const v of s.cells.values()) if (v[3] === SPOT && hash(v[0], v[1], v[2], 1191) < 0.4) v[3] = GLOW;
   return cpaint(s, 1193);
 }
@@ -653,25 +671,40 @@ function qnTorso() {
   ellipsoid(s, [CX, 10, 0], [8, 12, 6], ROBE); // a slender bodice
   ellipsoid(s, [CX, 20, 0], [11, 5, 6], ROBE_L);
   for (let y = 2; y <= 22; y++) { const c = y % 3 ? BRONZE : GLOW; s.put(-1, y, 6, c).put(0, y, 6, c); } // a line of light
-  ellipsoid(s, [CX, 14, 5], [3, 3, 2], GLOW); // a spore-jewel
-  for (const side of [-1, 1]) for (let i = 0; i < 5; i++) capsule(s, [CX + side * 9, 22, -2 + i], [CX + side * (15 + i), 28 + i * 2, -4 + i * 2], 1, 0.3, i % 2 ? GILL : ROBE_L); // gill-fans at the shoulders
+  for (let a = 0; a < 70; a++) { const t = (a / 70) * Math.PI * 2; for (let y = 21; y <= 24; y++) s.put(r(CX + Math.cos(t) * (11 - (y - 21))), y, r(Math.sin(t) * 6.5), BRONZE); } // the gilt collar
+  ellipsoid(s, [CX, 14, 5], [3.5, 3.5, 2], GLOW); // the spore-jewel
+  for (let a = 0; a < 30; a++) { const t = (a / 30) * Math.PI * 2; s.put(r(CX + Math.cos(t) * 4.5), r(14 + Math.sin(t) * 4.5), 6, BRONZE); }
+  for (const side of [-1, 1]) for (let i = 0; i < 9; i++) { // great gill-fan mantles at the shoulders
+    const t = (i / 8) * Math.PI * 0.9;
+    capsule(s, [CX + side * 9, 22, -3], [CX + side * (10 + Math.cos(t) * 14), 22 + Math.sin(t) * 14, -5], 1.2, 0.5, i % 2 ? GILL : BRONZE);
+  }
+  // The royal train from her shoulders down her back and far along the ground behind her.
+  for (let y = 22; y >= -46; y--) for (let x = -14; x <= 13; x++) {
+    const back = -8 - Math.max(0, -10 - y) * 0.15, w = 12 + (22 - y) * 0.12;
+    if (Math.abs(x + 0.5) > w) continue;
+    const edge = Math.abs(x + 0.5) > w - 1.5;
+    s.put(x, y, r(back), edge ? BRONZE : ((x + 40) % 5 === 0 ? ROBE_D : (hash(x >> 1, y >> 2, 0, 1197) < 0.06 ? GLOW : ROBE)));
+  }
+  for (let z = -18; z >= -40; z--) for (let x = -18; x <= 17; x++) { // the train lying on the floor
+    const w = 15 + (-18 - z) * 0.15; if (Math.abs(x + 0.5) > w) continue;
+    s.put(x, -46, z, Math.abs(x + 0.5) > w - 1.5 || z < -38 ? BRONZE : ((x + 40) % 5 === 0 ? ROBE_D : ROBE));
+  }
   return cpaint(s, 1195);
 }
 function qnHips() {
   const s = new Shape();
-  for (let y = 4; y >= -44; y--) { // the gown of gill-pleats, wide at the hem, trailing behind
+  for (let y = 4; y >= -44; y--) { // the gown of gill-pleats, wide at the hem
     const k = (4 - y) / 48, rx = 8 + k * k * 18, rz = 6 + k * k * 14;
-    for (let x = -28; x <= 28; x++) for (let z = -34; z <= 22; z++) {
-      const zz = z < 0 ? z / (1 + k * 0.8) : z;
-      const d = ((x + 0.5) / rx) ** 2 + ((zz + 0.5) / rz) ** 2;
+    for (let x = -28; x <= 28; x++) for (let z = -24; z <= 22; z++) {
+      const d = ((x + 0.5) / rx) ** 2 + ((z + 0.5) / rz) ** 2;
       if (d > 1 || d < (y > -40 ? 0.7 : 0)) continue;
-      const pleat = Math.round(Math.atan2(zz, x) * 9);
-      s.put(x, y, z, pleat % 2 ? ROBE : (hash(x, y >> 2, z, 1201) < 0.15 ? GLOW : ROBE_D));
+      const pleat = Math.round(Math.atan2(z, x) * 9);
+      s.put(x, y, z, y < -40 ? BRONZE : (pleat % 2 ? ROBE : (hash(x, y >> 2, z, 1201) < 0.15 ? GLOW : ROBE_D)));
     }
   }
-  for (let i = 0; i < 12; i++) { // veins of light
+  for (let i = 0; i < 12; i++) { // gilt seams down the pleats
     const t = (i / 12) * Math.PI * 2;
-    for (let y = -6; y >= -42; y -= 2) { const k = (4 - y) / 48, zf = Math.sin(t) < 0 ? 1 + k * 0.8 : 1; s.put(r(CX + Math.cos(t) * (8 + k * k * 18)), y, r(Math.sin(t) * (6 + k * k * 14) * zf), GILL); }
+    for (let y = -2; y >= -40; y--) { const k = (4 - y) / 48; s.put(r(CX + Math.cos(t) * (8 + k * k * 18)), y, r(Math.sin(t) * (6 + k * k * 14)), i % 2 ? BRONZE : GILL); }
   }
   for (let y = 4; y >= 1; y--) for (let a = 0; a < 60; a++) { const t = (a / 60) * Math.PI * 2; s.put(r(CX + Math.cos(t) * 8.5), y, r(Math.sin(t) * 6.5), BRONZE); }
   return cpaint(s, 1203);
