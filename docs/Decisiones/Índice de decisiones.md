@@ -33,6 +33,8 @@ Cada decisión importante tiene su nota (plantilla **Decisión**). Las pendiente
 - [[D-021 Kit elemental del mago y Detonar toxinas del Venenero]]
 - [[D-022 Acólito sin nombre y Vaelthar]]
 - [[D-023 Arco de la Espora en zonas propias]]
+- [[D-024 Estilo HD-2D con sprites propios de 24×32]]
+- [[D-025 Arena eliminada]]
 
 ---
 ← [[00 Inicio|Inicio]]

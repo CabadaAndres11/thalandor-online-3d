@@ -2,7 +2,7 @@
 tags: [decision]
 id: D-001
 fecha: 2026-11-14
-estado: aceptada
+estado: sustituida en parte por D-024
 ---
 # D-001 · Motor Godot 4 y estilo vóxel 3D
 

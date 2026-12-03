@@ -47,13 +47,20 @@ Cada plan de la [[14 Hoja de ruta]] tiene su **spec** (diseño acordado) y su **
 | 9.5 · El Reino Bajo la Espora: Bosque de los Susurros y Bastión de Vhalor (misiones 3–4) | Hecho (0.18.0) |
 | 9.6 · El Reino Bajo la Espora: la Colonia y los Hijos del Micelio (misiones 5–7) | Hecho (0.18.0) |
 | 9.7 · El Reino Bajo la Espora: Mycathra (misiones 8–10) | Hecho (0.18.0) |
+| HD-0 · Cimientos HD-2D | Plan en revisión: [[Plan HD-0 — Cimientos HD-2D (spec)|spec]] y [[Plan HD-0 — Cimientos HD-2D (plan)|plan]] |
+| HD-1 · Héroes e interfaz | Pendiente |
+| HD-2 · Prólogo | Pendiente |
+| HD-3 · Capital | Pendiente |
+| HD-4 · Secundarias | Pendiente |
+| HD-5 · Esporas I | Pendiente |
+| HD-6 · Esporas II | Pendiente |
 | 10 · Secretos: clases, habilidades ocultas y títulos | Pendiente |
 | 11 · Oficios y materiales | Pendiente |
 | 12 · Sistema de objetos nuevo | Pendiente |
 | 13 · Mazmorra rehecha y cofres | Pendiente |
 | 14 · Arco 1, primera mitad | Pendiente |
 | 15 · Arco 1, final | Pendiente |
-| 16 · Interfaz y audio | Pendiente |
+| 16 · Audio y marcos de grupo | Pendiente |
 | 17 · Contenido y equilibrio de la demo | Pendiente |
 ---
 ← [[00 Inicio|Inicio]]

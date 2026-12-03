@@ -1,10 +1,10 @@
 ---
 tags: [gdd]
 estado: diseñado
-actualizado: 2026-11-27
+actualizado: 2026-12-03
 ---
 
-# 14. Hoja de ruta **[En curso]** (revisada el 2026-11-27, tras la 0.17.0)
+# 14. Hoja de ruta **[En curso]** (revisada el 2026-12-03, tras la 0.18.0)
 
 Cada plan se diseña (spec), se planifica, se implementa con tests, se prueba y se publica antes de pasar al siguiente.
 
@@ -21,6 +21,21 @@ Cada plan se diseña (spec), se planifica, se implementa con tests, se prueba y 
 | 8 (prólogo) | **Mundo y misiones, el prólogo:** zonas como datos, misiones, diálogos y escenas, el prólogo como tutorial, camino y capital, relieve, cuerpos de hombre y mujer, árbol de talentos en anillos y la primera bajada a la cripta | 0.11.x–0.17.0 |
 
 ## Pendientes
+
+### Renovación HD-2D (prioritaria)
+El juego pasa de vóxel a HD-2D ([[D-024 Estilo HD-2D con sprites propios de 24×32]]). Se adapta **por tramos**: cada tramo deja su contenido entero en el estilo nuevo y se publica jugable. La Arena se elimina ([[D-025 Arena eliminada]]).
+
+| Tramo | Contenido |
+|---|---|
+| HD-0 · Cimientos | Sprites por capas 24×32 con animación de 6 fotogramas, texturas HD y modelos 3D por código, cámara y posproceso, visor y láminas de revisión; cuerpos de hombre y mujer y cabezas de las 5 razas |
+| HD-1 · Héroes e interfaz | Creación de personaje y pantalla de inicio; las 5 clases con su equipo visible y los VFX de sus habilidades; Brann y el muñeco; **toda la interfaz** (HUD, menús, inventario, diálogos con retratos, mapa) |
+| HD-2 · Prólogo | Aldea (sus tres momentos) y bosque; aldeanos, culto, sabuesos, jabalíes y lobos; escenas del prólogo |
+| HD-3 · Capital | Camino, capital, palacio y cripta; ciudadanos, rey y corte, caravana, bandidos y arañas |
+| HD-4 · Secundarias | Cementerio, mansión y aldea goblin; zombis, ratas, heraldo y reina no muertos, goblins, rey goblin, ogro, trasgos, limo y cocodrilo |
+| HD-5 · Esporas I | Valdecampana, túneles, Bosque de los Susurros, Bastión de Vhalor y la Colonia (misiones 1–6); hongos del arco y sus jefes |
+| HD-6 · Esporas II | Hijos del Micelio, Mycathra y el Palacio de la Reina (misiones 7–10); Mariscal definitivo y Reina Micelia |
+
+### Después de la renovación
 La demo es el **prólogo y el arco 1** completos, con las zonas que hagan falta, y acaba **hacia el nivel 60** ([[D-017 Mundo por zonas, hordas y demo del prólogo y arco 1|D-017]]). El orden define primero **qué hay en el mundo** (enemigos, misiones, secretos, oficios) y después **los objetos**, que se diseñan sabiendo para qué clases son, de dónde salen y con qué materiales se hacen.
 
 | Plan | Contenido | Por qué en este orden |
@@ -32,7 +47,7 @@ La demo es el **prólogo y el arco 1** completos, con las zonas que hagan falta,
 | 13 | **Mazmorra rehecha** (aspecto y funcionamiento) y **cofres con recompensas** | Reparte el botín nuevo |
 | 14 | **Arco 1, primera mitad** (misiones 6–10): afueras de la capital y sus zonas | Con todos los sistemas listos |
 | 15 | **Arco 1, final** (misiones 11–14): alcantarillas y submundo, las bajadas a la cripta y la salida rumbo al volcán | Cierra la historia de la demo |
-| 16 | **Interfaz y audio:** marcos de grupo, música y efectos | Pulido con todos los sistemas presentes |
+| 16 | **Audio y marcos de grupo:** música y efectos (la interfaz se rehace en HD-1) | Pulido con todos los sistemas presentes |
 | 17 | **Contenido y equilibrio de la demo:** colocar los objetos únicos y secretos, ajustar la progresión hasta el nivel 60 | Llena y equilibra todo lo anterior |
 
 Notas:

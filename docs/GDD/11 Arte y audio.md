@@ -1,10 +1,26 @@
 ---
 tags: [gdd]
 estado: diseñado
-actualizado: 2026-11-26
+actualizado: 2026-12-03
 ---
 
 # 11. Arte y audio **[En curso]** (0.5.0: todo el arte es propio, hecho por código)
+
+## Guía de estilo HD-2D **[Diseñado]** ([[D-024 Estilo HD-2D con sprites propios de 24×32]])
+Sustituye al estilo vóxel. Referencia: Dragon Quest I-II y III HD-2D. Prototipo: `prototypes/hd2d` (aldea y salón del trono).
+
+- **Personajes y monstruos:** sprites pixel art de **24×32 px** (monstruos grandes y jefes, múltiplos de 24 px), billboards sobre el mundo 3D, con sombra.
+  - Proporciones **estilizadas, unas 3 cabezas**, con **brazos propios** (capa aparte para sujetar armas y lanzar).
+  - **Contorno oscuro** casi negro, teñido del color de cada zona; luz desde arriba a la izquierda; 3-4 tonos por material.
+  - **4 direcciones** (abajo, arriba, lado; el otro lado en espejo).
+  - **Animación media:** andar 6 fotogramas, ataques 4-5, esquiva, conjuro, daño y muerte.
+  - **Por capas:** cuerpo, cabeza, pelo, ropa, armadura, armas y escudo, cada una con su paleta; el equipo se ve puesto.
+- **Escenario:** geometría 3D con **texturas HD generadas por código** (albedo + mapa de normales, unos 256 px por metro): suelos mezclados con máscara de bordes irregulares, piedra, madera, tejados, mármol y tejidos. Los objetos grandes (estatuas, muebles, trono) son modelos 3D con esas texturas; vegetación como billboards HD.
+- **Luz y posproceso:** colores saturados; profundidad de campo arriba y abajo (efecto maqueta); bloom; oclusión ambiental; niebla volumétrica en interiores; braseros, antorchas y ventanas como luces principales.
+- **Cámara:** alta y casi fija (sin rotación libre), siguiendo al jugador; las casas que lo tapan se vuelven translúcidas.
+- **Flujo de trabajo:** Claude genera el arte desde datos; el usuario lo revisa con láminas numeradas y un visor en el juego, y pide los retoques.
+
+## Estilo vóxel (anterior, se retira por tramos)
 
 - **Renovación pendiente ([[14 Hoja de ruta|Plan 6]]):** vóxel más fino en todos los modelos para ganar detalle y alejarse del aspecto infantil o indie actual; proporciones más realistas, materiales, iluminación y postprocesado. Referencias en [[Estilo gráfico objetivo (Plan 6)]]. Vóxel 2× y cuatro partes: [[D-015 Vóxel 2× y renovación gráfica en cuatro partes]]. Primera parte: ambientes como datos, calidad de vídeo y volúmenes **[Implementado 0.8.0]**: `exterior_dia` (sol cálido de tarde, polvo, antorchas casi apagadas) y `mazmorra_noche` (luna tenue, niebla baja, brasas y antorchas como luz principal); calidad Baja, Media o Alta, que solo quita efectos.
 - **Estilo:** **vóxel** 3D, colores vivos y saturados, iluminación suave con sombras (estética tipo Cube World / Trove / Minecraft Dungeons).

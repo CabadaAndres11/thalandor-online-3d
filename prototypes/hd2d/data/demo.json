@@ -1,0 +1,36 @@
+{
+	"player_name": "Aren",
+	"quest": {"name": "La víspera", "summary": "Mañana Mira y tú cumplís dieciocho años. La aldea prepara la fiesta, y Brann tiene recados para ti."},
+	"names": {"player": "Aren", "mira": "Mira", "brann": "Brann", "panadero": "Tobías el panadero", "cazador": "Garet el cazador", "anciana_cantora": "La anciana Edda"},
+	"sprites": {"mira": "mira", "brann": "brann", "panadero": "panadero", "cazador": "cazador", "anciana_cantora": "anciana"},
+	"items": {"q_pala_horno": "Pala del horno", "q_puntas_flecha": "Puntas de flecha", "q_candil": "Candil", "potion_health": "Poción de vida"},
+	"steps": [
+		{"text": "Muévete con WASD hasta Mira.", "objectives": [{"type": "reach", "point": "mira_casa", "label": "Llega junto a Mira"}]},
+		{"text": "Pulsa E junto a Mira para hablar.", "objectives": [{"type": "talk", "npc": "mira", "dialogue": "mira_despierta", "label": "Habla con Mira"}]},
+		{"text": "Brann te espera en el cobertizo de la forja.", "objectives": [{"type": "talk", "npc": "brann", "dialogue": "brann_recados", "label": "Habla con Brann"}], "give": [["q_pala_horno", 1], ["q_puntas_flecha", 1], ["q_candil", 1]]},
+		{"text": "Entrega los encargos. J abre tu diario de misiones.", "objectives": [
+			{"type": "deliver", "npc": "panadero", "item": "q_pala_horno", "dialogue": "panadero_recado", "label": "Pala del horno para Tobías"},
+			{"type": "deliver", "npc": "cazador", "item": "q_puntas_flecha", "dialogue": "cazador_recado", "label": "Puntas de flecha para Garet"},
+			{"type": "deliver", "npc": "anciana_cantora", "item": "q_candil", "dialogue": "anciana_recado", "label": "Candil para la anciana Edda"}
+		]},
+		{"text": "Vuelve con Brann.", "objectives": [{"type": "talk", "npc": "brann", "dialogue": "brann_practica", "label": "Habla con Brann"}], "give": [["potion_health", 2]]},
+		{"text": "Golpea el muñeco del patio con el clic izquierdo.", "objectives": [{"type": "hit", "count": 10, "label": "Golpes al muñeco"}]},
+		{"text": "Esquiva con Espacio.", "objectives": [{"type": "dodge", "count": 3, "label": "Esquivas"}]},
+		{"text": "Sube a la colina con Mira.", "objectives": [{"type": "reach", "point": "colina", "label": "Sube a la colina del oeste"}], "scene": "colina"},
+		{"text": "Ve a la fiesta de la plaza.", "objectives": [{"type": "reach", "point": "plaza", "label": "Llega a la hoguera de la plaza"}], "scene": "fiesta"}
+	],
+	"dialogues": {
+		"mira_despierta": [["mira", "¡Por fin! Llevas toda la mañana durmiendo."], ["player", "Era temprano..."], ["mira", "Era temprano hace tres horas. Brann te espera en la forja, tiene recados para ti."], ["mira", "Y luego subimos a la colina a ver caer el sol. Me lo prometiste, {nombre}."]],
+		"brann_recados": [["brann", "Ya era hora. Tengo tres encargos y poco tiempo antes de la fiesta."], ["brann", "La pala del horno para Tobías, las puntas de flecha para Garet y el candil de la anciana Edda."], ["player", "¿Algo más?"], ["brann", "Que no te entretengas. Y si alguien te habla de forasteros en el bosque, escucha y calla."]],
+		"panadero_recado": [["panadero", "¡La pala! Ya pensaba que tendría que hornear con las manos."], ["panadero", "Oye, ¿has visto a los forasteros que rondan por el bosque? Garet dice que no son cazadores."], ["player", "No los he visto."], ["panadero", "Mejor así. Dile a Brann que esta noche el pan corre de mi cuenta."]],
+		"cazador_recado": [["cazador", "Puntas nuevas. Bien, las voy a necesitar."], ["cazador", "Llevo días viendo huellas raras en el bosque. Botas, no pezuñas. Nadie caza con botas de ciudad."], ["player", "¿Se lo has dicho a Brann?"], ["cazador", "Brann ya lo sabe. Por eso lleva toda la semana afilando su espada."]],
+		"anciana_recado": [["anciana_cantora", "Mi candil... Gracias, criatura. Estos ojos ya no ven en la oscuridad."], ["anciana_cantora", "Esta mañana me ha venido a la cabeza una canción vieja, de cuando no había caminos."], ["anciana_cantora", "«Cuando la noche cubra el valle, del alba nacerá quien lo guarde.»"], ["player", "Es bonita."], ["anciana_cantora", "Es antigua, que no es lo mismo. Anda, ve, que Brann te estará buscando."]],
+		"brann_practica": [["brann", "¿Todo entregado? Bien hecho."], ["brann", "Antes de la fiesta quiero verte con la espada. El muñeco del patio no muerde."], ["brann", "Golpea, golpea fuerte y aparta el cuerpo cuando toque. Y guarda estas pociones: nunca se sabe."]],
+		"colina": [["mira", "Mira el valle... Desde aquí arriba parece que nada malo pudiera pasar."], ["player", "Mañana dieciocho. ¿Te lo crees?"], ["mira", "Me creo que bajemos tarde a la fiesta si no nos damos prisa. ¡Vamos!"]],
+		"fiesta": [["brann", "¡Por los gemelos de Aelhest! Que el alba de mañana os encuentre juntos."], ["mira", "Esto no es más que el principio, {nombre}."], ["player", "(Fin de la demo HD-2D. Gracias por probarla.)"]]
+	},
+	"wanderers": [
+		{"sprite": "aldeano", "at": [44, 50]}, {"sprite": "aldeana", "at": [52, 51]}, {"sprite": "aldeano", "at": [47, 54]},
+		{"sprite": "aldeana", "at": [62, 47]}, {"sprite": "aldeano", "at": [30, 48]}
+	]
+}
