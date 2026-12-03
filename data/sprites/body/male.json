@@ -1,0 +1,71 @@
+{
+	"id": "body_male",
+	"layer": "body",
+	"joint": "body",
+	"legend": {
+		"s": [
+			"skin",
+			1
+		],
+		"S": [
+			"skin",
+			2
+		]
+	},
+	"dirs": {
+		"down": {
+			"anchor": [
+				6,
+				0
+			],
+			"rows": [
+				".....ss.....",
+				"..sssssssss.",
+				"..sssssssss.",
+				"..sssssssss.",
+				"..ssssssss..",
+				"..ssssssss..",
+				"..ssssssss..",
+				"..ssssssss..",
+				"..ssssssss..",
+				"..ssssssss.."
+			]
+		},
+		"up": {
+			"anchor": [
+				6,
+				0
+			],
+			"rows": [
+				".....ss.....",
+				"..sssssssss.",
+				"..sssssssss.",
+				"..sssssssss.",
+				"..ssssssss..",
+				"..ssssssss..",
+				"..ssssssss..",
+				"..ssssssss..",
+				"..ssssssss..",
+				"..ssssssss.."
+			]
+		},
+		"side": {
+			"anchor": [
+				6,
+				0
+			],
+			"rows": [
+				".....ss.....",
+				"...ssssss...",
+				"...ssssss...",
+				"...ssssss...",
+				"...ssssss...",
+				"...ssssss...",
+				"...ssssss...",
+				"...ssssss...",
+				"...ssssss...",
+				"...ssssss..."
+			]
+		}
+	}
+}

@@ -1,0 +1,212 @@
+{
+	"canvas": [
+		24,
+		32
+	],
+	"anims": {
+		"idle": 4,
+		"walk": 6,
+		"attack": 5,
+		"dodge": 4,
+		"cast": 5,
+		"hurt": 2,
+		"death": 5
+	},
+	"zones": [
+		"skin",
+		"hair",
+		"eyes",
+		"cloth1",
+		"cloth2",
+		"leather",
+		"metal",
+		"accent"
+	],
+	"layer_order": {
+		"down": [
+			"tail",
+			"legs",
+			"legs_cloth",
+			"body",
+			"body_cloth",
+			"arm_far",
+			"arm_near",
+			"head",
+			"face",
+			"hair",
+			"beard"
+		],
+		"up": [
+			"legs",
+			"legs_cloth",
+			"body",
+			"body_cloth",
+			"head",
+			"face",
+			"hair",
+			"beard",
+			"arm_far",
+			"arm_near",
+			"tail"
+		],
+		"side": [
+			"tail",
+			"arm_far",
+			"legs",
+			"legs_cloth",
+			"body",
+			"body_cloth",
+			"head",
+			"face",
+			"hair",
+			"beard",
+			"arm_near"
+		]
+	},
+	"pieces": {
+		"arm_female_l": {
+			"layer": "arm",
+			"joint": "hand_l",
+			"slots": {
+				"down": "arm_far",
+				"up": "arm_far",
+				"side": "arm_far"
+			}
+		},
+		"arm_female_r": {
+			"layer": "arm",
+			"joint": "hand_r",
+			"slots": {
+				"down": "arm_near",
+				"up": "arm_near",
+				"side": "arm_near"
+			}
+		},
+		"arm_male_l": {
+			"layer": "arm",
+			"joint": "hand_l",
+			"slots": {
+				"down": "arm_far",
+				"up": "arm_far",
+				"side": "arm_far"
+			}
+		},
+		"arm_male_r": {
+			"layer": "arm",
+			"joint": "hand_r",
+			"slots": {
+				"down": "arm_near",
+				"up": "arm_near",
+				"side": "arm_near"
+			}
+		},
+		"body_female": {
+			"layer": "body",
+			"joint": "body",
+			"slots": {
+				"down": "body",
+				"up": "body",
+				"side": "body"
+			}
+		},
+		"legs_female": {
+			"layer": "legs",
+			"joint": "body",
+			"slots": {
+				"down": "legs",
+				"up": "legs",
+				"side": "legs"
+			}
+		},
+		"body_male": {
+			"layer": "body",
+			"joint": "body",
+			"slots": {
+				"down": "body",
+				"up": "body",
+				"side": "body"
+			}
+		},
+		"legs_male": {
+			"layer": "legs",
+			"joint": "body",
+			"slots": {
+				"down": "legs",
+				"up": "legs",
+				"side": "legs"
+			}
+		},
+		"shirt_basic_female": {
+			"layer": "body_cloth",
+			"joint": "body",
+			"slots": {
+				"down": "body_cloth",
+				"up": "body_cloth",
+				"side": "body_cloth"
+			}
+		},
+		"shirt_basic_female_sleeve_l": {
+			"layer": "arm",
+			"joint": "hand_l",
+			"slots": {
+				"down": "arm_far",
+				"up": "arm_far",
+				"side": "arm_far"
+			}
+		},
+		"shirt_basic_female_sleeve_r": {
+			"layer": "arm",
+			"joint": "hand_r",
+			"slots": {
+				"down": "arm_near",
+				"up": "arm_near",
+				"side": "arm_near"
+			}
+		},
+		"shirt_basic_male": {
+			"layer": "body_cloth",
+			"joint": "body",
+			"slots": {
+				"down": "body_cloth",
+				"up": "body_cloth",
+				"side": "body_cloth"
+			}
+		},
+		"shirt_basic_male_sleeve_l": {
+			"layer": "arm",
+			"joint": "hand_l",
+			"slots": {
+				"down": "arm_far",
+				"up": "arm_far",
+				"side": "arm_far"
+			}
+		},
+		"shirt_basic_male_sleeve_r": {
+			"layer": "arm",
+			"joint": "hand_r",
+			"slots": {
+				"down": "arm_near",
+				"up": "arm_near",
+				"side": "arm_near"
+			}
+		},
+		"trousers_basic_female": {
+			"layer": "legs_cloth",
+			"joint": "body",
+			"slots": {
+				"down": "legs_cloth",
+				"up": "legs_cloth",
+				"side": "legs_cloth"
+			}
+		},
+		"trousers_basic_male": {
+			"layer": "legs_cloth",
+			"joint": "body",
+			"slots": {
+				"down": "legs_cloth",
+				"up": "legs_cloth",
+				"side": "legs_cloth"
+			}
+		}
+	}
+}

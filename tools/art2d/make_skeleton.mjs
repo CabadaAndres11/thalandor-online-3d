@@ -46,17 +46,18 @@ const ANIM = {
   },
   attack: (dir, f) => {
     // wind up (arm back and up), strike across, follow through, recover
-    const k = [[2, -8], [3, -10], [-4, -2], [-6, 2], [-2, 0]][f];
+    const k = [[2, -8], [3, -10], [0, -3], [-1, 1], [0, 0]][f];
     const fwd = dir === "side" ? [[-3, -8], [-4, -10], [5, -3], [6, 0], [2, 0]][f] : k;
     return frame(dir, { hrx: fwd[0], hry: fwd[1], bodyX: dir === "side" ? [0, -1, 1, 1, 0][f] : 0, headX: dir === "side" ? [0, -1, 1, 1, 0][f] : 0, poses: { arm_r: ["raise", "raise", "strike", "strike", "rest"][f] } });
   },
-  dodge: (dir, f) => frame(dir, { dy: [2, 4, 4, 2][f], hry: [1, 2, 2, 1][f], hly: [1, 2, 2, 1][f], poses: { legs: ["crouch", "crouch", "crouch", "pass"][f] } }),
+  dodge: (dir, f) => frame(dir, { dy: [3, 3, 3, 0][f], hry: [1, 2, 2, 0][f], hly: [1, 2, 2, 0][f], poses: { legs: ["crouch", "crouch", "crouch", "pass"][f] } }),
   cast: (dir, f) => {
     const up = [-2, -6, -9, -9, -4][f];
     return frame(dir, { hry: up, hly: up, hrx: dir === "down" ? 2 : 0, hlx: dir === "down" ? -2 : 0, headY: f === 3 ? -1 : 0, poses: { arm_r: f > 0 && f < 4 ? "raise" : "rest", arm_l: f > 0 && f < 4 ? "raise" : "rest" } });
   },
   hurt: (dir, f) => frame(dir, { headY: [1, 2][f], headX: [0, dir === "side" ? -1 : 0][f], hry: 2, hly: 2 }),
-  death: (dir, f) => frame(dir, { dy: [1, 3, 6, 9, 11][f], headY: [1, 2, 3, 4, 4][f], hry: [2, 4, 5, 6, 6][f], hly: [2, 4, 5, 6, 6][f], poses: { legs: f >= 2 ? "crouch" : "pass", body: f === 4 ? "fallen" : "" } }),
+  // death collapses to the knees; the game fades the body out (a lying pose would need its own drawings)
+  death: (dir, f) => frame(dir, { dy: [0, 3, 3, 3, 3][f], headY: [1, 1, 2, 3, 3][f], hry: [2, 3, 4, 5, 5][f], hly: [2, 3, 4, 5, 5][f], poses: { legs: f === 0 ? "pass" : "crouch" } }),
 };
 
 const out = { canvas: [24, 32], anims: {} };

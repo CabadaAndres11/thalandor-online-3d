@@ -1,0 +1,75 @@
+{
+	"id": "shirt_basic_male",
+	"layer": "body_cloth",
+	"joint": "body",
+	"legend": {
+		"c": [
+			"cloth1",
+			1
+		],
+		"C": [
+			"cloth1",
+			2
+		],
+		"b": [
+			"leather",
+			2
+		]
+	},
+	"dirs": {
+		"down": {
+			"anchor": [
+				6,
+				0
+			],
+			"rows": [
+				"............",
+				"..ccccccccc.",
+				"..ccccccccc.",
+				"..ccccccccc.",
+				"..cccccccc..",
+				"..cccccccc..",
+				"..cccccccc..",
+				"..cccccccc..",
+				"..cccccccc..",
+				"..cccccccc.."
+			]
+		},
+		"up": {
+			"anchor": [
+				6,
+				0
+			],
+			"rows": [
+				"............",
+				"..ccccccccc.",
+				"..ccccccccc.",
+				"..ccccccccc.",
+				"..cccccccc..",
+				"..cccccccc..",
+				"..cccccccc..",
+				"..cccccccc..",
+				"..cccccccc..",
+				"..cccccccc.."
+			]
+		},
+		"side": {
+			"anchor": [
+				6,
+				0
+			],
+			"rows": [
+				"............",
+				"...cccccc...",
+				"...cccccc...",
+				"...cccccc...",
+				"...cccccc...",
+				"...cccccc...",
+				"...cccccc...",
+				"...cccccc...",
+				"...cccccc...",
+				"...cccccc..."
+			]
+		}
+	}
+}

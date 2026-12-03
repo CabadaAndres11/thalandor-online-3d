@@ -1,0 +1,308 @@
+{
+	"id": "legs_male",
+	"layer": "legs",
+	"joint": "body",
+	"legend": {
+		"s": [
+			"skin",
+			1
+		],
+		"S": [
+			"skin",
+			2
+		]
+	},
+	"dirs": {
+		"down": {
+			"anchor": [
+				6,
+				-9
+			],
+			"rows": [
+				"..sssssss...",
+				"..sssssss...",
+				"..sss.sss...",
+				"..sss.sss...",
+				"..sss.sss...",
+				"..sss.sss...",
+				"..sss.sss...",
+				"..sss.sss...",
+				"..sss.sss...",
+				"..sss.sss...",
+				"..ssssssss.."
+			],
+			"poses": {
+				"stride_r": {
+					"anchor": [
+						6,
+						-9
+					],
+					"rows": [
+						"..sssssss...",
+						"..sssssss...",
+						"..sss.sss...",
+						"..sss.sss...",
+						"..sss.sss...",
+						"..sss.sss...",
+						"..sss.sss...",
+						"..sss.sss...",
+						"..sss.sss...",
+						"..sssssss...",
+						"......ssss.."
+					]
+				},
+				"stride_l": {
+					"anchor": [
+						6,
+						-9
+					],
+					"rows": [
+						"..sssssss...",
+						"..sssssss...",
+						"..sss.sss...",
+						"..sss.sss...",
+						"..sss.sss...",
+						"..sss.sss...",
+						"..sss.sss...",
+						"..sss.sss...",
+						"..sss.sss...",
+						"..sss.ssss..",
+						"..ssss......"
+					]
+				},
+				"crouch": {
+					"anchor": [
+						6,
+						-9
+					],
+					"rows": [
+						"..sssssss...",
+						"..sssssss...",
+						"..sss.sss...",
+						"..sss.sss...",
+						"..sss.sss...",
+						"..sss.sss...",
+						"..sss.sss...",
+						".ssss..ssss.",
+						"............",
+						"............",
+						"............"
+					]
+				},
+				"pass": {
+					"anchor": [
+						6,
+						-9
+					],
+					"rows": [
+						"..sssssss...",
+						"..sssssss...",
+						"..sss.sss...",
+						"..sss.sss...",
+						"..sss.sss...",
+						"..sss.sss...",
+						"..sss.sss...",
+						"..sss.sss...",
+						"..sss.sss...",
+						"..sss.sss...",
+						"..ssssssss.."
+					]
+				}
+			}
+		},
+		"up": {
+			"anchor": [
+				6,
+				-9
+			],
+			"rows": [
+				"..sssssss...",
+				"..sssssss...",
+				"..sss.sss...",
+				"..sss.sss...",
+				"..sss.sss...",
+				"..sss.sss...",
+				"..sss.sss...",
+				"..sss.sss...",
+				"..sss.sss...",
+				"..sss.sss...",
+				"..ssssssss.."
+			],
+			"poses": {
+				"stride_r": {
+					"anchor": [
+						6,
+						-9
+					],
+					"rows": [
+						"..sssssss...",
+						"..sssssss...",
+						"..sss.sss...",
+						"..sss.sss...",
+						"..sss.sss...",
+						"..sss.sss...",
+						"..sss.sss...",
+						"..sss.sss...",
+						"..sss.sss...",
+						"..sssssss...",
+						"......ssss.."
+					]
+				},
+				"stride_l": {
+					"anchor": [
+						6,
+						-9
+					],
+					"rows": [
+						"..sssssss...",
+						"..sssssss...",
+						"..sss.sss...",
+						"..sss.sss...",
+						"..sss.sss...",
+						"..sss.sss...",
+						"..sss.sss...",
+						"..sss.sss...",
+						"..sss.sss...",
+						"..sss.ssss..",
+						"..ssss......"
+					]
+				},
+				"crouch": {
+					"anchor": [
+						6,
+						-9
+					],
+					"rows": [
+						"..sssssss...",
+						"..sssssss...",
+						"..sss.sss...",
+						"..sss.sss...",
+						"..sss.sss...",
+						"..sss.sss...",
+						"..sss.sss...",
+						".ssss..ssss.",
+						"............",
+						"............",
+						"............"
+					]
+				},
+				"pass": {
+					"anchor": [
+						6,
+						-9
+					],
+					"rows": [
+						"..sssssss...",
+						"..sssssss...",
+						"..sss.sss...",
+						"..sss.sss...",
+						"..sss.sss...",
+						"..sss.sss...",
+						"..sss.sss...",
+						"..sss.sss...",
+						"..sss.sss...",
+						"..sss.sss...",
+						"..ssssssss.."
+					]
+				}
+			}
+		},
+		"side": {
+			"anchor": [
+				6,
+				-9
+			],
+			"rows": [
+				"...ssssss...",
+				"...ssssss...",
+				"....ssss....",
+				"....ssss....",
+				"....ssss....",
+				"....ssss....",
+				"....ssss....",
+				"....ssss....",
+				"....ssss....",
+				"....ssss....",
+				"....ssssss.."
+			],
+			"poses": {
+				"stride_r": {
+					"anchor": [
+						6,
+						-9
+					],
+					"rows": [
+						"...ssssss...",
+						"...ssssss...",
+						"....ssss....",
+						"....ssss....",
+						"...ssssss...",
+						"...ssssss...",
+						"...sss.sss..",
+						"..sss..sss..",
+						"..sss..sss..",
+						".sss....sss.",
+						".ssss...ssss"
+					]
+				},
+				"stride_l": {
+					"anchor": [
+						6,
+						-9
+					],
+					"rows": [
+						"...ssssss...",
+						"...ssssss...",
+						"....ssss....",
+						"....ssss....",
+						"....ssss....",
+						"....ssss....",
+						"....sssss...",
+						"...ssssss...",
+						"...ssssss...",
+						"..sss..sss..",
+						"..sssssssss."
+					]
+				},
+				"crouch": {
+					"anchor": [
+						6,
+						-9
+					],
+					"rows": [
+						"...ssssss...",
+						"...ssssss...",
+						"....ssss....",
+						"....ssss....",
+						"....ssss....",
+						"...ssssss...",
+						"...ssssss...",
+						"...ssssssss.",
+						"............",
+						"............",
+						"............"
+					]
+				},
+				"pass": {
+					"anchor": [
+						6,
+						-9
+					],
+					"rows": [
+						"...ssssss...",
+						"...ssssss...",
+						"....ssss....",
+						"....ssss....",
+						"....ssss....",
+						"....ssss....",
+						"....ssss....",
+						"....ssss....",
+						"....ssss....",
+						"....ssss....",
+						"....ssssss.."
+					]
+				}
+			}
+		}
+	}
+}

@@ -1,0 +1,308 @@
+{
+	"id": "trousers_basic_male",
+	"layer": "legs_cloth",
+	"joint": "body",
+	"legend": {
+		"t": [
+			"cloth2",
+			1
+		],
+		"b": [
+			"leather",
+			2
+		]
+	},
+	"dirs": {
+		"down": {
+			"anchor": [
+				6,
+				-9
+			],
+			"rows": [
+				"..ttttttt...",
+				"..ttttttt...",
+				"..ttt.ttt...",
+				"..ttt.ttt...",
+				"..ttt.ttt...",
+				"..ttt.ttt...",
+				"..ttt.ttt...",
+				"..ttt.ttt...",
+				"..ttt.ttt...",
+				"..ttt.ttt...",
+				"..bbbbbbbb.."
+			],
+			"poses": {
+				"stride_r": {
+					"anchor": [
+						6,
+						-9
+					],
+					"rows": [
+						"..ttttttt...",
+						"..ttttttt...",
+						"..ttt.ttt...",
+						"..ttt.ttt...",
+						"..ttt.ttt...",
+						"..ttt.ttt...",
+						"..ttt.ttt...",
+						"..ttt.ttt...",
+						"..ttt.ttt...",
+						"..bbbbttt...",
+						"......bbbb.."
+					]
+				},
+				"stride_l": {
+					"anchor": [
+						6,
+						-9
+					],
+					"rows": [
+						"..ttttttt...",
+						"..ttttttt...",
+						"..ttt.ttt...",
+						"..ttt.ttt...",
+						"..ttt.ttt...",
+						"..ttt.ttt...",
+						"..ttt.ttt...",
+						"..ttt.ttt...",
+						"..ttt.ttt...",
+						"..ttt.bbbb..",
+						"..bbbb......"
+					]
+				},
+				"crouch": {
+					"anchor": [
+						6,
+						-9
+					],
+					"rows": [
+						"..ttttttt...",
+						"..ttttttt...",
+						"..ttt.ttt...",
+						"..ttt.ttt...",
+						"..ttt.ttt...",
+						"..ttt.ttt...",
+						"..ttt.ttt...",
+						".bbbb..bbbb.",
+						"............",
+						"............",
+						"............"
+					]
+				},
+				"pass": {
+					"anchor": [
+						6,
+						-9
+					],
+					"rows": [
+						"..ttttttt...",
+						"..ttttttt...",
+						"..ttt.ttt...",
+						"..ttt.ttt...",
+						"..ttt.ttt...",
+						"..ttt.ttt...",
+						"..ttt.ttt...",
+						"..ttt.ttt...",
+						"..ttt.ttt...",
+						"..ttt.ttt...",
+						"..bbbbbbbb.."
+					]
+				}
+			}
+		},
+		"up": {
+			"anchor": [
+				6,
+				-9
+			],
+			"rows": [
+				"..ttttttt...",
+				"..ttttttt...",
+				"..ttt.ttt...",
+				"..ttt.ttt...",
+				"..ttt.ttt...",
+				"..ttt.ttt...",
+				"..ttt.ttt...",
+				"..ttt.ttt...",
+				"..ttt.ttt...",
+				"..ttt.ttt...",
+				"..bbbbbbbb.."
+			],
+			"poses": {
+				"stride_r": {
+					"anchor": [
+						6,
+						-9
+					],
+					"rows": [
+						"..ttttttt...",
+						"..ttttttt...",
+						"..ttt.ttt...",
+						"..ttt.ttt...",
+						"..ttt.ttt...",
+						"..ttt.ttt...",
+						"..ttt.ttt...",
+						"..ttt.ttt...",
+						"..ttt.ttt...",
+						"..bbbbttt...",
+						"......bbbb.."
+					]
+				},
+				"stride_l": {
+					"anchor": [
+						6,
+						-9
+					],
+					"rows": [
+						"..ttttttt...",
+						"..ttttttt...",
+						"..ttt.ttt...",
+						"..ttt.ttt...",
+						"..ttt.ttt...",
+						"..ttt.ttt...",
+						"..ttt.ttt...",
+						"..ttt.ttt...",
+						"..ttt.ttt...",
+						"..ttt.bbbb..",
+						"..bbbb......"
+					]
+				},
+				"crouch": {
+					"anchor": [
+						6,
+						-9
+					],
+					"rows": [
+						"..ttttttt...",
+						"..ttttttt...",
+						"..ttt.ttt...",
+						"..ttt.ttt...",
+						"..ttt.ttt...",
+						"..ttt.ttt...",
+						"..ttt.ttt...",
+						".bbbb..bbbb.",
+						"............",
+						"............",
+						"............"
+					]
+				},
+				"pass": {
+					"anchor": [
+						6,
+						-9
+					],
+					"rows": [
+						"..ttttttt...",
+						"..ttttttt...",
+						"..ttt.ttt...",
+						"..ttt.ttt...",
+						"..ttt.ttt...",
+						"..ttt.ttt...",
+						"..ttt.ttt...",
+						"..ttt.ttt...",
+						"..ttt.ttt...",
+						"..ttt.ttt...",
+						"..bbbbbbbb.."
+					]
+				}
+			}
+		},
+		"side": {
+			"anchor": [
+				6,
+				-9
+			],
+			"rows": [
+				"...tttttt...",
+				"...tttttt...",
+				"....tttt....",
+				"....tttt....",
+				"....tttt....",
+				"....tttt....",
+				"....tttt....",
+				"....tttt....",
+				"....tttt....",
+				"....tttt....",
+				"....bbbbbb.."
+			],
+			"poses": {
+				"stride_r": {
+					"anchor": [
+						6,
+						-9
+					],
+					"rows": [
+						"...tttttt...",
+						"...tttttt...",
+						"....tttt....",
+						"....tttt....",
+						"...tttttt...",
+						"...tttttt...",
+						"...ttt.ttt..",
+						"..ttt..ttt..",
+						"..ttt..ttt..",
+						".ttt....ttt.",
+						".bbbb...bbbb"
+					]
+				},
+				"stride_l": {
+					"anchor": [
+						6,
+						-9
+					],
+					"rows": [
+						"...tttttt...",
+						"...tttttt...",
+						"....tttt....",
+						"....tttt....",
+						"....tttt....",
+						"....tttt....",
+						"....ttttt...",
+						"...tttttt...",
+						"...tttttt...",
+						"..ttt..ttt..",
+						"..bbbbbbbbb."
+					]
+				},
+				"crouch": {
+					"anchor": [
+						6,
+						-9
+					],
+					"rows": [
+						"...tttttt...",
+						"...tttttt...",
+						"....tttt....",
+						"....tttt....",
+						"....tttt....",
+						"...tttttt...",
+						"...tttttt...",
+						"...bbbbbbbb.",
+						"............",
+						"............",
+						"............"
+					]
+				},
+				"pass": {
+					"anchor": [
+						6,
+						-9
+					],
+					"rows": [
+						"...tttttt...",
+						"...tttttt...",
+						"....tttt....",
+						"....tttt....",
+						"....tttt....",
+						"....tttt....",
+						"....tttt....",
+						"....tttt....",
+						"....tttt....",
+						"....tttt....",
+						"....bbbbbb.."
+					]
+				}
+			}
+		}
+	}
+}

@@ -1,0 +1,215 @@
+{
+	"id": "arm_male_l",
+	"layer": "arm",
+	"joint": "hand_l",
+	"legend": {
+		"s": [
+			"skin",
+			1
+		],
+		"S": [
+			"skin",
+			2
+		]
+	},
+	"dirs": {
+		"down": {
+			"anchor": [
+				1,
+				7
+			],
+			"rows": [
+				"ss.",
+				"ss.",
+				"ss.",
+				"ss.",
+				"ss.",
+				"ss.",
+				"ss.",
+				"ss.",
+				"ss."
+			],
+			"poses": {
+				"rest": {
+					"anchor": [
+						1,
+						7
+					],
+					"rows": [
+						"ss.",
+						"ss.",
+						"ss.",
+						"ss.",
+						"ss.",
+						"ss.",
+						"ss.",
+						"ss.",
+						"ss."
+					]
+				},
+				"raise": {
+					"anchor": [
+						1,
+						1
+					],
+					"rows": [
+						"ss.",
+						"ss.",
+						"ss.",
+						"ss.",
+						"ss.",
+						"ss.",
+						"ss.",
+						"ss.",
+						"ss."
+					]
+				},
+				"strike": {
+					"anchor": [
+						1,
+						4
+					],
+					"rows": [
+						"ss.",
+						"ss.",
+						"ss.",
+						"ss.",
+						"ss.",
+						"ss."
+					]
+				}
+			}
+		},
+		"up": {
+			"anchor": [
+				1,
+				7
+			],
+			"rows": [
+				"ss.",
+				"ss.",
+				"ss.",
+				"ss.",
+				"ss.",
+				"ss.",
+				"ss.",
+				"ss.",
+				"ss."
+			],
+			"poses": {
+				"rest": {
+					"anchor": [
+						1,
+						7
+					],
+					"rows": [
+						"ss.",
+						"ss.",
+						"ss.",
+						"ss.",
+						"ss.",
+						"ss.",
+						"ss.",
+						"ss.",
+						"ss."
+					]
+				},
+				"raise": {
+					"anchor": [
+						1,
+						1
+					],
+					"rows": [
+						"ss.",
+						"ss.",
+						"ss.",
+						"ss.",
+						"ss.",
+						"ss.",
+						"ss.",
+						"ss.",
+						"ss."
+					]
+				},
+				"strike": {
+					"anchor": [
+						1,
+						4
+					],
+					"rows": [
+						"ss.",
+						"ss.",
+						"ss.",
+						"ss.",
+						"ss.",
+						"ss."
+					]
+				}
+			}
+		},
+		"side": {
+			"anchor": [
+				1,
+				7
+			],
+			"rows": [
+				"ss.",
+				"ss.",
+				"ss.",
+				"ss.",
+				"ss.",
+				"ss.",
+				"ss.",
+				"ss.",
+				"ss."
+			],
+			"poses": {
+				"rest": {
+					"anchor": [
+						1,
+						7
+					],
+					"rows": [
+						"ss.",
+						"ss.",
+						"ss.",
+						"ss.",
+						"ss.",
+						"ss.",
+						"ss.",
+						"ss.",
+						"ss."
+					]
+				},
+				"raise": {
+					"anchor": [
+						1,
+						1
+					],
+					"rows": [
+						"ss.",
+						"ss.",
+						"ss.",
+						"ss.",
+						"ss.",
+						"ss.",
+						"ss.",
+						"ss.",
+						"ss."
+					]
+				},
+				"strike": {
+					"anchor": [
+						8,
+						1
+					],
+					"rows": [
+						"sssssssss",
+						"sssssssss",
+						"........."
+					]
+				}
+			}
+		}
+	}
+}

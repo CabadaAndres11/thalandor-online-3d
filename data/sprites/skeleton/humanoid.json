@@ -51,16 +51,16 @@
 			"down": [
 				{"joints":{"head":[12,12],"body":[12,12],"hand_r":[8,13],"hand_l":[18,21],"foot_r":[10,31],"foot_l":[14,31]},"poses":{"arm_r":"raise"}},
 				{"joints":{"head":[12,12],"body":[12,12],"hand_r":[9,11],"hand_l":[18,21],"foot_r":[10,31],"foot_l":[14,31]},"poses":{"arm_r":"raise"}},
-				{"joints":{"head":[12,12],"body":[12,12],"hand_r":[2,19],"hand_l":[18,21],"foot_r":[10,31],"foot_l":[14,31]},"poses":{"arm_r":"strike"}},
-				{"joints":{"head":[12,12],"body":[12,12],"hand_r":[0,23],"hand_l":[18,21],"foot_r":[10,31],"foot_l":[14,31]},"poses":{"arm_r":"strike"}},
-				{"joints":{"head":[12,12],"body":[12,12],"hand_r":[4,21],"hand_l":[18,21],"foot_r":[10,31],"foot_l":[14,31]},"poses":{"arm_r":"rest"}}
+				{"joints":{"head":[12,12],"body":[12,12],"hand_r":[6,18],"hand_l":[18,21],"foot_r":[10,31],"foot_l":[14,31]},"poses":{"arm_r":"strike"}},
+				{"joints":{"head":[12,12],"body":[12,12],"hand_r":[5,22],"hand_l":[18,21],"foot_r":[10,31],"foot_l":[14,31]},"poses":{"arm_r":"strike"}},
+				{"joints":{"head":[12,12],"body":[12,12],"hand_r":[6,21],"hand_l":[18,21],"foot_r":[10,31],"foot_l":[14,31]},"poses":{"arm_r":"rest"}}
 			],
 			"up": [
 				{"joints":{"head":[12,12],"body":[12,12],"hand_r":[20,13],"hand_l":[6,21],"foot_r":[14,31],"foot_l":[10,31]},"poses":{"arm_r":"raise"}},
 				{"joints":{"head":[12,12],"body":[12,12],"hand_r":[21,11],"hand_l":[6,21],"foot_r":[14,31],"foot_l":[10,31]},"poses":{"arm_r":"raise"}},
-				{"joints":{"head":[12,12],"body":[12,12],"hand_r":[14,19],"hand_l":[6,21],"foot_r":[14,31],"foot_l":[10,31]},"poses":{"arm_r":"strike"}},
-				{"joints":{"head":[12,12],"body":[12,12],"hand_r":[12,23],"hand_l":[6,21],"foot_r":[14,31],"foot_l":[10,31]},"poses":{"arm_r":"strike"}},
-				{"joints":{"head":[12,12],"body":[12,12],"hand_r":[16,21],"hand_l":[6,21],"foot_r":[14,31],"foot_l":[10,31]},"poses":{"arm_r":"rest"}}
+				{"joints":{"head":[12,12],"body":[12,12],"hand_r":[18,18],"hand_l":[6,21],"foot_r":[14,31],"foot_l":[10,31]},"poses":{"arm_r":"strike"}},
+				{"joints":{"head":[12,12],"body":[12,12],"hand_r":[17,22],"hand_l":[6,21],"foot_r":[14,31],"foot_l":[10,31]},"poses":{"arm_r":"strike"}},
+				{"joints":{"head":[12,12],"body":[12,12],"hand_r":[18,21],"hand_l":[6,21],"foot_r":[14,31],"foot_l":[10,31]},"poses":{"arm_r":"rest"}}
 			],
 			"side": [
 				{"joints":{"head":[13,12],"body":[12,12],"hand_r":[11,13],"hand_l":[10,21],"foot_r":[13,31],"foot_l":[11,31]},"poses":{"arm_r":"raise"}},
@@ -72,22 +72,22 @@
 		}},
 		"dodge": {"frames": 4, "dirs": {
 			"down": [
-				{"joints":{"head":[12,14],"body":[12,14],"hand_r":[6,24],"hand_l":[18,24],"foot_r":[10,31],"foot_l":[14,31]},"poses":{"legs":"crouch"}},
-				{"joints":{"head":[12,16],"body":[12,16],"hand_r":[6,27],"hand_l":[18,27],"foot_r":[10,31],"foot_l":[14,31]},"poses":{"legs":"crouch"}},
-				{"joints":{"head":[12,16],"body":[12,16],"hand_r":[6,27],"hand_l":[18,27],"foot_r":[10,31],"foot_l":[14,31]},"poses":{"legs":"crouch"}},
-				{"joints":{"head":[12,14],"body":[12,14],"hand_r":[6,24],"hand_l":[18,24],"foot_r":[10,31],"foot_l":[14,31]},"poses":{"legs":"pass"}}
+				{"joints":{"head":[12,15],"body":[12,15],"hand_r":[6,25],"hand_l":[18,25],"foot_r":[10,31],"foot_l":[14,31]},"poses":{"legs":"crouch"}},
+				{"joints":{"head":[12,15],"body":[12,15],"hand_r":[6,26],"hand_l":[18,26],"foot_r":[10,31],"foot_l":[14,31]},"poses":{"legs":"crouch"}},
+				{"joints":{"head":[12,15],"body":[12,15],"hand_r":[6,26],"hand_l":[18,26],"foot_r":[10,31],"foot_l":[14,31]},"poses":{"legs":"crouch"}},
+				{"joints":{"head":[12,12],"body":[12,12],"hand_r":[6,21],"hand_l":[18,21],"foot_r":[10,31],"foot_l":[14,31]},"poses":{"legs":"pass"}}
 			],
 			"up": [
-				{"joints":{"head":[12,14],"body":[12,14],"hand_r":[18,24],"hand_l":[6,24],"foot_r":[14,31],"foot_l":[10,31]},"poses":{"legs":"crouch"}},
-				{"joints":{"head":[12,16],"body":[12,16],"hand_r":[18,27],"hand_l":[6,27],"foot_r":[14,31],"foot_l":[10,31]},"poses":{"legs":"crouch"}},
-				{"joints":{"head":[12,16],"body":[12,16],"hand_r":[18,27],"hand_l":[6,27],"foot_r":[14,31],"foot_l":[10,31]},"poses":{"legs":"crouch"}},
-				{"joints":{"head":[12,14],"body":[12,14],"hand_r":[18,24],"hand_l":[6,24],"foot_r":[14,31],"foot_l":[10,31]},"poses":{"legs":"pass"}}
+				{"joints":{"head":[12,15],"body":[12,15],"hand_r":[18,25],"hand_l":[6,25],"foot_r":[14,31],"foot_l":[10,31]},"poses":{"legs":"crouch"}},
+				{"joints":{"head":[12,15],"body":[12,15],"hand_r":[18,26],"hand_l":[6,26],"foot_r":[14,31],"foot_l":[10,31]},"poses":{"legs":"crouch"}},
+				{"joints":{"head":[12,15],"body":[12,15],"hand_r":[18,26],"hand_l":[6,26],"foot_r":[14,31],"foot_l":[10,31]},"poses":{"legs":"crouch"}},
+				{"joints":{"head":[12,12],"body":[12,12],"hand_r":[18,21],"hand_l":[6,21],"foot_r":[14,31],"foot_l":[10,31]},"poses":{"legs":"pass"}}
 			],
 			"side": [
-				{"joints":{"head":[13,14],"body":[12,14],"hand_r":[14,24],"hand_l":[10,24],"foot_r":[13,31],"foot_l":[11,31]},"poses":{"legs":"crouch"}},
-				{"joints":{"head":[13,16],"body":[12,16],"hand_r":[14,27],"hand_l":[10,27],"foot_r":[13,31],"foot_l":[11,31]},"poses":{"legs":"crouch"}},
-				{"joints":{"head":[13,16],"body":[12,16],"hand_r":[14,27],"hand_l":[10,27],"foot_r":[13,31],"foot_l":[11,31]},"poses":{"legs":"crouch"}},
-				{"joints":{"head":[13,14],"body":[12,14],"hand_r":[14,24],"hand_l":[10,24],"foot_r":[13,31],"foot_l":[11,31]},"poses":{"legs":"pass"}}
+				{"joints":{"head":[13,15],"body":[12,15],"hand_r":[14,25],"hand_l":[10,25],"foot_r":[13,31],"foot_l":[11,31]},"poses":{"legs":"crouch"}},
+				{"joints":{"head":[13,15],"body":[12,15],"hand_r":[14,26],"hand_l":[10,26],"foot_r":[13,31],"foot_l":[11,31]},"poses":{"legs":"crouch"}},
+				{"joints":{"head":[13,15],"body":[12,15],"hand_r":[14,26],"hand_l":[10,26],"foot_r":[13,31],"foot_l":[11,31]},"poses":{"legs":"crouch"}},
+				{"joints":{"head":[13,12],"body":[12,12],"hand_r":[14,21],"hand_l":[10,21],"foot_r":[13,31],"foot_l":[11,31]},"poses":{"legs":"pass"}}
 			]
 		}},
 		"cast": {"frames": 5, "dirs": {
@@ -129,25 +129,25 @@
 		}},
 		"death": {"frames": 5, "dirs": {
 			"down": [
-				{"joints":{"head":[12,14],"body":[12,13],"hand_r":[6,24],"hand_l":[18,24],"foot_r":[10,31],"foot_l":[14,31]},"poses":{"legs":"pass","body":""}},
-				{"joints":{"head":[12,17],"body":[12,15],"hand_r":[6,28],"hand_l":[18,28],"foot_r":[10,31],"foot_l":[14,31]},"poses":{"legs":"pass","body":""}},
-				{"joints":{"head":[12,21],"body":[12,18],"hand_r":[6,32],"hand_l":[18,32],"foot_r":[10,31],"foot_l":[14,31]},"poses":{"legs":"crouch","body":""}},
-				{"joints":{"head":[12,25],"body":[12,21],"hand_r":[6,36],"hand_l":[18,36],"foot_r":[10,31],"foot_l":[14,31]},"poses":{"legs":"crouch","body":""}},
-				{"joints":{"head":[12,27],"body":[12,23],"hand_r":[6,38],"hand_l":[18,38],"foot_r":[10,31],"foot_l":[14,31]},"poses":{"legs":"crouch","body":"fallen"}}
+				{"joints":{"head":[12,13],"body":[12,12],"hand_r":[6,23],"hand_l":[18,23],"foot_r":[10,31],"foot_l":[14,31]},"poses":{"legs":"pass"}},
+				{"joints":{"head":[12,16],"body":[12,15],"hand_r":[6,27],"hand_l":[18,27],"foot_r":[10,31],"foot_l":[14,31]},"poses":{"legs":"crouch"}},
+				{"joints":{"head":[12,17],"body":[12,15],"hand_r":[6,28],"hand_l":[18,28],"foot_r":[10,31],"foot_l":[14,31]},"poses":{"legs":"crouch"}},
+				{"joints":{"head":[12,18],"body":[12,15],"hand_r":[6,29],"hand_l":[18,29],"foot_r":[10,31],"foot_l":[14,31]},"poses":{"legs":"crouch"}},
+				{"joints":{"head":[12,18],"body":[12,15],"hand_r":[6,29],"hand_l":[18,29],"foot_r":[10,31],"foot_l":[14,31]},"poses":{"legs":"crouch"}}
 			],
 			"up": [
-				{"joints":{"head":[12,14],"body":[12,13],"hand_r":[18,24],"hand_l":[6,24],"foot_r":[14,31],"foot_l":[10,31]},"poses":{"legs":"pass","body":""}},
-				{"joints":{"head":[12,17],"body":[12,15],"hand_r":[18,28],"hand_l":[6,28],"foot_r":[14,31],"foot_l":[10,31]},"poses":{"legs":"pass","body":""}},
-				{"joints":{"head":[12,21],"body":[12,18],"hand_r":[18,32],"hand_l":[6,32],"foot_r":[14,31],"foot_l":[10,31]},"poses":{"legs":"crouch","body":""}},
-				{"joints":{"head":[12,25],"body":[12,21],"hand_r":[18,36],"hand_l":[6,36],"foot_r":[14,31],"foot_l":[10,31]},"poses":{"legs":"crouch","body":""}},
-				{"joints":{"head":[12,27],"body":[12,23],"hand_r":[18,38],"hand_l":[6,38],"foot_r":[14,31],"foot_l":[10,31]},"poses":{"legs":"crouch","body":"fallen"}}
+				{"joints":{"head":[12,13],"body":[12,12],"hand_r":[18,23],"hand_l":[6,23],"foot_r":[14,31],"foot_l":[10,31]},"poses":{"legs":"pass"}},
+				{"joints":{"head":[12,16],"body":[12,15],"hand_r":[18,27],"hand_l":[6,27],"foot_r":[14,31],"foot_l":[10,31]},"poses":{"legs":"crouch"}},
+				{"joints":{"head":[12,17],"body":[12,15],"hand_r":[18,28],"hand_l":[6,28],"foot_r":[14,31],"foot_l":[10,31]},"poses":{"legs":"crouch"}},
+				{"joints":{"head":[12,18],"body":[12,15],"hand_r":[18,29],"hand_l":[6,29],"foot_r":[14,31],"foot_l":[10,31]},"poses":{"legs":"crouch"}},
+				{"joints":{"head":[12,18],"body":[12,15],"hand_r":[18,29],"hand_l":[6,29],"foot_r":[14,31],"foot_l":[10,31]},"poses":{"legs":"crouch"}}
 			],
 			"side": [
-				{"joints":{"head":[13,14],"body":[12,13],"hand_r":[14,24],"hand_l":[10,24],"foot_r":[13,31],"foot_l":[11,31]},"poses":{"legs":"pass","body":""}},
-				{"joints":{"head":[13,17],"body":[12,15],"hand_r":[14,28],"hand_l":[10,28],"foot_r":[13,31],"foot_l":[11,31]},"poses":{"legs":"pass","body":""}},
-				{"joints":{"head":[13,21],"body":[12,18],"hand_r":[14,32],"hand_l":[10,32],"foot_r":[13,31],"foot_l":[11,31]},"poses":{"legs":"crouch","body":""}},
-				{"joints":{"head":[13,25],"body":[12,21],"hand_r":[14,36],"hand_l":[10,36],"foot_r":[13,31],"foot_l":[11,31]},"poses":{"legs":"crouch","body":""}},
-				{"joints":{"head":[13,27],"body":[12,23],"hand_r":[14,38],"hand_l":[10,38],"foot_r":[13,31],"foot_l":[11,31]},"poses":{"legs":"crouch","body":"fallen"}}
+				{"joints":{"head":[13,13],"body":[12,12],"hand_r":[14,23],"hand_l":[10,23],"foot_r":[13,31],"foot_l":[11,31]},"poses":{"legs":"pass"}},
+				{"joints":{"head":[13,16],"body":[12,15],"hand_r":[14,27],"hand_l":[10,27],"foot_r":[13,31],"foot_l":[11,31]},"poses":{"legs":"crouch"}},
+				{"joints":{"head":[13,17],"body":[12,15],"hand_r":[14,28],"hand_l":[10,28],"foot_r":[13,31],"foot_l":[11,31]},"poses":{"legs":"crouch"}},
+				{"joints":{"head":[13,18],"body":[12,15],"hand_r":[14,29],"hand_l":[10,29],"foot_r":[13,31],"foot_l":[11,31]},"poses":{"legs":"crouch"}},
+				{"joints":{"head":[13,18],"body":[12,15],"hand_r":[14,29],"hand_l":[10,29],"foot_r":[13,31],"foot_l":[11,31]},"poses":{"legs":"crouch"}}
 			]
 		}}
 	}
