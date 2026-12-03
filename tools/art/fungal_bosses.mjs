@@ -629,7 +629,7 @@ export function guardianBody() {
 // them, tiered like a crown and ringed with upright gilt spires each tipped with light; behind her
 // head a radiant halo of gills; a pale serene face with violet eyes; a gilt collar and a spore-jewel;
 // great gill-fan mantles at the shoulders; a gown of violet pleats hemmed in gold, and a royal
-// train trailing far behind her; long open sleeves.
+// train down her back; long open sleeves.
 export const QUEEN_PALETTE = {
   ...COURT_PALETTE,
   [CAP]: "#9a2a7e", [CAP_D]: "#641a54", [CAP_L]: "#c652aa", [SPOT]: "#f8e4f4",
@@ -684,10 +684,6 @@ function qnTorso() {
     if (Math.abs(x + 0.5) > w) continue;
     const edge = Math.abs(x + 0.5) > w - 1.5;
     s.put(x, y, r(back), edge ? BRONZE : ((x + 40) % 5 === 0 ? ROBE_D : (hash(x >> 1, y >> 2, 0, 1197) < 0.06 ? GLOW : ROBE)));
-  }
-  for (let z = -18; z >= -40; z--) for (let x = -18; x <= 17; x++) { // the train lying on the floor
-    const w = 15 + (-18 - z) * 0.15; if (Math.abs(x + 0.5) > w) continue;
-    s.put(x, -46, z, Math.abs(x + 0.5) > w - 1.5 || z < -38 ? BRONZE : ((x + 40) % 5 === 0 ? ROBE_D : ROBE));
   }
   return cpaint(s, 1195);
 }
