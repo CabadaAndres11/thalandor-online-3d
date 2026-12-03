@@ -48,7 +48,7 @@ export function cap(s, [cx, y0, cz], R, H, { jag = 0, tilt = 0, spots = 7, seed 
     let rr = R * Math.sqrt(Math.max(0, 1 - k * k)) + (y < 0 ? -1 + y * 0.5 : 0);
     for (let x = -R - 3; x <= R + 3; x++) for (let z = -R - 3; z <= R + 3; z++) {
       const a = Math.atan2(z, x), j = jag ? (Math.sin(a * 11 + seed) * 0.5 + 0.5) * jag * (hash(x, 0, z, seed) * 0.6 + 0.4) : 0;
-      if (Math.hypot(x + 0.5, z + 0.5) > rr + (y >= H - 3 ? 0 : j)) continue;
+      if (Math.hypot(x + 0.5, z + 0.5) > rr + j * Math.max(0, 1 - Math.max(0, y + 2) / (H * 0.6))) continue; // the jagged rim fades smoothly up the dome, no ledge
       const yy = y0 + y - (y < 2 ? r((Math.hypot(x, z) / R) * 2) : 0); // the rim droops
       // the rim droops; fill the column up to where the row above starts, or the cap splits in two
       for (let t = yy; t <= (y >= 0 && y < 2 ? y0 + y : yy); t++) s.put(r(cx + x), t, r(cz + z + tilt * k), y < 0 ? GILL : CAP);
