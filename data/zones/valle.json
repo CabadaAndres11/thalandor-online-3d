@@ -255,10 +255,18 @@
 			"elite_chance": 0.05
 		},
 		{
-			"area": [24, 72, 80, 12],
+			"area": [24, 72, 20, 12],
 			"monsters": [["myconid_warrior", 2], ["myconid_shaman", 1]],
 			"levels": [9, 11],
-			"count": 7,
+			"count": 3,
+			"respawn_s": 60,
+			"elite_chance": 0.05
+		},
+		{
+			"area": [70, 72, 34, 12],
+			"monsters": [["myconid_warrior", 2], ["myconid_shaman", 1]],
+			"levels": [9, 11],
+			"count": 4,
 			"respawn_s": 60,
 			"elite_chance": 0.05
 		}

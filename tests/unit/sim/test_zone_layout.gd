@@ -230,3 +230,20 @@ func test_no_band_for_dungeons_or_without_margin() -> void:
 	var none := ZoneLayout.from_dict("n", {"size": [20, 20], "margin": "none", "entries": {"default": [5, 5]}})
 	assert_eq(none.band, 0)
 	assert_true(none.margin_pieces.is_empty())
+
+
+func test_cave_fills_all_but_galleries_and_rooms() -> void:
+	var z := ZoneLayout.from_dict("c", {"size": [24, 20], "margin": "cave", "entries": {"default": [2, 10]},
+		"cave": {"paths": [{"points": [[0, 10], [23, 10]], "width": 3}], "rooms": [[16, 5, 3]]}})
+	var map := z.collision()
+	assert_false(map.is_solid(Vector2i(2, 10)), "the gallery is open")
+	assert_false(map.is_solid(Vector2i(20, 10)))
+	assert_false(map.is_solid(Vector2i(16, 5)), "the room is open")
+	assert_true(map.is_solid(Vector2i(5, 2)), "rock off the galleries")
+	assert_true(map.is_solid(Vector2i(5, 18)))
+	var ids := {}
+	for p: Dictionary in z.pieces:
+		ids[str(p.id)] = true
+	assert_true(ids.has("cave_wall") or ids.has("cave_wall_big"), "the rock is cave wall")
+	for p: Dictionary in z.margin_pieces:
+		assert_true(str(p.id).begins_with("cave_wall"), "the edge is cave wall too")

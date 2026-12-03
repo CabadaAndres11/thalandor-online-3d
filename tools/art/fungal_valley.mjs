@@ -60,16 +60,16 @@ export function fungalValleyPieces(addAny) {
   // The church (5 x 9 cells), walkable like the houses: floor (flags, pews, the blighted altar),
   // walls, the walls cut at 1 m, and the "roof" (the slate roof with its fallen hole, the upper
   // tower with its open belfry, bell, spire and cross), which fades when someone goes in.
-  // The nave fills cells x 0-4, z 0-5; the tower cells x 1-3, z 6-8, its door at (2, 8).
+  // The nave fills cells x 0-4, z 0-5; the tower cells x 0-4, z 6-8, its door (x 1-3, z 8) three cells wide.
   {
     const floor = new Shape(), walls = new Shape(), roofS = new Shape(), lit = [];
-    const WH = 72, T0 = 20, T1 = 79, TZ0 = 120, TZ1 = 179;
+    const WH = 72, T0 = 10, T1 = 89, TZ0 = 120, TZ1 = 179;
     // Flagstones, cracked, the blight seeping through them by the altar.
     for (let x = 0; x < 100; x++) for (let z = 0; z < 180; z++) {
       if (z >= 120 && (x < T0 || x > T1)) continue;
       floor.put(x, 0, z, (x % 10 === 0 || z % 10 === 0) ? STONE_D : (h(x >> 2, 0, z >> 2, 21) < 0.2 ? STONE_L : STONE));
     }
-    for (let k = 0; k < 3; k++) floor.box(36 - k * 3, 0, 180 + k * 4, 63 + k * 3, 2 - k, 183 + k * 4, k === 0 ? STONE_L : STONE); // the steps
+    for (let k = 0; k < 3; k++) floor.box(20 - k * 3, 0, 180 + k * 4, 79 + k * 3, 2 - k, 183 + k * 4, k === 0 ? STONE_L : STONE); // the steps
     const wall = (x, y, z, seed) => walls.put(x, y, z, stone(x, y, z, seed));
     for (let y = 1; y <= WH; y++) for (let x = 0; x < 100; x++) for (let z = 0; z < 120; z++) { // the nave
       const side = x < 5 || x > 94, back = z < 5, front = z > 114 && (x < T0 + 5 || x > T1 - 5);
@@ -84,10 +84,10 @@ export function fungalValleyPieces(addAny) {
     }
     const tower = (y0, y1, part) => { for (let y = y0; y <= y1; y++) for (let x = T0; x <= T1; x++) for (let z = TZ0; z <= TZ1; z++) {
       if (!(x < T0 + 6 || x > T1 - 6 || z > TZ1 - 6)) continue; // open to the nave at the back
-      const u = (x < T0 + 6 || x > T1 - 6) ? z - TZ0 : x - T0;
-      if (y > 120 && y < 162 && inArch(u, y, 30, 18, 146)) continue; // belfry arches
-      if (y > 70 && y < 96 && inArch(u, y, 30, 7, 86)) { if (x === T0 + 3 || x === T1 - 3 || z === TZ1 - 3) part.put(x, y, z, VOID); continue; } // slits
-      if (z > TZ1 - 6 && inArch(x - T0, y, 30, 18, 30)) continue; // the doorway
+      const sideOn = x < T0 + 6 || x > T1 - 6, u = sideOn ? z - TZ0 : x - T0, c = sideOn ? 30 : 40;
+      if (y > 120 && y < 162 && inArch(u, y, c, 18, 146)) continue; // belfry arches
+      if (y > 70 && y < 96 && inArch(u, y, c, 7, 86)) { if (x === T0 + 3 || x === T1 - 3 || z === TZ1 - 3) part.put(x, y, z, VOID); continue; } // slits
+      if (z > TZ1 - 6 && inArch(x - T0, y, 40, 56, 36)) continue; // the doorway, three cells wide
       part.put(x, y, z, stone(x, y, z, 15));
     } };
     tower(1, WH, walls); tower(WH + 1, 176, roofS);
@@ -148,11 +148,11 @@ export function fungalValleyPieces(addAny) {
     clump(roofS, T0 + 8, 118, TZ1 + 1, 3, 10, 105, [0, 1]);
     const cut = new Shape();
     for (const v of walls.cells.values()) if (v[1] <= 20) cut.put(v[0], v[1], v[2], v[3]);
-    const footprint = [], interior = [], door = [[2, 8]];
+    const footprint = [], interior = [], door = [[1, 8], [2, 8], [3, 8]];
     for (let x = 0; x < 5; x++) for (let z = 0; z < 9; z++) {
-      const nave = z <= 5, inside = nave ? (x >= 1 && x <= 3 && z >= 1) : x === 2;
-      if (x === 2 && z === 8) continue;
-      if (!nave && (x === 0 || x === 4)) { if (z === 8) footprint.push([x, z]); continue; } // the crystals at the tower's foot
+      const nave = z <= 5, inside = x >= 1 && x <= 3 && (nave ? z >= 1 : true);
+      if (z === 8 && inside) continue; // the doorway
+      if (!nave && (x === 0 || x === 4)) { footprint.push([x, z]); continue; } // the tower's walls
       if (inside) { interior.push([x, z]); if (block.some(([a, b]) => a === x && b === z)) footprint.push([x, z]); } else footprint.push([x, z]);
     }
     addAny("valley_church", null, { palette: VALLEY_PALETTE, scale: 0.5, range: 220, parts: { floor, walls, walls_cut: cut, roof: roofS }, footprint, interior, door, lights: lit });

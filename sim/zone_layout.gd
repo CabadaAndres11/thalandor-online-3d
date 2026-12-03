@@ -35,6 +35,8 @@ const MARGIN_KINDS := {
 	# The Whispering Wood (Plan 9.5): grey-green whispering trees, a giant now and then, rocks.
 	"whisper": ["whisper_tree_a", "whisper_tree_b", "whisper_tree_a", "tree_pine", "whisper_tree_b", "rock_large", "whisper_tree_giant", "whisper_tree_a", "whisper_tree_b"],
 	# The Colony (Plan 9.6): spires of shelf fungi, giant and towering mushrooms, dead trees, sacs.
+	# The tunnels (Plan 9.7): blocks of cave rock, closed all round.
+	"cave": ["cave_wall_big", "cave_wall_big_b"],
 	"colony": ["mushroom_giant", "fungal_spire", "dead_tree_a", "mushroom_tall", "rock_large", "vesicle_cluster", "mushroom_giant", "dead_tree_b", "fungal_spire"],
 }
 ## sim/ does not know the visual Ambience class: the same default id.
@@ -183,6 +185,7 @@ static func from_dict(zone_id: String, d: Dictionary, pieces_path: String = PIEC
 			z._road[c] = true
 	for p: Dictionary in d.get("pieces", []):
 		z._place(str(p.get("id", "")), _v2i(p.get("at", [0, 0])), int(p.get("rot", 0)))
+	z._carve_cave(d.get("cave", {}))
 	var margin_kind := str(d.get("margin", "rock" if z.instanced else "forest"))
 	# Zones that say "margin": "forest" end in a band of trees inside the map (Plan 8.1.2).
 	z.band = int(d.get("band", BAND if str(d.get("margin", "")) in ["forest", "blight", "whisper", "colony"] else 0))
@@ -626,6 +629,11 @@ func _add_margin(kind: String) -> void:
 				piece = str(kinds[0] if ring <= 2 else kinds[1])
 				rot = 0
 				density = 1.0 if ring <= 8 else 0.8
+			elif kind == "cave":
+				if posmod(x, 2) != 0 or posmod(zz, 2) != 0:
+					continue
+				rot = 0
+				density = 1.0 if ring <= 9 else 0.0
 			elif kind == "garden":
 				piece = str(kinds[0] if ring <= 2 else kinds[rng.randi_range(1, kinds.size() - 1)])
 				rot = 0 if ring <= 2 else rot
@@ -633,6 +641,47 @@ func _add_margin(kind: String) -> void:
 			if roll >= density or (not inside and _in_way_out(c, open)):
 				continue
 			margin_pieces.append({"id": piece, "at": c, "rot": rot})
+
+
+## Plan 9.7: "cave": {"paths": [{"points", "width"}], "rooms": [[x, z, r], ...]} makes a tunnel
+## map: every cell off its galleries and (slightly ragged) rooms is rock, cave_wall pieces, 2×2
+## where they fit.
+func _carve_cave(cave: Variant) -> void:
+	if not (cave is Dictionary) or (cave as Dictionary).is_empty() or not _piece_defs.has("cave_wall"):
+		return
+	var open := {}
+	for p: Variant in cave.get("paths", []):
+		for c: Vector2i in path_cells(p):
+			open[c] = true
+	for r: Variant in cave.get("rooms", []):
+		var a: Array = r
+		var cx := float(a[0])
+		var cz := float(a[1])
+		var rad := float(a[2])
+		for x in range(int(cx - rad) - 2, int(cx + rad) + 3):
+			for zz in range(int(cz - rad) - 2, int(cz + rad) + 3):
+				var wob := 0.7 * sin(x * 1.3 + zz * 0.7) + 0.4 * sin(x * 0.4 - zz * 1.1)
+				if Vector2(x + 0.5 - cx, zz + 0.5 - cz).length() <= rad + wob:
+					open[Vector2i(x, zz)] = true
+	var done := {}
+	var quad := [Vector2i(1, 0), Vector2i(0, 1), Vector2i(1, 1)]
+	for zz in size.y:
+		for x in size.x:
+			var c := Vector2i(x, zz)
+			if open.has(c) or done.has(c):
+				continue
+			var big := true
+			for d: Vector2i in quad:
+				var n := c + d
+				if n.x >= size.x or n.y >= size.y or open.has(n) or done.has(n):
+					big = false
+			done[c] = true
+			if big:
+				for d: Vector2i in quad:
+					done[c + d] = true
+				_place("cave_wall_big" if (x * 7 + zz * 13) % 3 else "cave_wall_big_b", c, 0)
+			else:
+				_place("cave_wall", c, ((x * 5 + zz * 3) % 4) * 90)
 
 
 ## True when `c` lies in one of the rects [[x, z, w, d], ...].

@@ -44,6 +44,8 @@ var _stage_view: ZoneView
 var _scene_fx_nodes: Array = []
 ## Placed NPCs a cutscene plays as actors: hidden while it lasts, so nobody is there twice.
 var _scene_hidden: Array = []
+## The monster types playing in the running scene: one that appears meanwhile hides too.
+var _scene_monster_types: Array = []
 ## The houses open now (the one you are in, or those hiding you), Plan 8.3d.
 var _open_houses: Array = []
 ## Monster types that glow because the story needs them (the practice dummy), Plan 8.3d.
@@ -548,9 +550,11 @@ func play_cutscene(scene_id: String) -> CutscenePlayer:
 		if not me.is_empty():
 			origin = Vector3(floorf(me.position.x), 0, floorf(me.position.z))
 	_scene_hidden.clear()
+	_scene_monster_types.clear()
 	for spec: Variant in (data.get("actors", {}) as Dictionary).values():
 		# Plan 9.1: a monster that plays in the scene hides its real self (one Queen, not two).
 		if spec is Dictionary and (spec as Dictionary).has("monster"):
+			_scene_monster_types.append(str(spec.monster))
 			for ma: MonsterAvatar in _monster_avatars.values():
 				if ma.monster_type == str(spec.monster) and ma.visible:
 					ma.visible = false
@@ -647,6 +651,7 @@ func _end_cutscene() -> void:
 		if is_instance_valid(n):
 			(n as Node3D).visible = true
 	_scene_labels.clear()
+	_scene_monster_types.clear()
 	for n: Variant in _scene_hidden:
 		if is_instance_valid(n):
 			n.visible = true
@@ -878,6 +883,9 @@ func _sync_monsters(delta: float) -> void:
 		ma.apply_state(client.monster_render_state(id), info, delta)
 		ma.position.y += ground_y(ma.position.x, ma.position.z)
 		ma.set_quest_glow(ma.monster_type in _quest_foes)
+		if cutscene != null and ma.visible and ma.monster_type in _scene_monster_types: # Plan 9.7: a boss rising mid-scene
+			ma.visible = false
+			_scene_hidden.append(ma)
 
 
 ## The ability as others see a player cast it: evolved by their upgrade (the templar's smite

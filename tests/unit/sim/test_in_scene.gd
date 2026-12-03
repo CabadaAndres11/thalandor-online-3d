@@ -68,6 +68,7 @@ func test_damage_after_scene() -> void:
 func test_not_in_combat() -> void:
 	var c := _guest("Ana")
 	var p := host.state_of(1)
+	_wolf_next_to(1).target_id = 1
 	p.last_hurt_tick = host.world_of(1).tick - host.balance.tick_rate
 	_act(c, "scene_start", ["s1"])
 	assert_false(p.in_scene())
@@ -115,9 +116,12 @@ func test_objective_survives_disconnect() -> void:
 func test_scene_waits_for_combat_to_end() -> void:
 	var c := _guest("Ana")
 	var p := host.state_of(1)
+	var wolf := _wolf_next_to(1)
 	p.last_hurt_tick = host.world_of(1).tick
+	wolf.target_id = 1
 	_act(c, "scene_start", ["s1"])
-	assert_false(p.in_scene(), "not while in combat")
+	assert_false(p.in_scene(), "not while a monster fights the player")
+	wolf.life = CombatEntity.DEAD
 	for i in host.balance.tick_rate * 6:
 		host.tick()
 	assert_true(p.in_scene(), "it starts once the fight is over")
@@ -144,3 +148,11 @@ func test_quest_scene_becomes_scene_go() -> void:
 				if ev[0] == "scene_go":
 					go.append(ev[2])
 	assert_true("s2" in go, "the step's on_done scene is played")
+
+
+func test_scene_after_a_kill_plays_at_once() -> void:
+	var c := _guest("Ana")
+	var p := host.state_of(1)
+	p.last_hurt_tick = host.world_of(1).tick
+	_act(c, "scene_start", ["s1"])
+	assert_true(p.in_scene(), "hurt a moment ago, but nothing is fighting the player (a boss just died)")

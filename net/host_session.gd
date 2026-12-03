@@ -341,7 +341,7 @@ func _start_pending_scenes() -> void:
 		var rec: Dictionary = _players[id]
 		var scene := str(rec.get("pending_scene", ""))
 		var p := state_of(id)
-		if scene == "" or p == null or not p.is_alive() or _in_combat(id):
+		if scene == "" or p == null or not p.is_alive() or (_in_combat(id) and _hunted(id)):
 			continue
 		rec.pending_scene = ""
 		var w := world_of(id)
@@ -373,6 +373,15 @@ func send_to_moment(id: int, zone: String, variant: String) -> void:
 
 
 ## Hurt within EXIT_COMBAT_S: no leaving the zone.
+## A living monster has this player as its target (Plan 9.7: a boss's death scene plays at
+## once when nothing else is fighting the player, not after the combat timer).
+func _hunted(id: int) -> bool:
+	for m: Variant in world_of(id).monsters.values():
+		if m.is_alive() and int(m.target_id) == id:
+			return true
+	return false
+
+
 func _in_combat(id: int) -> bool:
 	var p := state_of(id)
 	var w := world_of(id)

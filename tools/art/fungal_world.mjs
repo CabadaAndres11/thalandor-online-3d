@@ -119,6 +119,31 @@ export function fungalWorldPieces(addAny) {
   for (let k = 0; k < 8; k++) { const x = 3 + k * 5; capsule(rw, [x, 30, 4], [x + 2, 6, 2], 1.4, 0.8, ROOT); }
   for (let k = 0; k < 5; k++) rw.put(4 + k * 8, 14 + (k % 3) * 5, 3, GLOW);
   add("root_wall", rw, { footprint: [[0, 0], [1, 0]] });
+  // The cave's rock (Plan 9.7): blocks of layered stone that fill whole cells, so side by side
+  // they make the tunnel walls and the zone's edge - strata of dark and grey stone, roots hanging
+  // from the top edge, a dark top with roots in it, spore crystals glinting in the sides.
+  // About 2.4 m high, low enough for the camera to see over into the galleries.
+  const caveRock = (n, seed) => {
+    const s = new Shape(), W = n * 20;
+    for (let x = 0; x < W; x++) for (let z = 0; z < W; z++) {
+      const top = 44 + r(noise3(x / 6, 0, z / 6, seed) * 10 + noise3(x / 2.5, 1, z / 2.5, seed + 1) * 3);
+      for (let y = 0; y <= top; y++) {
+        const edge = x === 0 || z === 0 || x === W - 1 || z === W - 1, band = (y + r(noise3(x / 8, 2, z / 8, seed) * 4)) % 11;
+        let c = band < 2 ? ROOF : (band < 6 ? STONE_D : STONE);
+        if (y > top - 2) { const k = noise3(x / 5, 3, z / 5, seed + 2); c = k > 0.8 ? ROOT_D : (h(x >> 2, 1, z >> 2, seed + 3) < 0.3 ? STONE_D : ROOF); }
+        if (edge && y < top - 2 && h(x, y >> 2, z, seed + 4) < 0.025) c = GLOWC;
+        s.put(x, y, z, c);
+      }
+    }
+    for (let k = 0; k < n * 5; k++) { // roots hanging over the edges
+      const side = k % 4, t = 2 + r(h(k, 1, 0, seed) * (W - 4)), [x, z] = [[t, 0], [W - 1, t], [t, W - 1], [0, t]][side], [ox, oz] = [[0, -1], [1, 0], [0, 1], [-1, 0]][side];
+      capsule(s, [x, 46, z], [x + ox * 2, 20 + r(h(k, 2, 0, seed) * 16), z + oz * 2], 1, 0.6, h(k, 3, 0, seed) < 0.5 ? ROOT : ROOT_D);
+    }
+    return s;
+  };
+  add("cave_wall", caveRock(1, 761), { footprint: [[0, 0]], range: 120 });
+  add("cave_wall_big", caveRock(2, 771), { footprint: [[0, 0], [1, 0], [0, 1], [1, 1]], range: 140 });
+  add("cave_wall_big_b", caveRock(2, 781), { footprint: [[0, 0], [1, 0], [0, 1], [1, 1]], range: 140 });
   // A curtain of hanging roots (1 cell, no footprint: you walk through).
   const rc = new Shape();
   for (let k = 0; k < 16; k++) { const x = 2 + r(h(k, 0, 0, 741) * 16), z = 2 + r(h(k, 1, 0, 741) * 16), len = 14 + r(h(k, 2, 0, 741) * 16); capsule(rc, [x, 48, z], [x + 1, 48 - len, z + 1], 0.9, 0.4, k % 3 ? ROOT : ROOT_D); }

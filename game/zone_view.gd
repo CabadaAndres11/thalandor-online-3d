@@ -19,7 +19,7 @@ const GROUND := {
 	"whisper": Color("#4a5538"), # the Whispering Wood's mossy floor (Plan 9.5)
 	"colony": Color("#4e3a46"), # the Colony's floor of flesh and mycelium (Plan 9.6)
 	"nacre": Color("#5e5272"), "nacre_light": Color("#8e80a6"), # Mycathra's paved floors (Plan 9.7)
-	"palace_tile": Color("#e4ded0"), "royal_carpet": Color("#a8182c"), "gilt": Color("#d8aa38"), "jade": Color("#2e8a5e"), # the Queen's palace (Plan 9.7)
+	"cave_floor": Color("#4a3e3a"), "palace_tile": Color("#e4ded0"), "royal_carpet": Color("#a8182c"), "gilt": Color("#d8aa38"), "jade": Color("#2e8a5e"), # the Queen's palace (Plan 9.7)
 }
 const WATER_DEPTH := 0.12
 ## Pixels per cell of the ground texture (Plan 8.1.3).
@@ -263,6 +263,8 @@ func _build_ground() -> void:
 	var beyond: Color = GROUND.crypt if layout.instanced else GROUND.forest
 	if layout.margin_kind == "garden":
 		beyond = GROUND.grass # the mansion's lawn (Plan 9.1)
+	elif layout.margin_kind == "cave":
+		beyond = GROUND.crypt # the rock round the tunnels (Plan 9.7)
 	elif layout.margin_kind in ["blight", "whisper", "colony"]:
 		beyond = (GROUND[layout.margin_kind] as Color).darkened(0.2)
 	outer_mat.albedo_color = beyond.darkened(0.15)
