@@ -19,7 +19,7 @@ export const F = {
 const { CAP, CAP_D, CAP_L, SPOT, STEM, STEM_D, STEM_L, BLUE, BLUE_D, ROOT, ROOT_D, GILL, EYE, TEETH, MOUTH, WOOD, WOOD_D, BONE, IRON, IRON_D, MOSS } = F;
 export const FUNGAL_PALETTE = {
   [CAP]: "#b8402e", [CAP_D]: "#8a2a22", [CAP_L]: "#d0604a", [SPOT]: "#ece4d4", [STEM]: "#bcc6cc", [STEM_D]: "#93a6b6",
-  [STEM_L]: "#eef2f2", [BLUE]: "#3f6c92", [BLUE_D]: "#2a4a6c", [ROOT]: "#5e8a5a", [ROOT_D]: "#3e6040", [GILL]: "#7a5866",
+  [STEM_L]: "#eef2f2", [BLUE]: "#d8c4a8", [BLUE_D]: "#a8907a", [ROOT]: "#5e8a5a", [ROOT_D]: "#3e6040", [GILL]: "#7a5866",
   [EYE]: "#121214", [TEETH]: "#e6dcc0", [MOUTH]: "#2a1218", [WOOD]: "#7a5a38", [WOOD_D]: "#54402a", [BONE]: "#ddd2b4",
   [IRON]: "#6e6a64", [IRON_D]: "#4a4642", [MOSS]: "#4e7a3e", [GLOW]: "#8fe8ff",
 };

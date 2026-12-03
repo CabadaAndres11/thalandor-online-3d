@@ -1597,7 +1597,7 @@ AB_COLOSSUS_SLAM,Aplastamiento
 AB_COLOSSUS_SLAM_DESC,"Descarga su tronco podrido en un arco amplio y te infecta."
 AB_COLOSSUS_CHARGE,Embestida micélida
 AB_COLOSSUS_CHARGE_DESC,"Carga contra ti arrollando lo que encuentra."
-ZONE_VALLE,Valle de los Caídos
+ZONE_VALLE,Aldea de Valdecampana
 ZONE_TUNELES,Túneles bajo las raíces
 ZONE_SUSURROS,Bosque de los Susurros
 ZONE_BASTION,Bastión de Vhalor
@@ -1605,7 +1605,7 @@ ZONE_COLONIA,La Colonia
 ZONE_HIJOS,Territorio de los Hijos del Micelio
 MAP_LEGEND_QUEST_ARC,Espora
 NPC_TEODOR,Teodor el leñero
-NPC_TEODOR_GREET,"El Valle de los Caídos queda al sur, siguiendo el sendero entre los árboles."
+NPC_TEODOR_GREET,"Valdecampana queda al sur, siguiendo el sendero entre los árboles."
 NPC_LISE,Lise
 NPC_LISE_GREET,(Una joven tiembla entre los escombros.) ¡No hagas ruido! El campanero vigila desde la torre.
 NPC_KAELA_VORN,Ser Kaela Vorn
@@ -1613,14 +1613,14 @@ NPC_KAELA_VORN_GREET,"Si no traes noticias de los túneles, no me hagas perder e
 NPC_RESISTENCIA_VIGIA,Vigía de la Resistencia
 NPC_RESISTENCIA_VIGIA_GREET,Bienvenido al último fuego libre bajo el valle. No apartes la vista de las raíces.
 QUEST_ESPORA_1,La aldea que no duerme
-QUEST_ESPORA_1_SUM,"Teodor, un leñero del Valle de los Caídos, volvió del monte y encontró su aldea vacía. Su hermana Lise se quedó allí."
-QUEST_E1_S1,Baja al Valle de los Caídos y llega a la aldea.
+QUEST_ESPORA_1_SUM,"Teodor, un leñero de Valdecampana, volvió del monte y encontró la aldea vacía. Su hermana Lise se quedó allí."
+QUEST_E1_S1,Baja a Valdecampana y llega a la aldea.
 QUEST_E1_S2,Busca señales de lo que pasó con los aldeanos.
 QUEST_E1_S3,Las patrullas de setas recorren las calles. Acaba con ellas.
 QUEST_E1_S4,Los rastros llevan al campanario. Acércate.
 QUEST_E1_S5,Derrota al Campanero Hueco.
 QUEST_E1_S6,El campanario queda en silencio.
-QUEST_E1_O_ALDEA,Llega a la aldea del valle
+QUEST_E1_O_ALDEA,Llega a Valdecampana
 QUEST_E1_O_CASA,Examina la casa vacía
 QUEST_E1_O_RASTROS,Examina los rastros
 QUEST_E1_O_POZO,Examina el pozo
@@ -1631,7 +1631,7 @@ QUEST_E1_RASTROS_TXT,"Surcos en el barro: alguien arrastró cuerpos hacia el cam
 QUEST_E1_POZO_TXT,El agua del pozo está cubierta de una capa blanca y blanda. Huele a tierra mojada y a algo dulce.
 QUEST_ESPORA_2,Bajo las raíces
 QUEST_ESPORA_2_SUM,Lise vio cómo se llevaban a los aldeanos hacia los túneles del sur. Allí abajo alguien lucha contra las setas.
-QUEST_E2_S1,Entra en los túneles al sur del valle.
+QUEST_E2_S1,Entra en los túneles al sur de Valdecampana.
 QUEST_E2_S2,Libera a los cautivos y abre paso entre los soldados seta.
 QUEST_E2_S3,Hay luz de hogueras al fondo de los túneles. Llega hasta ella.
 QUEST_E2_O_ENTRADA,Entra en los túneles
@@ -1641,11 +1641,11 @@ QUEST_E2_O_CAUTIVO3,Libera al tercer cautivo
 QUEST_E2_O_CAMPAMENTO,Llega al campamento del fondo
 QUEST_E2_CAUTIVO_TXT,"Rasgas el capullo de micelio. Dentro, alguien respira todavía. Abre los ojos, tose esporas y echa a correr hacia el fondo de los túneles."
 DLG_E1_TEO_1,"¡Eh, tú! ¿Vienes de la aldea? Entonces todavía no lo sabes."
-DLG_E1_TEO_2,"Soy Teodor, leñero del Valle de los Caídos, al sur. Hace tres noches la campana del pueblo empezó a sonar sola. Por la mañana no quedaba nadie."
+DLG_E1_TEO_2,"Soy Teodor, leñero de Valdecampana, al sur. Hace tres noches la campana del pueblo empezó a sonar sola. Por la mañana no quedaba nadie."
 DLG_E1_TEO_3,¿Nadie? ¿Qué le pasó a la gente?
 DLG_E1_TEO_4,Yo estaba en el monte. Al volver vi setas del tamaño de un niño caminando por la plaza... y arrastrando a mis vecinos.
-DLG_E1_TEO_5,"Mi hermana Lise se quedó allí. Por favor, baja al valle y averigua qué ha pasado. Yo no tengo valor para volver."
-DLG_E1_TEO_ACCEPT,Bajaré al valle.
+DLG_E1_TEO_5,"Mi hermana Lise se quedó allí. Por favor, baja a Valdecampana y averigua qué ha pasado. Yo no tengo valor para volver."
+DLG_E1_TEO_ACCEPT,Bajaré a Valdecampana.
 DLG_E1_TEO_LATER,Ahora no puedo.
 DLG_E1_TEO_ESPERA,La campana sigue sonando cada noche. Lise tiene que estar viva... tiene que estarlo.
 DLG_E1_LISE_1,¿Se ha callado? La campana... se ha callado.
@@ -1660,7 +1660,7 @@ DLG_E2_LISE_4,"Por favor, busca a los que se llevaron. Si alguien sigue vivo ah�
 DLG_E2_LISE_ACCEPT,Bajaré a los túneles.
 DLG_E2_LISE_LATER,Todavía no.
 DLG_E2_LISE_ESPERA,Ten cuidado en los túneles. Dicen que las raíces escuchan.
-DLG_E2_KAELA_1,Alto. Nadie llega hasta aquí sin que lo sepamos... y tú has llegado. Los cautivos que liberaste dicen que vienes del valle.
+DLG_E2_KAELA_1,Alto. Nadie llega hasta aquí sin que lo sepamos... y tú has llegado. Los cautivos que liberaste dicen que vienes de Valdecampana.
 DLG_E2_KAELA_2,Las setas se llevaron a toda una aldea. Busco a quien sepa por qué.
 DLG_E2_KAELA_3,"Ser Kaela Vorn, comandante de la Resistencia. Lo que se llevó a tu aldea no es una plaga: se mueve como un ejército y obedece a alguien a quien aún no hemos visto."
 DLG_E2_KAELA_4,"Perdí mi hogar igual que ellos. Desde entonces solo hago una cosa: recuperar terreno, palmo a palmo. Y necesito a alguien que abra camino donde mis soldados no llegan."
@@ -1694,8 +1694,8 @@ AB_ZARZA_SPORES_DESC,Sacude su corona de setas sobre un punto: una nube de espor
 NPC_EDDA_ROOK,Teniente Edda Rook
 NPC_EDDA_ROOK_GREET,"Mantén la cabeza baja. Desde el Bastión nos vigilan día y noche."
 QUEST_ESPORA_3,El bosque que susurra
-QUEST_ESPORA_3_SUM,"Ser Kaela Vorn te envía al Bosque de los Susurros, al este del Valle, donde un puesto de la Resistencia vigila el Bastión de Vhalor."
-QUEST_E3_S1,Cruza el Valle hacia el este y entra en el Bosque de los Susurros.
+QUEST_ESPORA_3_SUM,"Ser Kaela Vorn te envía al Bosque de los Susurros, al este de Valdecampana, donde un puesto de la Resistencia vigila el Bastión de Vhalor."
+QUEST_E3_S1,Sal de Valdecampana hacia el este y entra en el Bosque de los Susurros.
 QUEST_E3_S2,Una hueste de setas recorre el bosque. Abre camino.
 QUEST_E3_S3,Las ruinas del este guardan restos de los que pasaron antes. Examínalas.
 QUEST_E3_S4,Llega al puesto de la Resistencia frente al Bastión.
@@ -1713,7 +1713,7 @@ QUEST_E3_ESTATUA_TXT,"Una estatua de un caballero de Vhalor, partida en dos. Alg
 QUEST_E3_FOCO_TXT,"El suelo late bajo tus pies. Las raíces violetas se extienden hacia el oeste, todas en la misma dirección."
 QUEST_E3_CAMPAMENTO_TXT,"Mantas, un fuego apagado y un escudo con el emblema de la Resistencia. Las huellas se pierden entre los árboles, hacia el norte."
 DLG_E3_KAELA_1,"Has vuelto entero. Bien. Tengo trabajo para ti, y no es en los túneles."
-DLG_E3_KAELA_2,"Al este del Valle está el Bosque de los Susurros. Allí resiste un puesto nuestro, frente al Bastión de Vhalor. Hace días que no sé nada de ellos."
+DLG_E3_KAELA_2,"Al este de Valdecampana está el Bosque de los Susurros. Allí resiste un puesto nuestro, frente al Bastión de Vhalor. Hace días que no sé nada de ellos."
 DLG_E3_KAELA_3,¿El Bastión? ¿No era una fortaleza del reino?
 DLG_E3_KAELA_4,"Lo era. Ahora ondean setas en sus murallas. Busca a la teniente Edda Rook y averigua qué queda del puesto."
 DLG_E3_KAELA_ACCEPT,Iré al bosque.
@@ -1724,7 +1724,7 @@ DLG_E3_EDDA_2,La Madre Zarza ha caído. Su colonia se marchita.
 DLG_E3_EDDA_3,"Entonces el bosque vuelve a ser nuestro, al menos hasta las murallas. Por primera vez en semanas, los árboles callan."
 DLG_E3_EDDA_4,"Pero el Bastión sigue en pie, y dentro hay prisioneros. Descansa. Cuando estés listo, iremos a por ellos."
 DLG_E3_EDDA_OK,Aquí estaré.
-SCN_E3_ZARZA_1,"Shhh... ¿Los oyes? Mis árboles susurran tu nombre, pequeño. Lo repiten desde que cruzaste el Valle."
+SCN_E3_ZARZA_1,"Shhh... ¿Los oyes? Mis árboles susurran tu nombre, pequeño. Lo repiten desde que saliste de Valdecampana."
 SCN_E3_ZARZA_2,¿Qué has hecho con los soldados del puesto?
 SCN_E3_ZARZA_3,"Los he abrazado. Ahora son raíz, son tierra, son bosque. Nunca volverán a pasar frío."
 SCN_E3_ZARZA_4,"Ven, Thal An Dor. Deja que mis espinas te enseñen a echar raíces."
@@ -1766,7 +1766,7 @@ QUEST_E4_O_BRASERO4,Enciende el brasero de la esquina sureste
 QUEST_E4_O_TORRE,Acércate a la torre principal
 QUEST_E4_O_CAPITAN,Derrota al Capitán Agárico
 QUEST_E4_CELDA1_TXT,"Fuerzas los barrotes. Un soldado de la Resistencia sale a gatas, pálido, con hilos blancos en el pelo. «Sabía que vendríais.»"
-QUEST_E4_CELDA2_TXT,"Una aldeana del Valle, dormida sobre un lecho de musgo. Despierta al tocarla y no recuerda su nombre... todavía."
+QUEST_E4_CELDA2_TXT,"Una aldeana de Valdecampana, dormida sobre un lecho de musgo. Despierta al tocarla y no recuerda su nombre... todavía."
 QUEST_E4_CELDA3_TXT,"Un explorador con la pierna atada a una raíz. La cortas. «El capitán... era uno de los nuestros. Él abrió la puerta.»"
 QUEST_E4_ARMAS_TXT,"Cajas de lanzas y flechas con el sello de Vhalor, intactas bajo una lona. Las cargas para la Resistencia."
 QUEST_E4_VIVERES_TXT,"Sacos de grano y barriles de agua limpia. Las setas no los han tocado: no les interesa lo que comen los vivos."
