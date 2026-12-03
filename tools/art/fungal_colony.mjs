@@ -280,7 +280,8 @@ export function fungalColonyPieces(addAny) {
   // --- Mycathra's civic works (Plan 9.7): pale nacre stone, gilt, the queen's magenta ---------
   const NACRE = 158, NACRE_D = 159, GILT = 160, GILT_D = 161, ROYAL = 162, ROYAL_D = 163;
   const RP = { ...KIN, [NACRE]: "#d6cce2", [NACRE_D]: "#a094b8", [GILT]: "#d8b45e", [GILT_D]: "#9a7a3a", [ROYAL]: "#9a2a7e", [ROYAL_D]: "#641a54", [GLOW]: "#e8b4ff" };
-  const radd = (id, shape, opts) => add(id, shape, { palette: RP, ...opts });
+  const shapes = {};
+  const radd = (id, shape, opts) => { shapes[id] = [shape, opts]; add(id, shape, { palette: RP, ...opts }); };
   const dome = (s, cx, y, cz, R, H, c, cd) => { for (let x = -R; x <= R; x++) for (let z = -R; z <= R; z++) { const d = Math.hypot(x, z) / R; if (d > 1) continue; const top = y + Math.round(Math.sqrt(1 - d * d) * H); for (let yy = y; yy <= top; yy++) s.put(cx + x, yy, cz + z, d > 0.85 ? cd : c); } };
   // A balustrade (4 cells along x, about 1.3 m): nacre posts capped by little gilt-ringed glowing
   // caps, a rail and balusters between.
@@ -351,83 +352,156 @@ export function fungalColonyPieces(addAny) {
     radd("myc_planter", s, { footprint: cells(2, 1), range: 110 });
   }
 
-  // --- The Queen's palace (Plan 9.7): a building of nacre and gilt --------------------------
-  // A palace wall (4 cells along x, about 8 m, its face to +z): nacre between gilt-footed pilasters
-  // crowned with gills, a tall arched window of light in each bay, a gilt cornice with little caps.
+  // --- The Queen's palace (Plan 9.7): white marble, jade, crimson and gold ------------------
+  // The palace has its own palette, brighter and richer than the city's violet nacre.
+  const PP = { ...RP, [NACRE]: "#f2eee4", [NACRE_D]: "#cfc6b2", [GILT]: "#eec24a", [GILT_D]: "#b08424", [ROYAL]: "#c81e36", [ROYAL_D]: "#801022",
+    [PURP]: "#2aa068", [PURP_D]: "#156e44", [GLOW]: "#9affc8", [POOL]: "#1e9a78", [MOSS]: "#2e7a40", [KCAP]: "#c81e36", [KCAP_L]: "#3cc884", [PALE]: "#f2eee4" };
+  const JADE = PURP, JADE_D = PURP_D;
+  const padd = (id, shape, opts) => add(id, shape, { ...opts, palette: PP });
+  // Veined marble: streaks of the darker tone running through the white.
+  const marble = (s, seed) => { for (const v of s.cells.values()) if (v[3] === NACRE && h(v[0] >> 1, (v[1] + v[0]) >> 3, v[2] >> 1, seed) < 0.12) v[3] = NACRE_D; };
+  // The city's civic works, recoloured for the palace.
+  for (const id of ["myc_column", "myc_banner", "spore_fountain", "myc_planter"]) { const [s, o] = shapes[id]; padd("pal_" + id.replace(/^(myc_|spore_)/, ""), s, o); }
+  // A palace wall (4 cells along x, about 8 m, its face to +z): marble between gilt-footed pilasters
+  // crowned with gills, a tall arched window of green light in each bay, a gilt cornice with caps.
   for (const [id, tap] of [["myc_palace_wall", false], ["myc_palace_wall_tapestry", true]]) {
     const s = new Shape();
-    s.box(0, 0, 4, 79, 160, 15, NACRE_D);
-    for (let x = 0; x < 80; x++) for (let y = 0; y <= 160; y++) if ((x * 3 + y * 7) % 23 === 0) s.put(x, y, 15, NACRE);
+    s.box(0, 0, 4, 79, 160, 15, NACRE);
+    s.box(0, 0, 15, 79, 8, 16, JADE_D).box(0, 8, 15, 79, 9, 16, GILT);
     for (const x of [0, 20, 40, 60, 79]) {
       const x0 = Math.max(0, x - 3), x1 = Math.min(79, x + 3);
-      s.box(x0, 0, 15, x1, 150, 18, NACRE).box(x0, 0, 15, x1, 10, 20, GILT);
-      for (let i = 0; i < 5; i++) capsule(s, [x, 146, 18], [x - 6 + i * 3, 156, 22], 1, 0.5, i % 2 ? GILT : KCAP_L);
+      s.box(x0, 0, 15, x1, 150, 18, NACRE).box(x0, 0, 15, x1, 10, 20, GILT).box(x0, 140, 15, x1, 143, 19, GILT);
+      for (let y = 14; y < 138; y += 6) s.put(x, y, 19, JADE);
+      for (let i = 0; i < 5; i++) capsule(s, [x, 146, 18], [x - 6 + i * 3, 156, 22], 1, 0.5, i % 2 ? GILT : JADE);
     }
-    for (let b = 0; b < 4; b++) { // arched windows of light (or the tapestry)
+    for (let b = 0; b < 4; b++) {
       const cx = b * 20 + 10;
       for (let x = cx - 5; x <= cx + 5; x++) for (let y = 30; y <= 120; y++) {
-        const arch = y > 110 ? Math.abs(x - cx) <= Math.sqrt(Math.max(0, 25 - (y - 110) ** 2 * 2.5)) : true;
-        if (!arch) continue;
-        s.put(x, y, 16, Math.abs(x - cx) === 5 || y === 30 ? GILT : GLOW);
+        if (y > 110 && Math.abs(x - cx) > Math.sqrt(Math.max(0, 25 - (y - 110) ** 2 * 2.5))) continue;
+        const lead = (x - cx) % 3 === 0 || y % 10 === 0;
+        s.put(x, y, 16, Math.abs(x - cx) === 5 || y === 30 ? GILT : (lead ? GILT_D : GLOW));
       }
     }
-    s.box(0, 158, 4, 79, 164, 22, GILT).box(0, 165, 6, 79, 168, 20, NACRE);
+    s.box(0, 158, 4, 79, 164, 22, GILT).box(0, 161, 22, 79, 161, 22, ROYAL).box(0, 165, 6, 79, 168, 20, NACRE);
     for (let x = 5; x < 80; x += 10) dome(s, x, 169, 13, 4, 3, ROYAL, GILT);
-    if (tap) { // a long magenta tapestry with the queen's crowned cap in gilt, hung over the middle bays
-      for (let x = 22; x <= 57; x++) for (let y = 20; y <= 140; y++) { const fringe = y < 26 && (x % 3 === 0); s.put(x, y, 21, x < 24 || x > 55 || y > 136 || (y < 26 && !fringe) ? GILT : (fringe ? GILT_D : ROYAL)); }
+    if (tap) { // a crimson tapestry with the queen's crowned cap in gold, a jade border and fringe
+      for (let x = 22; x <= 57; x++) for (let y = 20; y <= 140; y++) {
+        const fringe = y < 26 && x % 3 === 0, edge = x < 24 || x > 55 || y > 136;
+        if (y < 26 && !fringe) continue;
+        s.put(x, y, 21, edge ? GILT : (fringe ? GILT : (x < 27 || x > 52 || y > 132 || y < 30 ? JADE : ((x + y) % 8 === 0 ? ROYAL_D : ROYAL))));
+      }
       for (let x = -12; x <= 12; x++) for (let y = 0; y <= 12; y++) if (Math.hypot(x, y * 1.3) <= 12) s.put(40 + x, 84 + y, 22, GILT);
       capsule(s, [40, 70, 22], [40, 84, 22], 2, 2, GILT);
       for (const x of [-8, -4, 0, 4, 8]) s.box(40 + x, 100, 22, 40 + x, 106 + (x === 0 ? 4 : 0), 22, GILT);
-      for (let i = 0; i < 8; i++) { const t = (i / 8) * Math.PI * 2; s.put(Math.round(40 + Math.cos(t) * 20), Math.round(90 + Math.sin(t) * 20), 22, GLOW); }
+      for (let i = 0; i < 8; i++) { const t = (i / 8) * Math.PI * 2; s.put(r(40 + Math.cos(t) * 20), r(90 + Math.sin(t) * 20), 22, GLOW); }
     }
-    radd(id, s, { footprint: cells(4, 1), range: 260 });
+    marble(s, 1601);
+    padd(id, s, { footprint: cells(4, 1), range: 260 });
   }
-  // A statue (2 x 2 cells, about 8 m): a noble of Mycathra in nacre on a gilt-trimmed plinth, a
-  // crowned cap, robes falling to the plinth, holding up an orb of light.
+  // A statue (2 x 2 cells, about 8 m): a noble of Mycathra in white marble on a jade plinth.
   {
     const s = new Shape();
-    s.box(2, 0, 2, 37, 22, 37, NACRE_D).box(1, 22, 1, 38, 25, 38, GILT).box(4, 26, 4, 35, 28, 35, NACRE);
-    for (let y = 28; y < 110; y++) { const k = (y - 28) / 82, R = 13 - k * 7; for (let a = 0; a < 80; a++) { const t = (a / 80) * Math.PI * 2; s.put(Math.round(20 + Math.cos(t) * R), y, Math.round(20 + Math.sin(t) * R * 0.8), a % 8 === 0 ? NACRE_D : NACRE); } }
+    s.box(2, 0, 2, 37, 22, 37, JADE_D).box(4, 4, 4, 35, 18, 35, JADE).box(1, 22, 1, 38, 25, 38, GILT).box(4, 26, 4, 35, 28, 35, NACRE);
+    for (let y = 28; y < 110; y++) { const R = 13 - ((y - 28) / 82) * 7; for (let a = 0; a < 80; a++) { const t = (a / 80) * Math.PI * 2; s.put(r(20 + Math.cos(t) * R), y, r(20 + Math.sin(t) * R * 0.8), a % 8 === 0 ? NACRE_D : NACRE); } }
+    for (let a = 0; a < 80; a++) { const t = (a / 80) * Math.PI * 2; s.put(r(20 + Math.cos(t) * 12.6), 32, r(20 + Math.sin(t) * 10), GILT); }
     ellipsoid(s, [20, 118, 20], [5, 7, 5], NACRE);
-    dome(s, 20, 124, 20, 15, 7, NACRE, NACRE_D);
+    dome(s, 20, 124, 20, 15, 7, ROYAL, ROYAL_D);
     for (let i = 0; i < 8; i++) { const t = (i / 8) * Math.PI * 2; capsule(s, [20 + Math.cos(t) * 6, 131, 20 + Math.sin(t) * 6], [20 + Math.cos(t) * 7, 137, 20 + Math.sin(t) * 7], 1, 0.6, GILT); }
     for (const sd of [-1, 1]) capsule(s, [20 + sd * 7, 100, 20], [20 + sd * 4, 128, 30], 2.4, 2, NACRE);
     ellipsoid(s, [20, 134, 31], [5, 5, 5], GLOW);
-    radd("myc_statue", s, { footprint: cells(2, 2), range: 220 });
+    marble(s, 1603);
+    padd("myc_statue", s, { footprint: cells(2, 2), range: 220 });
   }
-  // A brazier (1 cell, about 2.5 m): a gilt tripod holding a bowl of glowing spores.
+  // A brazier (1 cell, about 2.5 m): a gilt tripod holding a bowl of green spore-fire.
   {
     const s = new Shape();
     for (let i = 0; i < 3; i++) { const t = (i / 3) * Math.PI * 2; capsule(s, [10 + Math.cos(t) * 7, 0, 10 + Math.sin(t) * 7], [10 + Math.cos(t) * 3, 34, 10 + Math.sin(t) * 3], 1.2, 1, GILT_D); }
-    for (let y = 34; y <= 42; y++) for (let a = 0; a < 40; a++) { const t = (a / 40) * Math.PI * 2, R = 4 + (y - 34) * 0.7; s.put(Math.round(10 + Math.cos(t) * R), y, Math.round(10 + Math.sin(t) * R), GILT); }
+    for (let y = 34; y <= 42; y++) for (let a = 0; a < 40; a++) { const t = (a / 40) * Math.PI * 2, R = 4 + (y - 34) * 0.7; s.put(r(10 + Math.cos(t) * R), y, r(10 + Math.sin(t) * R), y === 38 ? ROYAL : GILT); }
     ellipsoid(s, [10, 44, 10], [6, 5, 6], GLOW); ellipsoid(s, [10, 50, 10], [3, 5, 3], GLOW);
-    radd("spore_brazier", s, { footprint: [[0, 0]], range: 140 });
+    padd("spore_brazier", s, { footprint: [[0, 0]], range: 140 });
   }
-  // A candelabrum (1 cell, about 6 m): a tall nacre stem with three curving gilt arms, each ending in
-  // a small cap glowing underneath.
+  // A candelabrum (1 cell, about 6 m): a marble stem with curving gilt arms, crimson caps and green lights.
   {
     const s = new Shape();
     s.box(5, 0, 5, 14, 4, 14, GILT);
     capsule(s, [10, 4, 10], [10, 116, 10], 2, 1.4, NACRE);
-    for (const [y, R, n] of [[80, 9, 3], [100, 6, 3]]) for (let i = 0; i < n; i++) { const t = (i / n) * Math.PI * 2 + y; capsule(s, [10, y, 10], [10 + Math.cos(t) * R, y + 8, 10 + Math.sin(t) * R], 1, 0.8, GILT); dome(s, Math.round(10 + Math.cos(t) * R), y + 9, Math.round(10 + Math.sin(t) * R), 3, 2, ROYAL, GILT); s.put(Math.round(10 + Math.cos(t) * R), y + 8, Math.round(10 + Math.sin(t) * R), GLOW); }
+    for (const y of [40, 60]) for (let a = 0; a < 20; a++) { const t = (a / 20) * Math.PI * 2; s.put(r(10 + Math.cos(t) * 2.5), y, r(10 + Math.sin(t) * 2.5), GILT); }
+    for (const [y, R] of [[80, 9], [100, 6]]) for (let i = 0; i < 3; i++) { const t = (i / 3) * Math.PI * 2 + y; const x = r(10 + Math.cos(t) * R), z = r(10 + Math.sin(t) * R); capsule(s, [10, y, 10], [x, y + 8, z], 1, 0.8, GILT); dome(s, x, y + 9, z, 3, 2, ROYAL, GILT); s.put(x, y + 8, z, GLOW); }
     dome(s, 10, 117, 10, 4, 3, ROYAL, GILT); ellipsoid(s, [10, 116, 10], [2, 2, 2], GLOW);
-    radd("myc_candelabra", s, { footprint: [[0, 0]], range: 160 });
+    padd("myc_candelabra", s, { footprint: [[0, 0]], range: 160 });
   }
-  // The queen's throne (8 x 6 cells, about 12 m): a dais of three gilt-edged nacre steps, a seat
-  // fit for her height, armrests bearing orbs of light, and behind it a vast fan of gills rimmed in
-  // gold, crowned with caps, threads of mycelium running from it into the floor.
+  // The queen's throne (8 x 6 cells, about 13 m, centred on its footprint, facing +z): a dais of
+  // three veined-marble steps with gilt nosings and jade risers, a crimson runner up the middle; a
+  // seat carved with jade panels and a tufted crimson cushion; a tall back of marble framed in gold
+  // with a tufted crimson panel and the queen's crowned cap; scrolled armrests holding green orbs;
+  // two crowned pillars at the corners; and behind it all a fan of jade and white gills rimmed in gold.
   {
     const s = new Shape();
-    for (const [y0, m] of [[0, 0], [10, 10], [20, 20]]) { s.box(m, y0, m, 159 - m, y0 + 9, 119 - m, NACRE_D); s.box(m, y0 + 9, m, 159 - m, y0 + 9, 119 - m, NACRE); for (let x = m; x <= 159 - m; x++) s.box(x, y0, 119 - m, x, y0 + 9, 119 - m, GILT); }
-    s.box(50, 30, 50, 109, 64, 95, NACRE_D).box(48, 64, 48, 111, 68, 97, ROYAL).box(48, 68, 48, 111, 69, 97, GILT); // the seat and its cushion
-    for (const sd of [-1, 1]) { const x = 80 + sd * 36; s.box(x - 6, 30, 50, x + 6, 90, 97, NACRE); s.box(x - 7, 90, 49, x + 7, 92, 98, GILT); ellipsoid(s, [x, 100, 90], [7, 7, 7], GLOW); }
-    for (let i = 0; i < 27; i++) { // the fan
-      const a = Math.PI * (0.06 + 0.88 * (i / 26));
-      for (let d = 6; d < 150; d++) { const x = Math.round(80 + Math.cos(a) * d * 0.8), y = Math.round(64 + Math.sin(a) * d); s.box(x, y, 40, x + 1, y, 48, d > 144 ? GILT : (d > 138 ? GLOW : (i % 2 ? PURP : PURP_D))); }
+    const W = 160, D = 120, cx = 79.5;
+    for (const [k, y0] of [[0, 0], [1, 10], [2, 20]]) {
+      const m = 6 + k * 12, x0 = m, x1 = W - 1 - m, z0 = m, z1 = D - 1 - m;
+      s.box(x0, y0, z0, x1, y0 + 8, z1, NACRE);
+      s.box(x0, y0 + 9, z0, x1, y0 + 9, z1, GILT); // the nosing
+      for (let x = x0; x <= x1; x++) for (let y = y0 + 2; y <= y0 + 6; y++) { // jade risers with gilt diamonds
+        const c = (Math.abs(((x - x0) % 12) - 6) + Math.abs(y - y0 - 4)) <= 2 ? GILT : JADE;
+        s.put(x, y, z1, c).put(x, y, z0, c);
+      }
+      for (let z = z0; z <= z1; z++) for (let y = y0 + 2; y <= y0 + 6; y++) { s.put(x0, y, z, JADE); s.put(x1, y, z, JADE); }
+      s.box(r(cx - 14), y0 + 10, z1 - 11, r(cx + 14), y0 + 10, z1, ROYAL); s.box(r(cx - 14), y0 + 10, z1 - 11, r(cx - 13), y0 + 10, z1, GILT).box(r(cx + 13), y0 + 10, z1 - 11, r(cx + 14), y0 + 10, z1, GILT); // the runner
     }
-    for (let k = 0; k < 9; k++) { const a = Math.PI * (0.12 + 0.76 * (k / 8)); const x = Math.round(80 + Math.cos(a) * 124), y = Math.round(64 + Math.sin(a) * 155); capsule(s, [x, y, 44], [x, y + 10, 44], 1.6, 1.2, GILT); dome(s, x, y + 10, 44, 7, 4, ROYAL, GILT); s.put(x, y + 15, 44, GLOW); }
-    veins(s, [80, 20, 70], 24, 60, 1501, 0.5);
-    radd("queen_throne_grand", s, { footprint: cells(8, 6), range: 320 });
+    const top = 30;
+    // the seat: carved front of jade panels framed in gold, a tufted crimson cushion
+    s.box(54, top, 48, 105, top + 30, 86, NACRE);
+    for (let x = 54; x <= 105; x++) for (let y = top; y <= top + 30; y++) {
+      const px = (x - 54) % 13, edge = px === 0 || y === top + 2 || y === top + 28;
+      if (y < top + 2) continue;
+      s.put(x, y, 87, edge ? GILT : (Math.abs(px - 6.5) + Math.abs(y - top - 15) * 0.5 < 4 ? GLOW : JADE));
+    }
+    s.box(52, top + 31, 46, 107, top + 36, 88, ROYAL);
+    for (let x = 56; x <= 104; x += 6) for (let z = 50; z <= 86; z += 6) s.put(x, top + 37, z, GILT).put(x, top + 36, z, ROYAL_D);
+    s.box(52, top + 31, 88, 107, top + 32, 88, GILT);
+    // the back: marble slab framed in gold, a tufted crimson panel, the crowned cap emblem
+    s.box(50, top + 30, 34, 109, top + 120, 46, NACRE);
+    for (let x = 50; x <= 109; x++) for (let y = top + 30; y <= top + 120; y++) {
+      const fr = x <= 52 || x >= 107 || y >= top + 118;
+      const inner = x >= 58 && x <= 101 && y >= top + 40 && y <= top + 104;
+      const ring = (x === 57 || x === 102) && y >= top + 39 && y <= top + 105 || (y === top + 39 || y === top + 105) && x >= 57 && x <= 102;
+      s.put(x, y, 47, fr || ring ? GILT : (inner ? ((x + y) % 7 === 0 ? GILT : ((x - y + 70) % 7 === 0 ? ROYAL_D : ROYAL)) : NACRE));
+    }
+    for (let x = -10; x <= 10; x++) for (let y = 0; y <= 10; y++) if (Math.hypot(x, y * 1.3) <= 10) s.put(r(cx + x), top + 108 + y, 48, GILT);
+    for (const x of [-7, -3.5, 0, 3.5, 7]) s.box(r(cx + x), top + 119, 48, r(cx + x), top + 124 + (x === 0 ? 4 : 0), 48, GILT);
+    ellipsoid(s, [cx, top + 113, 49], [3, 3, 2], GLOW);
+    for (let y = top + 120; y <= top + 128; y++) { const w = 30 - (y - top - 120) * 3; s.box(r(cx - w), y, 36, r(cx + w), y, 44, y % 2 ? GILT : NACRE); }
+    // armrests: marble with gilt scrolls, green orbs on gilt cups
+    for (const sd of [-1, 1]) {
+      const x = r(cx + sd * 33);
+      s.box(x - 6, top, 40, x + 6, top + 50, 92, NACRE);
+      for (let z = 42; z <= 90; z += 8) s.box(x - 7, top + 10, z, x + 7, top + 40, z + 3, JADE).box(x - 7, top + 10, z, x + 7, top + 11, z + 3, GILT);
+      s.box(x - 7, top + 50, 39, x + 7, top + 53, 93, GILT);
+      for (let a = 0; a < 24; a++) { const t = (a / 24) * Math.PI * 2; s.box(x - 7, r(top + 40 + Math.sin(t) * 9), r(92 + Math.cos(t) * 9) , x + 7, r(top + 40 + Math.sin(t) * 9), r(92 + Math.cos(t) * 9), GILT); }
+      for (let y = top + 54; y <= top + 58; y++) for (let a = 0; a < 30; a++) { const t = (a / 30) * Math.PI * 2, R = 3 + (y - top - 54); s.put(r(x + Math.cos(t) * R), y, r(86 + Math.sin(t) * R), GILT); }
+      ellipsoid(s, [x, top + 64, 86], [6, 6, 6], GLOW);
+    }
+    // crowned pillars at the corners of the top step
+    for (const sd of [-1, 1]) {
+      const x = r(cx + sd * 50), z = 86;
+      s.box(x - 5, top, z - 5, x + 5, top + 4, z + 5, GILT);
+      for (let y = top + 4; y < top + 90; y++) for (let a = 0; a < 32; a++) { const t = (a / 32) * Math.PI * 2; s.put(r(x + Math.cos(t) * 4), y, r(z + Math.sin(t) * 4), a % 4 === 0 ? JADE : NACRE); }
+      for (const y of [top + 30, top + 60]) for (let a = 0; a < 32; a++) { const t = (a / 32) * Math.PI * 2; s.put(r(x + Math.cos(t) * 5), y, r(z + Math.sin(t) * 5), GILT); }
+      dome(s, x, top + 90, z, 9, 4, ROYAL, GILT); ellipsoid(s, [x, top + 97, z], [3, 4, 3], GLOW);
+    }
+    // the fan of gills behind the back
+    for (let i = 0; i < 31; i++) {
+      const a = Math.PI * (0.04 + 0.92 * (i / 30));
+      for (let d = 20; d < 120; d++) {
+        const x = r(cx + Math.cos(a) * d * 0.62), y = r(top + 70 + Math.sin(a) * d);
+        const c = d > 115 ? GILT : (d > 110 ? GLOW : (i % 2 ? (d % 9 === 0 ? JADE_D : JADE) : (d % 9 === 0 ? NACRE_D : NACRE)));
+        s.box(x, y, 26, x + 1, y, 32, c);
+      }
+    }
+    for (let k = 0; k < 11; k++) { const a = Math.PI * (0.08 + 0.84 * (k / 10)); const x = r(cx + Math.cos(a) * 76), y = r(top + 70 + Math.sin(a) * 122); capsule(s, [x, y, 29], [x, y + 8, 29], 1.4, 1, GILT); dome(s, x, y + 8, 29, 6, 3, ROYAL, GILT); s.put(x, y + 12, 29, GLOW); }
+    marble(s, 1605);
+    padd("queen_throne_grand", s, { footprint: cells(8, 6), range: 320 });
   }
 }
 void MYC_D; void ROOT; void MOSS; void VOID; void STONE_D;

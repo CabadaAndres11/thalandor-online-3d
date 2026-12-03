@@ -5,8 +5,8 @@
 	"actors": {"yo": {"player": true, "at": [40.5, 23.5], "facing": 180}},
 	"tracks": [
 		[
-			{"camera": {"at": [47, 8, 27.5], "look": [40.5, 4.9, 16], "fov": 46}, "time": 0},
-			{"camera": {"at": [44.5, 6.5, 24.5], "look": [40.5, 5.1, 15.5]}, "time": 26, "ease": "in_out"}
+			{"camera": {"at": [47, 6.5, 27.5], "look": [40.5, 3.4, 16], "fov": 46}, "time": 0},
+			{"camera": {"at": [44.5, 5, 24.5], "look": [40.5, 3.6, 15.5]}, "time": 26, "ease": "in_out"}
 		],
 		[
 			{"fade": "in", "time": 0.6},

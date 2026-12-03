@@ -19,7 +19,7 @@ const GROUND := {
 	"whisper": Color("#4a5538"), # the Whispering Wood's mossy floor (Plan 9.5)
 	"colony": Color("#4e3a46"), # the Colony's floor of flesh and mycelium (Plan 9.6)
 	"nacre": Color("#5e5272"), "nacre_light": Color("#8e80a6"), # Mycathra's paved floors (Plan 9.7)
-	"palace_tile": Color("#3e2e52"), "royal_carpet": Color("#86205e"), "gilt": Color("#c8a050"), # the Queen's palace (Plan 9.7)
+	"palace_tile": Color("#e4ded0"), "royal_carpet": Color("#a8182c"), "gilt": Color("#d8aa38"), "jade": Color("#2e8a5e"), # the Queen's palace (Plan 9.7)
 }
 const WATER_DEPTH := 0.12
 ## Pixels per cell of the ground texture (Plan 8.1.3).

@@ -2902,6 +2902,31 @@
 		"shadow": "medium",
 		"range": 90
 	},
+	"pal_column": {
+		"vox": "res://assets/world/pal_column.vox",
+		"scale": 0.5,
+		"offset": [-1, 0, -1],
+		"footprint": [[0, 0]],
+		"shadow": "medium",
+		"range": 90
+	},
+	"pal_banner": {"vox": "res://assets/world/pal_banner.vox", "scale": 0.5, "offset": [0, -1, 7], "footprint": [[0, 0]], "shadow": "medium", "range": 90},
+	"pal_fountain": {
+		"vox": "res://assets/world/pal_fountain.vox",
+		"scale": 0.5,
+		"offset": [2, -3, 2],
+		"footprint": [[1, 1], [1, 2], [2, 1], [2, 2]],
+		"shadow": "medium",
+		"range": 90
+	},
+	"pal_planter": {
+		"vox": "res://assets/world/pal_planter.vox",
+		"scale": 0.5,
+		"offset": [1, 0, 3],
+		"footprint": [[0, 0], [1, 0]],
+		"shadow": "medium",
+		"range": 90
+	},
 	"myc_palace_wall": {
 		"vox": "res://assets/world/myc_palace_wall.vox",
 		"scale": 0.5,
@@ -2945,7 +2970,7 @@
 	"queen_throne_grand": {
 		"vox": "res://assets/world/queen_throne_grand.vox",
 		"scale": 0.5,
-		"offset": [-42, 0, 0],
+		"offset": [0, 0, 6],
 		"footprint": [
 			[0, 0],
 			[0, 1],
