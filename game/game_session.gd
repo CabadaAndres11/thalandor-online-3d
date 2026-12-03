@@ -76,6 +76,8 @@ var _monster_avatars: Dictionary = {} # id -> MonsterAvatar
 var _npc_avatars: Array = [] # NpcAvatar
 ## Villagers walking their routes (Plan 8.3a): [{avatar: NpcAvatar, route, speed, pause_s, loop}].
 var _walkers: Array = []
+## Captives set free (Plan 9.7): {avatar, route, t} running off, then gone.
+var _freed: Array = []
 ## The loading screen between zones (Plan 8.1).
 var loading: LoadingOverlay
 var _quality: int = GraphicsQuality.MEDIUM
@@ -447,6 +449,7 @@ func _process(delta: float) -> void:
 	_sync_avatars(delta)
 	_sync_monsters(delta)
 	move_walkers(client.target_render_tick() / float(balance.tick_rate))
+	move_freed(delta)
 	var own := client.render_state(client.my_id)
 	if not own.is_empty():
 		if cutscene == null:
@@ -736,6 +739,9 @@ func quest_point_count() -> int:
 
 ## The villagers that walk this zone's routes (they are not on the map: nothing collides).
 func place_walkers(layout: ZoneLayout) -> void:
+	for w: Dictionary in _freed:
+		(w.avatar as Node).queue_free()
+	_freed.clear()
 	for w: Dictionary in _walkers:
 		(w.avatar as Node).queue_free()
 	_walkers.clear()
@@ -767,6 +773,47 @@ func move_walkers(t: float) -> void:
 		a.rotation.y = s.facing
 		if a.rig != null:
 			a.rig.set_moving_speed(w.speed if s.moving else 0.0, 3.0)
+
+
+## Plan 9.7: a quest point with "frees": {"npc", "route": [[x, z], ...]} - examining it sets a
+## captive free: it stands up where the point is and runs along the route, then is gone. Only
+## drawn (the host knows nothing of it).
+func free_captive(point: String) -> void:
+	var f: Dictionary = (map.quest_points.get(point, {}) as Dictionary).get("frees", {})
+	if f.is_empty() or QuestText.point_done(client.quests, QuestDB.load_default(), point):
+		return
+	var at: Vector2i = map.quest_points[point].at
+	var route: Array = [Vector2(at.x, at.y)]
+	for p: Variant in f.get("route", []):
+		route.append(Vector2(float(p[0]), float(p[1])))
+	var npc := NpcAvatar.new()
+	npc.name = "Freed_%s" % point
+	_avatar_root.add_child(npc)
+	npc.setup(str(f.get("npc", "")), Vector3(at.x + 0.5, 0, at.y + 0.5), 0.0)
+	_freed.append({"avatar": npc, "route": route, "t": -FREED_WAKE_S})
+
+
+## A freed captive lies a moment, then runs at this speed (m/s).
+const FREED_WAKE_S := 1.2
+const FREED_SPEED := 3.2
+
+
+func move_freed(delta: float) -> void:
+	for w: Dictionary in _freed.duplicate():
+		w.t = float(w.t) + delta
+		var a: NpcAvatar = w.avatar
+		var s := WalkerPath.at(w.route, FREED_SPEED, 0.0, false, maxf(0.0, float(w.t)))
+		a.position = s.position + Vector3(0, ground_y(s.position.x, s.position.z), 0)
+		a.rotation.y = s.facing
+		if a.rig != null:
+			a.rig.set_moving_speed(FREED_SPEED if s.moving and float(w.t) > 0.0 else 0.0, 3.0)
+		if float(w.t) > 0.5 and not s.moving:
+			a.queue_free()
+			_freed.erase(w)
+
+
+func freed_count() -> int:
+	return _freed.size()
 
 
 func walker_count() -> int:

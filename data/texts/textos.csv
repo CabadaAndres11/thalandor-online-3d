@@ -1694,11 +1694,11 @@ AB_ZARZA_SPORES_DESC,Sacude su corona de setas sobre un punto: una nube de espor
 NPC_EDDA_ROOK,Teniente Edda Rook
 NPC_EDDA_ROOK_GREET,"Mantén la cabeza baja. Desde el Bastión nos vigilan día y noche."
 QUEST_ESPORA_3,El bosque que susurra
-QUEST_ESPORA_3_SUM,"Ser Kaela Vorn te envía al Bosque de los Susurros, al este de Valdecampana, donde un puesto de la Resistencia vigila el Bastión de Vhalor."
-QUEST_E3_S1,Sal de Valdecampana hacia el este y entra en el Bosque de los Susurros.
+QUEST_ESPORA_3_SUM,"Ser Kaela Vorn te envía al Bosque de los Susurros, más allá del campamento de los túneles, donde un puesto de la Resistencia vigila el Bastión de Vhalor."
+QUEST_E3_S1,Cruza el campamento hasta el fondo de los túneles y sal al Bosque de los Susurros.
 QUEST_E3_S2,Una hueste de setas recorre el bosque. Abre camino.
 QUEST_E3_S3,Las ruinas del este guardan restos de los que pasaron antes. Examínalas.
-QUEST_E3_S4,Llega al puesto de la Resistencia frente al Bastión.
+QUEST_E3_S4,Llega al puesto de la Resistencia frente al Bastión y habla con la teniente Edda Rook.
 QUEST_E3_S5,La teniente habla de una colonia al oeste del bosque. Encuéntrala.
 QUEST_E3_S6,Derrota a la Madre Zarza.
 QUEST_E3_S7,La colonia se marchita.
@@ -1706,25 +1706,29 @@ QUEST_E3_O_LINDE,Entra en el Bosque de los Susurros
 QUEST_E3_O_ESTATUA,Examina la estatua caída
 QUEST_E3_O_FOCO,Examina el foco de plaga
 QUEST_E3_O_CAMPAMENTO,Examina el campamento abandonado
-QUEST_E3_O_PUESTO,Llega al puesto de la Resistencia
+QUEST_E3_O_PUESTO,Habla con la teniente Edda Rook
 QUEST_E3_O_COLONIA,Encuentra la colonia de la Madre Zarza
 QUEST_E3_O_ZARZA,Derrota a la Madre Zarza
 QUEST_E3_ESTATUA_TXT,"Una estatua de un caballero de Vhalor, partida en dos. Alguien ha cubierto su rostro con musgo, con cuidado, como quien tapa a un muerto."
 QUEST_E3_FOCO_TXT,"El suelo late bajo tus pies. Las raíces violetas se extienden hacia el oeste, todas en la misma dirección."
 QUEST_E3_CAMPAMENTO_TXT,"Mantas, un fuego apagado y un escudo con el emblema de la Resistencia. Las huellas se pierden entre los árboles, hacia el norte."
 DLG_E3_KAELA_1,"Has vuelto entero. Bien. Tengo trabajo para ti, y no es en los túneles."
-DLG_E3_KAELA_2,"Al este de Valdecampana está el Bosque de los Susurros. Allí resiste un puesto nuestro, frente al Bastión de Vhalor. Hace días que no sé nada de ellos."
+DLG_E3_KAELA_2,"Al fondo de los túneles, pasado nuestro campamento, se sale al Bosque de los Susurros. Allí resiste un puesto nuestro, frente al Bastión de Vhalor. Hace días que no sé nada de ellos."
 DLG_E3_KAELA_3,¿El Bastión? ¿No era una fortaleza del reino?
 DLG_E3_KAELA_4,"Lo era. Ahora ondean setas en sus murallas. Busca a la teniente Edda Rook y averigua qué queda del puesto."
 DLG_E3_KAELA_ACCEPT,Iré al bosque.
 DLG_E3_KAELA_LATER,Todavía no.
 DLG_E3_KAELA_ESPERA,"El puesto del bosque sigue sin responder. Edda Rook no es de las que se callan."
-DLG_E3_EDDA_1,"¿Kaela te envía? Llegas tarde para los que se perdieron en el bosque... pero a tiempo para nosotros."
+DLG_E3_EDDA_1,"Has vuelto. Y a juzgar por cómo callan los árboles, traes buenas noticias."
 DLG_E3_EDDA_2,La Madre Zarza ha caído. Su colonia se marchita.
 DLG_E3_EDDA_3,"Entonces el bosque vuelve a ser nuestro, al menos hasta las murallas. Por primera vez en semanas, los árboles callan."
 DLG_E3_EDDA_4,"Pero el Bastión sigue en pie, y dentro hay prisioneros. Descansa. Cuando estés listo, iremos a por ellos."
 DLG_E3_EDDA_OK,Aquí estaré.
-SCN_E3_ZARZA_1,"Shhh... ¿Los oyes? Mis árboles susurran tu nombre, pequeño. Lo repiten desde que saliste de Valdecampana."
+DLG_E3_PUESTO_1,"¿Kaela te envía? Bien. Somos lo que queda del puesto: once soldados, un fuego y muy poca suerte."
+DLG_E3_PUESTO_2,¿Qué ha pasado aquí?
+DLG_E3_PUESTO_3,"Los árboles empezaron a susurrar y los nuestros a perderse entre ellos. Las raíces violetas llevan todas al oeste, a una colonia que crece cada noche."
+DLG_E3_PUESTO_4,"Algo la cuida desde dentro. Encuéntrala y arráncala de raíz, o este bosque nos tragará a todos."
+SCN_E3_ZARZA_1,"Shhh... ¿Los oyes? Mis árboles susurran tu nombre, pequeño. Lo repiten desde que saliste de los túneles."
 SCN_E3_ZARZA_2,¿Qué has hecho con los soldados del puesto?
 SCN_E3_ZARZA_3,"Los he abrazado. Ahora son raíz, son tierra, son bosque. Nunca volverán a pasar frío."
 SCN_E3_ZARZA_4,"Ven, Thal An Dor. Deja que mis espinas te enseñen a echar raíces."

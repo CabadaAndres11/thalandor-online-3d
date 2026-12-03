@@ -37,8 +37,8 @@
 		{"id": "bastion_wall", "at": [43, 27], "rot": 0},
 		{"id": "bastion_wall", "at": [47, 27], "rot": 0},
 		{"id": "bastion_gate", "at": [51, 26], "rot": 0},
-		{"id": "bastion_wall", "at": [56, 27], "rot": 0},
-		{"id": "bastion_wall", "at": [60, 27], "rot": 0},
+		{"id": "bastion_wall", "at": [57, 27], "rot": 0},
+		{"id": "bastion_wall", "at": [61, 27], "rot": 0},
 		{"id": "bastion_wall", "at": [64, 27], "rot": 0},
 		{"id": "bastion_wall", "at": [68, 27], "rot": 0},
 		{"id": "bastion_wall", "at": [72, 27], "rot": 0},
@@ -243,7 +243,11 @@
 		{"id": "shroom_glow", "at": [50, 130], "rot": 0},
 		{"id": "rubble", "at": [66, 122], "rot": 0},
 		{"id": "ruin_column_fallen", "at": [34, 120], "rot": 0},
-		{"id": "signpost", "at": [59, 131], "rot": 0}
+		{"id": "signpost", "at": [59, 131], "rot": 0},
+		{"id": "statue_knight_broken", "at": [78, 66], "rot": 0},
+		{"id": "camp_abandoned", "at": [89, 76], "rot": 0},
+		{"id": "colony_veins", "at": [85, 74], "rot": 0},
+		{"id": "colony_veins", "at": [80, 76], "rot": 90}
 	],
 	"scatter": [
 		{
@@ -280,11 +284,11 @@
 		}
 	],
 	"npcs": [{"id": "edda_rook", "at": [54, 51], "facing": 0}, {"id": "resistencia_vigia", "at": [47, 49], "facing": 0}],
-	"entries": {"default": [56, 133], "from_valle": [56, 133], "from_bastion": [53, 32]},
+	"entries": {"default": [56, 133], "from_bastion": [53, 32], "from_tuneles": [56, 133]},
 	"respawn": [56, 130],
 	"exits": [
-		{"area": [53, 142, 6, 2], "to": "valle", "entry": "from_susurros"},
-		{"area": [53, 28, 1, 1], "to": "bastion", "entry": "from_susurros"}
+		{"area": [53, 142, 6, 2], "to": "tuneles", "entry": "from_susurros"},
+		{"area": [53, 28, 2, 1], "to": "bastion", "entry": "from_susurros"}
 	],
 	"hordes": [
 		{
@@ -355,9 +359,9 @@
 	"torches": [],
 	"quest_points": [
 		{"id": "susurros_linde", "at": [56, 124], "radius": 5},
-		{"id": "ruinas_estatua", "at": [77, 73], "radius": 2, "look": "sparkle", "text": "QUEST_E3_ESTATUA_TXT"},
-		{"id": "ruinas_foco", "at": [85, 77], "radius": 2, "look": "sparkle", "text": "QUEST_E3_FOCO_TXT"},
-		{"id": "ruinas_campamento", "at": [90, 79], "radius": 2, "look": "sparkle", "text": "QUEST_E3_CAMPAMENTO_TXT"},
+		{"id": "ruinas_estatua", "at": [80, 70], "radius": 2, "look": "sparkle", "text": "QUEST_E3_ESTATUA_TXT"},
+		{"id": "ruinas_foco", "at": [84, 75], "radius": 2, "look": "sparkle", "text": "QUEST_E3_FOCO_TXT"},
+		{"id": "ruinas_campamento", "at": [90, 78], "radius": 2, "look": "sparkle", "text": "QUEST_E3_CAMPAMENTO_TXT"},
 		{"id": "puesto", "at": [54, 54], "radius": 5},
 		{"id": "colonia", "at": [25, 86], "radius": 4}
 	]

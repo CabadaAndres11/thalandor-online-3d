@@ -1,14 +1,27 @@
 {
 	"images": {
 		"aldea": ["res://assets/ui/loading/aldea_1.jpg", "res://assets/ui/loading/aldea_2.jpg", "res://assets/ui/loading/aldea_3.jpg"],
-		"bosque": ["res://assets/ui/loading/bosque_1.jpg", "res://assets/ui/loading/bosque_2.jpg", "res://assets/ui/loading/bosque_3.jpg", "res://assets/ui/loading/bosque_4.jpg"],
+		"bosque": [
+			"res://assets/ui/loading/bosque_1.jpg",
+			"res://assets/ui/loading/bosque_2.jpg",
+			"res://assets/ui/loading/bosque_3.jpg",
+			"res://assets/ui/loading/bosque_4.jpg"
+		],
 		"cripta_prueba": ["res://assets/ui/loading/cripta_prueba_1.jpg", "res://assets/ui/loading/cripta_prueba_2.jpg"],
 		"default": ["res://assets/ui/loading/aldea_1.jpg", "res://assets/ui/loading/bosque_1.jpg"],
 		"camino": ["res://assets/ui/loading/camino_1.jpg", "res://assets/ui/loading/camino_2.jpg"],
 		"capital": ["res://assets/ui/loading/capital_1.jpg", "res://assets/ui/loading/capital_2.jpg"],
 		"palacio": ["res://assets/ui/loading/palacio_1.jpg"],
 		"cementerio": ["res://assets/ui/loading/cementerio_1.jpg", "res://assets/ui/loading/cementerio_2.jpg"],
-		"mansion": ["res://assets/ui/loading/mansion_1.jpg", "res://assets/ui/loading/mansion_2.jpg"]
+		"mansion": ["res://assets/ui/loading/mansion_1.jpg", "res://assets/ui/loading/mansion_2.jpg"],
+		"valle": ["res://assets/ui/loading/valle_1.jpg", "res://assets/ui/loading/valle_2.jpg"],
+		"tuneles": ["res://assets/ui/loading/tuneles_1.jpg", "res://assets/ui/loading/tuneles_2.jpg"],
+		"susurros": ["res://assets/ui/loading/susurros_1.jpg", "res://assets/ui/loading/susurros_2.jpg"],
+		"bastion": ["res://assets/ui/loading/bastion_1.jpg"],
+		"colonia": ["res://assets/ui/loading/colonia_1.jpg"],
+		"hijos": ["res://assets/ui/loading/hijos_1.jpg"],
+		"mycathra": ["res://assets/ui/loading/mycathra_1.jpg"],
+		"palacio_reina": ["res://assets/ui/loading/palacio_reina_1.jpg"]
 	},
 	"tips": [
 		"TIP_ATTRIBUTES",

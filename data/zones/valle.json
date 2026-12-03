@@ -221,13 +221,9 @@
 		}
 	],
 	"npcs": [{"id": "lise", "at": [66, 35], "facing": 90}],
-	"entries": {"default": [64, 6], "from_bosque": [64, 6], "from_tuneles": [54, 84], "from_susurros": [117, 46]},
+	"entries": {"default": [64, 6], "from_bosque": [64, 6], "from_tuneles": [54, 84]},
 	"respawn": [64, 7],
-	"exits": [
-		{"area": [62, 0, 5, 2], "to": "bosque", "entry": "from_valle"},
-		{"area": [53, 79, 2, 2], "to": "tuneles", "entry": "from_valle"},
-		{"area": [126, 44, 2, 5], "to": "susurros", "entry": "from_valle"}
-	],
+	"exits": [{"area": [62, 0, 5, 2], "to": "bosque", "entry": "from_valle"}, {"area": [53, 79, 2, 2], "to": "tuneles", "entry": "from_valle"}],
 	"hordes": [
 		{"area": [40, 12, 18, 8], "monsters": [["setilla", 1]], "levels": [5, 7], "count": 8, "respawn_s": 50, "elite_chance": 0.03},
 		{

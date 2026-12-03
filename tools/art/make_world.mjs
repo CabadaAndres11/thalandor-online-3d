@@ -908,6 +908,40 @@ export function worldPieces() {
   // and about 5.5 m high, facing +Z (their front); ZoneLayout turns them toward the carpet.
   add("statue_warrior_a", warriorStatue(false), { footprint: [[0, 0], [1, 0], [0, 1], [1, 1]] });
   add("statue_warrior_b", warriorStatue(true), { footprint: [[0, 0], [1, 0], [0, 1], [1, 1]] });
+  {
+    const h3 = (x, y, z) => ((((x * 73856093) ^ (y * 19349663) ^ (z * 83492791) ^ 977) >>> 0) % 1000) / 1000, r = Math.round;
+    // The Whispering Wood's ruins (Plan 9.7): a knight of Vhalor broken in two - legs on the
+    // plinth, the upper half fallen beside it on its back, its face covered with moss (2 x 5 cells).
+    {
+      const src = warriorStatue(false), s = new Shape();
+      for (const [x, y, z, c] of src.cells.values()) {
+        if (y < 60) { s.put(x, y, z, c); continue; }
+        const nz = 40 + (y - 60), ny = Math.max(0, z - 8);
+        s.put(x, ny, nz, y >= 82 && y <= 100 && x > 10 && x < 30 && h3(x >> 1, y >> 1, z >> 1) < 0.85 ? MOSS : c);
+      }
+      for (let x = 4; x < 36; x++) for (let z = 4; z < 36; z++) if (h3(x >> 1, 59, z >> 1) < 0.5) s.put(x, 59 + (h3(x, 1, z) < 0.3 ? 1 : 0), z, GRANITE_D); // the broken top of the legs
+      add("statue_knight_broken", s, { footprint: [[0, 0], [1, 0], [0, 1], [1, 1], [0, 2], [1, 2], [0, 3], [1, 3], [0, 4], [1, 4]] });
+    }
+    // An abandoned Resistance camp (3 x 2 cells): three bedrolls round a dead fire, ash and charred
+    // logs in a ring of stones, and a shield with the Resistance's emblem leaning on a pack.
+    {
+      const s = new Shape(), RED = 27, BLUE = 32, WHITE = 33, GOLD = 34;
+      for (let a = 0; a < 14; a++) { const t = (a / 14) * Math.PI * 2; ellipsoid(s, [30 + Math.cos(t) * 7, 1.5, 20 + Math.sin(t) * 7], [2, 1.8, 2], a % 2 ? STONE_D : STONE); }
+      for (let x = 25; x <= 35; x++) for (let z = 15; z <= 25; z++) if (Math.hypot(x - 30, z - 20) < 5.5) s.put(x, 0, z, h3(x, 0, z) < 0.5 ? COAL : STONE_D);
+      capsule(s, [26, 1, 18], [34, 2, 22], 1.3, 1.1, COAL); capsule(s, [27, 1, 23], [33, 2, 16], 1.2, 1, WOOD_D);
+      for (const [x0, z0, c, rot] of [[4, 6, RED, 0], [4, 26, BLUE, 0], [46, 4, HAY, 1]]) { // the bedrolls, rumpled
+        const w = rot ? 22 : 10, d = rot ? 10 : 22;
+        for (let x = 0; x < w; x++) for (let z = 0; z < d; z++) { const k = rot ? x : z, top = 2 + (h3(x >> 1, 2, z >> 1) < 0.3 ? 1 : 0); s.box(x0 + x, 0, z0 + z, x0 + x, top, z0 + z, k < 4 ? WHITE : ((x + z) % 6 === 0 ? COAL : c)); }
+      }
+      roundBox(s, [44, 0, 26], [54, 8, 34], 2, WOOD); // a pack
+      for (let x = -7; x <= 7; x++) for (let y = -9; y <= 9; y++) { // the shield, leaning on it
+        const d = (x / 7) ** 2 + (y / 9) ** 2; if (d > 1) continue;
+        const emblem = (Math.abs(x) <= 1 && Math.abs(y) <= 6) || (Math.abs(y + 2) <= 1 && Math.abs(x) <= 4);
+        s.put(49 + x, 12 + y, 37 + r(y * -0.35), d > 0.8 ? IRON_L : (emblem ? GOLD : BLUE));
+      }
+      add("camp_abandoned", s, { footprint: [[0, 0], [1, 0], [2, 0], [0, 1], [1, 1], [2, 1]] });
+    }
+  }
   const shelf2 = new Shape();
   shelf2.box(0, 0, 0, 39, 79, 0, WOOD_D).box(0, 0, 0, 1, 79, 8, WOOD_D).box(38, 0, 0, 39, 79, 8, WOOD_D).box(0, 77, 0, 39, 79, 8, WOOD_D);
   for (let y = 0; y < 80; y += 16) shelf2.box(0, y, 0, 39, y + 1, 8, PLANK_D);

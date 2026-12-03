@@ -30,7 +30,7 @@
 				{"type": "interact", "zone": "susurros", "point": "ruinas_campamento", "label": "QUEST_E3_O_CAMPAMENTO"}
 			]
 		},
-		{"text": "QUEST_E3_S4", "objectives": [{"type": "reach", "zone": "susurros", "point": "puesto", "label": "QUEST_E3_O_PUESTO"}]},
+		{"text": "QUEST_E3_S4", "objectives": [{"type": "talk", "npc": "edda_rook", "dialogue": "espora3_edda_puesto", "label": "QUEST_E3_O_PUESTO"}]},
 		{
 			"text": "QUEST_E3_S5",
 			"objectives": [{"type": "reach", "zone": "susurros", "point": "colonia", "label": "QUEST_E3_O_COLONIA"}],

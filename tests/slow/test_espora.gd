@@ -189,7 +189,10 @@ func test_mission_3() -> void:
 	assert_eq(step.call(), 3, "the ruins read")
 	_calm()
 	_reach("puesto")
-	assert_eq(step.call(), 4, "at the outpost")
+	assert_eq(step.call(), 3, "reaching the outpost is not enough: the lieutenant must be heard")
+	_near("edda_rook")
+	_act("talk_done", ["edda_rook", "espora3_edda_puesto"])
+	assert_eq(step.call(), 4, "Edda heard at the outpost")
 	for i in host.balance.tick_rate * 2:
 		host.tick()
 	assert_eq(_zarzas().size(), 0, "no Mother Briar before her step")

@@ -471,6 +471,7 @@ func _on_interact() -> void:
 		return
 	var point := game.quest_point_near()
 	if point != "":
+		game.free_captive(point)
 		game.client.request_quest("interact", [point])
 		var said := str((game.map.quest_points.get(point, {}) as Dictionary).get("text", ""))
 		if said != "": # Plan 9: what the player finds there (the open graves)

@@ -247,3 +247,11 @@ func test_cave_fills_all_but_galleries_and_rooms() -> void:
 	assert_true(ids.has("cave_wall") or ids.has("cave_wall_big"), "the rock is cave wall")
 	for p: Dictionary in z.margin_pieces:
 		assert_true(str(p.id).begins_with("cave_wall"), "the edge is cave wall too")
+
+
+func test_quest_point_keeps_the_captive_it_frees() -> void:
+	var z := ZoneLayout.load_id("tuneles")
+	var f: Dictionary = z.quest_points.cautivo_1.frees
+	assert_ne(str(f.get("npc", "")), "", "a captive runs out of the cocoon (Plan 9.7)")
+	assert_false((f.get("route", []) as Array).is_empty())
+	assert_eq(z.collision().quest_points.cautivo_1.frees, f)

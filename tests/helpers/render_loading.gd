@@ -25,6 +25,17 @@ const SHOTS := {
 	"cementerio_2": ["cementerio", Vector3(40.0, 2.4, 80.0), Vector3(26.0, 1.2, 56.0), 58.0],
 	"mansion_1": ["mansion", Vector3(23.5, 2.6, 56.0), Vector3(23.5, 1.4, 30.0), 60.0],
 	"mansion_2": ["mansion", Vector3(4.0, 3.0, 36.0), Vector3(12.0, 1.0, 20.0), 60.0],
+	"valle_1": ["valle", Vector3(64.0, 3.4, 10.0), Vector3(64.0, 2.0, 40.0), 58.0],
+	"valle_2": ["valle", Vector3(54.0, 3.0, 80.0), Vector3(60.0, 2.0, 60.0), 58.0],
+	"tuneles_1": ["tuneles", Vector3(36.0, 1.8, 8.0), Vector3(36.0, 1.4, 30.0), 58.0],
+	"tuneles_2": ["tuneles", Vector3(33.0, 2.4, 90.0), Vector3(36.0, 1.4, 78.0), 58.0],
+	"susurros_1": ["susurros", Vector3(56.0, 2.4, 128.0), Vector3(56.0, 2.0, 100.0), 58.0],
+	"susurros_2": ["susurros", Vector3(86.0, 3.2, 86.0), Vector3(83.0, 1.0, 72.0), 58.0],
+	"bastion_1": ["bastion", Vector3(30.0, 3.0, 46.0), Vector3(30.0, 3.0, 20.0), 58.0],
+	"colonia_1": ["colonia", Vector3(10.0, 2.6, 56.0), Vector3(40.0, 2.0, 56.0), 58.0],
+	"hijos_1": ["hijos", Vector3(12.0, 2.6, 39.0), Vector3(40.0, 2.0, 39.0), 58.0],
+	"mycathra_1": ["mycathra", Vector3(56.0, 2.6, 88.0), Vector3(56.0, 3.0, 50.0), 58.0],
+	"palacio_reina_1": ["palacio_reina", Vector3(40.0, 2.6, 124.0), Vector3(40.0, 2.6, 90.0), 58.0],
 }
 
 var _queue: Array = []

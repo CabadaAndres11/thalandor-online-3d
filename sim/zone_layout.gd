@@ -164,7 +164,8 @@ static func from_dict(zone_id: String, d: Dictionary, pieces_path: String = PIEC
 	for qp: Variant in d.get("quest_points", []):
 		if qp is Dictionary and str((qp as Dictionary).get("id", "")) != "":
 			z.quest_points[str(qp.id)] = {"at": _v2i(qp.get("at", [0, 0])), "radius": float(qp.get("radius", 2.0)),
-				"look": str(qp.get("look", "")), "text": str(qp.get("text", ""))}
+				"look": str(qp.get("look", "")), "text": str(qp.get("text", "")),
+				"frees": qp.get("frees", {}) if qp.get("frees") is Dictionary else {}}
 	z.hordes = d.get("hordes", [])
 	z.spawns = d.get("spawns", [])
 	z.torches = d.get("torches", [])

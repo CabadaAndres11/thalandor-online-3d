@@ -38,9 +38,6 @@
 		{"id": "spore_crystals", "at": [57, 74], "rot": 0},
 		{"id": "shroom_glow", "at": [65, 67], "rot": 0},
 		{"id": "root_curtain", "at": [36, 64], "rot": 0},
-		{"id": "cocoon", "at": [11, 36], "rot": 0},
-		{"id": "cocoon", "at": [57, 58], "rot": 0},
-		{"id": "cocoon", "at": [13, 62], "rot": 0},
 		{"id": "stake_palisade", "at": [0, 78], "rot": 0},
 		{"id": "stake_palisade", "at": [2, 78], "rot": 0},
 		{"id": "stake_palisade", "at": [4, 78], "rot": 0},
@@ -85,9 +82,9 @@
 		{"id": "lantern_post", "at": [40, 82], "rot": 0}
 	],
 	"npcs": [{"id": "kaela_vorn", "at": [36, 90], "facing": 0}, {"id": "resistencia_vigia", "at": [35, 81], "facing": 0}],
-	"entries": {"default": [36, 4], "from_valle": [36, 4]},
+	"entries": {"default": [36, 4], "from_valle": [36, 4], "from_susurros": [33, 86]},
 	"respawn": [36, 86],
-	"exits": [{"area": [34, 0, 5, 2], "to": "valle", "entry": "from_tuneles"}],
+	"exits": [{"area": [34, 0, 5, 2], "to": "valle", "entry": "from_tuneles"}, {"area": [34, 94, 5, 2], "to": "susurros", "entry": "from_tuneles"}],
 	"hordes": [
 		{
 			"area": [9, 35, 6, 6],
@@ -134,9 +131,30 @@
 	],
 	"quest_points": [
 		{"id": "tuneles_entrada", "at": [36, 8], "radius": 4},
-		{"id": "cautivo_1", "at": [12, 38], "radius": 2, "look": "sparkle", "text": "QUEST_E2_CAUTIVO_TXT"},
-		{"id": "cautivo_2", "at": [58, 60], "radius": 2, "look": "sparkle", "text": "QUEST_E2_CAUTIVO_TXT"},
-		{"id": "cautivo_3", "at": [14, 64], "radius": 2, "look": "sparkle", "text": "QUEST_E2_CAUTIVO_TXT"},
+		{
+			"id": "cautivo_1",
+			"at": [12, 38],
+			"radius": 2,
+			"look": "sparkle",
+			"text": "QUEST_E2_CAUTIVO_TXT",
+			"frees": {"npc": "aldeano_1", "route": [[12, 30], [16, 22], [34, 20], [36, 46], [36, 77]]}
+		},
+		{
+			"id": "cautivo_2",
+			"at": [58, 60],
+			"radius": 2,
+			"look": "sparkle",
+			"text": "QUEST_E2_CAUTIVO_TXT",
+			"frees": {"npc": "aldeana_anciana_1", "route": [[60, 70], [48, 76], [38, 78]]}
+		},
+		{
+			"id": "cautivo_3",
+			"at": [14, 64],
+			"radius": 2,
+			"look": "sparkle",
+			"text": "QUEST_E2_CAUTIVO_TXT",
+			"frees": {"npc": "aldeano_2", "route": [[22, 72], [32, 77], [35, 80]]}
+		},
 		{"id": "campamento", "at": [36, 80], "radius": 4}
 	],
 	"cave": {
@@ -148,8 +166,14 @@
 			{"points": [[36, 46], [52, 52], [58, 60], [60, 70]], "width": 4},
 			{"points": [[14, 64], [22, 72], [32, 77]], "width": 3},
 			{"points": [[60, 70], [48, 76], [40, 77]], "width": 3},
-			{"points": [[3, 85], [68, 85]], "width": 15}
+			{"points": [[3, 85], [68, 85]], "width": 15},
+			{"points": [[36, 85], [36, 95]], "width": 5}
 		],
 		"rooms": [[36, 18, 5], [12, 38, 5], [62, 36, 6], [36, 46, 7], [8, 58, 5], [14, 64, 4], [58, 60, 5], [60, 70, 6]]
-	}
+	},
+	"story_pieces": [
+		{"id": "cocoon", "at": [11, 36], "rot": 0, "point": "cautivo_1"},
+		{"id": "cocoon", "at": [57, 58], "rot": 0, "point": "cautivo_2"},
+		{"id": "cocoon", "at": [13, 62], "rot": 0, "point": "cautivo_3"}
+	]
 }

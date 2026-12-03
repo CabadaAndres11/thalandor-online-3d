@@ -27,6 +27,7 @@ func _init() -> void:
 	box.add_child(title)
 	_canvas = Control.new()
 	_canvas.draw.connect(_draw_map)
+	_canvas.size_flags_horizontal = Control.SIZE_SHRINK_CENTER # a narrow zone keeps its shape (Plan 9.7)
 	box.add_child(_canvas)
 	var legend := HBoxContainer.new()
 	legend.alignment = BoxContainer.ALIGNMENT_CENTER
@@ -54,6 +55,11 @@ func refresh(texture: Texture2D, marks: Array, zone_name: String) -> void:
 		_canvas.custom_minimum_size = s * minf(MAX_MAP.x / s.x, MAX_MAP.y / s.y)
 	_canvas.queue_redraw()
 	_place()
+
+
+## Where the zone picture is drawn.
+func map_rect() -> Rect2:
+	return _canvas.get_global_rect()
 
 
 func panel_rect() -> Rect2:

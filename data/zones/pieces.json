@@ -961,6 +961,22 @@
 		"shadow": "medium",
 		"range": 90
 	},
+	"statue_knight_broken": {
+		"vox": "res://assets/world/statue_knight_broken.vox",
+		"scale": 0.5,
+		"offset": [0, 0, 0],
+		"footprint": [[0, 0], [1, 0], [0, 1], [1, 1], [0, 2], [1, 2], [0, 3], [1, 3], [0, 4], [1, 4]],
+		"shadow": "medium",
+		"range": 90
+	},
+	"camp_abandoned": {
+		"vox": "res://assets/world/camp_abandoned.vox",
+		"scale": 0.5,
+		"offset": [4, 0, 4],
+		"footprint": [[0, 0], [1, 0], [2, 0], [0, 1], [1, 1], [2, 1]],
+		"shadow": "medium",
+		"range": 90
+	},
 	"bookshelf": {
 		"vox": "res://assets/world/bookshelf.vox",
 		"scale": 0.5,
@@ -2703,7 +2719,7 @@
 		"vox": "res://assets/world/bastion_gate.vox",
 		"scale": 0.5,
 		"offset": [0, -3, 0],
-		"footprint": [[0, 0], [0, 1], [0, 2], [1, 0], [1, 1], [1, 2], [2, 0], [2, 1], [3, 0], [3, 1], [3, 2], [4, 0], [4, 1], [4, 2]],
+		"footprint": [[0, 0], [0, 1], [0, 2], [1, 0], [1, 1], [1, 2], [2, 0], [2, 1], [3, 0], [3, 1], [4, 0], [4, 1], [4, 2], [5, 0], [5, 1], [5, 2]],
 		"shadow": "medium",
 		"range": 90
 	},

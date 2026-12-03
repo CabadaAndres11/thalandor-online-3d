@@ -249,8 +249,8 @@ export function fungalForestPieces(addAny) {
   }
 
   // The Bastion of Vhalor, taken by the spore: a curtain wall (4 cells along x, about 3.5 m,
-  // crenellated, on a rocky footing), a corner tower (3 x 3, about 7 m), the gatehouse (5 cells
-  // along x: two towers and the gate, shut by a membrane of glowing fungus), and the keep
+  // crenellated, on a rocky footing), a corner tower (3 x 3, about 7 m), the gatehouse (6 cells
+  // along x: two towers and a gate two cells wide, shut by a membrane of glowing fungus), and the keep
   // (5 x 5, about 12 m) crowned with a fungal spire, its silhouette seen across the wood.
   const fortify = (s, seed, blobs) => { moss(s, seed, 0.25); drip(s, seed + 1, 0.3); blight(s, blobs); };
   const crenel = (s, x0, x1, z0, z1, y, seed) => {
@@ -287,24 +287,24 @@ export function fungalForestPieces(addAny) {
     mushroom(t, 46, 50, 154, 8, 914, true); mushroom(t, 12, 14, 148, 5, 915);
     add("bastion_tower", t, { footprint: cells(3, 3), range: 240 });
     const g = new Shape();
-    for (const x0 of [0, 60]) for (let y = 0; y < 120; y++) for (let x = x0; x < x0 + 40; x++) for (let z = 0; z < 50; z++) {
+    for (const x0 of [0, 80]) for (let y = 0; y < 120; y++) for (let x = x0; x < x0 + 40; x++) for (let z = 0; z < 50; z++) {
       const b = y < 16 ? 0 : 3;
       if (x < x0 + b || x > x0 + 39 - b || z < b || z > 49 - b) continue;
       if (x > x0 + 8 && x < x0 + 31 && z > 8 && z < 41 && y > 4 && y < 118) continue; // hollow
       g.put(x, y, z, masonry(x, y, z, 921, FORTS));
     }
-    for (const x0 of [0, 60]) crenel(g, x0, x0 + 39, 0, 49, 120, 922);
-    for (let y = 0; y < 100; y++) for (let x = 40; x < 60; x++) for (let z = 6; z < 44; z++) { // the gate between
+    for (const x0 of [0, 80]) crenel(g, x0, x0 + 39, 0, 49, 120, 922);
+    for (let y = 0; y < 100; y++) for (let x = 40; x < 80; x++) for (let z = 6; z < 44; z++) { // the gate between, two cells wide (Plan 9.7)
       if (z > 14 && z < 38 && y > 70 && y < 96) continue;
-      if (y < 60 && Math.hypot(x - 49.5, Math.max(0, y - 52)) < 10 && z > 10) continue;
-      if (y < 68 && z >= 6 && z <= 10 && Math.hypot(x - 49.5, Math.max(0, y - 52)) < 10) { g.put(x, y, z, (h(x >> 1, y >> 1, 0, 923) < 0.3 ? GLOW : (h(x, y, 1, 924) < 0.5 ? PURP_D : PURP))); continue; } // the membrane
+      if (y < 64 && Math.hypot(x - 59.5, Math.max(0, y - 46)) < 19 && z > 10) continue;
+      if (y < 66 && z >= 6 && z <= 10 && Math.hypot(x - 59.5, Math.max(0, y - 46)) < 19) { g.put(x, y, z, (h(x >> 1, y >> 1, 0, 923) < 0.3 ? GLOW : (h(x, y, 1, 924) < 0.5 ? PURP_D : PURP))); continue; } // the membrane
       g.put(x, y, z, masonry(x, y, z, 925, FORTS));
     }
-    crenel(g, 40, 59, 6, 43, 100, 926);
-    for (const x of [36, 60]) for (let y = 74; y < 106; y++) for (let k = 0; k < 4; k++) g.put(x + k, y, 50, y % 8 < 1 ? PURP_D : PURP); // the banners of Mycathra
-    fortify(g, 927, [[49, 40, 46, 22], [10, 30, 50, 14], [90, 60, 50, 14]]);
-    clump(g, 38, 0, 52, 4, 18, 928); clump(g, 62, 0, 52, 4, 18, 929);
-    add("bastion_gate", g, { footprint: cells(5, 3).filter(([x, z]) => !(x === 2 && z === 2)), range: 240 });
+    crenel(g, 40, 79, 6, 43, 100, 926);
+    for (const x of [36, 80]) for (let y = 74; y < 106; y++) for (let k = 0; k < 4; k++) g.put(x + k, y, 50, y % 8 < 1 ? PURP_D : PURP); // the banners of Mycathra
+    fortify(g, 927, [[59, 40, 46, 22], [10, 30, 50, 14], [110, 60, 50, 14]]);
+    clump(g, 38, 0, 52, 4, 18, 928); clump(g, 82, 0, 52, 4, 18, 929);
+    add("bastion_gate", g, { footprint: cells(6, 3).filter(([x, z]) => !((x === 2 || x === 3) && z === 2)), range: 240 });
     const k = new Shape();
     for (let y = 0; y < 200; y++) for (let x = 0; x < 100; x++) for (let z = 0; z < 100; z++) {
       const inset = y < 20 ? 0 : (y < 150 ? 4 : 14);

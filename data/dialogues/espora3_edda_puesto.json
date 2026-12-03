@@ -1,0 +1,13 @@
+{
+	"id": "espora3_edda_puesto",
+	"nodes": {
+		"start": {
+			"lines": [
+				["edda_rook", "DLG_E3_PUESTO_1"],
+				["player", "DLG_E3_PUESTO_2"],
+				["edda_rook", "DLG_E3_PUESTO_3"],
+				["edda_rook", "DLG_E3_PUESTO_4"]
+			]
+		}
+	}
+}
