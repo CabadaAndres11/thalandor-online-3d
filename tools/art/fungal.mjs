@@ -18,10 +18,10 @@ export const F = {
 };
 const { CAP, CAP_D, CAP_L, SPOT, STEM, STEM_D, STEM_L, BLUE, BLUE_D, ROOT, ROOT_D, GILL, EYE, TEETH, MOUTH, WOOD, WOOD_D, BONE, IRON, IRON_D, MOSS } = F;
 export const FUNGAL_PALETTE = {
-  [CAP]: "#b8402e", [CAP_D]: "#8a2a22", [CAP_L]: "#d0604a", [SPOT]: "#ece4d4", [STEM]: "#bcc6cc", [STEM_D]: "#93a6b6",
-  [STEM_L]: "#eef2f2", [BLUE]: "#d8c4a8", [BLUE_D]: "#a8907a", [ROOT]: "#5e8a5a", [ROOT_D]: "#3e6040", [GILL]: "#7a5866",
+  [CAP]: "#b8402e", [CAP_D]: "#8a2a22", [CAP_L]: "#d0604a", [SPOT]: "#ece4d4", [STEM]: "#d8cfc2", [STEM_D]: "#b2a494",
+  [STEM_L]: "#f4eee4", [BLUE]: "#d8c4a8", [BLUE_D]: "#a8907a", [ROOT]: "#5e8a5a", [ROOT_D]: "#3e6040", [GILL]: "#7a5866",
   [EYE]: "#121214", [TEETH]: "#e6dcc0", [MOUTH]: "#2a1218", [WOOD]: "#7a5a38", [WOOD_D]: "#54402a", [BONE]: "#ddd2b4",
-  [IRON]: "#6e6a64", [IRON_D]: "#4a4642", [MOSS]: "#4e7a3e", [GLOW]: "#8fe8ff",
+  [IRON]: "#6e6a64", [IRON_D]: "#4a4642", [MOSS]: "#4e7a3e", [GLOW]: "#f0f0a0",
 };
 const MATS = {
   [CAP]: [CAP, CAP_D, CAP_L], [STEM]: [STEM, STEM_D, STEM_L], [BLUE]: [BLUE, BLUE_D, BLUE], [ROOT]: [ROOT, ROOT_D, ROOT],
@@ -42,7 +42,7 @@ const frontZ = (s, x, y) => { let b = null; for (const [cx, cy, cz] of s.cells.v
 // A mushroom cap: a dome of radius R and height H over (cx, y0, cz), the rim drooping, gills
 // underneath, pale spots (ringed in blue towards the back, as in the sketches). `jag`: a torn,
 // spiky rim and top (the grotesque ones); `tilt`: leans forward (+z) by that many voxels.
-export function cap(s, [cx, y0, cz], R, H, { jag = 0, tilt = 0, spots = 7, seed = 1, blueBack = true } = {}) {
+export function cap(s, [cx, y0, cz], R, H, { jag = 0, tilt = 0, spots = 7, seed = 1, blueBack = false } = {}) {
   for (let y = -2; y <= H; y++) {
     const k = Math.max(0, y) / H;
     let rr = R * Math.sqrt(Math.max(0, 1 - k * k)) + (y < 0 ? -1 + y * 0.5 : 0);

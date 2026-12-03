@@ -32,15 +32,15 @@
 	],
 	"pieces": [
 		{"id": "valley_church", "at": [68, 22], "rot": 0},
-		{"id": "house_burnt_stone", "at": [44, 28], "rot": 90},
-		{"id": "house_stone", "at": [48, 38], "rot": 90},
-		{"id": "house_burnt_timber", "at": [40, 46], "rot": 90},
-		{"id": "house_burnt_timber", "at": [50, 14], "rot": 180},
-		{"id": "barn", "at": [30, 16], "rot": 90},
-		{"id": "house_burnt_log", "at": [82, 38], "rot": 270},
-		{"id": "house_burnt_small", "at": [86, 46], "rot": 270},
-		{"id": "house_burnt_large", "at": [26, 74], "rot": 0},
-		{"id": "house_burnt_stone", "at": [80, 72], "rot": 0},
+		{"id": "house_burnt_stone", "at": [39, 33], "rot": 270},
+		{"id": "house_stone", "at": [43, 43], "rot": 270},
+		{"id": "house_burnt_timber", "at": [35, 52], "rot": 270},
+		{"id": "house_burnt_timber", "at": [44, 9], "rot": 0},
+		{"id": "barn", "at": [24, 23], "rot": 270},
+		{"id": "house_burnt_log", "at": [86, 33], "rot": 90},
+		{"id": "house_burnt_small", "at": [91, 41], "rot": 90},
+		{"id": "house_burnt_large", "at": [27, 81], "rot": 270},
+		{"id": "house_burnt_stone", "at": [85, 77], "rot": 180},
 		{"id": "well", "at": [57, 38], "rot": 0},
 		{"id": "cart", "at": [54, 50], "rot": 90},
 		{"id": "cart", "at": [75, 48], "rot": 0},
@@ -194,7 +194,12 @@
 		{"id": "spore_crystals", "at": [59, 81], "rot": 0},
 		{"id": "mycelium_ground", "at": [48, 84], "rot": 0},
 		{"id": "mycelium_ground", "at": [60, 86], "rot": 0},
-		{"id": "mycelium_ground", "at": [56, 88], "rot": 0}
+		{"id": "mycelium_ground", "at": [56, 88], "rot": 0},
+		{"id": "feast_table", "at": [50, 45], "rot": 0},
+		{"id": "broken_chair", "at": [50, 44], "rot": 0},
+		{"id": "chair", "at": [52, 44], "rot": 180},
+		{"id": "broken_chair", "at": [53, 46], "rot": 90},
+		{"id": "chair", "at": [51, 46], "rot": 0}
 	],
 	"scatter": [
 		{
@@ -276,9 +281,9 @@
 	"torches": [],
 	"quest_points": [
 		{"id": "valle_aldea", "at": [64, 24], "radius": 5},
-		{"id": "casa_vacia", "at": [55, 41], "radius": 2, "look": "sparkle", "text": "QUEST_E1_CASA_TXT"},
+		{"id": "casa_vacia", "at": [51, 47], "radius": 2, "look": "sparkle", "text": "QUEST_E1_CASA_TXT"},
 		{"id": "rastros", "at": [64, 52], "radius": 2, "look": "sparkle", "text": "QUEST_E1_RASTROS_TXT"},
-		{"id": "pozo", "at": [58, 41], "radius": 2, "look": "sparkle", "text": "QUEST_E1_POZO_TXT"},
+		{"id": "pozo", "at": [59, 39], "radius": 2, "look": "sparkle", "text": "QUEST_E1_POZO_TXT"},
 		{"id": "campanario", "at": [70, 38], "radius": 4}
 	],
 	"margin_skip": [[38, 72, 22, 20], [60, 0, 9, 12], [116, 42, 12, 9]]
