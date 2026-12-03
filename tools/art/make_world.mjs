@@ -654,11 +654,15 @@ function stairsDown(closed) {
 
 export function worldPieces() {
   const out = {};
+  // Two pieces sharing an id would silently overwrite one another (Plan 9.7: a Mycathra stall
+  // replaced the capital's), so a repeated id stops the generator.
+  const fresh = (id) => { if (id in out) throw new Error(`world piece "${id}" defined twice`); };
   const add = (id, shape, opts = {}) => {
+    fresh(id);
     out[id] = { shape, ...opts };
     out[id].footprint = opts.footprint ?? footprintOf(out[id]);
   };
-  const addHouse = (id, h) => { out[id] = { ...h, scale: 1 }; };
+  const addHouse = (id, h) => { fresh(id); out[id] = { ...h, scale: 1 }; };
   addHouse("house_small", houseParts(6, 6, (f) => { bed(f, 1, 1); table(f, 4, 1); chest(f, 4, 4); }));
   addHouse("house_large", houseParts(8, 7, (f) => {
     bed(f, 1, 1); bed(f, 2, 1); table(f, 4, 3, 2); hearth(f, 6, 1); shelf(f, 6, 5);

@@ -896,7 +896,7 @@
 	"market_stall": {
 		"vox": "res://assets/world/market_stall.vox",
 		"scale": 0.5,
-		"offset": [-6, -2, -18],
+		"offset": [0, 0, 0],
 		"footprint": [[0, 0], [1, 0]],
 		"shadow": "medium",
 		"range": 90
@@ -2393,8 +2393,8 @@
 	"root_pillar": {
 		"vox": "res://assets/world/root_pillar.vox",
 		"scale": 0.5,
-		"offset": [-15, -7, -14],
-		"footprint": [[0, 0], [0, 1], [1, 0], [1, 1]],
+		"offset": [-1, -2, -1],
+		"footprint": [[0, 0]],
 		"shadow": "medium",
 		"range": 90
 	},
@@ -2584,7 +2584,7 @@
 	"root_arch": {
 		"vox": "res://assets/world/root_arch.vox",
 		"scale": 0.5,
-		"offset": [-4, -7, -2],
+		"offset": [-1, -5, -1],
 		"footprint": [[0, 0], [3, 0]],
 		"shadow": "medium",
 		"range": 90
@@ -2836,6 +2836,30 @@
 		"range": 90
 	},
 	"memory_pool": {"vox": "res://assets/world/memory_pool.vox", "scale": 0.5, "offset": [0, 0, 0], "footprint": [[1, 1]], "shadow": "medium", "range": 90},
+	"myc_root_pillar": {
+		"vox": "res://assets/world/myc_root_pillar.vox",
+		"scale": 0.5,
+		"offset": [-15, -7, -14],
+		"footprint": [[0, 0], [0, 1], [1, 0], [1, 1]],
+		"shadow": "medium",
+		"range": 90
+	},
+	"myc_root_arch": {
+		"vox": "res://assets/world/myc_root_arch.vox",
+		"scale": 0.5,
+		"offset": [-4, -7, -2],
+		"footprint": [[0, 0], [3, 0]],
+		"shadow": "medium",
+		"range": 90
+	},
+	"myc_market_stall": {
+		"vox": "res://assets/world/myc_market_stall.vox",
+		"scale": 0.5,
+		"offset": [-6, -2, -18],
+		"footprint": [[0, 0], [1, 0]],
+		"shadow": "medium",
+		"range": 90
+	},
 	"spore_archive": {
 		"vox": "res://assets/world/spore_archive.vox",
 		"scale": 0.5,

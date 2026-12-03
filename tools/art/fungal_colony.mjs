@@ -205,7 +205,7 @@ export function fungalColonyPieces(addAny) {
     const s = new Shape();
     braid(s, [20, 0, 20], [20, 280, 20], 14, 1301);
     for (let k = 0; k < 7; k++) { const a = (k / 7) * Math.PI * 2; capsule(s, [20, 14, 20], [20 + Math.cos(a) * 26, 0, 20 + Math.sin(a) * 26], 5, 2, k % 2 ? ROOT : ROOT_D); capsule(s, [20, 260, 20], [20 + Math.cos(a + 0.4) * 34, 300, 20 + Math.sin(a + 0.4) * 34], 4, 1.5, ROOT_D); }
-    add("root_pillar", s, { footprint: cells(2, 2), range: 300 });
+    add("myc_root_pillar", s, { footprint: cells(2, 2), range: 300 });
   }
   // An arch of roots over a road (4 cells along x, about 6 m), little caps along its crown.
   {
@@ -218,7 +218,7 @@ export function fungalColonyPieces(addAny) {
     braid(s, [8, 0, 10], [8, 40, 10], 12, 1303); braid(s, [72, 0, 10], [72, 40, 10], 12, 1304);
     for (let i = 1; i < 10; i++) { const t = (i / 10) * Math.PI; capsule(s, [40 - Math.cos(t) * 32, Math.sin(t) * 150 + 6, 10], [40 - Math.cos(t) * 32, Math.sin(t) * 150 + 12, 10], 1, 1, PALE); ellipsoid(s, [40 - Math.cos(t) * 32, Math.sin(t) * 150 + 13, 10], [4, 2, 4], i % 3 ? KCAP : GLOW); }
     for (let i = 0; i < 6; i++) { const t = 0.5 + i * 0.4; capsule(s, [40 - Math.cos(t) * 32, Math.sin(t) * 150 - 6, 10], [40 - Math.cos(t) * 32, Math.sin(t) * 150 - 26, 10], 0.8, 0.5, VEIN); } // hanging threads
-    add("root_arch", s, { footprint: [[0, 0], [3, 0]], range: 220 });
+    add("myc_root_arch", s, { footprint: [[0, 0], [3, 0]], range: 220 });
   }
   // A market stall (2 x 1 cells): a counter of stem-wood under a wide cap canopy on one stem,
   // baskets of glowing mushrooms, spore-pods in a net.
@@ -228,7 +228,7 @@ export function fungalColonyPieces(addAny) {
     capsule(s, [20, 0, 2], [20, 52, 2], 2.5, 2, PALE);
     for (let x = -6; x <= 46; x++) for (let z = -18; z <= 26; z++) { const d = Math.hypot((x - 20) / 26, (z - 4) / 22); if (d <= 1) { const y = 50 + Math.round((1 - d * d) * 8); s.box(x, y - 1, z, x, y, z, d > 0.9 ? KCAP_D : (h(x >> 2, 0, z >> 2, 1305) < 0.2 ? KCAP_L : KCAP)); if (d > 0.7 && (Math.round(Math.atan2(z - 4, x - 20) * 10) % 2 === 0)) s.put(x, y - 2, z, GLOW); } }
     for (const x of [7, 19, 31]) { s.box(x - 4, 15, 6, x + 4, 18, 13, ROOT_D); for (let k = 0; k < 6; k++) ellipsoid(s, [x - 3 + (k % 3) * 3, 20, 7 + (k >> 1) * 2], [1.6, 1.4, 1.6], k % 2 ? GLOW : PURP_L); }
-    add("market_stall", s, { footprint: cells(2, 1), range: 140, palette: KIN });
+    add("myc_market_stall", s, { footprint: cells(2, 1), range: 140, palette: KIN });
   }
   // The spore archive (3 x 1 cells, about 5 m): a wall of honeycomb cells grown from the stem of a
   // shelf fungus, each holding a glowing pod - Mycathra's memories, kept like books.

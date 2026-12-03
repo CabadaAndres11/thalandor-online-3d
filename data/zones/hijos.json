@@ -75,7 +75,7 @@
 		{"id": "fungal_spire", "at": [86, 6], "rot": 0},
 		{"id": "blight_focus", "at": [78, 16], "rot": 0},
 		{"id": "colony_veins", "at": [76, 8], "rot": 0},
-		{"id": "root_arch", "at": [80, 74], "rot": 0}
+		{"id": "myc_root_arch", "at": [80, 74], "rot": 0}
 	],
 	"scatter": [
 		{
