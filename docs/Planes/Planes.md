@@ -1,6 +1,6 @@
 ---
 tags: [plan, indice]
-actualizado: 2026-11-27
+actualizado: 2026-12-03
 ---
 
 # Planes de desarrollo
@@ -40,13 +40,13 @@ Cada plan de la [[14 Hoja de ruta]] tiene su **spec** (diseño acordado) y su **
 | 8.3e · Cuerpos de hombre y mujer | Publicado (0.17.0) |
 | 8.3g · Árbol de talentos en anillos | Publicado (0.17.0) |
 | 8.3h · Kit elemental del mago y Venenero | Publicado (0.17.1) |
-| 9 · La mansión zombie (primera misión secundaria; siguen 9.1, 9.2…) | Hecho (0.18.0, sin publicar; [[Plan 9 — La mansión zombie (spec)|spec]], [[Plan 9 — La mansión zombie (plan)|plan]]) |
-| 9.2 · La aldea goblin (segunda misión secundaria) | Implementado, pendiente de prueba ([[Plan 9.2 — La aldea goblin (spec)|spec]], [[Plan 9.2 — La aldea goblin (plan)|plan]]) |
-| 9.3 · Bestiario y «Hilo de araña» (slime, cocodrilo, arañas; taller de Ilsa y nido del camino) | Implementado, pendiente de prueba |
-| 9.4 · El Reino Bajo la Espora: Valle y Túneles (misiones 1–2 del arco) | Implementado, pendiente de prueba ([[Plan 9.4 — El Reino Bajo la Espora, Valle (spec)|spec]]) |
-| 9.5 · El Reino Bajo la Espora: Bosque de los Susurros y Bastión de Vhalor (misiones 3–4) | Implementado, pendiente de prueba ([[Plan 9.5 — El Reino Bajo la Espora, Bosque y Bastión (spec)|spec]]) |
-| 9.6 · El Reino Bajo la Espora: la Colonia y los Hijos del Micelio (misiones 5–7) | Implementado, pendiente de prueba ([[Plan 9.6 — El Reino Bajo la Espora, Colonia e Hijos (spec)|spec]]) |
-| 9.7 · El Reino Bajo la Espora: Mycathra (misiones 8–10) | Implementado, pendiente de prueba ([[Plan 9.7 — El Reino Bajo la Espora, Mycathra (spec)|spec]]) |
+| 9 · La mansión zombie (primera misión secundaria) | Hecho (0.18.0) |
+| 9.2 · La aldea goblin (segunda misión secundaria) | Hecho (0.18.0) |
+| 9.3 · Bestiario y «Hilo de araña» (slime, cocodrilo, arañas; taller de Ilsa y nido del camino) | Hecho (0.18.0) |
+| 9.4 · El Reino Bajo la Espora: Valle y Túneles (misiones 1–2 del arco) | Hecho (0.18.0) |
+| 9.5 · El Reino Bajo la Espora: Bosque de los Susurros y Bastión de Vhalor (misiones 3–4) | Hecho (0.18.0) |
+| 9.6 · El Reino Bajo la Espora: la Colonia y los Hijos del Micelio (misiones 5–7) | Hecho (0.18.0) |
+| 9.7 · El Reino Bajo la Espora: Mycathra (misiones 8–10) | Hecho (0.18.0) |
 | 10 · Secretos: clases, habilidades ocultas y títulos | Pendiente |
 | 11 · Oficios y materiales | Pendiente |
 | 12 · Sistema de objetos nuevo | Pendiente |

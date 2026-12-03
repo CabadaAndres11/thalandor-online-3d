@@ -7,7 +7,10 @@
 3. **Aviso de Windows (SmartScreen):** el juego no está firmado. Pulsa **Más información → Ejecutar de todas formas**.
 4. Pulsa **Jugar**. Se abre **Tus personajes**: crea uno con **Crear** (nombre, raza y aspecto). Empiezas como **aldeano** en el prólogo, que es el tutorial: la clase se elige durante el asalto a la aldea.
 
-### Novedades de la 0.18.0: la mansión zombie
+### Novedades de la 0.18.0: la mansión zombie, la aldea goblin y el Reino Bajo la Espora
+- **Arco «El Reino Bajo la Espora»** (diez misiones): la Aldea de Valdecampana y su campanero, los túneles ramificados de la Resistencia, el Bosque de los Susurros y la Madre Zarza, el Bastión de Vhalor, la Colonia, los Hijos del Micelio y la ciudad de Mycathra hasta el palacio de la Reina. Cautivos que salen de sus capullos, enemigos seta y jefes nuevos.
+- **Segunda misión secundaria, «La aldea goblin»**, y **«Hilo de araña»**: slime, cocodrilo y arañas, el taller de Ilsa y el nido del camino.
+- **Pantallas de carga** nuevas para todas estas zonas; el mapa (M) respeta la forma de las zonas estrechas.
 - **Primera misión secundaria, «La mansión zombie»** (niveles 10–15): al principio del bosque, un noble herido te cuenta que los muertos han tomado su mansión. Sigue el desvío al norte hasta el **cementerio de los Velmont**: acaba con los zombies, examina las tumbas abiertas, derrota a los dos **Heraldos Zombie** de la puerta y entra en la **mansión** para enfrentarte a la **Reina de los No Muertos** (proyectiles verdes, invoca zombies y pudre el suelo). Da un nivel entero y oro al instante, sin entregarla.
 - **Enemigos nuevos:** Zombie, Heraldo Zombie (carga avisada) y Reina de los No Muertos. Tras la misión, todos reaparecen para farmear: zombies al minuto, Heraldos a los 3 minutos y la Reina a los 5.
 - **Historia:** el enemigo del asalto a la aldea es ahora un acólito sin nombre.

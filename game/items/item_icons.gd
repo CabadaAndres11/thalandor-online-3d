@@ -113,6 +113,9 @@ func _ready() -> void:
 
 
 func _process(_delta: float) -> void:
+	if DisplayServer.get_name() == "headless": # no renderer: icons stay blank
+		_queue.clear()
+		return
 	if _waiting != "":
 		var img := _viewport.get_texture().get_image()
 		if img != null and not img.is_empty():
