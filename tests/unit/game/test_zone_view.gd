@@ -381,3 +381,16 @@ func test_fewer_details_at_low() -> void:
 	var lo: ZoneView = add_child_autofree(ZoneView.new())
 	lo.build(_meadow(), GraphicsQuality.LOW)
 	assert_lt(lo.decor.size(), hi.decor.size() * 0.6)
+
+
+func test_hidden_light_has_no_torch_model() -> void:
+	var arena: ZoneView = autofree(ZoneView.new())
+	var l := layout.duplicate()
+	l["torches"] = [{"at": [2, 1], "light": 2.5, "color": "#80ffc0"}]
+	arena.build(ZoneLayout.from_dict("t", l))
+	assert_eq(arena.torches.size(), 1)
+	var t: Torch = arena.torches[0]
+	assert_false(t.model.visible)
+	assert_false(t.flame.visible)
+	assert_almost_eq(t.light.position.y, 2.5, 0.001)
+	assert_eq(t.light.light_color, Color("#80ffc0"))

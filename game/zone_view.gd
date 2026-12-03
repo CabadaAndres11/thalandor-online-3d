@@ -764,12 +764,30 @@ func _add_torches(cells: Array) -> void:
 		if cell is Dictionary and (cell as Dictionary).has("wall"):
 			_add_wall_torch(root, cell)
 			continue
+		if cell is Dictionary and (cell as Dictionary).has("light"):
+			_add_hidden_light(root, cell)
+			continue
 		if not (cell is Array and cell.size() >= 2):
 			continue
 		var torch := Torch.new()
 		torch.position = Vector3(float(cell[0]) + 0.5, layout.height_at(float(cell[0]) + 0.5, float(cell[1]) + 0.5), float(cell[1]) + 0.5)
 		root.add_child(torch)
 		torches.append(torch)
+
+
+## A light with no torch to show (Plan 9.7, the Queen's palace): {"at": [x, z], "light": height,
+## "color": "#rrggbb"}, the glow of a brazier or a candelabrum that is a piece of its own.
+func _add_hidden_light(root: Node3D, spec: Dictionary) -> void:
+	var at := ZoneLayout._v2i(spec.get("at", [0, 0]))
+	var torch := Torch.new()
+	torch.model.visible = false
+	torch.flame.visible = false
+	torch.light.position.y = float(spec.get("light", 2.0))
+	if spec.has("color"):
+		torch.light.light_color = Color(str(spec.color))
+	torch.position = Vector3(at.x + 0.5, layout.height_at(at.x + 0.5, at.y + 0.5), at.y + 0.5)
+	root.add_child(torch)
+	torches.append(torch)
 
 
 ## Where a wall torch's flame burns over its bracket (the wall_torch piece): this far out

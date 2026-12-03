@@ -1,14 +1,14 @@
 {
-	"sun": {"color": "#fff4e0", "energy": 0.75, "elevation": 58, "azimuth": -30, "shadows": true},
-	"sky": {"color": "#10261c"},
-	"ambient": {"color": "#e8f4ea", "energy": 0.55},
-	"fog": {"color": "#1e3a2c", "density": 0.003, "height": 2, "height_density": 0.1, "volumetric_density": 0.0015, "volumetric_albedo": "#c8ffe0"},
-	"tonemap": {"mode": "aces", "exposure": 0.95},
-	"glow": {"intensity": 0.9, "threshold": 0.85, "bloom": 0.08},
-	"ssao": {"radius": 1.3, "intensity": 1.6},
-	"color": {"brightness": 1, "contrast": 1.08, "saturation": 1.15},
+	"sun": {"color": "#d8ffe8", "energy": 0.12, "elevation": 75, "azimuth": -30, "shadows": true},
+	"sky": {"color": "#030604"},
+	"ambient": {"color": "#a8b8b0", "energy": 0.28},
+	"fog": {"color": "#06100a", "density": 0.014, "height": 3, "height_density": 0.35, "volumetric_density": 0.006, "volumetric_albedo": "#b0ffd0"},
+	"tonemap": {"mode": "aces", "exposure": 1.1},
+	"glow": {"intensity": 1.5, "threshold": 0.6, "bloom": 0.16},
+	"ssao": {"radius": 1.4, "intensity": 2},
+	"color": {"brightness": 1, "contrast": 1.12, "saturation": 1.15},
 	"ssr": false,
-	"dof": {"distance": 28, "amount": 0.04},
-	"particles": {"type": "dust", "amount": 120, "color": "#c8ffe0"},
-	"torches": {"energy": 0.9}
+	"dof": {"distance": 26, "amount": 0.05},
+	"particles": {"type": "dust", "amount": 240, "color": "#b0ffd0"},
+	"torches": {"energy": 1.4}
 }
