@@ -35,6 +35,7 @@ Cada decisión importante tiene su nota (plantilla **Decisión**). Las pendiente
 - [[D-023 Arco de la Espora en zonas propias]]
 - [[D-024 Estilo HD-2D con sprites propios de 24×32]]
 - [[D-025 Arena eliminada]]
+- [[D-026 Personajes con sprites LPC y contorno propio]]
 
 ---
 ← [[00 Inicio|Inicio]]

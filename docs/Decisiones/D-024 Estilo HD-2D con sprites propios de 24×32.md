@@ -2,7 +2,7 @@
 tags: [decision]
 id: D-024
 fecha: 2026-12-03
-estado: aceptada
+estado: sustituida en parte por D-026
 ---
 # D-024 · Estilo HD-2D con sprites propios de 24×32
 

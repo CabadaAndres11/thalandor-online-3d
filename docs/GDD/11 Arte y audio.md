@@ -9,11 +9,11 @@ actualizado: 2026-12-03
 ## Guía de estilo HD-2D **[Diseñado]** ([[D-024 Estilo HD-2D con sprites propios de 24×32]])
 Sustituye al estilo vóxel. Referencia: Dragon Quest I-II y III HD-2D. Prototipo: `prototypes/hd2d` (aldea y salón del trono).
 
-- **Personajes y monstruos:** sprites pixel art de **24×32 px** (monstruos grandes y jefes, múltiplos de 24 px), billboards sobre el mundo 3D, con sombra.
-  - Proporciones **estilizadas, unas 3 cabezas**, con **brazos propios** (capa aparte para sujetar armas y lanzar).
-  - **Contorno oscuro** casi negro, teñido del color de cada zona; luz desde arriba a la izquierda; 3-4 tonos por material.
-  - **4 direcciones** (abajo, arriba, lado; el otro lado en espejo).
-  - **Animación media:** andar 6 fotogramas, ataques 4-5, esquiva, conjuro, daño y muerte.
+- **Personajes:** sprites **LPC** por capas en fotogramas de 64×64 (figura de unos 32×48 px), 4 direcciones y sus animaciones de serie, billboards sobre el mundo 3D, con sombra ([[D-026 Personajes con sprites LPC y contorno propio]]).
+  - **Contorno negro** de 1 px añadido en el juego sobre el personaje montado; las hojas LPC no se tocan.
+  - Monstruos: pendiente de decidir (LPC tiene algunos cuerpos de monstruo; el resto, por decidir).
+  - **4 direcciones** dibujadas (sin espejo).
+  - **Animaciones de LPC:** andar, correr, reposo, reposo de combate, espadazo, estocada, conjuro, disparo, daño, salto, sentarse, emoción y trepar. Las clases y habilidades se ajustan a ellas.
   - **Por capas:** cuerpo, cabeza, pelo, ropa, armadura, armas y escudo, cada una con su paleta; el equipo se ve puesto.
 - **Escenario:** geometría 3D con **texturas HD generadas por código** (albedo + mapa de normales, unos 256 px por metro): suelos mezclados con máscara de bordes irregulares, piedra, madera, tejados, mármol y tejidos. Los objetos grandes (estatuas, muebles, trono) son modelos 3D con esas texturas; vegetación como billboards HD.
 - **Luz y posproceso:** colores saturados; profundidad de campo arriba y abajo (efecto maqueta); bloom; oclusión ambiental; niebla volumétrica en interiores; braseros, antorchas y ventanas como luces principales.
