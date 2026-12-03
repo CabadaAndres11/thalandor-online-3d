@@ -2,11 +2,11 @@
 	"id": "micelia_caida",
 	"skippable": true,
 	"stage": "here",
-	"actors": {"yo": {"player": true, "at": [32.5, 21.5], "facing": 180}, "reina": {"monster": "reina_micelia", "at": [32.5, 16.5], "facing": 0}},
+	"actors": {"yo": {"player": true, "at": [40.5, 34.5], "facing": 180}, "reina": {"monster": "reina_micelia", "at": [40.5, 29.5], "facing": 0}},
 	"tracks": [
 		[
-			{"camera": {"at": [39, 6.5, 25.5], "look": [32.5, 3.4, 17.5], "fov": 46}, "time": 0},
-			{"camera": {"at": [36.5, 5, 22.5], "look": [32.5, 3.6, 17]}, "time": 26, "ease": "in_out"}
+			{"camera": {"at": [47, 6.5, 38.5], "look": [40.5, 3.4, 30.5], "fov": 46}, "time": 0},
+			{"camera": {"at": [44.5, 5, 35.5], "look": [40.5, 3.6, 30]}, "time": 26, "ease": "in_out"}
 		],
 		[
 			{"fade": "in", "time": 0.6},
