@@ -2,7 +2,7 @@
 tags: [plan]
 plan: HD-0
 fecha: 2026-12-03
-estado: en revisión
+estado: obsoleto (ver D-027; rehacer)
 ---
 # Plan HD-0 — Cimientos HD-2D: plan de implementación
 

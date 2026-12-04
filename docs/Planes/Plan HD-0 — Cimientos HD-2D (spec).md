@@ -2,7 +2,7 @@
 tags: [plan, spec]
 plan: HD-0
 fecha: 2026-12-03
-estado: aprobada
+estado: obsoleta (personajes por capas descartados en D-027; rehacer)
 ---
 # Plan HD-0 — Cimientos HD-2D: diseño
 

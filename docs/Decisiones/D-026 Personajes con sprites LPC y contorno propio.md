@@ -2,7 +2,7 @@
 tags: [decision]
 id: D-026
 fecha: 2026-12-03
-estado: aceptada
+estado: sustituida por D-027
 ---
 # D-026 · Personajes con sprites LPC y contorno propio
 

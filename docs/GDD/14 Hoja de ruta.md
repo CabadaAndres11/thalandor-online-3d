@@ -1,7 +1,7 @@
 ---
 tags: [gdd]
 estado: diseñado
-actualizado: 2026-12-03
+actualizado: 2026-12-04
 ---
 
 # 14. Hoja de ruta **[En curso]** (revisada el 2026-12-03, tras la 0.18.0)
@@ -27,8 +27,8 @@ El juego pasa de vóxel a HD-2D ([[D-024 Estilo HD-2D con sprites propios de 24�
 
 | Tramo | Contenido |
 |---|---|
-| HD-0 · Cimientos | Sprites por capas 24×32 con animación de 6 fotogramas, texturas HD y modelos 3D por código, cámara y posproceso, visor y láminas de revisión; cuerpos de hombre y mujer y cabezas de las 5 razas |
-| HD-1 · Héroes e interfaz | Creación de personaje y pantalla de inicio; las 5 clases con su equipo visible y los VFX de sus habilidades; Brann y el muñeco; **toda la interfaz** (HUD, menús, inventario, diálogos con retratos, mapa) |
+| HD-0 · Cimientos | Protagonista fijo de 64×96 con sus animaciones básicas en 4 vistas ([[D-027 Protagonista fijo con animaciones generadas por IA]]); texturas HD y modelos 3D por código, cámara y posproceso, visor y láminas de revisión. *Spec y plan por rehacer.* |
+| HD-1 · Héroes e interfaz | Resto de animaciones del protagonista (ataques por arma, conjuros, esquiva, daño, muerte) y los VFX de las habilidades; pantalla de inicio; Brann y el muñeco; **toda la interfaz** (HUD, menús, inventario, diálogos con retratos, mapa). La creación de personaje y el equipo visible quedan en duda ([[15 Decisiones abiertas]]) |
 | HD-2 · Prólogo | Aldea (sus tres momentos) y bosque; aldeanos, culto, sabuesos, jabalíes y lobos; escenas del prólogo |
 | HD-3 · Capital | Camino, capital, palacio y cripta; ciudadanos, rey y corte, caravana, bandidos y arañas |
 | HD-4 · Secundarias | Cementerio, mansión y aldea goblin; zombis, ratas, heraldo y reina no muertos, goblins, rey goblin, ogro, trasgos, limo y cocodrilo |

@@ -18,7 +18,7 @@ RPG de acción 3D vóxel con cámara isométrica para jugar online con hasta 4 a
 7. **Interfaz sin scroll:** ninguna ventana puede necesitar scroll a 1280×720; si se llena, se reparte en otra ventana con su propia tecla.
 8. **Idioma:** textos del juego y documentación en español (textos del juego en archivos de datos); código y commits en inglés.
 9. **Contenido como datos** en `data/`; añadir contenido no debe requerir tocar las reglas en `sim/`.
-10. **Repositorio público** en GitHub; commits con el email personal del usuario.
+10. **Repositorio privado** en GitHub (valen assets con licencia no redistribuible); commits con el email personal del usuario.
 
 ## Flujo de trabajo (ahorrar tiempo y tokens)
 - **Tests en tres niveles:** mientras se trabaja, solo los scripts de lo que se toca (`./run_tests.sh res://tests/.../test_x.gd`, segundos); antes de cada commit, la suite rápida (`./run_tests.sh`, ~2 min: `tests/unit` y `tests/integration`); la completa (`./run_tests.sh --all`, ~5,5 min, añade `tests/slow`) solo antes de publicar y en CI, en segundo plano. Los tests de más de ~5 s van en `tests/slow/`.

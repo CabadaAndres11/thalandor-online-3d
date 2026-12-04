@@ -1,7 +1,7 @@
 ---
 tags: [gdd]
 estado: diseñado
-actualizado: 2026-11-27
+actualizado: 2026-12-04
 ---
 
 # 15. Decisiones abiertas **[Abierto]**
@@ -26,6 +26,11 @@ actualizado: 2026-11-27
 ## Cerradas con el Plan 4
 - Mejoras del nivel 50: [[D-013 Mejoras del nivel 50 revisadas]].
 - Dónde se reinicia y se elige mejora (provisional): [[D-012 Brann como instructor provisional y arena que escala]].
+- **Tras el protagonista fijo ([[D-027 Protagonista fijo con animaciones generadas por IA]]):**
+  - ¿Se mantienen las 5 clases, y qué armas lleva el protagonista en cada una? (antes se decidió mantenerlas).
+  - ¿Qué pasa con la creación de personaje, las razas ([[D-016 Razas solo de aspecto con cabeza propia]]) y los otros jugadores del cooperativo (¿clones del protagonista?).
+  - Lista cerrada de animaciones por familia de arma.
+  - Enemigos humanoides (goblins, zombis, limos, sectarios): fuente pendiente.
 
 ---
 ← [[00 Índice del GDD|Índice del GDD]]
