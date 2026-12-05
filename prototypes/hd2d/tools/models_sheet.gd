@@ -54,15 +54,18 @@ func _initialize() -> void:
 			r.body.rotation.y = deg_to_rad(c[2])
 			r.frozen = true
 	var cam := Camera3D.new()
-	cam.fov = 40
+	cam.fov = 40 if not OS.get_cmdline_user_args().has("cerca") else 12
 	w.add_child(cam)
-	cam.look_at_from_position(Vector3(0, 3.6, 8.2), Vector3(0, 0.55, 0))
+	if OS.get_cmdline_user_args().has("cerca"):
+		cam.look_at_from_position(Vector3(-3.2, 2.6, 6.0), Vector3(-3.2, 1.1, -1.7))
+	else:
+		cam.look_at_from_position(Vector3(0, 3.6, 8.2), Vector3(0, 0.55, 0))
 
 
 func _process(_delta: float) -> bool:
 	frames += 1
 	if frames == 20:
 		var out: String = OS.get_cmdline_user_args()[0]
-		root.get_texture().get_image().save_png("%s/modelos_lamina.png" % out)
+		root.get_texture().get_image().save_png("%s/modelos_%s.png" % [out, "cerca" if OS.get_cmdline_user_args().has("cerca") else "lamina"])
 		return true
 	return false

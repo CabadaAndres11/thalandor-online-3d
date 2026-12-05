@@ -65,6 +65,10 @@ func setup(id: String, models: Dictionary, anims: Dictionary, mat_fn := Callable
 		mi.position = _v(p.at)
 		if p.has("rot"):
 			mi.rotation_degrees = _v(p.rot)
+		if p.shape == "sphere" and p.size.size() == 3:
+			mi.scale = _v(p.size)
+		elif p.has("scale"):
+			mi.scale = _v(p.scale)
 		mi.material_override = _material(p.mat, mat_fn)
 		mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_ON
 		joints[p.joint].add_child(mi)
@@ -85,20 +89,34 @@ func _mesh(shape: String, s: Array) -> Mesh:
 			var pr := PrismMesh.new()
 			pr.size = _v(s)
 			return pr
-		"sphere":
+		"sphere":  # [diameter] or ellipsoid [dx, dy, dz] (scaled by the part)
 			var sp := SphereMesh.new()
-			sp.radius = s[0]
-			sp.height = s[0] * 2.0
-			sp.radial_segments = 10
-			sp.rings = 6
+			sp.radius = 0.5 if s.size() == 3 else s[0]
+			sp.height = 1.0 if s.size() == 3 else s[0] * 2.0
+			sp.radial_segments = 16
+			sp.rings = 10
 			return sp
 		"cylinder":
 			var c := CylinderMesh.new()
 			c.top_radius = s[0]
 			c.bottom_radius = s[0]
 			c.height = s[1]
-			c.radial_segments = 10
+			c.radial_segments = 16
 			return c
+		"cone":  # [bottom radius, top radius, height]
+			var cn := CylinderMesh.new()
+			cn.bottom_radius = s[0]
+			cn.top_radius = s[1]
+			cn.height = s[2]
+			cn.radial_segments = 16
+			return cn
+		"capsule":  # [radius, total height]
+			var cp := CapsuleMesh.new()
+			cp.radius = s[0]
+			cp.height = maxf(s[1], s[0] * 2.0)
+			cp.radial_segments = 16
+			cp.rings = 6
+			return cp
 	push_error("unknown shape " + shape)
 	return BoxMesh.new()
 

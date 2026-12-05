@@ -4,7 +4,7 @@
 import { readFileSync } from "node:fs";
 const M = JSON.parse(readFileSync(new URL("../data/models.json", import.meta.url)));
 const A = JSON.parse(readFileSync(new URL("../data/anims.json", import.meta.url)));
-const SHAPES = { box: 3, prism: 3, sphere: 1, cylinder: 2 };
+const SHAPES = { box: [3], prism: [3], sphere: [1, 3], cylinder: [2], capsule: [2], cone: [3] };
 const errors = [];
 for (const [id, m] of Object.entries(M.models)) {
   const sk = M.skeletons[m.skeleton];
@@ -22,7 +22,7 @@ for (const [id, m] of Object.entries(M.models)) {
   }
   for (const [i, p] of m.parts.entries()) {
     if (!J[p.joint]) errors.push(`${id}: part ${i} on unknown joint ${p.joint}`);
-    if (SHAPES[p.shape] !== p.size?.length) errors.push(`${id}: part ${i} bad shape/size ${p.shape}`);
+    if (!SHAPES[p.shape]?.includes(p.size?.length)) errors.push(`${id}: part ${i} bad shape/size ${p.shape}`);
     if (!/^#[0-9a-f]{6}$/i.test(p.mat) && typeof p.mat !== "string") errors.push(`${id}: part ${i} bad material`);
   }
   const set = A[m.anims];
