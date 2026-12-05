@@ -10,7 +10,7 @@ const CAM_OFFSET := Vector3(0, 7.5, 12.5)
 const PROPS := {
 	"well": ["well", [1.0, 1.0]], "cart": ["cart", [1.6, 0.6]], "crates": ["crates", [1.2, 0.6]],
 	"stump": ["stump", [0.6, 0.4]], "rock_large": ["rock", [1.2, 0.6]], "rock_small": ["rock", [0.8, 0.4]],
-	"feast_table": ["table", [2.2, 0.5]], "lantern_post": ["lantern", [0.3, 0.3]], "fence": ["fence", [2.0, 0.2]],
+	"feast_table": ["table", [2.2, 0.9]], "lantern_post": ["lantern", [0.3, 0.3]], "fence": ["fence", [2.0, 0.2]],
 	"trough": ["trough", [1.8, 0.4]], "garland": ["garland", [0.0, 0.0]],
 }
 
@@ -26,7 +26,7 @@ var player: Actor
 var npcs := {}  # id -> Actor
 var npc_targets := {}  # id -> Vector3
 var wanderers: Array = []  # [actor, home, target, wait]
-var dummy: Sprite3D
+var dummy: Node3D
 var dummy_shake := 0.0
 var camera: Camera3D
 var markers: Array[Label3D] = []
@@ -260,9 +260,7 @@ func _build_piece(p: Dictionary) -> void:
 		var pos := Vector3(at.x, 0, at.y)
 		if id == "fence":
 			pos = Vector3(at.x + (0.0 if rot == 90 else 1.0), 0, at.y + (1.0 if rot == 90 else 0.0))
-		var s := _prop(def[0], pos)
-		if id == "fence" and rot == 90:
-			s.rotation_degrees.y = 90
+		_prop3d(id, pos, rot)
 		if id == "lantern_post":
 			_lamp(pos + Vector3(0, 2.2, 0.1), true)
 		var c: Array = def[1]
@@ -498,7 +496,7 @@ func _shed(at: Vector2) -> void:
 
 func _lamp(pos: Vector3, on_post: bool) -> void:
 	if not on_post:
-		_prop("lantern", Vector3(pos.x, 0, pos.z))
+		_prop3d("lantern_post", Vector3(pos.x, 0, pos.z))
 		pos.y = 2.2
 	var l := OmniLight3D.new()
 	l.light_color = Color(1.0, 0.72, 0.4)
@@ -520,6 +518,17 @@ func _lamp(pos: Vector3, on_post: bool) -> void:
 
 
 func _bonfire(pos: Vector3) -> void:
+	var b := Node3D.new()
+	b.position = pos
+	add_child(b)
+	var stone := _mat("wall_stone", true, 1.0)
+	for i in 10:
+		var a := TAU * i / 10.0
+		_part(_sp(0.2, 0.26), Vector3(cos(a) * 0.75, 0.1, sin(a) * 0.75), stone, b, Vector3(0, rng.randf() * 90.0, 0))
+	for i in 5:
+		var a := TAU * i / 5.0
+		_part(_cy(0.08, 1.2), Vector3(cos(a) * 0.22, 0.4, sin(a) * 0.22), _mat("wall_log", true, 1.0), b, Vector3(rad_to_deg(sin(a)) * -0.5, 0, rad_to_deg(cos(a)) * 0.5))
+	_part(_cy(0.5, 0.04), Vector3(0, 0.03, 0), _flat(Color(1.0, 0.4, 0.1), 4.0), b)
 	for f in 3:
 		var s := _prop("bonfire_%d" % f, pos, true, 1.2)
 		s.shaded = false
@@ -629,7 +638,7 @@ func _build_vegetation() -> void:
 				else:
 					_prop("bush", Vector3(x, 0, z), true)
 			else:
-				_prop("rock", Vector3(x, 0, z))
+				_prop3d("rock_small", Vector3(x, 0, z))
 	# forest ring outside the playable map
 	for i in 520:
 		var x := rng.randf_range(-22, size[0] + 22)
@@ -677,8 +686,7 @@ func _build_characters() -> void:
 	add_child(player)
 	player.setup("hero")
 	player.position = Vector3(layout.entry[0], 0, layout.entry[1])
-	dummy = _prop("dummy", Vector3(layout.dummy[0], 0, layout.dummy[1]), true)
-	dummy.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_ON
+	dummy = _prop3d("dummy", Vector3(layout.dummy[0], 0, layout.dummy[1]))
 	colliders.append(Rect2(dummy.position.x - 0.3, dummy.position.z - 0.2, 0.6, 0.4))
 	camera.position = player.position + CAM_OFFSET
 	camera.look_at(player.position + Vector3(0, 0.8, 0))
@@ -1044,7 +1052,7 @@ func _attack(mouse: Vector2) -> void:
 	to_dummy.y = 0
 	if to_dummy.length() < 1.8 and Vector2(to_dummy.x, to_dummy.z).normalized().dot(player.facing) > 0.2:
 		dummy_shake = 0.25
-		dummy.modulate = Color(2, 1.6, 1.6)
+		dummy.scale = Vector3(1.08, 0.94, 1.08)
 		_quest_event("hit")
 
 
@@ -1149,7 +1157,7 @@ func _process(delta: float) -> void:
 		dummy.rotation.z = sin(dummy_shake * 60.0) * 0.12
 		if dummy_shake <= 0.0:
 			dummy.rotation.z = 0
-			dummy.modulate = Color.WHITE
+			dummy.scale = Vector3.ONE
 	# lights and fire
 	for f in flicker:
 		f[0].light_energy = f[1] * (0.82 + 0.1 * sin(t * 9.0 + f[2]) + 0.08 * sin(t * 23.0 + f[2] * 2.0))
@@ -1189,3 +1197,136 @@ func _fade(mats: Array, alpha: float) -> void:
 	for m in mats:
 		m.albedo_color.a = alpha
 		m.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA if alpha < 0.99 else BaseMaterial3D.TRANSPARENCY_DISABLED
+
+
+# ---------------------------------------------------------------- 3D props (built by code, like the buildings)
+
+func _flat(c: Color, glow := 0.0) -> StandardMaterial3D:
+	var m := StandardMaterial3D.new()
+	m.albedo_color = c
+	m.roughness = 0.85
+	if glow > 0.0:
+		m.emission_enabled = true
+		m.emission = c
+		m.emission_energy_multiplier = glow
+	return m
+
+
+func _part(mesh: Mesh, pos: Vector3, mat: Material, parent: Node3D, rot := Vector3.ZERO) -> MeshInstance3D:
+	var mi := MeshInstance3D.new()
+	mi.mesh = mesh
+	mi.position = pos
+	mi.rotation_degrees = rot
+	mi.material_override = mat
+	parent.add_child(mi)
+	return mi
+
+
+func _bx(size: Vector3) -> BoxMesh:
+	var m := BoxMesh.new()
+	m.size = size
+	return m
+
+
+func _cy(r: float, h: float, top := -1.0, sides := 12) -> CylinderMesh:
+	var m := CylinderMesh.new()
+	m.top_radius = r if top < 0.0 else top
+	m.bottom_radius = r
+	m.height = h
+	m.radial_segments = sides
+	m.rings = 1
+	return m
+
+
+func _sp(r: float, h: float) -> SphereMesh:
+	var m := SphereMesh.new()
+	m.radius = r
+	m.height = h
+	m.radial_segments = 10
+	m.rings = 6
+	return m
+
+
+## Builds a decorative piece as a 3D model at pos (ground level) and returns its root node.
+func _prop3d(id: String, pos: Vector3, rot := 0) -> Node3D:
+	var n := Node3D.new()
+	n.position = pos
+	n.rotation_degrees.y = rot
+	add_child(n)
+	var wood := _mat("wood", true, 1.0)
+	var stone := _mat("wall_stone", true, 1.0)
+	match id:
+		"feast_table":
+			_part(_bx(Vector3(2.2, 0.1, 0.9)), Vector3(0, 0.8, 0), wood, n)
+			for x in [-0.95, 0.95]:
+				for z in [-0.35, 0.35]:
+					_part(_bx(Vector3(0.1, 0.8, 0.1)), Vector3(x, 0.4, z), wood, n)
+			_part(_bx(Vector3(2.1, 0.02, 0.5)), Vector3(0, 0.86, 0), _mat("cloth_red", true, 1.0), n)
+			var food := [Color(0.85, 0.2, 0.15), Color(0.95, 0.75, 0.3), Color(0.5, 0.7, 0.25), Color(0.9, 0.55, 0.2), Color(0.75, 0.55, 0.35)]
+			for i in 6:
+				var c: Color = food[i % food.size()]
+				_part(_cy(0.12, 0.03), Vector3(-0.8 + i * 0.32, 0.88, 0), _flat(Color(0.9, 0.88, 0.8)), n)
+				_part(_sp(0.09, 0.12), Vector3(-0.8 + i * 0.32, 0.94, 0), _flat(c), n)
+			_part(_cy(0.08, 0.22), Vector3(0.3, 0.97, 0.25), _flat(Color(0.35, 0.22, 0.12)), n)
+		"lantern_post":
+			_part(_cy(0.07, 2.3), Vector3(0, 1.15, 0), wood, n)
+			_part(_bx(Vector3(0.24, 0.06, 0.24)), Vector3(0, 2.33, 0), _mat("iron"), n)
+			_part(_bx(Vector3(0.2, 0.26, 0.2)), Vector3(0, 2.18, 0), _flat(Color(1.0, 0.8, 0.45), 3.0), n)
+			_part(_cy(0.16, 0.12, 0.02, 4), Vector3(0, 2.42, 0), _mat("iron"), n)
+		"fence":
+			for x in [-1.0, 1.0]:
+				_part(_bx(Vector3(0.14, 1.0, 0.14)), Vector3(x, 0.5, 0), wood, n)
+			for y in [0.4, 0.8]:
+				_part(_bx(Vector3(2.1, 0.08, 0.06)), Vector3(0, y, 0), wood, n)
+		"well":
+			_part(_cy(0.65, 0.8, -1.0, 14), Vector3(0, 0.4, 0), stone, n)
+			_part(_cy(0.5, 0.02), Vector3(0, 0.75, 0), _flat(Color(0.1, 0.16, 0.2)), n)
+			for x in [-0.6, 0.6]:
+				_part(_bx(Vector3(0.12, 1.8, 0.12)), Vector3(x, 0.9, 0), wood, n)
+			_part(_cy(0.06, 1.3), Vector3(0, 1.5, 0), wood, n, Vector3(0, 0, 90))
+			var roof := PrismMesh.new()
+			roof.size = Vector3(1.6, 0.6, 1.2)
+			_part(roof, Vector3(0, 2.1, 0), _mat("roof_tiles", true, 1.0), n, Vector3(0, 90, 0))
+			_part(_cy(0.12, 0.2), Vector3(0, 1.1, 0), wood, n)
+		"cart":
+			_part(_bx(Vector3(1.6, 0.1, 0.9)), Vector3(0, 0.6, 0), wood, n)
+			for z in [-0.45, 0.45]:
+				_part(_bx(Vector3(1.6, 0.35, 0.06)), Vector3(0, 0.8, z), wood, n)
+				_part(_cy(0.4, 0.08, -1.0, 14), Vector3(0, 0.4, z + signf(z) * 0.08), wood, n, Vector3(90, 0, 0))
+			for z in [-0.3, 0.3]:
+				_part(_bx(Vector3(1.4, 0.06, 0.06)), Vector3(1.4, 0.55, z), wood, n, Vector3(0, 0, -10))
+			_part(_sp(0.35, 0.5), Vector3(-0.3, 0.8, 0), _mat("hay", true, 1.0), n)
+		"crates":
+			_part(_bx(Vector3(0.6, 0.6, 0.6)), Vector3(-0.3, 0.3, 0), wood, n)
+			_part(_bx(Vector3(0.5, 0.5, 0.5)), Vector3(0.32, 0.25, 0.05), wood, n, Vector3(0, 12, 0))
+			_part(_bx(Vector3(0.45, 0.45, 0.45)), Vector3(-0.25, 0.83, 0), wood, n, Vector3(0, -8, 0))
+		"stump":
+			_part(_cy(0.32, 0.45, 0.28), Vector3(0, 0.22, 0), _mat("wall_log", true, 1.0), n)
+			_part(_cy(0.27, 0.02), Vector3(0, 0.45, 0), _flat(Color(0.75, 0.6, 0.4)), n)
+		"rock_large", "rock_small":
+			var r := 0.6 if id == "rock_large" else 0.4
+			var rock := _part(_sp(r, r * 1.2), Vector3(0, r * 0.35, 0), stone, n, Vector3(0, rng.randf() * 180.0, 0))
+			rock.scale = Vector3(1.2, 1.0, 0.9)
+		"trough":
+			_part(_bx(Vector3(1.8, 0.45, 0.5)), Vector3(0, 0.22, 0), wood, n)
+			_part(_bx(Vector3(1.65, 0.02, 0.36)), Vector3(0, 0.4, 0), _flat(Color(0.25, 0.42, 0.55)), n)
+		"garland":
+			for x in [-2.0, 2.0]:
+				_part(_cy(0.06, 2.6), Vector3(x, 1.3, 0), wood, n)
+			var flags := [Color(0.85, 0.2, 0.2), Color(0.95, 0.8, 0.25), Color(0.25, 0.5, 0.85), Color(0.4, 0.7, 0.3)]
+			for i in 11:
+				var t := i / 10.0
+				var y := 2.5 - sin(t * PI) * 0.45
+				var flag := PrismMesh.new()
+				flag.size = Vector3(0.24, 0.3, 0.02)
+				_part(flag, Vector3(-2.0 + t * 4.0, y - 0.15, 0), _flat(flags[i % flags.size()]), n, Vector3(180, 0, 0))
+		"dummy":
+			var hay := _mat("hay", true, 1.0)
+			_part(_cy(0.07, 1.9), Vector3(0, 0.95, 0), wood, n)
+			_part(_cy(0.05, 1.1), Vector3(0, 1.35, 0), wood, n, Vector3(0, 0, 90))
+			_part(_cy(0.24, 0.75, 0.2), Vector3(0, 1.05, 0), hay, n)
+			_part(_sp(0.18, 0.36), Vector3(0, 1.62, 0), hay, n)
+			for x in [-0.55, 0.55]:
+				_part(_sp(0.08, 0.16), Vector3(x, 1.35, 0), hay, n)
+			_part(_bx(Vector3(0.5, 0.06, 0.5)), Vector3(0, 0.03, 0), wood, n)
+	return n

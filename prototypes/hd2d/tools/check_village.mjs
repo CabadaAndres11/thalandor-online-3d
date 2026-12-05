@@ -5,7 +5,7 @@ import { readFileSync } from "node:fs";
 const L = JSON.parse(readFileSync(new URL("../data/village.json", import.meta.url)));
 const WALL = 0.25, DOOR = 1.4, R = 0.28; // keep in sync with main.gd
 const PROPS = { well: [1, 1], cart: [1.6, 0.6], crates: [1.2, 0.6], stump: [0.6, 0.4], rock_large: [1.2, 0.6], rock_small: [0.8, 0.4],
-  feast_table: [2.2, 0.5], lantern_post: [0.3, 0.3], trough: [1.8, 0.4], bonfire: [1, 1] };
+  feast_table: [2.2, 0.9], lantern_post: [0.3, 0.3], trough: [1.8, 0.4], bonfire: [1, 1] };
 const errors = [];
 const rect = (x, z, w, d) => ({ x, z, w, d });
 const overlap = (a, b) => a.x < b.x + b.w && b.x < a.x + a.w && a.z < b.z + b.d && b.z < a.z + a.d;
