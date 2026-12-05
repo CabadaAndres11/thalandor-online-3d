@@ -6,7 +6,7 @@ extends SceneTree
 const VIEWS := {
 	"plaza": Vector3(44, 0, 39), "forja_dentro": Vector3(31, 0, 27.5), "casa_mira_dentro": Vector3(52.5, 0, 27.5),
 	"iglesia": Vector3(65.5, 0, 50), "iglesia_dentro": Vector3(65.5, 0, 44), "rancho": Vector3(16, 0, 44),
-	"colina": Vector3(31, 0, 13), "puente": Vector3(40, 0, 55), "panaderia_dentro": Vector3(52, 0, 44.5),
+	"colina": Vector3(31, 0, 13), "lobo": Vector3(72, 0, 12), "goblin": Vector3(44, 0, 10), "puente": Vector3(40, 0, 55), "panaderia_dentro": Vector3(52, 0, 44.5),
 }
 
 var frames := 0

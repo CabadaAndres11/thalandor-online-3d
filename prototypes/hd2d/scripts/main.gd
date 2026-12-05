@@ -22,7 +22,10 @@ var colliders: Array[Rect2] = []
 var flicker: Array = []  # [light, base_energy, phase]
 var bonfire_sprites: Array[Sprite3D] = []
 
-var player: Actor
+var player: Rig
+var models: Dictionary
+var anims: Dictionary
+var beasts: Array = []  # [rig, home, target, wait, attack_wait, knock]
 var npcs := {}  # id -> Actor
 var npc_targets := {}  # id -> Vector3
 var wanderers: Array = []  # [actor, home, target, wait]
@@ -682,9 +685,17 @@ func _build_characters() -> void:
 		a.setup(w.sprite)
 		a.position = Vector3(w.at[0], 0, w.at[1])
 		wanderers.append([a, a.position, a.position, rng.randf_range(0.5, 3.0)])
-	player = Actor.new()
+	models = Rig.load_json("res://data/models.json")
+	anims = Rig.load_json("res://data/anims.json")
+	player = Rig.new()
 	add_child(player)
-	player.setup("hero")
+	player.setup("hero", models, anims, func(t): return _mat(t, true, 1.0))
+	for bd in layout.get("beasts", []):
+		var r := Rig.new()
+		add_child(r)
+		r.setup(bd.model, models, anims, func(t): return _mat(t, true, 1.0))
+		r.position = Vector3(bd.at[0], 0, bd.at[1])
+		beasts.append([r, r.position, r.position, rng.randf_range(1.0, 3.0), rng.randf_range(3.0, 6.0), Vector3.ZERO])
 	player.position = Vector3(layout.entry[0], 0, layout.entry[1])
 	dummy = _prop3d("dummy", Vector3(layout.dummy[0], 0, layout.dummy[1]))
 	colliders.append(Rect2(dummy.position.x - 0.3, dummy.position.z - 0.2, 0.6, 0.4))
@@ -1037,8 +1048,8 @@ func _dodge() -> void:
 	dodge_t = 0.22
 	dodge_cd = 0.55
 	var tw := create_tween()
-	player.sprite.modulate = Color(1.4, 1.4, 1.8, 0.6)
-	tw.tween_property(player.sprite, "modulate", Color.WHITE, 0.35)
+	player.scale = Vector3(1.1, 0.85, 1.1)
+	tw.tween_property(player, "scale", Vector3.ONE, 0.3)
 	_quest_event("dodge")
 
 
@@ -1054,6 +1065,12 @@ func _attack(mouse: Vector2) -> void:
 		dummy_shake = 0.25
 		dummy.scale = Vector3(1.08, 0.94, 1.08)
 		_quest_event("hit")
+	for b in beasts:
+		var to: Vector3 = b[0].position - player.position
+		to.y = 0
+		if to.length() < 2.0 and Vector2(to.x, to.z).normalized().dot(player.facing) > 0.2:
+			b[0].play_once("hit")
+			b[5] = to.normalized() * 4.0
 
 
 func _quest_event(type: String) -> void:
@@ -1130,6 +1147,33 @@ func _process(delta: float) -> void:
 			a.moving = true
 			a.facing = Vector2(to.x, to.z).normalized()
 			a.position += to.normalized() * minf(to.length(), 1.4 * delta)
+	# sample monsters: wander near home, attack the air now and then, get knocked back when hit
+	for b in beasts:
+		var r: Rig = b[0]
+		if b[5].length() > 0.05:
+			_move(r, b[5] * delta)
+			b[5] = b[5].lerp(Vector3.ZERO, 1.0 - exp(-delta * 8.0))
+			r.moving = false
+			continue
+		b[4] -= delta
+		if b[4] <= 0.0 and not r.busy():
+			r.face_towards(player.position if r.position.distance_to(player.position) < 6.0 else b[2])
+			r.play_once("attack")
+			b[4] = rng.randf_range(4.0, 8.0)
+		var to: Vector3 = b[2] - r.position
+		if to.length() < 0.15 or r.busy():
+			r.moving = false
+			b[3] -= delta
+			if b[3] <= 0.0:
+				b[2] = b[1] + Vector3(rng.randf_range(-3, 3), 0, rng.randf_range(-3, 3))
+				b[3] = rng.randf_range(1.5, 4.0)
+		else:
+			r.moving = true
+			r.facing = Vector2(to.x, to.z).normalized()
+			var p0 := r.position
+			_move(r, to.normalized() * minf(to.length(), 1.6 * delta))
+			if r.position.distance_to(p0) < 0.001:
+				b[2] = r.position
 	# reach objectives
 	if step_i < data.steps.size() and not ui_dlg.visible:
 		var step: Dictionary = data.steps[step_i]

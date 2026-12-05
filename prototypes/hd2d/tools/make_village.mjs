@@ -123,6 +123,7 @@ const layout = {
     { id: "colina", at: [31, 11.5], radius: 3 },
     { id: "plaza", at: plaza, radius: 4 },
   ],
+  beasts: [{ model: "wolf", at: [72, 9] }, { model: "goblin", at: [44, 7] }],
   entry: [31, 27.5],
   dummy: [23.8, 25.5],
   scatter: [

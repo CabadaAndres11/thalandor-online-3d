@@ -16,3 +16,5 @@ Demo independiente del juego principal para valorar un cambio de estilo gráfico
 **Arte:** todo generado por código (`node tools/make_art.mjs`), sin descargas. Es arte de marcador de posición: un juego HD-2D real necesitaría sprites dibujados a mano o packs gratuitos.
 
 **Controles:** WASD mover · E hablar · clic atacar · Espacio esquivar · J diario.
+
+**Personajes 3D por código (plan HD-B, D-028):** el protagonista, un lobo (prado) y un goblin (camino norte) son modelos low-poly de primitivas, definidos en `data/models.json` y animados con poses clave de `data/anims.json` (idle, andar, ataque y golpe). Se generan con `node tools/make_models.mjs`, se validan con `node tools/check_models.mjs` y la lámina sale con `godot --path . -s tools/models_sheet.gd -- capturas`. El lobo y el goblin reaccionan al golpe y atacan al aire. Los PNJ de la misión siguen en sprite.
