@@ -32,6 +32,9 @@ Las láminas de IA dan el detalle y la fluidez de la referencia, cosa que no con
 - **Blender (muñeco toon renderizado a 64×96):** queda borroso y la cara no se lee de lado.
 - **Extremidades dibujadas por código sobre el modelo:** pierden el detalle de la ropa y el movimiento queda rígido, incluso con giro de tronco y estela en el ataque. Se descartó tras varias rondas.
 - **agent-sprite-forge:** necesita vídeo por IA de pago, así que rompe el presupuesto 0.
+- **SpriteCast** (2026-12-04): la IA que redibuja es la API de OpenAI, de pago; la vía gratis es manual con ChatGPT y queda peor.
+- **Webs de sprites por IA** (PixelLab, PixelBox, Generor…): todas tienen cuotas que no dan para el juego completo.
+- **SDXL + ControlNet + IP-Adapter en Google Colab** (2026-12-04): sin límite de usos, pero dio un error tras otro (RAM, versiones de librerías) y se abandonó antes de generar nada. El notebook está en `tools/colab/`.
 
 ## Afecta a
 - [[D-024 Estilo HD-2D con sprites propios de 24×32]]: sustituye la parte de los personajes; el escenario HD-2D se mantiene.

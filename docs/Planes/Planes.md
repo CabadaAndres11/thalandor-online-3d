@@ -48,6 +48,7 @@ Cada plan de la [[14 Hoja de ruta]] tiene su **spec** (diseño acordado) y su **
 | 9.6 · El Reino Bajo la Espora: la Colonia y los Hijos del Micelio (misiones 5–7) | Hecho (0.18.0) |
 | 9.7 · El Reino Bajo la Espora: Mycathra (misiones 8–10) | Hecho (0.18.0) |
 | HD-0 · Cimientos HD-2D | Spec y plan obsoletos tras [[D-027 Protagonista fijo con animaciones generadas por IA]]: rehacer ([[Plan HD-0 — Cimientos HD-2D (spec)|spec]], [[Plan HD-0 — Cimientos HD-2D (plan)|plan]]) |
+| HD-A · Aldea HD-2D (en el prototipo) | En curso (pendiente la prueba de juego): [[Plan HD-A — Aldea HD-2D (spec)|spec]] y [[Plan HD-A — Aldea HD-2D (plan)|plan]] |
 | HD-1 · Héroes e interfaz | Pendiente |
 | HD-2 · Prólogo | Pendiente |
 | HD-3 · Capital | Pendiente |

@@ -138,6 +138,40 @@ material('wood', (u, v) => {
   return { c, h: px < 0.04 ? 0 : 0.5 + g * 0.3 };
 }, 4);
 
+
+// ---- village HD-A: interiors and the white church ----
+material('wall_white', (u, v) => {
+  const n = fbm(u, v, 4, 6, 90), fine = fbm(u, v, 32, 2, 91);
+  return { c: mixc(mixc(hex('#e4ded0'), hex('#fbf8f0'), n), hex('#c8c0b0'), clamp(0.3 - fine) * 0.8), h: 0.3 + fine * 0.2 };
+}, 3);
+material('forge_stone', (u, v) => {
+  const [f1, f2] = voronoi(u, v, 6, 92), d = f1, edge = f2 - f1;
+  const n = fbm(u, v, 8, 4, 93);
+  let c = mixc(hex('#3a3634'), hex('#6a625a'), n * 0.7 + (1 - d) * 0.3);
+  c = mixc(c, hex('#1a1614'), clamp(0.08 - edge) * 10);
+  c = mixc(c, hex('#a04a1a'), clamp(n - 0.62) * 2);
+  return { c, h: clamp(edge * 6) * 0.8 + n * 0.2 };
+}, 5);
+material('iron', (u, v) => {
+  const n = fbm(u, v, 8, 4, 94);
+  return { c: mixc(hex('#2a2c30'), hex('#5a5e66'), n), h: n * 0.4 };
+}, 2);
+material('cloth_red', (u, v) => {
+  const w = (Math.sin(u * N * 0.5) * Math.sin(v * N * 0.5)) * 0.5 + 0.5, n = fbm(u, v, 4, 4, 95);
+  let c = mixc(hex('#6a1a18'), hex('#a83028'), n * 0.7 + w * 0.3);
+  const bu = Math.min(u, 1 - u), bv = Math.min(v, 1 - v);
+  if (bu < 0.06 || bv < 0.06) c = mixc(c, hex('#d8a040'), 0.7);
+  return { c, h: w * 0.3 };
+}, 2);
+material('pelt', (u, v) => {
+  const s = fbm(u * 0.3, v, 48, 3, 96), n = fbm(u, v, 4, 4, 97);
+  return { c: mixc(hex('#4a3020'), hex('#a07a52'), s * 0.6 + n * 0.4), h: s };
+}, 4);
+material('hay', (u, v) => {
+  const s = fbm(u, v * 0.15, 40, 3, 98), n = fbm(u, v, 6, 4, 99);
+  return { c: mixc(hex('#a8862e'), hex('#ecd07a'), s * 0.7 + n * 0.3), h: s };
+}, 4);
+
 // ---- HD billboards (alpha), linear filtered in engine ----
 function billboard(name, w, h, fn) {
   const px = new Uint8Array(w * h * 4);
@@ -188,10 +222,13 @@ console.log('hd ok');
   const [MW, MH] = zone.size, S = 8, W = MW * S, Hh = MH * S;
   const kind = (x, y) => {
     let k = 0;
-    for (const a of zone.areas) { const [ax, ay, aw, ah] = a.area; if (a.kind === 'dirt' && x >= ax && x < ax + aw && y >= ay && y < ay + ah) k = 1; }
+    for (const a of zone.areas) {
+      if (a.kind === 'plaza') { if (Math.hypot(x - a.center[0], y - a.center[1]) < a.radius) k = 2; continue; }
+      const [ax, ay, aw, ah] = a.area; if (a.kind === 'dirt' && x >= ax && x < ax + aw && y >= ay && y < ay + ah) k = Math.max(k, 1);
+    }
     for (const p of zone.paths) {
       const [[x0, y0], [x1, y1]] = p.points, r = p.width / 2;
-      if (x >= Math.min(x0, x1) - r + 0.5 && x <= Math.max(x0, x1) + r + 0.5 && y >= Math.min(y0, y1) - r + 0.5 && y <= Math.max(y0, y1) + r + 0.5) k = p.terrain === 'road' ? 2 : Math.max(k, 1);
+      if (x >= Math.min(x0, x1) - r && x <= Math.max(x0, x1) + r && y >= Math.min(y0, y1) - r && y <= Math.max(y0, y1) + r) k = p.terrain === 'road' ? 2 : Math.max(k, 1);
     }
     return k;
   };

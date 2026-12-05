@@ -16,7 +16,7 @@
 		{"text": "Vuelve con Brann.", "objectives": [{"type": "talk", "npc": "brann", "dialogue": "brann_practica", "label": "Habla con Brann"}], "give": [["potion_health", 2]]},
 		{"text": "Golpea el muñeco del patio con el clic izquierdo.", "objectives": [{"type": "hit", "count": 10, "label": "Golpes al muñeco"}]},
 		{"text": "Esquiva con Espacio.", "objectives": [{"type": "dodge", "count": 3, "label": "Esquivas"}]},
-		{"text": "Sube a la colina con Mira.", "objectives": [{"type": "reach", "point": "colina", "label": "Sube a la colina del oeste"}], "scene": "colina"},
+		{"text": "Sube a la colina con Mira.", "objectives": [{"type": "reach", "point": "colina", "label": "Sube a la colina tras la forja"}], "scene": "colina"},
 		{"text": "Ve a la fiesta de la plaza.", "objectives": [{"type": "reach", "point": "plaza", "label": "Llega a la hoguera de la plaza"}], "scene": "fiesta"}
 	],
 	"dialogues": {
@@ -30,7 +30,7 @@
 		"fiesta": [["brann", "¡Por los gemelos de Aelhest! Que el alba de mañana os encuentre juntos."], ["mira", "Esto no es más que el principio, {nombre}."], ["player", "(Fin de la demo HD-2D. Gracias por probarla.)"]]
 	},
 	"wanderers": [
-		{"sprite": "aldeano", "at": [44, 50]}, {"sprite": "aldeana", "at": [52, 51]}, {"sprite": "aldeano", "at": [47, 54]},
-		{"sprite": "aldeana", "at": [62, 47]}, {"sprite": "aldeano", "at": [30, 48]}
+		{"sprite": "aldeano", "at": [36, 33.5]}, {"sprite": "aldeana", "at": [52, 35]}, {"sprite": "aldeano", "at": [44, 41]},
+		{"sprite": "aldeana", "at": [60, 34]}, {"sprite": "aldeano", "at": [26, 34]}
 	]
 }

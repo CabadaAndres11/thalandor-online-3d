@@ -7,15 +7,6 @@ const SPEED := 5.0
 const TALK_RANGE := 2.2
 const CAM_OFFSET := Vector3(0, 12.5, 9.0)
 
-const HOUSES := {
-	"house_small": [5, 4, "wall_plaster", "roof_thatch"],
-	"house_log": [6, 5, "wall_log", "roof_thatch"],
-	"house_timber": [6, 5, "wall_plaster", "roof_tiles"],
-	"house_stone": [6, 5, "wall_stone", "roof_tiles"],
-	"house_large": [8, 6, "wall_plaster", "roof_tiles"],
-	"house_forge": [6, 6, "wall_stone", "roof_tiles"],
-	"barn": [8, 7, "wood", "roof_thatch"],
-}
 const PROPS := {
 	"well": ["well", [1.0, 1.0]], "cart": ["cart", [1.6, 0.6]], "crates": ["crates", [1.2, 0.6]],
 	"stump": ["stump", [0.6, 0.4]], "rock_large": ["rock", [1.2, 0.6]], "rock_small": ["rock", [0.8, 0.4]],
@@ -39,7 +30,7 @@ var dummy: Sprite3D
 var dummy_shake := 0.0
 var camera: Camera3D
 var markers: Array[Label3D] = []
-var houses: Array = []  # [rect, materials, alpha]
+var houses: Array = []  # {rect, inner, body, cut, nodes, a, ca}, see _building
 
 var step_i := 0
 var progress: Array = []
@@ -76,8 +67,10 @@ func _ready() -> void:
 	_build_ground()
 	for p in layout.pieces:
 		_build_piece(p)
+	for b in layout.buildings:
+		_building(b)
 	for t in layout.torches:
-		_lamp(Vector3(t[0] + 0.5, 0, t[1] + 0.5), false)
+		_lamp(Vector3(t[0], 0, t[1]), false)
 	_build_vegetation()
 	_build_characters()
 	_build_ui()
@@ -156,7 +149,7 @@ func _hd_tex(name: String) -> ImageTexture:
 
 func _mat(tex_name: String, triplanar := true, scale := 0.5) -> StandardMaterial3D:
 	var m := StandardMaterial3D.new()
-	if hd and FileAccess.file_exists("res://art/hd/%s.png" % tex_name):
+	if (hd or not FileAccess.file_exists("res://art/%s.png" % tex_name)) and FileAccess.file_exists("res://art/hd/%s.png" % tex_name):
 		m.albedo_texture = _hd_tex(tex_name)
 		m.normal_enabled = true
 		m.normal_texture = _hd_tex(tex_name + "_n")
@@ -187,6 +180,7 @@ func _build_ground() -> void:
 			sm.set_shader_parameter(t + "_t", _hd_tex(t))
 			sm.set_shader_parameter(t + "_n", _hd_tex(t + "_n"))
 		sm.set_shader_parameter("splat", _hd_tex("splat"))
+		sm.set_shader_parameter("map_size", Vector2(size[0], size[1]))
 		mi.material_override = sm
 	else:
 		mi.material_override = _mat("ground", false)
@@ -202,6 +196,8 @@ func _build_ground() -> void:
 	outer.material_override = omat
 	add_child(outer)
 	for a in layout.areas:
+		if a.kind == "bridge":
+			_bridge(a.area)
 		if a.kind != "water":
 			continue
 		var r: Array = a.area
@@ -218,6 +214,14 @@ func _build_ground() -> void:
 		w.material_override = mat
 		add_child(w)
 		colliders.append(Rect2(r[0] + 0.3, r[1] + 0.3, r[2] - 0.6, r[3] - 0.6))
+
+
+func _bridge(r: Array) -> void:
+	var wood := _mat("wood")
+	_box(Vector3(r[2], 0.2, r[3]), Vector3(r[0] + r[2] / 2.0, 0.1, r[1] + r[3] / 2.0), wood)
+	for k in [0.15, r[2] - 0.15]:
+		_box(Vector3(0.15, 0.8, r[3]), Vector3(r[0] + k, 0.5, r[1] + r[3] / 2.0), wood)
+		colliders.append(Rect2(r[0] + k - 0.1, r[1], 0.2, r[3]))
 
 
 func _hd_ground_overlays() -> void:
@@ -247,17 +251,15 @@ func _build_piece(p: Dictionary) -> void:
 	var id: String = p.id
 	var at := Vector2(p.at[0], p.at[1])
 	var rot := int(p.get("rot", 0))
-	if HOUSES.has(id):
-		_house(HOUSES[id], at, rot)
-	elif id == "forge_shed":
+	if id == "forge_shed":
 		_shed(at)
 	elif id == "bonfire":
-		_bonfire(Vector3(at.x + 0.5, 0, at.y + 0.5))
+		_bonfire(Vector3(at.x, 0, at.y))
 	elif PROPS.has(id):
 		var def: Array = PROPS[id]
-		var pos := Vector3(at.x + 0.5, 0, at.y + 0.5)
+		var pos := Vector3(at.x, 0, at.y)
 		if id == "fence":
-			pos = Vector3(at.x + (0.5 if rot == 90 else 1.0), 0, at.y + (1.0 if rot == 90 else 0.5))
+			pos = Vector3(at.x + (0.0 if rot == 90 else 1.0), 0, at.y + (1.0 if rot == 90 else 0.0))
 		var s := _prop(def[0], pos)
 		if id == "fence" and rot == 90:
 			s.rotation_degrees.y = 90
@@ -285,70 +287,157 @@ func _prop(tex: String, pos: Vector3, billboard := false, scale := 1.0) -> Sprit
 	return s
 
 
-func _house(def: Array, at: Vector2, rot: int) -> void:
-	var w: float = def[0]
-	var d: float = def[1]
-	if rot == 90 or rot == 270:
-		var t := w
-		w = d
-		d = t
-	var center := Vector3(at.x + w / 2.0, 0, at.y + d / 2.0)
-	var wall_h := 2.4
-	var walls := MeshInstance3D.new()
+const WALL := 0.25  # keep in sync with tools/check_village.mjs
+const DOOR := 1.4
+
+
+func _box(size: Vector3, pos: Vector3, mat: Material) -> MeshInstance3D:
+	var mi := MeshInstance3D.new()
 	var bm := BoxMesh.new()
-	bm.size = Vector3(w, wall_h, d)
-	walls.mesh = bm
-	walls.position = center + Vector3(0, wall_h / 2.0, 0)
-	var mats: Array = []
-	walls.material_override = _mat(def[2])
-	mats.append(walls.material_override)
-	add_child(walls)
-	# timber sill along the base
-	var sill := MeshInstance3D.new()
-	var sm := BoxMesh.new()
-	sm.size = Vector3(w + 0.12, 0.3, d + 0.12)
-	sill.mesh = sm
-	sill.position = center + Vector3(0, 0.15, 0)
-	sill.material_override = _mat("wall_stone")
-	add_child(sill)
+	bm.size = size
+	mi.mesh = bm
+	mi.position = pos
+	mi.material_override = mat
+	add_child(mi)
+	return mi
+
+
+## Wall rectangles of a building (x, z, w, d), with the door gap cut out.
+func _wall_rects(b: Dictionary) -> Array[Rect2]:
+	var x: float = b.at[0]
+	var z: float = b.at[1]
+	var w: float = b.size[0]
+	var d: float = b.size[1]
+	var out: Array[Rect2] = []
+	var sides := {
+		"north": Rect2(x, z, w, WALL), "south": Rect2(x, z + d - WALL, w, WALL),
+		"west": Rect2(x, z, WALL, d), "east": Rect2(x + w - WALL, z, WALL, d),
+	}
+	for s in sides:
+		var r: Rect2 = sides[s]
+		if s != b.door:
+			out.append(r)
+		elif s == "north" or s == "south":
+			var mid := r.get_center().x
+			out.append(Rect2(r.position.x, r.position.y, mid - DOOR / 2.0 - r.position.x, r.size.y))
+			out.append(Rect2(mid + DOOR / 2.0, r.position.y, r.end.x - mid - DOOR / 2.0, r.size.y))
+		else:
+			var mid := r.get_center().y
+			out.append(Rect2(r.position.x, r.position.y, r.size.x, mid - DOOR / 2.0 - r.position.y))
+			out.append(Rect2(r.position.x, mid + DOOR / 2.0, r.size.x, r.end.y - mid - DOOR / 2.0))
+	return out
+
+
+## Walkable building: floor, four walls with a door gap, lit windows, separate roof and furniture.
+## The roof and the south wall (the side facing the camera) form the "cut" that fades when the player enters.
+func _building(b: Dictionary) -> void:
+	var t: Dictionary = layout.building_types[b.type]
+	var x: float = b.at[0]
+	var z: float = b.at[1]
+	var w: float = b.size[0]
+	var d: float = b.size[1]
+	var h: float = t.wall_h
+	var center := Vector3(x + w / 2.0, 0, z + d / 2.0)
+	var wall_mat := _mat(t.wall)
+	var cut_mat := _mat(t.wall)
+	var roof_mat := _mat(t.roof)
+	var stone := _mat("wall_stone")
+	var cut_stone := _mat("wall_stone")
+	var body: Array = [wall_mat, stone]
+	var cut: Array = [cut_mat, roof_mat, cut_stone]
+	var cut_nodes: Array = []
+	_box(Vector3(w - WALL, 0.06, d - WALL), center + Vector3(0, 0.03, 0), _mat(t.floor))
+	for r in _wall_rects(b):
+		var south := r.position.y > z + d - WALL - 0.01
+		var c := Vector3(r.get_center().x, 0, r.get_center().y)
+		var wm := _box(Vector3(r.size.x, h, r.size.y), c + Vector3(0, h / 2.0, 0), cut_mat if south else wall_mat)
+		var sill := _box(Vector3(r.size.x + 0.08, 0.3, r.size.y + 0.08), c + Vector3(0, 0.15, 0), cut_stone if south else stone)
+		colliders.append(r)
+		if south:
+			cut_nodes.append_array([wm, sill])
+		# a lit window in the middle of every long enough wall, on its outer face
+		var horiz := r.size.x > r.size.y
+		var length := r.size.x if horiz else r.size.y
+		if length > 2.6:
+			var out := (c - center)
+			out = Vector3(0, 0, signf(out.z)) if horiz else Vector3(signf(out.x), 0, 0)
+			var q := _quad("window", c + out * (WALL / 2.0 + 0.02) + Vector3(0, 1.5, 0), Vector2(0.7, 0.7), atan2(out.x, out.z), true)
+			if south:
+				cut_nodes.append(q)
+	# lintel over the door
+	var dr := {"north": Vector3(x + w / 2.0, 0, z + WALL / 2.0), "south": Vector3(x + w / 2.0, 0, z + d - WALL / 2.0),
+		"west": Vector3(x + WALL / 2.0, 0, z + d / 2.0), "east": Vector3(x + w - WALL / 2.0, 0, z + d / 2.0)}[b.door] as Vector3
+	var ns: bool = b.door == "north" or b.door == "south"
+	var lintel := _box(Vector3(DOOR if ns else WALL, h - 2.2, WALL if ns else DOOR), dr + Vector3(0, 2.2 + (h - 2.2) / 2.0, 0),
+		cut_mat if b.door == "south" else wall_mat)
+	if b.door == "south":
+		cut_nodes.append(lintel)
 	# roof: ridge along the longer side
 	var roof := MeshInstance3D.new()
 	var pr := PrismMesh.new()
 	var long_x := w >= d
-	var span := (d if long_x else w) + 0.9
-	var length := (w if long_x else d) + 0.5
-	pr.size = Vector3(span, 1.9, length)
+	pr.size = Vector3((d if long_x else w) + 0.9, 1.9, (w if long_x else d) + 0.5)
 	roof.mesh = pr
-	roof.position = center + Vector3(0, wall_h + 0.95, 0)
+	roof.position = center + Vector3(0, h + 0.95, 0)
 	if long_x:
 		roof.rotation_degrees.y = 90
-	roof.material_override = _mat(def[3])
-	mats.append(roof.material_override)
+	roof.material_override = roof_mat
 	add_child(roof)
-	if rng.randf() < 0.6:
-		var ch := MeshInstance3D.new()
-		var cm := BoxMesh.new()
-		cm.size = Vector3(0.6, 1.4, 0.6)
-		ch.mesh = cm
-		ch.position = center + Vector3(w * 0.25, wall_h + 1.4, -d * 0.1)
-		ch.material_override = _mat("wall_stone")
-		mats.append(ch.material_override)
-		add_child(ch)
-	# door and lit windows on the front side
-	var dir := {0: Vector3(0, 0, 1), 180: Vector3(0, 0, -1), 90: Vector3(-1, 0, 0), 270: Vector3(1, 0, 0)}.get(rot, Vector3(0, 0, 1)) as Vector3
-	var half := Vector3(w / 2.0, 0, d / 2.0)
-	var face := center + Vector3(dir.x * half.x, 0, dir.z * half.z) + dir * 0.02
-	var yaw := atan2(dir.x, dir.z)
-	var side := Vector3(dir.z, 0, -dir.x)
-	_quad("door", face + Vector3(0, 0.8, 0), Vector2(1.0, 1.6), yaw, false)
-	var wide := (w if absf(dir.z) > 0.5 else d)
-	for k in [-1, 1]:
-		_quad("window", face + side * k * wide * 0.3 + Vector3(0, 1.45, 0), Vector2(0.7, 0.7), yaw, true)
-	colliders.append(Rect2(at.x, at.y, w, d))
-	houses.append([Rect2(at.x, at.y, w, d), mats, 1.0])
+	cut_nodes.append(roof)
+	if t.get("chimney", false):
+		cut_nodes.append(_box(Vector3(0.7, 1.6, 0.7), center + Vector3(w * 0.3, h + 1.5, -d * 0.15), cut_stone))
+	if t.has("tower"):
+		var tw: Array = t.tower
+		var tc := Vector3(x + float(tw[3]), 0, z - float(tw[1]) / 2.0 + 0.01)
+		_box(Vector3(tw[0], tw[2], tw[1]), tc + Vector3(0, float(tw[2]) / 2.0, 0), wall_mat)
+		var spire := MeshInstance3D.new()
+		var sp := PrismMesh.new()
+		sp.size = Vector3(float(tw[0]) + 0.4, 2.2, float(tw[1]) + 0.4)
+		spire.mesh = sp
+		spire.position = tc + Vector3(0, float(tw[2]) + 1.1, 0)
+		var spire_mat := _mat(t.roof)
+		spire.material_override = spire_mat
+		add_child(spire)
+		body.append(spire_mat)
+		_quad("window", tc + Vector3(0, float(tw[2]) - 1.2, float(tw[1]) / 2.0 + 0.02), Vector2(0.8, 1.0), 0.0, true)
+		colliders.append(Rect2(tc.x - float(tw[0]) / 2.0, tc.z - float(tw[1]) / 2.0, tw[0], tw[1]))
+	for f in b.interior:
+		_furniture(f, b)
+	var inner := Rect2(x + WALL, z + WALL, w - WALL * 2.0, d - WALL * 2.0)
+	houses.append({"rect": Rect2(x, z, w, d), "inner": inner, "body": body, "cut": cut, "nodes": cut_nodes, "a": 1.0, "ca": 1.0})
 
 
-func _quad(tex: String, pos: Vector3, size: Vector2, yaw: float, glow: bool) -> void:
+## One piece of furniture: a textured box (centre relative to the building corner) with its collider.
+func _furniture(f: Dictionary, b: Dictionary) -> void:
+	var def: Dictionary = layout.furniture[f.item]
+	var sz: Array = def.size
+	var fw: float = sz[1] if int(f.get("rot", 0)) == 90 else sz[0]
+	var fd: float = sz[0] if int(f.get("rot", 0)) == 90 else sz[1]
+	var hgt: float = def.h
+	var c := Vector3(float(b.at[0]) + float(f.at[0]), 0, float(b.at[1]) + float(f.at[1]))
+	var m := _mat(def.tex, true, 1.0)
+	_box(Vector3(fw, hgt, fd), c + Vector3(0, hgt / 2.0 + 0.06, 0), m)
+	if def.has("top"):
+		_box(Vector3(fw * 0.9, 0.08, fd * 0.7), c + Vector3(0, hgt + 0.1, fd * 0.1), _mat(def.top, true, 1.0))
+	if def.get("glow", false):
+		var g := _mat("glow", false)
+		g.albedo_color = Color(1.0, 0.55, 0.2)
+		g.emission_enabled = true
+		g.emission = Color(1.0, 0.45, 0.15)
+		g.emission_energy_multiplier = 3.0
+		_box(Vector3(fw * 0.5, hgt * 0.35, 0.04), c + Vector3(0, hgt * 0.3 + 0.06, fd / 2.0 + 0.02), g)
+		var l := OmniLight3D.new()
+		l.light_color = Color(1.0, 0.55, 0.22)
+		l.light_energy = 1.4
+		l.omni_range = 4.5
+		l.position = c + Vector3(0, hgt + 0.3, fd / 2.0 + 0.4)
+		add_child(l)
+		flicker.append([l, l.light_energy, rng.randf() * TAU])
+	if not def.get("walk", false):
+		colliders.append(Rect2(c.x - fw / 2.0, c.z - fd / 2.0, fw, fd))
+
+
+func _quad(tex: String, pos: Vector3, size: Vector2, yaw: float, glow: bool) -> MeshInstance3D:
 	var mi := MeshInstance3D.new()
 	var q := QuadMesh.new()
 	q.size = size
@@ -362,6 +451,7 @@ func _quad(tex: String, pos: Vector3, size: Vector2, yaw: float, glow: bool) -> 
 	mi.position = pos
 	mi.rotation.y = yaw
 	add_child(mi)
+	return mi
 
 
 func _shed(at: Vector2) -> void:
@@ -477,8 +567,15 @@ func _blocked_for_plants(x: float, z: float) -> bool:
 		if q.distance_to(Vector2(x, z)) < p.width / 2.0 + 0.6:
 			return true
 	for a in layout.areas:
+		if a.kind == "plaza":
+			if Vector2(x, z).distance_to(Vector2(a.center[0], a.center[1])) < a.radius + 0.5:
+				return true
+			continue
 		var r: Array = a.area
-		if Rect2(r[0] - 0.5, r[1] - 0.5, r[2] + 1, r[3] + 1).has_point(Vector2(x, z)):
+		if a.kind != "meadow" and Rect2(r[0] - 0.5, r[1] - 0.5, r[2] + 1, r[3] + 1).has_point(Vector2(x, z)):
+			return true
+	for b in layout.buildings:
+		if Rect2(b.at[0] - 1.0, b.at[1] - 3.0, b.size[0] + 2.0, b.size[1] + 4.0).has_point(Vector2(x, z)):
 			return true
 	for c in colliders:
 		if c.grow(0.6).has_point(Vector2(x, z)):
@@ -566,7 +663,7 @@ func _build_characters() -> void:
 		var a := Actor.new()
 		add_child(a)
 		a.setup(data.sprites[n.id])
-		a.position = Vector3(n.at[0] + 0.5, 0, n.at[1] + 0.5)
+		a.position = Vector3(n.at[0], 0, n.at[1])
 		var f := deg_to_rad(float(n.facing))
 		a.facing = Vector2(sin(f), cos(f))
 		npcs[n.id] = a
@@ -574,13 +671,13 @@ func _build_characters() -> void:
 		var a := Actor.new()
 		add_child(a)
 		a.setup(w.sprite)
-		a.position = Vector3(w.at[0] + 0.5, 0, w.at[1] + 0.5)
+		a.position = Vector3(w.at[0], 0, w.at[1])
 		wanderers.append([a, a.position, a.position, rng.randf_range(0.5, 3.0)])
 	player = Actor.new()
 	add_child(player)
-	player.setup("player")
-	player.position = Vector3(layout.entry[0] + 0.5, 0, layout.entry[1] + 0.5)
-	dummy = _prop("dummy", Vector3(layout.dummy[0] + 0.5, 0, layout.dummy[1] + 0.5), true)
+	player.setup("hero")
+	player.position = Vector3(layout.entry[0], 0, layout.entry[1])
+	dummy = _prop("dummy", Vector3(layout.dummy[0], 0, layout.dummy[1]), true)
 	dummy.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_ON
 	colliders.append(Rect2(dummy.position.x - 0.3, dummy.position.z - 0.2, 0.6, 0.4))
 	camera.position = player.position + CAM_OFFSET
@@ -740,7 +837,7 @@ func _start_step(i: int) -> void:
 		# story staging: Mira climbs the hill, then everyone gathers at the plaza
 		var pts := {}
 		for p in layout.points:
-			pts[p.id] = Vector3(p.at[0] + 0.5, 0, p.at[1] + 0.5)
+			pts[p.id] = Vector3(p.at[0], 0, p.at[1])
 		if i == 7:
 			npc_targets["mira"] = pts["colina"] + Vector3(1.2, 0, 0.5)
 		elif i == 8:
@@ -807,7 +904,7 @@ func _update_markers() -> void:
 		elif o.has("point"):
 			for p in layout.points:
 				if p.id == o.point:
-					at = Vector3(p.at[0] + 0.5, 1.4, p.at[1] + 0.5)
+					at = Vector3(p.at[0], 1.4, p.at[1])
 		elif o.type == "hit":
 			at = dummy.position + Vector3(0, 2.6, 0)
 		else:
@@ -1033,7 +1130,7 @@ func _process(delta: float) -> void:
 			if o.type != "reach" or _obj_done(i):
 				continue
 			for p in layout.points:
-				if p.id == o.point and Vector2(player.position.x - p.at[0] - 0.5, player.position.z - p.at[1] - 0.5).length() < float(p.radius):
+				if p.id == o.point and Vector2(player.position.x - p.at[0], player.position.z - p.at[1]).length() < float(p.radius):
 					_advance(i)
 					break
 	# prompt
@@ -1065,17 +1162,30 @@ func _process(delta: float) -> void:
 		if npc_id != "":
 			base = npcs[npc_id].position + Vector3(0, 2.3, 0)
 		m.position = base + Vector3(0, sin(t * 3.0) * 0.15, 0)
-	# fade houses standing between the camera and the player
+	# houses: translucent when they stand between the camera and the player; roof and south wall
+	# vanish (0.2 s) while the player is inside
+	var pp := Vector2(player.position.x, player.position.z)
 	for h in houses:
-		var r: Rect2 = h[0]
-		var hides := r.position.y > player.position.z - 1.0 and r.position.y < player.position.z + 9.0 and player.position.x > r.position.x - 2.0 and player.position.x < r.end.x + 2.0
+		var r: Rect2 = h.rect
+		var inside: bool = h.inner.has_point(pp)
+		var hides := not inside and r.position.y > pp.y - 1.0 and r.position.y < pp.y + 9.0 and pp.x > r.position.x - 2.0 and pp.x < r.end.x + 2.0
 		var goal := 0.3 if hides else 1.0
-		if absf(h[2] - goal) > 0.01:
-			h[2] = move_toward(h[2], goal, delta * 3.0)
-			for m in h[1]:
-				m.albedo_color.a = h[2]
-				m.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA if h[2] < 0.99 else BaseMaterial3D.TRANSPARENCY_DISABLED
+		var cut_goal := 0.0 if inside else goal
+		if absf(h.a - goal) > 0.001:
+			h.a = move_toward(h.a, goal, delta * 3.5)
+			_fade(h.body, h.a)
+		if absf(h.ca - cut_goal) > 0.001:
+			h.ca = move_toward(h.ca, cut_goal, delta * 5.0)
+			_fade(h.cut, h.ca)
+			for n in h.nodes:
+				n.visible = h.ca > 0.01
 	# camera follow
 	var target := player.position + CAM_OFFSET
 	camera.position = camera.position.lerp(target, 1.0 - exp(-delta * 5.0))
 	camera.look_at(camera.position - CAM_OFFSET + Vector3(0, 0.8, 0))
+
+
+func _fade(mats: Array, alpha: float) -> void:
+	for m in mats:
+		m.albedo_color.a = alpha
+		m.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA if alpha < 0.99 else BaseMaterial3D.TRANSPARENCY_DISABLED

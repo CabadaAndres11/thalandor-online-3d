@@ -2,7 +2,11 @@
 
 Demo independiente del juego principal para valorar un cambio de estilo gráfico. No toca nada fuera de esta carpeta (`prototypes/.gdignore` hace que el proyecto principal la ignore).
 
-**Contenido:** la aldea en su variante «víspera» (mismas posiciones que `data/zones/aldea.json`) y la misión completa «La víspera»: Mira, recados de Brann, las tres entregas, el muñeco, las esquivas, la colina y la fiesta, con sus diálogos.
+**Contenido:** la aldea rediseñada para HD-2D (plan HD-A, plano `docs/Referencia/Aldea HD-2D plano v1.svg`): calle mayor con plaza central, 9 edificios con interior (forja, casas de Mira, Edda, Garet y dos vecinos, panadería, iglesia blanca y establo con cercado) y la misión completa «La víspera». Se entra en las casas sin cambiar de escena: el tejado y la pared sur se desvanecen. El protagonista usa sus animaciones de IA (idle y walk de frente). La aldea anterior queda en `data/village_v0.json`.
+
+**Datos:** `node tools/make_village.mjs` genera `data/village.json` y `node tools/check_village.mjs` lo valida (solapes, puertas y caminos). Las texturas HD salen de `node tools/make_hd.mjs`.
+
+**Capturas:** `godot --path . -s tools/shot.gd -- capturas hd vistas`.
 
 **Estilo:** sprites pixel art 16 px como billboards sobre un mundo 3D con texturas pixel art, luz de atardecer, sombras, bloom, desenfoque de profundidad (efecto maqueta), oclusión ambiental, niebla y luces parpadeantes. Las casas entre la cámara y el jugador se vuelven translúcidas.
 

@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 660" font-family="Segoe UI, Arial" font-size="13">
+  <rect width="860" height="660" fill="#f4f1e8"/>
+  <g transform="translate(30,30)">
+    <!-- terrain -->
+    <rect width="800" height="600" fill="#9cc47a"/>
+    <!-- prado NE -->
+    <rect x="560" y="0" width="240" height="110" fill="#b8d98e" stroke="#7a9a55" stroke-dasharray="6 4"/>
+    <text x="680" y="40" text-anchor="middle">Prado de los jabalíes</text>
+    <!-- colina E -->
+    <ellipse cx="270" cy="85" rx="120" ry="70" fill="#7fae5c" stroke="#5c8a3e"/>
+    <text x="270" y="62" text-anchor="middle">Colina (tras la forja)</text>
+    <text x="270" y="79" text-anchor="middle" font-size="11">tumbas · mirador</text>
+    <g fill="#8a8a8a"><rect x="235" y="95" width="8" height="12"/><rect x="262" y="100" width="8" height="12"/><rect x="289" y="95" width="8" height="12"/></g>
+    <path d="M382,110 C360,110 350,100 335,95" stroke="#c9a874" stroke-width="14" fill="none"/>
+    <!-- river S -->
+    <path d="M0,540 C200,500 320,575 480,535 S700,505 800,545 L800,600 L0,600 Z" fill="#6fa8d6"/>
+    <text x="150" y="585" fill="#1e4a70">Río</text>
+    <!-- roads -->
+    <rect x="0" y="282" width="800" height="36" fill="#c9a874"/>
+    <rect x="382" y="0" width="36" height="282" fill="#c9a874"/>
+    <rect x="388" y="318" width="24" height="210" fill="#c9a874"/>
+    <rect x="374" y="512" width="52" height="40" fill="#8a5a2b"/>
+    <text x="440" y="540" font-size="11">Puente</text>
+    <text x="400" y="16" text-anchor="middle" font-weight="bold">↑ Al Bosque de Eldarra (salida norte · llega el asalto)</text>
+    <text x="8" y="276" font-weight="bold">← Calle mayor</text>
+    <text x="560" y="276" font-weight="bold">Calle mayor →</text>
+    <!-- plaza -->
+    <circle cx="400" cy="300" r="72" fill="#d8bf8c" stroke="#a88a55"/>
+    <circle cx="400" cy="300" r="12" fill="#e8742a"/>
+    <text x="400" y="340" text-anchor="middle">Plaza · hoguera</text>
+    <g fill="#8a5a2b"><rect x="350" y="262" width="22" height="8"/><rect x="428" y="262" width="22" height="8"/><rect x="350" y="352" width="22" height="8"/><rect x="428" y="352" width="22" height="8"/></g>
+    <!-- buildings -->
+    <g stroke="#4a2c18" stroke-width="2">
+      <rect x="240" y="175" width="100" height="80" fill="#a0522d"/>
+      <rect x="160" y="180" width="77" height="75" fill="#d2b48c" stroke-dasharray="5 3"/>
+      <rect x="450" y="185" width="70" height="65" fill="#c0392b"/>
+      <rect x="440" y="370" width="80" height="65" fill="#d4a017"/>
+      <rect x="255" y="370" width="70" height="60" fill="#8e44ad"/>
+      <rect x="590" y="140" width="65" height="60" fill="#27703f"/>
+      <rect x="690" y="190" width="65" height="60" fill="#b0b0b0"/>
+      <rect x="25" y="175" width="65" height="60" fill="#b0b0b0"/>
+      <rect x="575" y="360" width="80" height="70" fill="#ffffff"/><rect x="603" y="340" width="24" height="24" fill="#ffffff"/>
+      <rect x="15" y="340" width="75" height="70" fill="#9c6b3c"/>
+      <rect x="10" y="335" width="170" height="140" fill="none" stroke="#6b4a2a" stroke-dasharray="4 3"/>
+    </g>
+    <g fill="#fff" font-size="12" text-anchor="middle">
+      <text x="290" y="212">Forja de Brann</text><text x="290" y="228" font-size="10">inicio · reaparición</text>
+      <text x="485" y="222">Casa de Mira</text>
+      <text x="480" y="406">Panadería</text><text x="480" y="420" font-size="10">Tobías</text>
+      <text x="290" y="400">Casa de Edda</text>
+      <text x="622" y="167">Cazador</text><text x="622" y="182" font-size="10">Garet</text>
+      <text x="722" y="224">Vecino</text><text x="57" y="209">Vecino</text><text x="615" y="400" fill="#333">Iglesia</text>
+      <text x="52" y="380">Establo</text>
+    </g>
+    <text x="198" y="215" text-anchor="middle" font-size="11">Patio</text><text x="198" y="230" text-anchor="middle" font-size="11">muñeco</text>
+    <text x="125" y="430" text-anchor="middle">Cercado</text><text x="125" y="446" text-anchor="middle" font-size="11">vacas (rancho)</text>
+    <rect x="600" y="455" width="150" height="45" fill="none" stroke="#555" stroke-dasharray="6 4"/>
+    <text x="675" y="482" text-anchor="middle" font-size="11">Campamento de Verrin (ruinas)</text>
+    <!-- scale -->
+    <g transform="translate(20,500)"><rect width="100" height="6" fill="#333"/><text y="22">10 m</text></g>
+    <text x="790" y="595" text-anchor="end" font-size="11">80 × 60 m · Norte arriba</text>
+  </g>
+</svg>
