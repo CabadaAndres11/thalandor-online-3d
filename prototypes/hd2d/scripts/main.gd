@@ -5,7 +5,7 @@ extends Node3D
 const PX := 1.0 / 16.0
 const SPEED := 5.0
 const TALK_RANGE := 2.2
-const CAM_OFFSET := Vector3(0, 12.5, 9.0)
+const CAM_OFFSET := Vector3(0, 7.5, 12.5)
 
 const PROPS := {
 	"well": ["well", [1.0, 1.0]], "cart": ["cart", [1.6, 0.6]], "crates": ["crates", [1.2, 0.6]],
@@ -1168,7 +1168,7 @@ func _process(delta: float) -> void:
 	for h in houses:
 		var r: Rect2 = h.rect
 		var inside: bool = h.inner.has_point(pp)
-		var hides := not inside and r.position.y > pp.y - 1.0 and r.position.y < pp.y + 9.0 and pp.x > r.position.x - 2.0 and pp.x < r.end.x + 2.0
+		var hides := not inside and r.position.y > pp.y - 1.0 and r.position.y < pp.y + 12.0 and pp.x > r.position.x - 2.0 and pp.x < r.end.x + 2.0
 		var goal := 0.3 if hides else 1.0
 		var cut_goal := 0.0 if inside else goal
 		if absf(h.a - goal) > 0.001:
