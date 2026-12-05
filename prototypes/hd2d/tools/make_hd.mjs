@@ -141,9 +141,25 @@ material('wood', (u, v) => {
 
 // ---- village HD-A: interiors and the white church ----
 material('wall_white', (u, v) => {
+  // whitewashed ashlar: faint block joints, plaster flaking off to show stone, grime streaks
   const n = fbm(u, v, 4, 6, 90), fine = fbm(u, v, 32, 2, 91);
-  return { c: mixc(mixc(hex('#e4ded0'), hex('#fbf8f0'), n), hex('#c8c0b0'), clamp(0.3 - fine) * 0.8), h: 0.3 + fine * 0.2 };
-}, 3);
+  const rows = 6, ry = v * rows, row = Math.floor(ry), fy = ry - row;
+  const rx = u * 3 + (row % 2) * 0.5, fx = rx - Math.floor(rx);
+  const joint = Math.min(fx, 1 - fx, fy * 0.5, (1 - fy) * 0.5) * 2;
+  const tone = hash(Math.floor(rx) % 3, row, 92);
+  let c = mixc(mixc(hex('#dcd4c2'), hex('#fbf8f0'), n * 0.7 + tone * 0.3), hex('#c8c0b0'), clamp(0.3 - fine) * 0.8);
+  let h = 0.5 + fine * 0.2;
+  if (joint < 0.05) { c = mixc(c, hex('#a8a090'), 0.55); h = 0.2; }
+  const flake = fbm(u, v, 6, 4, 93);
+  if (flake > 0.66) {
+    const st = fbm(u, v, 16, 3, 94);
+    c = mixc(hex('#8a8272'), hex('#b8ae98'), st); h = 0.1 + st * 0.2;
+    if (flake < 0.68) c = hex('#6a6256');
+  }
+  const streak = fbm(u * 8, v * 0.6, 4, 3, 95);
+  c = mixc(c, hex('#8a826a'), clamp(streak - 0.6) * 0.9);
+  return { c, h };
+}, 5);
 material('forge_stone', (u, v) => {
   const [f1, f2] = voronoi(u, v, 6, 92), d = f1, edge = f2 - f1;
   const n = fbm(u, v, 8, 4, 93);
