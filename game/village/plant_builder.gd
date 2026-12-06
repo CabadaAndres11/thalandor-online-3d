@@ -8,6 +8,7 @@ extends RefCounted
 const RING_TREES := 900
 const RING_SEED := 7
 const RING_MARGIN := 22.0
+const SOUTH_BUSHES := 10.0 # metres south of the edge where the ring is only bushes
 
 
 static func build(d: Dictionary, root: Node3D, art: VillageArt, faders: Array) -> void:
@@ -30,7 +31,9 @@ static func build(d: Dictionary, root: Node3D, art: VillageArt, faders: Array) -
 		var out := RING_MARGIN * pow(rng.randf(), 1.8)
 		var along := rng.randf() * perimeter
 		var at := _ring_point(size, along, out)
-		var bush := out < 4.0 and rng.randf() < 0.35
+		var south := at.y > size.y and at.x > 0.0 and at.x < size.x
+		# the camera stands south of the hero: there the first metres are low bushes only
+		var bush := (south and out < SOUTH_BUSHES) or (out < 4.0 and rng.randf() < 0.35)
 		var kind: String
 		if bush:
 			kind = "Bush_Common_Flowers" if rng.randf() < 0.25 else "Bush_Common"
@@ -39,6 +42,7 @@ static func build(d: Dictionary, root: Node3D, art: VillageArt, faders: Array) -
 		var scale := rng.randf_range(0.8, 1.15) if bush else rng.randf_range(0.7, 1.0)
 		var rot := rng.randf() * TAU
 		var n := art.nature(kind, Vector3(at.x, 0, at.y), scale, rot)
+		n.set_meta("kind", kind)
 		root.add_child(n)
 		if at.y > size.y: # only the south ring can stand between the camera and the hero
 			_fader(n, 1.4 if not bush else 1.0, faders)

@@ -54,9 +54,17 @@ static func make(id: String, pos: Vector3, rot: int, art: VillageArt) -> Node3D:
 				ap.seek(seed_rng.randf() * ap.current_animation_length, true)
 		"well":
 			P.part(P.cy(0.65, 0.8, -1.0, 14), Vector3(0, 0.4, 0), stone, n)
-			# playtest HD-0: the shaft opens on top (the water disc used to sit inside the solid stone)
-			P.part(P.cy(0.5, 0.012), Vector3(0, 0.806, 0), P.flat(Color(0.03, 0.04, 0.05)), n)
-			P.part(P.cy(0.42, 0.01), Vector3(0, 0.812, 0), P.flat(Color(0.05, 0.1, 0.14)), n)
+			# playtest HD-0: water fills the shaft up to just under a raised stone lip
+			var lip := TorusMesh.new()
+			lip.inner_radius = 0.5
+			lip.outer_radius = 0.66
+			lip.rings = 24
+			P.part(lip, Vector3(0, 0.84, 0), stone, n)
+			var water_mat := P.flat(Color(0.2, 0.4, 0.52))
+			water_mat.metallic = 0.4
+			water_mat.roughness = 0.08
+			var water := P.part(P.cy(0.56, 0.012, -1.0, 24), Vector3(0, 0.806, 0), water_mat, n)
+			water.name = "Water"
 			for x: float in [-0.6, 0.6]:
 				P.part(P.bx(Vector3(0.12, 1.8, 0.12)), Vector3(x, 0.9, 0), wood, n)
 			P.part(P.cy(0.06, 1.3), Vector3(0, 1.5, 0), wood, n, Vector3(0, 0, 90))

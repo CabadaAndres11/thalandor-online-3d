@@ -21,7 +21,9 @@ static func build_terrain(d: Dictionary, root: Node3D, art: VillageArt) -> void:
 		sm.set_shader_parameter(t + "_t", load(VillageArt.TEX % t))
 		sm.set_shader_parameter(t + "_n", load(VillageArt.TEX % (t + "_n")))
 	sm.set_shader_parameter("splat", load(VillageArt.TEX % "splat"))
-	sm.set_shader_parameter("map_size", size)
+	# the splat mask was drawn for the old 68 m village (the river cut off, playtest HD-0)
+	var splat: Array = d.get("splat_size", d.size)
+	sm.set_shader_parameter("map_size", Vector2(float(splat[0]), float(splat[1])))
 	mi.material_override = sm
 	_terrain(mi, root)
 	var outer := MeshInstance3D.new() # wide forest floor beyond the map edge

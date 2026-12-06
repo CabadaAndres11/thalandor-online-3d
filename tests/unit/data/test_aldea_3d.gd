@@ -106,8 +106,8 @@ func test_cows_in_the_paddock() -> void:
 	assert_eq(node.find_children("*", "AnimationPlayer", true, false).size(), 1, "the cow is the animated model")
 
 
-## Playtest HD-0: a dense band of trees and bushes closes the map inside its edge (water aside),
-## every 3 m of the north, west and east edges has a plant within 3 m of it.
+## Playtest HD-0: a dense band of trees and bushes closes the map inside its edge,
+## every 3 m of every edge has a plant within 3 m of it.
 func test_a_forest_band_closes_the_edges() -> void:
 	var size := Vector2(layout.data3d.size[0], layout.data3d.size[1])
 	var near := (layout.data3d.plants as Array).filter(func(p: Dictionary) -> bool: return p.has("collide"))
@@ -115,7 +115,8 @@ func test_a_forest_band_closes_the_edges() -> void:
 	var probes := []
 	for x in range(1, int(size.x) - 1, 3):
 		probes.append([Vector2(x, 0), Vector2(x + 3, 3)])
-	for z in range(1, 56, 3):
+		probes.append([Vector2(x, size.y - 3), Vector2(x + 3, size.y)]) # the river is gone: forest there too
+	for z in range(1, int(size.y) - 1, 3):
 		probes.append([Vector2(0, z), Vector2(3, z + 3)])
 		probes.append([Vector2(size.x - 3, z), Vector2(size.x, z + 3)])
 	for pr: Array in probes:
@@ -137,3 +138,31 @@ func test_outer_forest_is_dense_by_the_edge() -> void:
 		if out > 0.0 and out < 5.0:
 			close += 1
 	assert_gte(close, 60, "trees and bushes within 5 m outside the edge (%d)" % close)
+
+
+
+## Playtest HD-0: no river nor bridge in the village any more.
+func test_no_river() -> void:
+	for a: Dictionary in layout.data3d.areas:
+		assert_false(str(a.kind) in ["water", "bridge"], str(a))
+
+
+## Playtest HD-0: the well is full of water up near its rim.
+func test_well_holds_water() -> void:
+	var well := PropBuilder.make("well", Vector3.ZERO, 0, VillageArt.new())
+	add_child_autofree(well)
+	var water := well.find_child("Water", true, false) as MeshInstance3D
+	assert_not_null(water)
+	if water != null:
+		assert_between(water.position.y, 0.65, 0.81)
+
+
+## Playtest HD-0: the camera looks from the south, so the outer forest there starts as low bushes.
+func test_south_outer_ring_is_low_near_the_edge() -> void:
+	var root := Node3D.new()
+	add_child_autofree(root)
+	PlantBuilder.build({"size": [40, 30], "plants": []}, root, VillageArt.new(), [])
+	for n: Node in root.get_children():
+		var p: Vector3 = (n as Node3D).position
+		if p.z > 30.0 and p.z < 40.0 and p.x > 0.0 and p.x < 40.0:
+			assert_true(str(n.get_meta("kind", "")).begins_with("Bush"), "%s at %s" % [n.get_meta("kind", ""), p])
