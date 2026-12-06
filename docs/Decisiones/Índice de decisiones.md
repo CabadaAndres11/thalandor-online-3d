@@ -37,7 +37,8 @@ Cada decisión importante tiene su nota (plantilla **Decisión**). Las pendiente
 - [[D-025 Arena eliminada]]
 - [[D-026 Personajes con sprites LPC y contorno propio]] (sustituida por D-027)
 - [[D-027 Protagonista fijo con animaciones generadas por IA]] (arte de personajes sustituido por D-028)
-- [[D-028 Todo en 3D low-poly generado por código]] (revisada: personajes con IA de imagen a 3D)
+- [[D-028 Todo en 3D con modelos de IA y assets libres]] (revisada: personajes de Meshy, animaciones y naturaleza de Quaternius)
+- [[D-029 Cultistas solo con daga o fuego]]
 
 ---
 ← [[00 Inicio|Inicio]]

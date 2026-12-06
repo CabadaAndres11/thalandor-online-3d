@@ -6,12 +6,48 @@ actualizado: 2026-12-06
 
 # 11. Arte y audio **[En curso]** (0.5.0: todo el arte es propio, hecho por código)
 
-## Guía de estilo 3D **[En curso]** ([[D-028 Todo en 3D low-poly generado por código]])
-Sustituye al vóxel y al HD-2D: **todo es 3D**, también personajes y enemigos (ya no hay sprites). Referencia: Dragon Quest, figura estilizada tipo anime. Prototipo: `prototypes/hd2d` (aldea).
+## Guía de estilo 3D **[En curso]** ([[D-028 Todo en 3D con modelos de IA y assets libres]])
+Sustituye al vóxel y al HD-2D: **todo es 3D**, también personajes y enemigos. Solo quedan sprites en efectos (chispas, halos de luz), ventanas e interfaz. Referencia: Dragon Quest, figura estilizada tipo anime. Prototipo: `prototypes/hd2d` (aldea).
 
-- **Personajes y enemigos [En curso]:** modelos 3D generados con IA de imagen a 3D en **Meshy** (GLB texturizado, plan gratis) y terminados en Blender por script: escala (protagonista 1,6 m), reducción de triángulos, esqueleto, pesos y animaciones; se integran en Godot. Protagonista: `art/models/hero_meshy_textured.glb`. Pendiente: esqueleto y animaciones, lobo y goblin.
+- **Personajes y enemigos [En curso]:** el usuario los genera en **Meshy** (GLB texturizado, plan gratis) y `tools/blender/rig_character.py` los termina con un perfil por personaje:
+  - escala y reducción a 12.000 triángulos;
+  - esqueleto de la Universal Animation Library;
+  - pesos calculados sobre una copia en vóxeles;
+  - sus animaciones y el arma o herramienta en la mano.
+  - **Hechos:**
+    - **Protagonista** (`hero_rigged.glb`, `hero_model.gd`): reposo, andar, correr, combo de espada de tres golpes con un paso corto y el impacto sincronizado, bloqueo, golpe, muerte y voltereta. Se ve en silueta detrás de los obstáculos.
+    - **Brann** (`brann_rigged.glb`, `npc_model.gd`): martillea en la forja; si te acercas deja el martillo y se gira hacia ti, y al irte vuelve al yunque; habla en sus líneas, asiente o entrega, y anda.
+    - **Lobo y goblin** (`wolf_rigged.glb`, `goblin_rigged.glb`, `beast_model.gd`): modelos de Sketchfab con licencia CC BY, créditos en `art/models/CREDITS.txt`. El lobo usa sus propias animaciones (trote, zarpazo, daño, aturdido). El goblin conserva sus pesos originales sobre el esqueleto de la librería: reposo, andar, correr, golpe con daga, recibir golpe y muerte.
+    - **Aldeana genérica** (`villager_f_rigged.glb`, perfil `villager_f`): vestido largo y delantal; reposo, andar, hablar, asentir y entregar. La comparten varias aldeanas (en los datos, `"model": "villager_f"`) y sirve para aldeas y ciudades. La falda sigue sobre todo a la cadera.
+    - **Aldeano genérico** (`villager_m_rigged.glb`, perfil `villager_m`): camisa, chaleco y fajín; mismas animaciones que la aldeana. Lo comparten los aldeanos con `"model": "villager_m"`.
+    - **Soldado** (`soldier_rigged.glb`, perfil `soldier`): armadura completa y espada; guardia con espada, reposo, andar, correr, combo de tres golpes, bloqueo, golpe, muerte, hablar y asentir. Preparado para guardias y patrullas; aún no aparece en la aldea.
+    - **Cultista** (`cultist_rigged.glb`, perfil `cultist`): túnica con capucha y daga; reposo, andar, correr, golpe, muerte, puñalada con daga y el ciclo de hechizo (preparar, mantener, lanzar, cerrar). Un solo modelo para las dos variantes de [[D-029 Cultistas solo con daga o fuego]]: el cultista de daga y el piromante, que usa las animaciones de hechizo y no muestra la daga.
+  - **Pendiente: modelos propios de los personajes con nombre.** Mientras no los tengan, usan el modelo genérico (`"model"` en `data/village.json`; al quitarlo, cada uno usa `art/models/<id>_rigged.glb`). El usuario conseguirá los modelos más adelante.
+    - **Mira**: aldeana genérica.
+    - **Edda**, la anciana cantora: aldeana genérica.
+    - **Tobías**, el panadero: aldeano genérico.
+    - **Garet**, el cazador: aldeano genérico.
+- **Modelos de packs:** para monstruos y animales se buscan primero modelos gratuitos en Sketchfab (CC0 o CC BY, con créditos) de estilo parecido; Meshy queda para lo que no se encuentra.
+- **Animaciones [En curso]:** Universal Animation Library 1 y 2 de Quaternius (CC0), adaptadas a cada esqueleto. Por script se corrige la postura (espalda recta en reposo, tronco y cadera hacia delante al andar y correr) y se aparta el arma de la cabeza.
+- **Vegetación [Implementado en el prototipo]:**
+  - árboles, pinos, arbustos y rocas del **Stylized Nature MegaKit** de Quaternius (CC0); las hojas se aclaran y los arbustos van siempre en verde;
+  - césped en matas 3D por trozos de MultiMesh, con viento (`grass.gdshader`);
+  - tumbas de la colina por script (`make_tombs.py`);
+  - arbustos y rocas tienen colisión;
+  - árboles y arbustos se vuelven translúcidos al tapar al héroe.
+- **Muebles, puertas y farolas [Implementado en el prototipo]:**
+  - muebles del **Fantasy Props MegaKit** y puertas del **Medieval Village MegaKit** de Quaternius (CC0); hogares, hornos, heno y alfombras siguen siendo piezas por código;
+  - cada mueble tiene la espalda contra una pared y el frente hacia la sala (`rot` en `data/village.json`); la forja es un taller: fragua, yunque delante de Brann, cubo, piedra de afilar, banco y armero;
+  - las puertas se abren hacia dentro cuando alguien se acerca;
+  - farolas repartidas por la plaza, la calle mayor y los caminos;
+  - `check_village.mjs` comprueba que nada se solapa, que ningún personaje queda dentro de un obstáculo y que todo se puede recorrer.
+- **Terreno [Implementado en el prototipo]:** relieve por colinas definidas en datos (`hills`).
+- **Rendimiento:**
+  - los árboles proyectan la sombra de una copa simple;
+  - sombras del sol a 30 m, en dos tramos y con un atlas de 4096;
+  - la vegetación se oculta a partir de 40–45 m.
 - **Protagonista fijo** (pelirrojo, chaqueta roja con capucha, camiseta blanca, vaqueros y zapatillas) con la misma ropa toda la historia; el equipo no cambia su aspecto ([[D-027 Protagonista fijo con animaciones generadas por IA|D-027]], vigente en esto).
-- **Escenario, edificios y objetos:** 3D por código (`tools/make_village.mjs`) con texturas HD por código; los edificios tienen interior y el tejado y la pared sur se desvanecen al entrar.
+- **Escenario, edificios y objetos:** 3D por código a partir de `data/village.json` (plano y muebles como datos), con texturas HD por código; los edificios tienen interior y el tejado y la pared sur se desvanecen al entrar.
 - **Cámara:** más baja y frontal (desfase 0, 7,5, 12,5), siguiendo al jugador.
 
 ### Estilo HD-2D (anterior, sustituido por D-028)

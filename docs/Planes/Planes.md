@@ -1,6 +1,6 @@
 ---
 tags: [plan, indice]
-actualizado: 2026-12-04
+actualizado: 2026-12-06
 ---
 
 # Planes de desarrollo
@@ -48,10 +48,10 @@ Cada plan de la [[14 Hoja de ruta]] tiene su **spec** (diseño acordado) y su **
 | 9.6 · El Reino Bajo la Espora: la Colonia y los Hijos del Micelio (misiones 5–7) | Hecho (0.18.0) |
 | 9.7 · El Reino Bajo la Espora: Mycathra (misiones 8–10) | Hecho (0.18.0) |
 | HD-0 · Cimientos HD-2D | Spec y plan obsoletos tras [[D-027 Protagonista fijo con animaciones generadas por IA]]: rehacer ([[Plan HD-0 — Cimientos HD-2D (spec)|spec]], [[Plan HD-0 — Cimientos HD-2D (plan)|plan]]) |
-| HD-A · Aldea HD-2D (en el prototipo) | En curso (pendiente la prueba de juego): [[Plan HD-A — Aldea HD-2D (spec)|spec]] y [[Plan HD-A — Aldea HD-2D (plan)|plan]] |
-| HD-B · Personajes 3D por código (en el prototipo) | En curso, reorientado: personajes generados con IA (Meshy) y terminados en Blender, ver [[D-028 Todo en 3D low-poly generado por código|D-028]]. Siguiente paso: esqueleto y animación del protagonista texturizado. [[Plan HD-B — Personajes 3D por código (spec)|spec]] y [[Plan HD-B — Personajes 3D por código (plan)|plan]] |
+| HD-A · Aldea HD-2D (en el prototipo) | Hecho y probado (2026-12-06), sin publicar: aldea con interiores, vegetación y relieve de Quaternius, muebles y puertas 3D, farolas repartidas. [[Plan HD-A — Aldea HD-2D (spec)|spec]] y [[Plan HD-A — Aldea HD-2D (plan)|plan]] |
+| HD-B · Personajes 3D por código (en el prototipo) | Hecho y probado (2026-12-06), sin publicar, reorientado ([[D-028 Todo en 3D con modelos de IA y assets libres|D-028]]): modelos de Meshy y Sketchfab rigueados con `rig_character.py` y animaciones de Quaternius (protagonista, Brann, aldeanos genéricos, soldado, cultista, lobo y goblin). Borrados los personajes por código. [[Plan HD-B — Personajes 3D por código (spec)|spec]] y [[Plan HD-B — Personajes 3D por código (plan)|plan]] |
 | HD-1 · Héroes e interfaz | Pendiente |
-| HD-2 · Prólogo | Pendiente |
+| HD-2 · Prólogo | Pendiente. Incluye: quitar de la aldea los enemigos que no son de ahí (lobo y goblin de muestra) y preparar sus dos versiones; el palacio pasa a 3D en el paso de la capital (HD-3) |
 | HD-3 · Capital | Pendiente |
 | HD-4 · Secundarias | Pendiente |
 | HD-5 · Esporas I | Pendiente |

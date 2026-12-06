@@ -23,11 +23,11 @@ Cada plan se diseña (spec), se planifica, se implementa con tests, se prueba y 
 ## Pendientes
 
 ### Renovación 3D (prioritaria)
-El juego pasa de vóxel a **3D** con personajes generados por IA y terminados en Blender ([[D-028 Todo en 3D low-poly generado por código]], que sustituye al HD-2D de [[D-024 Estilo HD-2D con sprites propios de 24×32|D-024]]). Los tramos mantienen el prefijo HD. Se adapta **por tramos**: cada tramo deja su contenido entero en el estilo nuevo y se publica jugable. La Arena se elimina ([[D-025 Arena eliminada]]).
+El juego pasa de vóxel a **3D**, con personajes generados por IA (Meshy) y rigueados en Blender con animaciones y vegetación de Quaternius ([[D-028 Todo en 3D con modelos de IA y assets libres]], que sustituye al HD-2D de [[D-024 Estilo HD-2D con sprites propios de 24×32|D-024]]). Los tramos mantienen el prefijo HD. Se adapta **por tramos**: cada tramo deja su contenido entero en el estilo nuevo y se publica jugable. La Arena se elimina ([[D-025 Arena eliminada]]).
 
 | Tramo | Contenido |
 |---|---|
-| HD-0 · Cimientos | Protagonista fijo en 3D (modelo de Meshy con esqueleto y animaciones básicas); texturas HD y modelos 3D por código, cámara y posproceso, visor y láminas de revisión. Prototipo en curso: aldea (HD-A) y personajes (HD-B). |
+| HD-0 · Cimientos | Protagonista fijo en 3D (modelo de Meshy con esqueleto y animaciones básicas); texturas HD y modelos 3D por código, cámara y posproceso, visor y láminas de revisión. Prototipo en curso: aldea (HD-A) y personajes (HD-B). Ya hechos en el prototipo: protagonista con combo de espada, Brann, vegetación y relieve. |
 | HD-1 · Héroes e interfaz | Resto de animaciones del protagonista (ataques por arma, conjuros, esquiva, daño, muerte) y los VFX de las habilidades; pantalla de inicio; Brann y el muñeco; **toda la interfaz** (HUD, menús, inventario, diálogos con retratos, mapa). La creación de personaje y el equipo visible quedan en duda ([[15 Decisiones abiertas]]) |
 | HD-2 · Prólogo | Aldea (sus tres momentos) y bosque; aldeanos, culto, sabuesos, jabalíes y lobos; escenas del prólogo |
 | HD-3 · Capital | Camino, capital, palacio y cripta; ciudadanos, rey y corte, caravana, bandidos y arañas |

@@ -2,11 +2,11 @@
 tags: [plan]
 plan: HD-B
 fecha: 2026-12-06
-estado: en curso
+estado: hecho
 ---
 # Plan HD-B — Personajes 3D por código: implementación
 
-> **Estado (2026-12-06):** las tareas 1 a 7 están hechas con modelos por código, pero el resultado se rechazó. El plan sigue con los modelos de Meshy terminados en Blender (ver la revisión en [[D-028 Todo en 3D low-poly generado por código]]). Siguientes tareas: esqueleto y pesos del GLB texturizado, exportarlo a Godot, reaprovechar las animaciones de `data/anims.json` y sustituir al protagonista en la aldea.
+> **Estado (2026-12-06, noche): hecho y probado por el usuario.** Las tareas 1 a 7 se hicieron primero con modelos por código; se rechazaron y ese código se borró. Los personajes son modelos de Meshy (protagonista, Brann, aldeanos genéricos, soldado, cultista) y de Sketchfab (lobo y goblin), rigueados con `tools/blender/rig_character.py` y animados con la Universal Animation Library de Quaternius ([[D-028 Todo en 3D con modelos de IA y assets libres]]). Pendiente para otros pasos: modelos propios de los personajes con nombre y el palacio en 3D.
 
 Spec: [[Plan HD-B — Personajes 3D por código (spec)]]. Todo se hace dentro de `prototypes/hd2d/`, salvo la documentación en `docs/`.
 

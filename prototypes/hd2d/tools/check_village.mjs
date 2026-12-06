@@ -5,7 +5,7 @@ import { readFileSync } from "node:fs";
 const L = JSON.parse(readFileSync(new URL("../data/village.json", import.meta.url)));
 const WALL = 0.25, DOOR = 1.4, R = 0.28; // keep in sync with main.gd
 const PROPS = { well: [1, 1], cart: [1.6, 0.6], crates: [1.2, 0.6], stump: [0.6, 0.4], rock_large: [1.2, 0.6], rock_small: [0.8, 0.4],
-  feast_table: [2.2, 0.9], lantern_post: [0.3, 0.3], trough: [1.8, 0.4], bonfire: [1, 1] };
+  feast_table: [2.2, 0.9], lantern_post: [0.3, 0.3], trough: [1.8, 0.4], bonfire: [1, 1], tomb: [0.7, 0.35] };
 const errors = [];
 const rect = (x, z, w, d) => ({ x, z, w, d });
 const overlap = (a, b) => a.x < b.x + b.w && b.x < a.x + a.w && a.z < b.z + b.d && b.z < a.z + a.d;
@@ -38,7 +38,7 @@ for (const b of L.buildings) {
     const def = L.furniture[f.item];
     if (!def) { errors.push(`${b.id}: unknown furniture ${f.item}`); continue; }
     if (def.walk) continue;
-    const [fw, fd] = f.rot === 90 ? [def.size[1], def.size[0]] : def.size;
+    const [fw, fd] = f.rot === 90 || f.rot === 270 ? [def.size[1], def.size[0]] : def.size;
     const fr = rect(b.at[0] + f.at[0] - fw / 2, b.at[1] + f.at[1] - fd / 2, fw, fd);
     if (!has(rect(b.at[0] + WALL, b.at[1] + WALL, b.size[0] - 2 * WALL, b.size[1] - 2 * WALL), fr.x + 0.01, fr.z + 0.01) ||
         !has(rect(b.at[0] + WALL, b.at[1] + WALL, b.size[0] - 2 * WALL, b.size[1] - 2 * WALL), fr.x + fr.w - 0.01, fr.z + fr.d - 0.01))
@@ -56,6 +56,7 @@ for (const p of L.pieces) {
   const sz = PROPS[p.id]; if (!sz) { if (p.id !== "garland") errors.push(`unknown piece ${p.id}`); continue; }
   obs.push(rect(p.at[0] - sz[0] / 2, p.at[1] - sz[1] / 2, sz[0], sz[1]));
 }
+for (const t of L.torches) obs.push(rect(t[0] - 0.15, t[1] - 0.15, 0.3, 0.3));
 obs.push(rect(L.dummy[0] - 0.3, L.dummy[1] - 0.2, 0.6, 0.4));
 const [W, H] = L.size;
 const blocked = (x, z) => x < 0.5 || z < 0.5 || x > W - 0.5 || z > H - 0.5 ||
@@ -95,6 +96,8 @@ const reach = (x, z, rad) => {
     if (seen[cz * cols + cx] && Math.hypot((cx + 0.5) * G - x, (cz + 0.5) * G - z) < rad) return true;
   return false;
 };
+// a character's body (0.3 m around its feet) must not overlap furniture, walls or props
+for (const n of L.npcs) if (obs.some((o) => overlap(o, rect(n.at[0] - 0.3, n.at[1] - 0.3, 0.6, 0.6)))) errors.push(`npc ${n.id} stands inside an obstacle`);
 for (const n of L.npcs) if (!reach(n.at[0], n.at[1], 2.0)) errors.push(`npc ${n.id} unreachable`);
 for (const p of L.points) if (!reach(p.at[0], p.at[1], p.radius)) errors.push(`point ${p.id} unreachable`);
 if (!reach(L.dummy[0], L.dummy[1], 1.5)) errors.push("dummy unreachable");

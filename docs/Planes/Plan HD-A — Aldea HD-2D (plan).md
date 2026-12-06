@@ -2,7 +2,7 @@
 tags: [plan]
 plan: HD-A
 fecha: 2026-12-06
-estado: en curso
+estado: hecho
 ---
 # Plan HD-A — Aldea HD-2D: implementación
 

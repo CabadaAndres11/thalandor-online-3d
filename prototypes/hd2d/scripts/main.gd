@@ -10,6 +10,7 @@ const CAM_OFFSET := Vector3(0, 7.5, 12.5)
 const PROPS := {
 	"well": ["well", [1.0, 1.0]], "cart": ["cart", [1.6, 0.6]], "crates": ["crates", [1.2, 0.6]],
 	"stump": ["stump", [0.6, 0.4]], "rock_large": ["rock", [1.2, 0.6]], "rock_small": ["rock", [0.8, 0.4]],
+	"tomb": ["tomb", [0.7, 0.35]],
 	"feast_table": ["table", [2.2, 0.9]], "lantern_post": ["lantern", [0.3, 0.3]], "fence": ["fence", [2.0, 0.2]],
 	"trough": ["trough", [1.8, 0.4]], "garland": ["garland", [0.0, 0.0]],
 }
@@ -20,19 +21,22 @@ var layout: Dictionary
 var rng := RandomNumberGenerator.new()
 var colliders: Array[Rect2] = []
 var flicker: Array = []  # [light, base_energy, phase]
-var bonfire_sprites: Array[Sprite3D] = []
+var bonfire_sprites: Array = []  # 3D flames: [mesh, phase, base y, height]
 
-var player: Rig
-var models: Dictionary
-var anims: Dictionary
+var player: HeroModel
 var beasts: Array = []  # [rig, home, target, wait, attack_wait, knock]
-var npcs := {}  # id -> Actor
+var npcs := {}  # id -> NpcModel
 var npc_targets := {}  # id -> Vector3
 var wanderers: Array = []  # [actor, home, target, wait]
 var dummy: Node3D
+## Things that turn see-through when they stand between the camera and the hero:
+## [root, meshes, half width, transparency now]
+var faders: Array = []
+var nature := {}  # glTF path -> PackedScene
 var dummy_shake := 0.0
 var camera: Camera3D
 var markers: Array[Label3D] = []
+var doors: Array = []  # [hinge, closed yaw, how open 0..1, door centre]: they open when someone comes close
 var houses: Array = []  # {rect, inner, body, cut, nodes, a, ca}, see _building
 
 var step_i := 0
@@ -75,6 +79,7 @@ func _ready() -> void:
 	for t in layout.torches:
 		_lamp(Vector3(t[0], 0, t[1]), false)
 	_build_vegetation()
+	_settle_on_terrain()
 	_build_characters()
 	_build_ui()
 	_start_step(0)
@@ -127,7 +132,8 @@ func _build_environment() -> void:
 	sun.rotation_degrees = Vector3(-32, 48, 0)
 	sun.shadow_enabled = true
 	sun.shadow_blur = 1.5
-	sun.directional_shadow_max_distance = 45.0
+	sun.directional_shadow_max_distance = 30.0
+	sun.directional_shadow_mode = DirectionalLight3D.SHADOW_PARALLEL_2_SPLITS
 	add_child(sun)
 
 	camera = Camera3D.new()
@@ -172,10 +178,9 @@ func _mat(tex_name: String, triplanar := true, scale := 0.5) -> StandardMaterial
 func _build_ground() -> void:
 	var size: Array = layout.size
 	var mi := MeshInstance3D.new()
-	var pm := PlaneMesh.new()
-	pm.size = Vector2(size[0], size[1])
-	mi.mesh = pm
 	mi.position = Vector3(size[0] / 2.0, 0, size[1] / 2.0)
+	mi.mesh = _terrain_mesh(Vector2(size[0], size[1]), mi.position, 0.5)
+	mi.set_meta("terrain", true)
 	if hd:
 		var sm := ShaderMaterial.new()
 		sm.shader = load("res://scripts/ground_hd.gdshader")
@@ -219,6 +224,125 @@ func _build_ground() -> void:
 		colliders.append(Rect2(r[0] + 0.3, r[1] + 0.3, r[2] - 0.6, r[3] - 0.6))
 
 
+## Ground height at (x, z): the sum of the layout's hills, each a smooth cosine bump.
+func ground_h(x: float, z: float) -> float:
+	var h := 0.0
+	for hl in layout.get("hills", []):
+		var d := Vector2(x - hl.at[0], z - hl.at[1]).length() / float(hl.radius)
+		if d < 1.0:
+			h += float(hl.height) * (0.5 + 0.5 * cos(PI * d))
+	return h
+
+
+## A flat grid of `size` centred on `center` (world), lifted to the ground height, with normals and
+## tangents taken from the height field.
+func _terrain_mesh(size: Vector2, center: Vector3, cell: float) -> ArrayMesh:
+	var nx := maxi(1, ceili(size.x / cell))
+	var nz := maxi(1, ceili(size.y / cell))
+	var verts := PackedVector3Array()
+	var norms := PackedVector3Array()
+	var tans := PackedFloat32Array()
+	var uvs := PackedVector2Array()
+	var idx := PackedInt32Array()
+	var e := 0.05
+	for j in nz + 1:
+		for i in nx + 1:
+			var lx := -size.x / 2.0 + size.x * i / nx
+			var lz := -size.y / 2.0 + size.y * j / nz
+			var wx := center.x + lx
+			var wz := center.z + lz
+			var h := ground_h(wx, wz)
+			var dx := (ground_h(wx + e, wz) - ground_h(wx - e, wz)) / (2.0 * e)
+			var dz := (ground_h(wx, wz + e) - ground_h(wx, wz - e)) / (2.0 * e)
+			verts.append(Vector3(lx, h, lz))
+			norms.append(Vector3(-dx, 1.0, -dz).normalized())
+			var t := Vector3(1.0, dx, 0.0).normalized()
+			tans.append_array([t.x, t.y, t.z, 1.0])
+			uvs.append(Vector2(float(i) / nx, float(j) / nz))
+	for j in nz:
+		for i in nx:
+			var a := j * (nx + 1) + i
+			idx.append_array([a, a + 1, a + nx + 1, a + 1, a + nx + 2, a + nx + 1])
+	var arr := []
+	arr.resize(Mesh.ARRAY_MAX)
+	arr[Mesh.ARRAY_VERTEX] = verts
+	arr[Mesh.ARRAY_NORMAL] = norms
+	arr[Mesh.ARRAY_TANGENT] = tans
+	arr[Mesh.ARRAY_TEX_UV] = uvs
+	arr[Mesh.ARRAY_INDEX] = idx
+	var m := ArrayMesh.new()
+	m.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, arr)
+	return m
+
+
+const GRASS_CELL := 8.0  # chunk size: each chunk is one MultiMesh, culled on its own
+## [model, count, scale min, scale max, model height]
+const GRASS_KINDS := [["Grass_Common_Short", 9000, 0.3, 0.45, 1.3], ["Grass_Wispy_Short", 2600, 0.4, 0.6, 1.0], ["Flower_3_Group", 220, 0.25, 0.35, 0.0]]
+
+
+## Grass clumps and flowers of the nature pack as MultiMesh chunks (one draw call per chunk and kind,
+## no shadows, hidden past 40 m) instead of thousands of separate sprites.
+func _build_grass() -> void:
+	var size: Array = layout.size
+	for k in GRASS_KINDS:
+		var scene: Node3D = (load("res://art/nature/%s.gltf" % k[0]) as PackedScene).instantiate()
+		var mesh: Mesh = (scene.find_children("*", "MeshInstance3D", true, false)[0] as MeshInstance3D).mesh
+		scene.free()
+		var mat: Material = null
+		if float(k[4]) > 0.0:
+			var sm := ShaderMaterial.new()
+			sm.shader = load("res://scripts/grass.gdshader")
+			sm.set_shader_parameter("tip_height", k[4])
+			mat = sm
+		var cells := {}
+		var placed := 0
+		while placed < int(k[1]):
+			var x := rng.randf_range(1, size[0] - 1)
+			var z := rng.randf_range(1, size[1] - 1)
+			if _blocked_for_plants(x, z):
+				continue
+			var t := Transform3D(Basis(Vector3.UP, rng.randf() * TAU).scaled(Vector3.ONE * rng.randf_range(k[2], k[3])), Vector3(x, ground_h(x, z), z))
+			var c := Vector2i(int(x / GRASS_CELL), int(z / GRASS_CELL))
+			if not cells.has(c):
+				cells[c] = []
+			cells[c].append(t)
+			placed += 1
+		for c in cells:
+			var mm := MultiMesh.new()
+			mm.transform_format = MultiMesh.TRANSFORM_3D
+			mm.mesh = mesh
+			mm.instance_count = cells[c].size()
+			var o := Vector3((c.x + 0.5) * GRASS_CELL, 0, (c.y + 0.5) * GRASS_CELL)  # visibility range counts from here
+			for i in cells[c].size():
+				mm.set_instance_transform(i, cells[c][i].translated(-o))
+			var mi := MultiMeshInstance3D.new()
+			mi.position = o
+			mi.multimesh = mm
+			mi.material_override = mat
+			mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+			mi.visibility_range_end = 40.0
+			mi.set_meta("terrain", true)  # already on the ground
+			add_child(mi)
+
+
+## Lift everything built on flat ground (props, plants, rocks...) onto the terrain.
+func _settle_on_terrain() -> void:
+	for c in get_children():
+		if c is Node3D and not c.has_meta("terrain") and not (c is Camera3D or c is DirectionalLight3D):
+			(c as Node3D).position.y += ground_h(c.position.x, c.position.z)
+
+
+## Walkers keep flat logic (y = 0) during the frame and stand on the ground for drawing.
+func _actors() -> Array:
+	var out: Array = [player]
+	out.append_array(npcs.values())
+	for w in wanderers:
+		out.append(w[0])
+	for b in beasts:
+		out.append(b[0])
+	return out
+
+
 func _bridge(r: Array) -> void:
 	var wood := _mat("wood")
 	_box(Vector3(r[2], 0.2, r[3]), Vector3(r[0] + r[2] / 2.0, 0.1, r[1] + r[3] / 2.0), wood)
@@ -242,10 +366,9 @@ func _hd_ground_overlays() -> void:
 
 func _strip(r: Rect2, tex: String, y: float) -> void:
 	var mi := MeshInstance3D.new()
-	var pm := PlaneMesh.new()
-	pm.size = r.size
-	mi.mesh = pm
 	mi.position = Vector3(r.get_center().x, y, r.get_center().y)
+	mi.mesh = _terrain_mesh(r.size, mi.position, 0.5)
+	mi.set_meta("terrain", true)
 	mi.material_override = _mat(tex, true, 0.5)
 	add_child(mi)
 
@@ -290,6 +413,9 @@ func _prop(tex: String, pos: Vector3, billboard := false, scale := 1.0) -> Sprit
 
 const WALL := 0.25  # keep in sync with tools/check_village.mjs
 const DOOR := 1.4
+const DOOR_NEAR := 2.2  # metres from the door at which it opens
+const DOOR_OPEN := 100.0  # degrees it swings inwards
+const SOUTH_BASE := 0.6  # height of the south wall that stays when the player is inside
 
 
 func _box(size: Vector3, pos: Vector3, mat: Material) -> MeshInstance3D:
@@ -351,18 +477,22 @@ func _building(b: Dictionary) -> void:
 	for r in _wall_rects(b):
 		var south := r.position.y > z + d - WALL - 0.01
 		var c := Vector3(r.get_center().x, 0, r.get_center().y)
-		var wm := _box(Vector3(r.size.x, h, r.size.y), c + Vector3(0, h / 2.0, 0), cut_mat if south else wall_mat)
-		var sill := _box(Vector3(r.size.x + 0.08, 0.3, r.size.y + 0.08), c + Vector3(0, 0.15, 0), cut_stone if south else stone)
+		# the south wall keeps a low base that never fades, so the door gap still shows from inside
+		var base := SOUTH_BASE if south else 0.0
+		if south:
+			_box(Vector3(r.size.x, base, r.size.y), c + Vector3(0, base / 2.0, 0), wall_mat)
+		var wm := _box(Vector3(r.size.x, h - base, r.size.y), c + Vector3(0, base + (h - base) / 2.0, 0), cut_mat if south else wall_mat)
+		_box(Vector3(r.size.x + 0.08, 0.3, r.size.y + 0.08), c + Vector3(0, 0.15, 0), stone)
 		colliders.append(r)
 		if south:
-			cut_nodes.append_array([wm, sill])
+			cut_nodes.append(wm)
 		# a lit window in the middle of every long enough wall, on its outer face
 		var horiz := r.size.x > r.size.y
 		var length := r.size.x if horiz else r.size.y
 		if length > 2.6:
 			var out := (c - center)
 			out = Vector3(0, 0, signf(out.z)) if horiz else Vector3(signf(out.x), 0, 0)
-			var q := _quad("window", c + out * (WALL / 2.0 + 0.02) + Vector3(0, 1.5, 0), Vector2(0.7, 0.7), atan2(out.x, out.z), true)
+			var q := _quad("window", c + out * (WALL / 2.0 + 0.02) + Vector3(0, 1.45, 0), Vector2(1.0, 1.0), atan2(out.x, out.z), true)
 			if south:
 				cut_nodes.append(q)
 	# lintel over the door
@@ -373,6 +503,9 @@ func _building(b: Dictionary) -> void:
 		cut_mat if b.door == "south" else wall_mat)
 	if b.door == "south":
 		cut_nodes.append(lintel)
+	var door := _door(b.door, dr)
+	if b.door == "south":
+		cut_nodes.append(door)
 	# roof: ridge along the longer side
 	var roof := MeshInstance3D.new()
 	var pr := PrismMesh.new()
@@ -400,7 +533,7 @@ func _building(b: Dictionary) -> void:
 		spire.material_override = spire_mat
 		add_child(spire)
 		body.append(spire_mat)
-		_quad("window", tc + Vector3(0, float(tw[2]) - 1.2, float(tw[1]) / 2.0 + 0.02), Vector2(0.8, 1.0), 0.0, true)
+		_quad("window", tc + Vector3(0, float(tw[2]) - 1.4, float(tw[1]) / 2.0 + 0.02), Vector2(1.1, 1.4), 0.0, true)
 		colliders.append(Rect2(tc.x - float(tw[0]) / 2.0, tc.z - float(tw[1]) / 2.0, tw[0], tw[1]))
 	for f in b.interior:
 		_furniture(f, b)
@@ -408,33 +541,72 @@ func _building(b: Dictionary) -> void:
 	houses.append({"rect": Rect2(x, z, w, d), "inner": inner, "body": body, "cut": cut, "nodes": cut_nodes, "a": 1.0, "ca": 1.0})
 
 
-## One piece of furniture: a textured box (centre relative to the building corner) with its collider.
+## A wooden door (Quaternius Medieval Village MegaKit) hinged at one side of the door gap, front
+## outwards. It swings inwards when the hero or a villager comes close (see _process).
+func _door(side: String, centre: Vector3) -> Node3D:
+	var yaw: float = {"south": 0.0, "north": 180.0, "west": -90.0, "east": 90.0}[side]
+	var along := Vector3(cos(deg_to_rad(yaw)), 0, -sin(deg_to_rad(yaw)))  # the door's local +x
+	var hinge := Node3D.new()
+	hinge.position = centre - along * (DOOR / 2.0)
+	hinge.rotation_degrees.y = yaw
+	add_child(hinge)
+	var m: Node3D = (load("res://art/props/Door_2_Flat.gltf") as PackedScene).instantiate()
+	m.scale = Vector3(DOOR / 1.12, 2.2 / 2.14, 0.6)
+	hinge.add_child(m)
+	doors.append([hinge, yaw, 0.0, centre])
+	return hinge
+
+
+## One piece of furniture (centre relative to the building corner) with its collider. Its front is +z
+## (south) at rot 0; "rot" turns it in steps of 90 degrees so its back goes against a wall. It is a
+## model of the Quaternius Fantasy Props MegaKit (art/props, "model" + "scale"), several of them
+## ("parts"), and/or a textured box ("tex", for hearths, ovens, hay...).
 func _furniture(f: Dictionary, b: Dictionary) -> void:
 	var def: Dictionary = layout.furniture[f.item]
+	var rot := int(f.get("rot", 0))
 	var sz: Array = def.size
-	var fw: float = sz[1] if int(f.get("rot", 0)) == 90 else sz[0]
-	var fd: float = sz[0] if int(f.get("rot", 0)) == 90 else sz[1]
+	var turned := rot == 90 or rot == 270
+	var w: float = sz[0]
+	var d: float = sz[1]
 	var hgt: float = def.h
 	var c := Vector3(float(b.at[0]) + float(f.at[0]), 0, float(b.at[1]) + float(f.at[1]))
-	var m := _mat(def.tex, true, 1.0)
-	_box(Vector3(fw, hgt, fd), c + Vector3(0, hgt / 2.0 + 0.06, 0), m)
+	var n := Node3D.new()
+	n.position = c + Vector3(0, 0.06, 0)
+	n.rotation_degrees.y = rot
+	add_child(n)
+	if def.has("tex"):
+		_part(_bx(Vector3(w, hgt, d)), Vector3(0, hgt / 2.0, 0), _mat(def.tex, true, 1.0), n)
 	if def.has("top"):
-		_box(Vector3(fw * 0.9, 0.08, fd * 0.7), c + Vector3(0, hgt + 0.1, fd * 0.1), _mat(def.top, true, 1.0))
+		_part(_bx(Vector3(w * 0.9, 0.08, d * 0.7)), Vector3(0, hgt + 0.04, d * 0.1), _mat(def.top, true, 1.0), n)
+	var parts: Array = def.get("parts", [])
+	if def.has("model"):
+		parts = [{"model": def.model, "scale": def.get("scale", 1.0)}]
+	for p in parts:
+		var m: Node3D = (load("res://art/props/%s.gltf" % p.model) as PackedScene).instantiate()
+		var at: Array = p.get("at", [0, 0])
+		m.position = Vector3(at[0], float(p.get("y", 0.0)), at[1])
+		var s = p.get("scale", 1.0)
+		m.scale = Vector3(s[0], s[1], s[2]) if s is Array else Vector3.ONE * float(s)
+		n.add_child(m)
+		for mi in m.find_children("*", "MeshInstance3D", true, false):
+			(mi as MeshInstance3D).cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_ON
 	if def.get("glow", false):
 		var g := _mat("glow", false)
 		g.albedo_color = Color(1.0, 0.55, 0.2)
 		g.emission_enabled = true
 		g.emission = Color(1.0, 0.45, 0.15)
 		g.emission_energy_multiplier = 3.0
-		_box(Vector3(fw * 0.5, hgt * 0.35, 0.04), c + Vector3(0, hgt * 0.3 + 0.06, fd / 2.0 + 0.02), g)
+		_part(_bx(Vector3(w * 0.5, hgt * 0.35, 0.04)), Vector3(0, hgt * 0.3, d / 2.0 + 0.02), g, n)
 		var l := OmniLight3D.new()
 		l.light_color = Color(1.0, 0.55, 0.22)
 		l.light_energy = 1.4
 		l.omni_range = 4.5
-		l.position = c + Vector3(0, hgt + 0.3, fd / 2.0 + 0.4)
-		add_child(l)
+		l.position = Vector3(0, hgt + 0.3, d / 2.0 + 0.4)
+		n.add_child(l)
 		flicker.append([l, l.light_energy, rng.randf() * TAU])
 	if not def.get("walk", false):
+		var fw := d if turned else w
+		var fd := w if turned else d
 		colliders.append(Rect2(c.x - fw / 2.0, c.z - fd / 2.0, fw, fd))
 
 
@@ -500,6 +672,7 @@ func _shed(at: Vector2) -> void:
 func _lamp(pos: Vector3, on_post: bool) -> void:
 	if not on_post:
 		_prop3d("lantern_post", Vector3(pos.x, 0, pos.z))
+		colliders.append(Rect2(pos.x - 0.15, pos.z - 0.15, 0.3, 0.3))
 		pos.y = 2.2
 	var l := OmniLight3D.new()
 	l.light_color = Color(1.0, 0.72, 0.4)
@@ -532,13 +705,32 @@ func _bonfire(pos: Vector3) -> void:
 		var a := TAU * i / 5.0
 		_part(_cy(0.08, 1.2), Vector3(cos(a) * 0.22, 0.4, sin(a) * 0.22), _mat("wall_log", true, 1.0), b, Vector3(rad_to_deg(sin(a)) * -0.5, 0, rad_to_deg(cos(a)) * 0.5))
 	_part(_cy(0.5, 0.04), Vector3(0, 0.03, 0), _flat(Color(1.0, 0.4, 0.1), 4.0), b)
-	for f in 3:
-		var s := _prop("bonfire_%d" % f, pos, true, 1.2)
-		s.shaded = false
-		s.modulate = Color(1.6, 1.3, 1.0)
-		s.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-		s.visible = f == 0
-		bonfire_sprites.append(s)
+	# flames: glowing cones that sway and flicker (_process), no flat sprite left
+	var flame_cols := [Color(1.0, 0.35, 0.08), Color(1.0, 0.6, 0.15), Color(1.0, 0.85, 0.4)]
+	for f in 5:
+		var big := f < 2
+		var c: Color = flame_cols[mini(f, 2)]
+		var m := StandardMaterial3D.new()
+		m.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+		m.albedo_color = Color(c.r, c.g, c.b, 0.85)
+		m.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+		m.emission_enabled = true
+		m.emission = c
+		m.emission_energy_multiplier = 3.0
+		var cone := CylinderMesh.new()
+		cone.top_radius = 0.0
+		cone.bottom_radius = 0.32 if big else 0.18
+		cone.height = 1.1 if big else 0.7
+		cone.radial_segments = 8
+		var fl := MeshInstance3D.new()
+		fl.mesh = cone
+		fl.material_override = m
+		fl.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		var a := TAU * f / 5.0
+		var off := Vector3.ZERO if f == 0 else Vector3(cos(a), 0, sin(a)) * 0.16
+		fl.position = pos + off + Vector3(0, 0.15 + cone.height / 2.0, 0)
+		add_child(fl)
+		bonfire_sprites.append([fl, rng.randf() * TAU, fl.position.y - cone.height / 2.0, cone.height])
 	var l := OmniLight3D.new()
 	l.light_color = Color(1.0, 0.55, 0.22)
 	l.light_energy = 4.0
@@ -610,16 +802,115 @@ func _hd_sprite(name: String, pos: Vector3, width: float) -> Sprite3D:
 
 
 func _tree(x: float, z: float, collide: bool) -> void:
-	if hd:
-		_hd_sprite("tree", Vector3(x, 0, z), rng.randf_range(4.2, 5.4)).cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_ON
-		if collide:
-			colliders.append(Rect2(x - 0.4, z - 0.3, 0.8, 0.6))
-		return
-	var kind := "tree_oak_%d" % rng.randi_range(1, 3) if rng.randf() < 0.6 else "tree_pine_%d" % rng.randi_range(1, 3)
-	var s := _prop(kind, Vector3(x, 0, z), true, rng.randf_range(1.3, 1.7))
-	s.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_ON
+	var kind := "CommonTree_%d" % rng.randi_range(1, 5) if (collide or rng.randf() < 0.5) else "Pine_%d" % rng.randi_range(1, 5)
+	_nature(kind, Vector3(x, 0, z), rng.randf_range(0.7, 0.95), 1.4)
 	if collide:
 		colliders.append(Rect2(x - 0.4, z - 0.3, 0.8, 0.6))
+
+
+## Places a model of the nature pack (art/nature, Quaternius, CC0) turned at random; with fade > 0
+## it turns see-through when it hides the hero.
+func _nature(kind: String, pos: Vector3, scale: float, fade := 0.0) -> Node3D:
+	var path := "res://art/nature/%s.%s" % [kind, "glb" if kind.begins_with("tomb") else "gltf"]
+	var fresh := not nature.has(path)
+	if fresh:
+		nature[path] = load(path)
+	var n: Node3D = (nature[path] as PackedScene).instantiate()
+	if fresh:
+		_tune_leaves(n)
+	n.position = pos
+	n.rotation.y = rng.randf() * TAU
+	n.scale = Vector3.ONE * scale
+	add_child(n)
+	var meshes := n.find_children("*", "MeshInstance3D", true, false)
+	for m in meshes:
+		(m as GeometryInstance3D).visibility_range_end = 45.0
+		if kind.contains("Tree") or kind.begins_with("Pine"):
+			_tree_shadow(m)
+	if fade > 0.0:
+		faders.append([n, meshes, fade, 0.0])
+	return n
+
+
+## Leaf cards casting their own shadows cost half the frame in the forest: trees cast the shadow of
+## a plain canopy and trunk instead (shadow-only meshes, never drawn).
+func _tree_shadow(m: MeshInstance3D) -> void:
+	m.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	if not nature.has("canopy"):
+		var sph := SphereMesh.new()
+		sph.radial_segments = 12
+		sph.rings = 6
+		var cyl := CylinderMesh.new()
+		cyl.radial_segments = 8
+		cyl.top_radius = 0.12
+		cyl.bottom_radius = 0.2
+		nature["canopy"] = sph
+		nature["trunk"] = cyl
+	var bb := m.get_aabb()
+	var c := MeshInstance3D.new()
+	c.mesh = nature["canopy"]
+	c.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_SHADOWS_ONLY
+	c.position = Vector3(bb.get_center().x, bb.position.y + bb.size.y * 0.68, bb.get_center().z)
+	c.scale = Vector3(bb.size.x * 0.8, bb.size.y * 0.64, bb.size.z * 0.8)
+	m.add_child(c)
+	var t := MeshInstance3D.new()
+	t.mesh = nature["trunk"]
+	t.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_SHADOWS_ONLY
+	t.scale = Vector3(1, bb.size.y * 0.5, 1)
+	t.position = Vector3(0, bb.size.y * 0.25, 0)
+	m.add_child(t)
+
+
+## Leaf cards face every way, so lit only from the front they turn dark: light them through
+## (backlight) and keep every bush green (the twisted-tree leaves of the pack are red).
+func _tune_leaves(n: Node3D) -> void:
+	for mi in n.find_children("*", "MeshInstance3D", true, false):
+		var mesh: Mesh = (mi as MeshInstance3D).mesh
+		for i in mesh.get_surface_count():
+			var m := mesh.surface_get_material(i) as StandardMaterial3D
+			if m == null or not m.resource_name.begins_with("Lea"):
+				continue
+			if m.resource_name == "Leaves_TwistedTree":
+				m.albedo_texture = load("res://art/nature/Leaves_NormalTree_C.png")
+			m.albedo_color = Color(1.2, 1.25, 1.1)
+			m.backlight_enabled = true
+			m.backlight = Color(0.45, 0.55, 0.2)
+			m.roughness = 1.0
+
+
+## Trees and bushes between the camera (south, above) and the hero fade so the hero stays visible.
+func _update_faders(delta: float) -> void:
+	var pp := player.position
+	for f in faders:
+		var n: Node3D = f[0]
+		var dz := n.position.z - pp.z
+		var hides := dz > 0.2 and dz < 7.0 and absf(n.position.x - pp.x) < float(f[2])
+		var goal := 0.7 if hides else 0.0
+		if absf(float(f[3]) - goal) < 0.001:
+			continue
+		var was := float(f[3])
+		f[3] = move_toward(was, goal, delta * 3.0)
+		for m in f[1]:
+			var mi := m as MeshInstance3D
+			if was == 0.0:  # alpha-scissor materials cannot fade: swap in blended copies while faded
+				for i in mi.mesh.get_surface_count():
+					mi.set_surface_override_material(i, _blended(mi.mesh.surface_get_material(i)))
+			mi.transparency = f[3]
+			if f[3] == 0.0:
+				for i in mi.mesh.get_surface_count():
+					mi.set_surface_override_material(i, null)
+
+
+## Alpha-blended copy of a material (cached), for fading.
+func _blended(m: Material) -> Material:
+	if not m is BaseMaterial3D:
+		return m
+	var key := "blend_%d" % m.get_instance_id()
+	if not nature.has(key):
+		var b := (m as BaseMaterial3D).duplicate() as BaseMaterial3D
+		b.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA_DEPTH_PRE_PASS
+		nature[key] = b
+	return nature[key]
 
 
 func _build_vegetation() -> void:
@@ -636,12 +927,11 @@ func _build_vegetation() -> void:
 			if pick < 0.72:
 				_tree(x, z, true)
 			elif pick < 0.9:
-				if hd:
-					_hd_sprite("bush", Vector3(x, 0, z), 2.2)
-				else:
-					_prop("bush", Vector3(x, 0, z), true)
+				_nature("Bush_Common_Flowers" if rng.randf() < 0.3 else "Bush_Common", Vector3(x, 0, z), rng.randf_range(0.8, 1.1), 1.0)
+				colliders.append(Rect2(x - 0.45, z - 0.35, 0.9, 0.7))
 			else:
 				_prop3d("rock_small", Vector3(x, 0, z))
+				colliders.append(Rect2(x - 0.4, z - 0.2, 0.8, 0.4))
 	# forest ring outside the playable map
 	for i in 520:
 		var x := rng.randf_range(-22, size[0] + 22)
@@ -649,20 +939,7 @@ func _build_vegetation() -> void:
 		if x > -1 and x < size[0] + 1 and z > -1 and z < size[1] + 1:
 			continue
 		_tree(x, z, false)
-	# grass tufts and flowers
-	var placed := 0
-	while placed < (2600 if hd else 1100):
-		var x := rng.randf_range(1, size[0] - 1)
-		var z := rng.randf_range(1, size[1] - 1)
-		if _blocked_for_plants(x, z):
-			continue
-		var s: Sprite3D
-		if hd:
-			s = _hd_sprite("grass_clump", Vector3(x, 0, z), rng.randf_range(0.9, 1.5))
-		else:
-			s = _prop("grass_%d" % (3 if rng.randf() < 0.18 else rng.randi_range(0, 2)), Vector3(x, 0, z), true)
-		s.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-		placed += 1
+	_build_grass()
 	# map border
 	colliders.append(Rect2(-5, -5, size[0] + 10, 5.5))
 	colliders.append(Rect2(-5, size[1] - 0.5, size[0] + 10, 5))
@@ -672,28 +949,28 @@ func _build_vegetation() -> void:
 
 func _build_characters() -> void:
 	for n in layout.npcs:
-		var a := Actor.new()
+		var a := NpcModel.new()
 		add_child(a)
-		a.setup(data.sprites[n.id])
+		a.setup(n.get("model", n.id))  # own model, or a generic villager until it has one
 		a.position = Vector3(n.at[0], 0, n.at[1])
 		var f := deg_to_rad(float(n.facing))
 		a.facing = Vector2(sin(f), cos(f))
 		npcs[n.id] = a
 	for w in data.wanderers:
-		var a := Actor.new()
+		var a := NpcModel.new()  # a generic villager shared by several
 		add_child(a)
-		a.setup(w.sprite)
+		a.setup(w.model)
 		a.position = Vector3(w.at[0], 0, w.at[1])
 		wanderers.append([a, a.position, a.position, rng.randf_range(0.5, 3.0)])
-	models = Rig.load_json("res://data/models.json")
-	anims = Rig.load_json("res://data/anims.json")
-	player = Rig.new()
+	player = HeroModel.new()
 	add_child(player)
-	player.setup("hero", models, anims, func(t): return _mat(t, true, 1.0))
+	player.struck.connect(_strike)
+	for a in npcs.values():
+		a.player = player
 	for bd in layout.get("beasts", []):
-		var r := Rig.new()
+		var r := BeastModel.new()
 		add_child(r)
-		r.setup(bd.model, models, anims, func(t): return _mat(t, true, 1.0))
+		r.setup(bd.model)
 		r.position = Vector3(bd.at[0], 0, bd.at[1])
 		beasts.append([r, r.position, r.position, rng.randf_range(1.0, 3.0), rng.randf_range(3.0, 6.0), Vector3.ZERO])
 	player.position = Vector3(layout.entry[0], 0, layout.entry[1])
@@ -923,7 +1200,7 @@ func _update_markers() -> void:
 		elif o.has("point"):
 			for p in layout.points:
 				if p.id == o.point:
-					at = Vector3(p.at[0], 1.4, p.at[1])
+					at = Vector3(p.at[0], 1.4 + ground_h(p.at[0], p.at[1]), p.at[1])
 		elif o.type == "hit":
 			at = dummy.position + Vector3(0, 2.6, 0)
 		else:
@@ -950,6 +1227,8 @@ func _talk(lines: Array, cb: Callable) -> void:
 
 
 func _show_line() -> void:
+	for nid in npcs:
+		npcs[nid].talking = not dialogue.is_empty() and dialogue[0][0] == nid
 	if dialogue.is_empty():
 		ui_dlg.visible = false
 		var cb := dialogue_cb
@@ -1002,7 +1281,10 @@ func _interact() -> void:
 				if inventory[o.item] <= 0:
 					inventory.erase(o.item)
 			var idx: int = i
-			_talk(data.dialogues[o.dialogue], func(): _advance(idx))
+			var gives: bool = step.has("give")
+			_talk(data.dialogues[o.dialogue], func():
+				_advance(idx)
+				npcs[id].play_once("Interact" if gives else "Yes"))  # hands the reward over, or nods
 			return
 	var chatter := {
 		"mira": "¡No te olvides de la colina!", "brann": "La forja no se enciende sola.",
@@ -1057,8 +1339,12 @@ func _attack(mouse: Vector2) -> void:
 	var from := camera.project_ray_origin(mouse)
 	var dir := camera.project_ray_normal(mouse)
 	if absf(dir.y) > 0.001:
-		player.face_towards(from + dir * (-from.y / dir.y))
+		player.face_towards(from + dir * ((player.position.y - from.y) / dir.y))
 	player.attack_t = 0.22
+
+
+## The blade lands (HeroModel.struck): hit what is in front of the hero.
+func _strike() -> void:
 	var to_dummy := dummy.position - player.position
 	to_dummy.y = 0
 	if to_dummy.length() < 1.8 and Vector2(to_dummy.x, to_dummy.z).normalized().dot(player.facing) > 0.2:
@@ -1108,6 +1394,8 @@ func _move(a: Node3D, motion: Vector3) -> void:
 
 func _process(delta: float) -> void:
 	var t := Time.get_ticks_msec() / 1000.0
+	for a in _actors():
+		a.position.y = 0.0
 	# player
 	var dir := Vector3.ZERO
 	if not ui_dlg.visible and not ended:
@@ -1116,13 +1404,15 @@ func _process(delta: float) -> void:
 	if dodge_t > 0.0:
 		dodge_t -= delta
 		_move(player, dodge_dir * 15.0 * delta)
-	elif dir != Vector3.ZERO and player.attack_t <= 0.0:
+	elif player.busy():
+		_move(player, player.step_velocity() * delta)  # attacking: only the short step of the swing
+	elif dir != Vector3.ZERO:
 		_move(player, dir * SPEED * delta)
 		player.facing = Vector2(dir.x, dir.z)
 	player.moving = dir != Vector3.ZERO or dodge_t > 0.0
 	# npcs walking to staged spots
 	for id in npc_targets.keys():
-		var a: Actor = npcs[id]
+		var a = npcs[id]
 		var to: Vector3 = npc_targets[id] - a.position
 		to.y = 0
 		if to.length() < 0.1:
@@ -1135,7 +1425,7 @@ func _process(delta: float) -> void:
 		a.position += to.normalized() * minf(to.length(), 3.2 * delta)
 	# idle villagers
 	for w in wanderers:
-		var a: Actor = w[0]
+		var a = w[0]
 		var to: Vector3 = w[2] - a.position
 		if to.length() < 0.1:
 			a.moving = false
@@ -1149,7 +1439,7 @@ func _process(delta: float) -> void:
 			a.position += to.normalized() * minf(to.length(), 1.4 * delta)
 	# sample monsters: wander near home, attack the air now and then, get knocked back when hit
 	for b in beasts:
-		var r: Rig = b[0]
+		var r = b[0]
 		if b[5].length() > 0.05:
 			_move(r, b[5] * delta)
 			b[5] = b[5].lerp(Vector3.ZERO, 1.0 - exp(-delta * 8.0))
@@ -1170,7 +1460,7 @@ func _process(delta: float) -> void:
 		else:
 			r.moving = true
 			r.facing = Vector2(to.x, to.z).normalized()
-			var p0 := r.position
+			var p0: Vector3 = r.position
 			_move(r, to.normalized() * minf(to.length(), 1.6 * delta))
 			if r.position.distance_to(p0) < 0.001:
 				b[2] = r.position
@@ -1205,9 +1495,12 @@ func _process(delta: float) -> void:
 	# lights and fire
 	for f in flicker:
 		f[0].light_energy = f[1] * (0.82 + 0.1 * sin(t * 9.0 + f[2]) + 0.08 * sin(t * 23.0 + f[2] * 2.0))
-	var bf := int(t * 8.0) % 3
-	for i in bonfire_sprites.size():
-		bonfire_sprites[i].visible = i == bf
+	for f in bonfire_sprites:  # [mesh, phase, base y, height]
+		var k := 1.0 + 0.22 * sin(t * 9.0 + f[1]) + 0.1 * sin(t * 21.0 + f[1] * 3.0)
+		var fl: MeshInstance3D = f[0]
+		fl.scale = Vector3(1.0 - 0.1 * (k - 1.0), k, 1.0 - 0.1 * (k - 1.0))
+		fl.position.y = f[2] + f[3] * k / 2.0  # grow from the logs up
+		fl.rotation.z = 0.08 * sin(t * 5.0 + f[1])
 	for m in markers:
 		var base: Vector3 = m.get_meta("base")
 		var npc_id: String = m.get_meta("npc")
@@ -1231,6 +1524,18 @@ func _process(delta: float) -> void:
 			_fade(h.cut, h.ca)
 			for n in h.nodes:
 				n.visible = h.ca > 0.01
+	for a in _actors():
+		a.position.y = ground_h(a.position.x, a.position.z)
+	for dr in doors:
+		var c: Vector3 = dr[3]
+		var someone := false
+		for a in _actors():
+			if Vector2(a.position.x - c.x, a.position.z - c.z).length() < DOOR_NEAR:
+				someone = true
+				break
+		dr[2] = move_toward(dr[2], 1.0 if someone else 0.0, delta * 2.5)
+		dr[0].rotation_degrees.y = dr[1] + DOOR_OPEN * smoothstep(0.0, 1.0, dr[2])
+	_update_faders(delta)
 	# camera follow
 	var target := player.position + CAM_OFFSET
 	camera.position = camera.position.lerp(target, 1.0 - exp(-delta * 5.0))
@@ -1348,9 +1653,11 @@ func _prop3d(id: String, pos: Vector3, rot := 0) -> Node3D:
 			_part(_cy(0.32, 0.45, 0.28), Vector3(0, 0.22, 0), _mat("wall_log", true, 1.0), n)
 			_part(_cy(0.27, 0.02), Vector3(0, 0.45, 0), _flat(Color(0.75, 0.6, 0.4)), n)
 		"rock_large", "rock_small":
-			var r := 0.6 if id == "rock_large" else 0.4
-			var rock := _part(_sp(r, r * 1.2), Vector3(0, r * 0.35, 0), stone, n, Vector3(0, rng.randf() * 180.0, 0))
-			rock.scale = Vector3(1.2, 1.0, 0.9)
+			var rock := _nature("Rock_Medium_%d" % rng.randi_range(1, 3), Vector3.ZERO, 0.55 if id == "rock_large" else 0.32)
+			rock.reparent(n, false)
+		"tomb":
+			_nature("tomb_%d" % rng.randi_range(1, 2), Vector3.ZERO, 1.0).reparent(n, false)
+			n.get_child(0).rotation.y = deg_to_rad(rng.randf_range(-6, 6))
 		"trough":
 			_part(_bx(Vector3(1.8, 0.45, 0.5)), Vector3(0, 0.22, 0), wood, n)
 			_part(_bx(Vector3(1.65, 0.02, 0.36)), Vector3(0, 0.4, 0), _flat(Color(0.25, 0.42, 0.55)), n)

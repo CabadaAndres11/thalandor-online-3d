@@ -30,7 +30,7 @@
 		"fiesta": [["brann", "¡Por los gemelos de Aelhest! Que el alba de mañana os encuentre juntos."], ["mira", "Esto no es más que el principio, {nombre}."], ["player", "(Fin de la demo HD-2D. Gracias por probarla.)"]]
 	},
 	"wanderers": [
-		{"sprite": "aldeano", "at": [36, 33.5]}, {"sprite": "aldeana", "at": [52, 35]}, {"sprite": "aldeano", "at": [44, 41]},
-		{"sprite": "aldeana", "at": [60, 34]}, {"sprite": "aldeano", "at": [26, 34]}
+		{"sprite": "aldeano", "model": "villager_m", "at": [36, 33.5]}, {"sprite": "aldeana", "model": "villager_f", "at": [52, 35]}, {"sprite": "aldeano", "model": "villager_m", "at": [44, 41]},
+		{"sprite": "aldeana", "model": "villager_f", "at": [60, 34]}, {"sprite": "aldeano", "model": "villager_m", "at": [26, 34]}
 	]
 }

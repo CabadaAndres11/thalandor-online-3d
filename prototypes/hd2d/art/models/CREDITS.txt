@@ -1,0 +1,12 @@
+Modelos de terceros (licencia CC BY 4.0, https://creativecommons.org/licenses/by/4.0/)
+
+wolf_rigged.glb
+  "Magic Wolf" de alice.duarte13 (@liiceduarte)
+  https://sketchfab.com/3d-models/magic-wolf-2b183ca4a3984c1385856ca864c7508c
+  Cambios: escalado, texturas reducidas a 1024 px, animaciones renombradas (tools/blender/prep_animated.py).
+
+goblin_rigged.glb
+  "Goblin Backstabber-male" de milakpro (@milakpro)
+  https://sketchfab.com/3d-models/goblin-backstabber-male-19bb180a0dd3486da3a10446faca52de
+  Cambios: brazos bajados, malla reducida, esqueleto propio con sus pesos, animaciones de la
+  Universal Animation Library de Quaternius (CC0) y daga añadida (tools/blender/prepose.py y rig_character.py).

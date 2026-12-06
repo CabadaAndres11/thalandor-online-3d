@@ -7,7 +7,7 @@ estado: aprobada
 # Plan HD-B — Personajes 3D por código: diseño
 
 ## Objetivo
-Probar en el prototipo `prototypes/hd2d` los personajes 3D low-poly hechos por código ([[D-028 Todo en 3D low-poly generado por código]]): el protagonista, un lobo y un goblin, animados con poses clave en datos y jugables en la aldea de HD-A.
+Probar en el prototipo `prototypes/hd2d` los personajes 3D low-poly hechos por código ([[D-028 Todo en 3D con modelos de IA y assets libres]]): el protagonista, un lobo y un goblin, animados con poses clave en datos y jugables en la aldea de HD-A.
 
 **Sin tocar el juego principal:** se trabaja solo en el prototipo y en la rama `claude/hd2d-muestra`.
 
