@@ -2,7 +2,7 @@
 tags: [decision]
 id: D-027
 fecha: 2026-12-04
-estado: aceptada
+estado: sustituida en el arte por D-028 (modelo 3D); sigue vigente el protagonista fijo
 ---
 # D-027 · Protagonista fijo con animaciones generadas por IA
 

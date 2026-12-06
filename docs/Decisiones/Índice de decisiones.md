@@ -33,11 +33,11 @@ Cada decisión importante tiene su nota (plantilla **Decisión**). Las pendiente
 - [[D-021 Kit elemental del mago y Detonar toxinas del Venenero]]
 - [[D-022 Acólito sin nombre y Vaelthar]]
 - [[D-023 Arco de la Espora en zonas propias]]
-- [[D-024 Estilo HD-2D con sprites propios de 24×32]]
+- [[D-024 Estilo HD-2D con sprites propios de 24×32]] (sustituida por D-028)
 - [[D-025 Arena eliminada]]
 - [[D-026 Personajes con sprites LPC y contorno propio]] (sustituida por D-027)
 - [[D-027 Protagonista fijo con animaciones generadas por IA]] (arte de personajes sustituido por D-028)
-- [[D-028 Todo en 3D low-poly generado por código]]
+- [[D-028 Todo en 3D low-poly generado por código]] (revisada: personajes con IA de imagen a 3D)
 
 ---
 ← [[00 Inicio|Inicio]]

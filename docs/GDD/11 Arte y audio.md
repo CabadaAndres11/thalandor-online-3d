@@ -1,15 +1,23 @@
 ---
 tags: [gdd]
 estado: diseñado
-actualizado: 2026-12-04
+actualizado: 2026-12-06
 ---
 
 # 11. Arte y audio **[En curso]** (0.5.0: todo el arte es propio, hecho por código)
 
-## Guía de estilo HD-2D **[Diseñado]** ([[D-024 Estilo HD-2D con sprites propios de 24×32]])
-Sustituye al estilo vóxel. Referencia: Dragon Quest I-II y III HD-2D. Prototipo: `prototypes/hd2d` (aldea y salón del trono).
+## Guía de estilo 3D **[En curso]** ([[D-028 Todo en 3D low-poly generado por código]])
+Sustituye al vóxel y al HD-2D: **todo es 3D**, también personajes y enemigos (ya no hay sprites). Referencia: Dragon Quest, figura estilizada tipo anime. Prototipo: `prototypes/hd2d` (aldea).
 
-- **Personajes [En curso]** ([[D-027 Protagonista fijo con animaciones generadas por IA]], que sustituye a [[D-026 Personajes con sprites LPC y contorno propio]]): sprites pintados como billboards sobre el mundo 3D, con sombra.
+- **Personajes y enemigos [En curso]:** modelos 3D generados con IA de imagen a 3D en **Meshy** (GLB texturizado, plan gratis) y terminados en Blender por script: escala (protagonista 1,6 m), reducción de triángulos, esqueleto, pesos y animaciones; se integran en Godot. Protagonista: `art/models/hero_meshy_textured.glb`. Pendiente: esqueleto y animaciones, lobo y goblin.
+- **Protagonista fijo** (pelirrojo, chaqueta roja con capucha, camiseta blanca, vaqueros y zapatillas) con la misma ropa toda la historia; el equipo no cambia su aspecto ([[D-027 Protagonista fijo con animaciones generadas por IA|D-027]], vigente en esto).
+- **Escenario, edificios y objetos:** 3D por código (`tools/make_village.mjs`) con texturas HD por código; los edificios tienen interior y el tejado y la pared sur se desvanecen al entrar.
+- **Cámara:** más baja y frontal (desfase 0, 7,5, 12,5), siguiendo al jugador.
+
+### Estilo HD-2D (anterior, sustituido por D-028)
+[[D-024 Estilo HD-2D con sprites propios de 24×32]]. Se conserva como historial:
+
+- **Personajes (sustituido)** ([[D-027 Protagonista fijo con animaciones generadas por IA]], que sustituye a [[D-026 Personajes con sprites LPC y contorno propio]]): sprites pintados como billboards sobre el mundo 3D, con sombra.
   - **Protagonista fijo** (pelirrojo, chaqueta roja, camiseta blanca, vaqueros y zapatillas) con la **misma ropa toda la historia**; el equipo no cambia su aspecto.
   - Fotograma de **64×96** (figura de unos 90 px); contorno de 1 px #0E0A14.
   - **Vistas:** frente, espalda y un lateral; el otro lateral se voltea.

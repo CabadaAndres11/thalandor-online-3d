@@ -2,7 +2,7 @@
 tags: [decision]
 id: D-024
 fecha: 2026-12-03
-estado: sustituida en parte por D-026 y D-027 (personajes); el escenario sigue vigente
+estado: sustituida por D-028 (todo en 3D)
 ---
 # D-024 · Estilo HD-2D con sprites propios de 24×32
 

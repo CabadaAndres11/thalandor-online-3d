@@ -30,7 +30,8 @@ actualizado: 2026-12-04
   - ¿Se mantienen las 5 clases, y qué armas lleva el protagonista en cada una? (antes se decidió mantenerlas).
   - ¿Qué pasa con la creación de personaje, las razas ([[D-016 Razas solo de aspecto con cabeza propia]]) y los otros jugadores del cooperativo (¿clones del protagonista?).
   - Lista cerrada de animaciones por familia de arma.
-  - Enemigos humanoides (goblins, zombis, limos, sectarios): fuente pendiente.
+  - Enemigos: se generan como el protagonista, con Meshy y Blender ([[D-028 Todo en 3D low-poly generado por código|D-028]]).
+  - Animaciones de los modelos de Meshy: ¿poses clave propias en datos o animaciones gratuitas (Mixamo) adaptadas?
 
 ---
 ← [[00 Índice del GDD|Índice del GDD]]
