@@ -1,5 +1,6 @@
 {
 	"id": "panadero",
+	"model": "villager_m",
 	"name": "NPC_PANADERO",
 	"role": "villager",
 	"lines": {"greet": "PANADERO_GREET"},

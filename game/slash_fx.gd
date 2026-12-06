@@ -12,7 +12,7 @@ const WAIT_LIMIT_S := 0.8
 
 static var _texture: ImageTexture
 
-var _rig: HumanRig
+var _rig: CharacterRig
 var _hand: String = "right"
 var _samples: Array = [] # [base: Vector3, tip: Vector3]
 var _phase: String = "wait" # wait -> record -> fade
@@ -21,7 +21,7 @@ var _mat: ShaderMaterial
 var _im: ImmediateMesh
 
 
-func setup(rig: HumanRig, color: Color, hand: String = "right") -> void:
+func setup(rig: CharacterRig, color: Color, hand: String = "right") -> void:
 	_rig = rig
 	_hand = hand
 	top_level = true # points are in world space

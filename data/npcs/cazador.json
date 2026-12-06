@@ -1,5 +1,6 @@
 {
 	"id": "cazador",
+	"model": "villager_m",
 	"name": "NPC_CAZADOR",
 	"role": "villager",
 	"lines": {"greet": "CAZADOR_GREET"},

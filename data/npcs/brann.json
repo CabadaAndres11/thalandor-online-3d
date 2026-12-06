@@ -1,5 +1,6 @@
 {
 	"id": "brann",
+	"model": "brann",
 	"name": "NPC_BRANN",
 	"role": "villager",
 	"lines": {"has_class": "BRANN_HAS_CLASS"},

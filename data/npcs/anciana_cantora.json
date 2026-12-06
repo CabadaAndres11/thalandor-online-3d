@@ -1,5 +1,6 @@
 {
 	"id": "anciana_cantora",
+	"model": "villager_f",
 	"name": "NPC_ANCIANA_CANTORA",
 	"role": "villager",
 	"lines": {"greet": "ANCIANA_CANTORA_GREET"},

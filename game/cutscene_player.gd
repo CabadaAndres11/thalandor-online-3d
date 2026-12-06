@@ -37,8 +37,8 @@ func play(data: Dictionary, ctx: Dictionary) -> void:
 		node.position = _cell(spec.get("at", [0, 0]))
 		node.rotation.y = deg_to_rad(float(spec.get("facing", 0.0)))
 		node.visible = not bool(spec.get("hidden", false))
-		if spec.has("pose") and node.get("rig") is HumanRig:
-			(node.get("rig") as HumanRig).set_pose_now(str(spec.pose)) # already in it (Plan 8.3d)
+		if spec.has("pose") and node.get("rig") is CharacterRig:
+			(node.get("rig") as CharacterRig).set_pose_now(str(spec.pose)) # already in it (Plan 8.3d)
 		_actors[name] = node
 	_tracks.clear()
 	for t: Variant in data.get("tracks", []):
@@ -143,8 +143,8 @@ func _start(step: Dictionary, tr: Dictionary) -> void:
 		"move":
 			tr.from = {"path": (step.to as Array).duplicate(), "leg": 0}
 			var a: Node3D = _actors.get(str(step.move))
-			if a != null and a.get("rig") is HumanRig:
-				(a.get("rig") as HumanRig).set_moving_speed(float(step.get("speed", 3.0)), 3.0)
+			if a != null and a.get("rig") is CharacterRig:
+				(a.get("rig") as CharacterRig).set_moving_speed(float(step.get("speed", 3.0)), 3.0)
 
 
 ## Runs a step for up to `dt` seconds; returns the seconds it used.
@@ -193,18 +193,18 @@ func _done(step: Dictionary, tr: Dictionary) -> bool:
 func _end(step: Dictionary) -> void:
 	if CutsceneData.kind_of(step) == "move":
 		var a: Node3D = _actors.get(str(step.move))
-		if a != null and a.get("rig") is HumanRig:
-			(a.get("rig") as HumanRig).set_moving_speed(0.0, 3.0)
+		if a != null and a.get("rig") is CharacterRig:
+			(a.get("rig") as CharacterRig).set_moving_speed(0.0, 3.0)
 
 
 func _pose(name: String, pose: String) -> void:
 	var a: Node3D = _actors.get(name)
 	if a == null:
 		return
-	if a.get("rig") is HumanRig:
-		(a.get("rig") as HumanRig).play_action(pose)
-	elif a.get("_humanoid") is HumanRig: # a humanoid monster (Plan 9.1: the Queen falls)
-		(a.get("_humanoid") as HumanRig).play_action(pose)
+	if a.get("rig") is CharacterRig:
+		(a.get("rig") as CharacterRig).play_action(pose)
+	elif a.get("_humanoid") is CharacterRig: # a humanoid monster (Plan 9.1: the Queen falls)
+		(a.get("_humanoid") as CharacterRig).play_action(pose)
 
 
 static func _ease(k: float, kind: String) -> float:

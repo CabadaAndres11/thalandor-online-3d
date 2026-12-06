@@ -39,9 +39,8 @@ func test_brann_avatar_builds_with_name() -> void:
 	var a := NpcAvatar.new()
 	add_child_autofree(a)
 	a.setup("brann", Vector3(1, 0, 2), 0.0)
-	assert_true(a.rig is HumanRig)
-	assert_has(a.rig.pieces(), "beard_full")
-	assert_has(a.rig.pieces(), "weapon_sword")
+	assert_true(a.rig is ModelRig) # Plan HD-0: the rigged 3D smith
+	assert_eq((a.rig as ModelRig).model_id, "brann")
 	assert_eq(a.display_name(), tr("NPC_BRANN"))
 	assert_false(a.prompt_visible())
 	a.set_prompt_visible(true)

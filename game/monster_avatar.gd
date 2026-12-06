@@ -74,6 +74,15 @@ func setup(type: Dictionary, elite: bool = false, elite_scale: float = 1.3, ally
 			if mesh != null:
 				mesh.visible = false
 		_height = float(type.get("bar_height", 1.9)) * scale_f + _hover
+	elif model.begins_with("glb:"):
+		# A piece of the 3D village as the whole model (Plan HD-0: the training dummy).
+		_kind = "glb"
+		body = Node3D.new()
+		var prop := PropBuilder.make(model.trim_prefix("glb:"), Vector3.ZERO, 0, VillageArt.new())
+		if prop != null:
+			prop.scale *= scale_f
+			body.add_child(prop)
+		_height = float(type.get("bar_height", 2.0)) * scale_f
 	elif model.begins_with("piece:"):
 		# A world piece as the whole model (the training dummy, Plan 8.3a).
 		_kind = "piece"

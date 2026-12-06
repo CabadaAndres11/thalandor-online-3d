@@ -60,7 +60,7 @@ Comportamientos que ningún test de tarea cubre por sí solo; cada uno tiene su 
 
 ---
 
-### Tarea 1: Assets y datos de la aldea 3D
+### Task 1: Assets y datos de la aldea 3D
 
 **Archivos:**
 - Crear: `assets/3d/models/` (glb rigueados de `prototypes/hd2d/art/models/`: hero, brann, villager_f, villager_m, soldier y los que usen los PNJ de la aldea), `assets/3d/props/` (los gltf/bin/png de `prototypes/hd2d/art/props/` que use `village.json`), `assets/3d/nature/` y `assets/3d/textures/`, solo lo que use la aldea.
@@ -86,7 +86,7 @@ Comportamientos que ningún test de tarea cubre por sí solo; cada uno tiene su 
 - [ ] **Paso 3.** Copiar los assets a `assets/3d/` y reimportar. Se espera que la importación no dé errores. Los gltf deben llevar sus texturas al lado: si no, se ven morados.
 - [ ] **Paso 4.** Commit: `feat(data): 3D village zone data and assets`.
 
-### Tarea 2: Resolución de colisión
+### Task 2: Resolución de colisión
 
 **Archivos:**
 - Modificar: `sim/collision_map.gd`, `sim/movement.gd:52-105`, `sim/ai/pathfinder.gd`.
@@ -114,7 +114,7 @@ Comportamientos que ningún test de tarea cubre por sí solo; cada uno tiene su 
 - [ ] **Paso 4.** Pasar el test y la suite rápida (`./run_tests.sh`). Las zonas vóxel no deben cambiar nada.
 - [ ] **Paso 5.** Commit: `feat(sim): collision maps with a cell resolution`.
 
-### Tarea 3: Disposición 3D en la simulación
+### Task 3: Disposición 3D en la simulación
 
 **Archivos:**
 - Crear: `sim/village_3d.gd`, `class_name Village3D` (solo funciones estáticas, sin nodos).
@@ -153,7 +153,7 @@ Comportamientos que ningún test de tarea cubre por sí solo; cada uno tiene su 
 - [ ] **Paso 5.** Pasar los tests y la suite rápida.
 - [ ] **Paso 6.** Commit: `feat(sim): 3D zone layout with collisions from its data`.
 
-### Tarea 4: Vista de la zona 3D
+### Task 4: Vista de la zona 3D
 
 **Archivos:**
 - Crear: `game/zone_view_3d.gd` (`class_name ZoneView3D extends Node3D`). Coordina el montaje.
@@ -186,7 +186,7 @@ Comportamientos que ningún test de tarea cubre por sí solo; cada uno tiene su 
 - [ ] **Paso 4.** Pasar los tests y la suite rápida.
 - [ ] **Paso 5.** Commit: `feat(game): build 3D zones with the prototype's village builder`.
 
-### Tarea 5: Personajes 3D
+### Task 5: Personajes 3D
 
 **Archivos:**
 - Crear: `game/characters/character_rig.gd` (`class_name CharacterRig extends Node3D`).
@@ -230,7 +230,7 @@ Comportamientos que ningún test de tarea cubre por sí solo; cada uno tiene su 
 - [ ] **Paso 4.** Pasar los tests y la suite rápida (los tests de `HumanRig` siguen igual).
 - [ ] **Paso 5.** Commit: `feat(game): 3D character rigs for the hero, villagers and the dummy`.
 
-### Tarea 6: Paso adelante del ataque básico
+### Task 6: Paso adelante del ataque básico
 
 **Archivos:**
 - Modificar: `data/balance.json` (`"attack_step_m": 0.3`), `sim/balance.gd` y `sim/combat/combat.gd` (donde arranca el ataque básico del jugador).
@@ -249,7 +249,7 @@ Comportamientos que ningún test de tarea cubre por sí solo; cada uno tiene su 
 - [ ] **Paso 4.** Pasar los tests y la suite rápida.
 - [ ] **Paso 5.** Commit: `feat(sim): basic attacks step forward in 3D zones`.
 
-### Tarea 7: Misiones activas y «Continuará»
+### Task 7: Misiones activas y «Continuará»
 
 **Archivos:**
 - Crear: `data/quests/active.json`, con `{"quests": ["prologo_1"]}`.
@@ -277,7 +277,7 @@ Comportamientos que ningún test de tarea cubre por sí solo; cada uno tiene su 
 - [ ] **Paso 4.** Pasar los tests y la suite rápida.
 - [ ] **Paso 5.** Commit: `feat(quests): only active quests, the eve ends in "to be continued"`.
 
-### Tarea 8: Escenas y diálogos en el plano nuevo
+### Task 8: Escenas y diálogos en el plano nuevo
 
 **Archivos:**
 - Modificar:
@@ -295,7 +295,7 @@ Comportamientos que ningún test de tarea cubre por sí solo; cada uno tiene su 
 - [ ] **Paso 6.** Pasar los tests y la suite rápida.
 - [ ] **Paso 7.** Commit: `feat(data): eve scenes placed on the new village`.
 
-### Tarea 9: Título, partida única y borrado de partidas
+### Task 9: Título, partida única y borrado de partidas
 
 **Archivos:**
 - Borrar: `ui/character_create_screen.gd` y `ui/character_select_screen.gd` (con sus `.uid`), sus tests, y lo que solo usaban ellas en `game/menu_scene.gd`.
@@ -326,7 +326,7 @@ Comportamientos que ningún test de tarea cubre por sí solo; cada uno tiene su 
 - [ ] **Paso 4.** Pasar los tests y la suite rápida. El título no debe necesitar scroll a 1280×720 (con el render de prueba existente, si lo hay).
 - [ ] **Paso 5.** Commit: `feat(ui): single save with new game and continue; drop character creation`.
 
-### Tarea 10: Mundo desactivado, limpieza y documentación
+### Task 10: Mundo desactivado, limpieza y documentación
 
 **Archivos:**
 - Modificar:

@@ -21,6 +21,8 @@ const START_ZONE := "aldea"
 
 var balance: Balance
 var map: CollisionMap
+## The zone drawn is a 3D one (Plan HD-0): players are the rigged hero.
+var three_d: bool = false
 var client: ClientSession
 var host: HostSession
 ## When true (chat open) movement input is ignored.
@@ -370,6 +372,10 @@ func build_zone(layout: ZoneLayout, waits: Array = ["build", "ready"], show_load
 	add_child(zone_view)
 	move_child(zone_view, 0)
 	map = layout.collision()
+	if three_d != (layout.style == "3d"): # the players are rebuilt with the other kind of body
+		three_d = layout.style == "3d"
+		for id: int in _avatars.keys():
+			_remove_avatar(id)
 	if camera != null:
 		camera.set_style_3d(layout.style == "3d")
 		camera.bounds = Rect2(Vector2.ZERO, Vector2(layout.size))
@@ -508,7 +514,7 @@ func _sync_avatars(delta: float) -> void:
 			avatar.name = "Player%d" % id
 			avatar.move_speed = balance.move_speed
 			avatar.setup(entry.name, entry.slot, entry.get("class_id", CharacterCatalog.DEFAULT_CLASS), entry.get("appearance", {}),
-				str(entry.get("upgrade", "")), entry.get("gear", []))
+				str(entry.get("upgrade", "")), entry.get("gear", []), three_d)
 			_avatar_root.add_child(avatar)
 			_avatars[id] = avatar
 		var avatar_node := _avatars[id] as PlayerAvatar
@@ -641,7 +647,9 @@ func _cutscene_actor(spec: Dictionary) -> Node3D:
 	if spec.has("monster"):
 		return MonsterAvatar.for_scene(str(spec.monster))
 	var holder := CutsceneActor.new()
-	if spec.has("player") or str(spec.get("look", "")) == "player":
+	if (spec.has("player") or str(spec.get("look", "")) == "player") and three_d:
+		holder.set_rig(ModelRig.create("hero"))
+	elif spec.has("player") or str(spec.get("look", "")) == "player":
 		holder.set_rig(HumanRig.create(client.class_id, client.appearance, null, client.progress.upgrade, client.gear_of(client.my_id)))
 	elif spec.get("look") is Dictionary:
 		holder.set_rig(HumanRig.build(NpcAvatar.look_of(spec.look)))
@@ -839,7 +847,10 @@ func walker_avatar(i: int) -> NpcAvatar:
 ## included (2026-11-27: the palace's nobles).
 func update_talk_prompts(pos: Vector3) -> void:
 	var scene := cutscene != null # no "E Hablar" while a scene plays
+	var me: Node3D = _avatars.get(client.my_id) if client != null else null
 	for npc: NpcAvatar in _npc_avatars:
+		if npc.rig is ModelRig:
+			(npc.rig as ModelRig).player = me # a worker turns to the player who comes near
 		npc.set_prompt_visible(not scene and Vector2(pos.x - npc.position.x, pos.z - npc.position.z).length() <= NpcDB.TALK_RANGE)
 	for w: Dictionary in _walkers:
 		var a: NpcAvatar = w.avatar

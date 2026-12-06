@@ -1,5 +1,5 @@
 class_name HumanRig
-extends Node3D
+extends CharacterRig
 ## A voxel humanoid made by code (assets/characters/vox/human.json, from
 ## tools/art/make_humans.mjs): parts hanging from pivots like BeastRig, colored by tint
 ## channels (skin, eyes, hair, primary, secondary), with voxel pieces (hair, beards,
@@ -105,8 +105,6 @@ var _bow_hand_pos: Vector3 = Vector3.ZERO
 ## Step of the basic melee chain (0, 1, 2) and when the last link started (_time).
 var _combo_step: int = 0
 var _last_combo_time: float = -1000.0
-## False when an avatar drives update() itself (from its state updates).
-var auto_update: bool = true
 ## How it walks (Plan 9): "" or "zombie" (hunched, arms reaching forward).
 var _gait: String = ""
 const ZOMBIE_HUNCH := 0.45
@@ -249,11 +247,6 @@ func current_animation() -> String:
 	if _action != "idle":
 		return _action
 	return "walk" if _speed >= WALK_MIN_SPEED else "idle"
-
-
-func _process(delta: float) -> void:
-	if auto_update:
-		update(delta)
 
 
 func update(delta: float) -> void:

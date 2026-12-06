@@ -32,6 +32,11 @@ func test_every_monster_loads() -> void:
 		var model := str(t.model)
 		if model.begins_with("rig:"):
 			assert_true(FileAccess.file_exists("res://assets/monsters/vox/%s.json" % model.trim_prefix("rig:")), t.id)
+		elif model.begins_with("glb:"): # a piece of the 3D village (Plan HD-0)
+			var prop := PropBuilder.make(model.trim_prefix("glb:"), Vector3.ZERO, 0, VillageArt.new())
+			assert_not_null(prop, t.id + " glb model")
+			if prop != null:
+				prop.free()
 		elif model.begins_with("piece:"):
 			var pieces: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(ZoneLayout.PIECES_PATH))
 			assert_true(pieces.has(model.trim_prefix("piece:")), t.id + " piece model")

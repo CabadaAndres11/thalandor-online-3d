@@ -1,5 +1,6 @@
 {
 	"id": "aldeano_1",
+	"model": "villager_m",
 	"name": "NPC_ALDEANO",
 	"role": "villager",
 	"minor": true,

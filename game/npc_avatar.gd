@@ -9,7 +9,7 @@ const NAME_COLOR := Color("#ffd27a")
 const CHILD_HEIGHT := 0.6
 const CHILD_HEAD := [1.35, 1.35, 1.35]
 
-var rig: HumanRig
+var rig: CharacterRig
 var npc_id: String = ""
 var _label: Label3D
 var _prompt: Label3D
@@ -28,7 +28,10 @@ func setup(id: String, at: Vector3, facing: float) -> void:
 	var data := NpcDB.load_default().npc(id)
 	position = at
 	rotation.y = facing
-	rig = HumanRig.build(look_of(data.get("look", {})))
+	if data.has("model"): # a rigged 3D villager (Plan HD-0)
+		rig = ModelRig.create(str(data.model))
+	else:
+		rig = HumanRig.build(look_of(data.get("look", {})))
 	add_child(rig)
 	if data.has("pose"):
 		rig.set_pose_now(str(data.pose)) # the wounded lie (Plan 8.3d)
@@ -102,6 +105,8 @@ func mark_text() -> String:
 func face(at: Vector3) -> void:
 	if lying:
 		return # the wounded on the ground do not spin round to look at you
+	if rig is ModelRig and (rig as ModelRig).works:
+		return # a worker turns to the player itself and back to its work
 	var d := Vector2(at.x - position.x, at.z - position.z)
 	if d.length() > 0.01:
 		rotation.y = atan2(d.x, d.y)

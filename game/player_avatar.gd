@@ -12,7 +12,7 @@ const SPEED_SMOOTHING_S := 0.1
 ## A jump longer than this in one frame (spawn, big correction) is not walking.
 const TELEPORT_DISTANCE := 2.0
 
-var rig: HumanRig
+var rig: CharacterRig
 ## Walk animation plays at real speed / move_speed (set from balance by the game).
 var move_speed: float = 5.0
 
@@ -36,9 +36,10 @@ var _dead: bool = false
 
 
 ## gear: the 8 visible base ids (Inventory.VISIBLE); [] dresses the character as its class.
-func setup(player_name: String, slot: int, class_id: String, appearance: Dictionary, upgrade: String = "", gear: Array = []) -> void:
+func setup(player_name: String, slot: int, class_id: String, appearance: Dictionary, upgrade: String = "", gear: Array = [], three_d: bool = false) -> void:
 	var color: Color = SLOT_COLORS[clampi(slot, 0, SLOT_COLORS.size() - 1)]
-	rig = HumanRig.create(class_id, appearance, null, upgrade, gear)
+	# three_d: a 3D zone (Plan HD-0), where the protagonist is the rigged hero whatever the class.
+	rig = ModelRig.create("hero") if three_d else HumanRig.create(class_id, appearance, null, upgrade, gear)
 	rig.auto_update = false
 	add_child(rig)
 	rig.set_moving_speed(0.0, move_speed)
