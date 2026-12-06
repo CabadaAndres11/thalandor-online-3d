@@ -22,7 +22,7 @@ actualizado: 2026-11-18
 ## Cómo quedó en la 0.4.0
 - **Amenaza:** el daño suma su valor × multiplicador de amenaza; curar suma la mitad de lo curado en los monstruos que persiguen al curado; *Provocar* fuerza el objetivo unos segundos y deja al tanque con la amenaza máxima + 10 %. El monstruo solo cambia de objetivo si otro le supera en más de un 10 %.
 - **Élites:** ×1,3 de tamaño, ×2,5 de vida y ×1,4 de daño, con un aura en el suelo; cada punto de aparición tiene su probabilidad (`data/maps/test_arena.json`).
-- **Monstruos (0.5.0, bestiario del prólogo):** el jabalí marcado avisa una línea de 8 m y carga por ella; el arquero del culto se aleja si estás a menos de 5 m; los cultistas enmascarados despiertan a su grupo; el sabueso marcado muerde.
+- **Monstruos (0.5.0, bestiario del prólogo):** el jabalí marcado avisa una línea de 8 m y carga por ella; el piromante del culto se aleja si estás a menos de 5 m y lanza saetas de fuego; los cultistas enmascarados despiertan a su grupo; el sabueso marcado muerde.
 - **Slime (0.18.0):** el primer enemigo del bosque, niveles 3–6, en dos grupos junto a la entrada desde la aldea. Una cúpula de gelatina verde con ojos grandes que avanza a saltos (se aplasta al caer) y pringa al golpear (ralentiza un momento).
 - **Cocodrilo (0.18.0):** en las orillas del bosque: el estanque del este (niveles 9–12) y el río del sur (10–13). Bajo, acorazado y lento, muerde con fuerza (sangrado y ralentización); van en grupos pequeños.
 - **Arañas (0.18.0):** un nido en el claro del norte del bosque. La **araña** pequeña (niveles 7–10) va en grupos de 9, rápida, con picadura venenosa; dos **arañas gigantes** (élites de 520 de vida) saltan sobre su presa (la inmovilizan un instante) y muerden con mucho veneno. Mismo modelo a dos tamaños y dos colores.
@@ -37,7 +37,7 @@ actualizado: 2026-11-18
 - **Jefe principal: Nhazar, Obispo de las Mil Voces** (el segundo Sacerdote demonio). Levita a 0,8 m; un cuerpo pequeño bajo una masa enorme de rizos negros llena de máscaras que gritan, lloran, rabian o ríen. Vida 7500, armadura 55, poder 34. **Su set gira en torno a los estados alterados** (todos sus ataques dejan uno):
   - Siempre: *Cadena penitente* (arco de 140° a 4 m: ralentiza y *armadura rota* −15 %), *Letanía de plomo* (área de 5 m que pulsa 5 s: ralentiza un 50 % y ataque lento un 35 %), *Mil susurros* (+25 % de daño recibido 6 s) y *Coro de lamentos* (abanico de 7 voces que atraviesan; debilita un 25 %).
   - Fase 2: *Confesión forzada* (área de 4 m avisada: −40 % de armadura y −20 % de daño 8 s), *Lluvia de máscaras* (5 m avisados 1,5 s: aturde 1 s y ralentiza) y *Alarido de las mil voces* (8 m a su alrededor avisados 1,8 s: mucho daño, aturde 1,5 s y −30 % de armadura).
-  - Fase 3: *Coro desatado* al entrar (ataca más rápido y recibe un 25 % menos de daño), *Cántico sin fin* (un área de 9 m que le sigue 6 s: ralentiza y debilita) y llama a 3 arqueros del culto cada 22 s. Reaparece a los 5 minutos.
+  - Fase 3: *Coro desatado* al entrar (ataca más rápido y recibe un 25 % menos de daño), *Cántico sin fin* (un área de 9 m que le sigue 6 s: ralentiza y debilita) y llama a 3 piromantes del culto cada 22 s. Reaparece a los 5 minutos.
 - **Estado nuevo, Armadura rota:** la armadura del afectado cuenta un porcentaje menos contra el daño físico.
 - **Derribo:** en grupo, con algún aliado en pie, a 0 de vida quedas derribado 30 s. Un aliado a menos de 2 m mantiene E 3 s y te levanta con el 30 % de la vida (moverse, recibir daño o soltar lo cancela). Si cae todo el grupo, todos reaparecen a los 3 s.
 

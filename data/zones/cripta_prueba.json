@@ -95,7 +95,7 @@
 	"respawn": [24, 5],
 	"exits": [{"area": [22, 0, 4, 2], "to": "palacio", "entry": "from_cripta"}],
 	"hordes": [
-		{"area": [8, 20, 32, 12], "monsters": [["cultist", 3], ["cult_archer", 1]], "levels": [10, 12], "count": 8, "respawn": false},
+		{"area": [8, 20, 32, 12], "monsters": [["cultist", 3], ["cult_pyromancer", 1]], "levels": [10, 12], "count": 8, "respawn": false},
 		{
 			"area": [8, 38, 32, 12],
 			"monsters": [["cultist", 2], ["cult_inquisitor", 1]],

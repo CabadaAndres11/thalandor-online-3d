@@ -189,7 +189,7 @@ func _looks(set_name: String) -> Array:
 			return [v, b, v2]
 		"cult":
 			var out := []
-			for a: Array in [["cultist", 0.0], ["cultist", 90.0], ["cultist", 180.0], ["cult_archer", 25.0]]:
+			for a: Array in [["cultist", 0.0], ["cultist", 90.0], ["cultist", 180.0], ["cult_pyromancer", 25.0]]:
 				var l := MonsterAvatar.look_of(MonsterDB.load_default().get_type(a[0]))
 				l["rot"] = a[1]
 				out.append(l)
@@ -390,7 +390,7 @@ func _monsters_b() -> void:
 		[1000, "marked_boar", Vector3(15.6, 0, 22.6), 2.3, 1.0, false],
 		[1001, "cultist", Vector3(20.2, 0, 21.4), -2.7, 0.7, false],
 		[1002, "cultist", Vector3(21.7, 0, 20.3), -2.2, 1.0, true],
-		[1003, "cult_archer", Vector3(23.6, 0, 23.4), -2.4, 0.9, false],
+		[1003, "cult_pyromancer", Vector3(23.6, 0, 23.4), -2.4, 0.9, false],
 		[1004, "marked_hound", Vector3(17.6, 0, 24.4), 2.8, 1.0, true],
 	]
 	for m: Array in monsters:
@@ -410,7 +410,7 @@ func _monsters_b() -> void:
 	_fx.setup(_spot, func() -> int: return 0, AbilityDB.load_default(), 30)
 	_fx.set_process(false)
 	_fx.handle(["telegraph_line", 7, Vector3(15.6, 0, 22.6), Vector3(15.6, 0, 22.6) + Vector3(sin(2.3), 0, cos(2.3)) * 8.0, 1.4, 90])
-	_fx.handle(["projectile", 8, 1003, "cult_arrow", Vector3(23.6, 0, 23.4), Vector2(-0.75, -0.66).normalized(), 18.0, 60.0])
+	_fx.handle(["projectile", 8, 1003, "cult_fire_bolt", Vector3(23.6, 0, 23.4), Vector2(-0.75, -0.66).normalized(), 18.0, 60.0])
 	_fx.advance(1.2)
 	var cam := Camera3D.new()
 	cam.fov = 38

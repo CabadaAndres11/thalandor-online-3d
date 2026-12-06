@@ -26,7 +26,7 @@
 		{"ability": "nhazar_chorus", "from_phase": 1, "min_range": 3, "max_range": 14}
 	],
 	"phase_abilities": {"3": "nhazar_choir"},
-	"summon": {"type": "cult_archer", "count": 3, "every_s": 22, "from_phase": 3, "max_alive": 6},
+	"summon": {"type": "cult_pyromancer", "count": 3, "every_s": 22, "from_phase": 3, "max_alive": 6},
 	"look": {
 		"skin": "#a49c96",
 		"eyes": "#09080a",

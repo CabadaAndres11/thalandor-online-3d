@@ -1,5 +1,5 @@
 extends GutTest
-## Task 12 behaviors: the marked_boar's telegraphed charge, the cult archer keeping its
+## Task 12 behaviors: the marked_boar's telegraphed charge, the cult pyromancer keeping its
 ## distance, cultist packs and elite modifiers.
 
 
@@ -33,13 +33,13 @@ func _events(f: CombatFixture, kind: String) -> Array:
 
 func test_new_monsters_load_from_data() -> void:
 	var db := MonsterDB.load_default()
-	for id: String in ["marked_boar", "cultist", "cult_archer"]:
+	for id: String in ["marked_boar", "cultist", "cult_pyromancer"]:
 		var d := db.get_type(id)
 		assert_false(d.is_empty(), id)
 		for ab: String in d.get("abilities", []):
 			assert_true(AbilityDB.load_default().has(ab), "%s: ability %s" % [id, ab])
 	assert_eq(db.get_type("marked_boar").behavior, "charger")
-	assert_eq(db.get_type("cult_archer").behavior, "ranged_kite")
+	assert_eq(db.get_type("cult_pyromancer").behavior, "ranged_kite")
 	assert_true(bool(db.get_type("cultist").get("pack", false)))
 	assert_true(AbilityDB.load_default().validate().is_empty(), str(AbilityDB.load_default().validate()))
 
@@ -86,9 +86,9 @@ func test_boar_charge_can_be_sidestepped() -> void:
 	assert_eq(charge_hits.size(), 0, "nothing outside the line")
 
 
-func test_cult_archer_keeps_distance_and_shoots() -> void:
+func test_cult_pyromancer_keeps_distance_and_casts() -> void:
 	var f := _fixture()
-	var sk := _monster(f, "cult_archer", Vector3(20, 0, 20))
+	var sk := _monster(f, "cult_pyromancer", Vector3(20, 0, 20))
 	var p := f.player(1, Vector3(20, 0, 22.5), 500.0) # 2.5 m: too close
 	_steps(f, 1.5)
 	var gap := Effects.flat(sk.position).distance_to(Effects.flat(p.position))
@@ -101,11 +101,11 @@ func test_cult_archer_keeps_distance_and_shoots() -> void:
 	assert_lt(Effects.flat(sk.position).distance_to(Effects.flat(p.position)), 11.5, "it does not run off when far enough")
 
 
-func test_cult_archer_cornered_still_shoots() -> void:
+func test_cult_pyromancer_cornered_still_casts() -> void:
 	# Walled in on three sides: backing away is impossible, so it fights.
 	var blocks := [[19, 18, 2], [20, 18, 2], [21, 18, 2], [18, 19, 2], [18, 20, 2], [22, 19, 2], [22, 20, 2]]
 	var f := _fixture(blocks)
-	var sk := _monster(f, "cult_archer", Vector3(20.5, 0, 19.5))
+	var sk := _monster(f, "cult_pyromancer", Vector3(20.5, 0, 19.5))
 	var p := f.player(1, Vector3(20.5, 0, 22.5), 500.0)
 	_steps(f, 3.0)
 	assert_gt(_events(f, "projectile").size(), 0)
@@ -144,7 +144,7 @@ func test_inquisitor_fights_with_its_cultist_band() -> void:
 	var f := _fixture()
 	var a := _monster(f, "cultist", Vector3(20, 0, 20))
 	var inq := _monster(f, "cult_inquisitor", Vector3(24, 0, 20))
-	var archer := _monster(f, "cult_archer", Vector3(22, 0, 23))
+	var archer := _monster(f, "cult_pyromancer", Vector3(22, 0, 23))
 	var p := f.player(1, Vector3(5, 0, 5)) # far: nobody sees it
 	_steps(f, 0.2)
 	a.add_threat(p.id, 10.0) # a cultist is hit from afar

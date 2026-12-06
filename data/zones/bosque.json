@@ -181,7 +181,7 @@
 			"count": 10,
 			"elite_chance": 0.05
 		},
-		{"area": [66, 78, 30, 24], "monsters": [["cultist", 3], ["cult_archer", 1]], "levels": [9, 14], "count": 10, "elite_chance": 0.08},
+		{"area": [66, 78, 30, 24], "monsters": [["cultist", 3], ["cult_pyromancer", 1]], "levels": [9, 14], "count": 10, "elite_chance": 0.08},
 		{
 			"area": [106, 24, 36, 26],
 			"monsters": [["goblin", 6], ["trasgo_warrior", 2], ["trasgo_archer", 2], ["trasgo_shaman", 1]],

@@ -157,5 +157,5 @@ func test_phase_3_choir_once_and_archers() -> void:
 	_steps(f, 3.0)
 	assert_eq(_casts(f, boss).count("nhazar_choir"), 1)
 	assert_true(boss.has_status("damage_reduction"))
-	var called := f.world.monsters.values().filter(func(m: CombatEntity) -> bool: return m.type_id == "cult_archer" and m.is_alive())
+	var called := f.world.monsters.values().filter(func(m: CombatEntity) -> bool: return m.type_id == "cult_pyromancer" and m.is_alive())
 	assert_eq(called.size(), 3, "3 cult archers")

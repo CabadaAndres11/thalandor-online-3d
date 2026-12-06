@@ -134,7 +134,7 @@ func test_snapshot_fits_with_4_players_30_monsters() -> void:
 			1234.5, 2000.0, 87.5, 100.0, 0, 0x3FFF, 5, Vector2(0.7, 0.7), 123456, 0.6, 5, 0.75, 1])
 	var monsters := []
 	for i in 30:
-		monsters.append([1000 + i, "cult_archer", Vector3(100.5 + i, 0, 80.25), 2.5, 4567.8, 9000.0, 0x3FFF, 4, 1, 1])
+		monsters.append([1000 + i, "cult_pyromancer", Vector3(100.5 + i, 0, 80.25), 2.5, 4567.8, 9000.0, 0x3FFF, 4, 1, 1])
 	var packet := Protocol.snapshot(123456, players, monsters)
 	assert_lt(packet.size(), Protocol.MAX_PACKET_BYTES, "%d bytes" % packet.size())
 	assert_false(Protocol.decode(packet).is_empty())
@@ -166,7 +166,7 @@ func test_snapshot_with_arena_monsters_fits_enet_mtu() -> void:
 			1234.5, 2000.0, 87.5, 100.0, 0, 0x3FFF, 5, Vector2(0.7, 0.7), 123456, 0.6, 5, 0.75, 1])
 	var monsters := []
 	for i in 13:
-		monsters.append([1000 + i, "cult_archer", Vector3(10.5 + i, 0, 8.25), 2.5, 4567.8, 9000.0, 0x3FFF, 4, 1, 1])
+		monsters.append([1000 + i, "cult_pyromancer", Vector3(10.5 + i, 0, 8.25), 2.5, 4567.8, 9000.0, 0x3FFF, 4, 1, 1])
 	var size := Protocol.snapshot(123456, players, monsters).size()
 	assert_lt(size, 1392, "the test arena's 13 monsters and 4 players fit one ENet packet (%d bytes)" % size)
 

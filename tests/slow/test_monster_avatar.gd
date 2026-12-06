@@ -86,7 +86,7 @@ func test_new_monster_models_build() -> void:
 	assert_not_null(rig, "the marked_boar is a voxel rig")
 	for part: String in ["body", "head", "leg_front_left", "leg_back_right", "tail"]:
 		assert_not_null(rig.part(part), "marked_boar " + part)
-	var pieces := {"cultist": ["cult_hood", "cult_robe", "cult_sleeve_left", "cult_sleeve_right", "cult_cuff_left", "cult_cuff_right", "weapon_dagger_right"], "cult_archer": ["cult_hood", "cult_robe", "weapon_bow"]}
+	var pieces := {"cultist": ["cult_hood", "cult_robe", "cult_sleeve_left", "cult_sleeve_right", "cult_cuff_left", "cult_cuff_right", "weapon_dagger_right"], "cult_pyromancer": ["cult_hood", "cult_robe"]}
 	for type_id: String in pieces:
 		var a := _avatar(type_id)
 		var c := a.body.get_child(0) as HumanRig
@@ -215,7 +215,7 @@ func test_inquisitor_wears_its_armour_and_holds_its_sword() -> void:
 
 
 func test_cult_humanoids_use_the_v2_body_and_pieces() -> void:
-	for type_id: String in ["cultist", "cult_archer", "cult_acolyte", "cult_inquisitor", "vaelthar", "nhazar"]:
+	for type_id: String in ["cultist", "cult_pyromancer", "cult_acolyte", "cult_inquisitor", "vaelthar", "nhazar"]:
 		var c := _avatar(type_id).body.get_child(0) as HumanRig
 		assert_eq(c.body, "v2", type_id)
 		for id: String in c.pieces():
