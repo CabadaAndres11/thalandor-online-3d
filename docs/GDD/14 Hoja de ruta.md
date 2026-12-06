@@ -27,7 +27,7 @@ El juego pasa de vóxel a **3D**, con personajes generados por IA (Meshy) y rigu
 
 | Tramo | Contenido |
 |---|---|
-| HD-0 · Cimientos | Protagonista fijo en 3D (modelo de Meshy con esqueleto y animaciones básicas); texturas HD y modelos 3D por código, cámara y posproceso, visor y láminas de revisión. Prototipo en curso: aldea (HD-A) y personajes (HD-B). Ya hechos en el prototipo: protagonista con combo de espada, Brann, vegetación y relieve. |
+| HD-0 · Cimientos | Protagonista fijo en 3D (modelo de Meshy con esqueleto y animaciones básicas); texturas HD y modelos 3D por código, cámara y posproceso, visor y láminas de revisión. Prototipo terminado: aldea (HD-A) y personajes (HD-B), con protagonista, Brann, aldeanos, soldado, cultista, lobo y goblin rigueados, muebles, puertas, vegetación y relieve. Falta llevarlo al juego (spec y plan por rehacer). |
 | HD-1 · Héroes e interfaz | Resto de animaciones del protagonista (ataques por arma, conjuros, esquiva, daño, muerte) y los VFX de las habilidades; pantalla de inicio; Brann y el muñeco; **toda la interfaz** (HUD, menús, inventario, diálogos con retratos, mapa). La creación de personaje y el equipo visible quedan en duda ([[15 Decisiones abiertas]]) |
 | HD-2 · Prólogo | Aldea (sus tres momentos) y bosque; aldeanos, culto, sabuesos, jabalíes y lobos; escenas del prólogo |
 | HD-3 · Capital | Camino, capital, palacio y cripta; ciudadanos, rey y corte, caravana, bandidos y arañas |
