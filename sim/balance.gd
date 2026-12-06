@@ -25,6 +25,8 @@ var crit_multiplier: float = 1.5
 var damage_variance: float = 0.1
 var gcd_s: float = 0.5
 var dodge_distance: float = 3.0
+## Plan HD-0: metres a basic melee attack steps forward in 3D zones (the sword combo's lunge).
+var attack_step_m: float = 0.3
 var dodge_s: float = 0.2
 var dodge_invuln_s: float = 0.3
 var dodge_cooldown_s: float = 3.0

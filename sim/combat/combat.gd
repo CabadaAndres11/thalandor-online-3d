@@ -53,6 +53,7 @@ static func try_cast(world: SimWorld, caster: CombatEntity, ability_id: String, 
 	if to.length() > 0.01:
 		caster.facing = atan2(to.x, to.y)
 	world.emit(["cast", caster.id, ability_id, aim, cd_s])
+	_attack_step(world, caster, ab)
 	if ab.has("repeat"):
 		_start_repeat(world, caster, ab, aim, cost)
 		return true
@@ -65,6 +66,17 @@ static func try_cast(world: SimWorld, caster: CombatEntity, ability_id: String, 
 	if bool(ab.get("refund_on_kill", false)) and world.cast_kills > 0:
 		Resources.add(caster, cost) # Ejecutar: a kill gives the cost back
 	return true
+
+
+## Plan HD-0: in 3D zones (a map finer than a metre) a player's basic melee attack steps them
+## attack_step_m forward, stopped by walls like walking. The voxel zones keep still attacks.
+static func _attack_step(world: SimWorld, caster: CombatEntity, ab: Dictionary) -> void:
+	if world.map == null or world.map.resolution <= 1 or not caster is PlayerState:
+		return
+	if str(ab.get("kind", "")) != "basic" or str(ab.get("anim", "")) != "melee":
+		return
+	var step := Vector2(sin(caster.facing), cos(caster.facing)) * world.balance.attack_step_m
+	caster.position = Movement.move_circle(caster.position, step, caster.radius, world.map)
 
 
 ## Whether this entity is in the middle of a channelled ability.
