@@ -73,3 +73,21 @@ func test_mira_carries_no_weapon() -> void:
 	var look := NpcAvatar.look_of(NpcDB.load_default().npc("mira").look)
 	var weapons := (look.pieces as Array).filter(func(p: Dictionary) -> bool: return str(p.id).begins_with("weapon_"))
 	assert_eq(weapons, [])
+
+
+## Plan HD-0: the eve's scenes stand on free ground of the 3D village, near their quest point.
+func test_eve_scenes_stand_free() -> void:
+	var layout := ZoneLayout.load_id("aldea")
+	var map := layout.collision()
+	for pair: Array in [["prologo_colina", "colina"], ["prologo_fiesta", "plaza"]]:
+		var data: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://data/cutscenes/%s.json" % pair[0]))
+		var point := map.cell_center(layout.quest_points[pair[1]].at)
+		for name: String in data.actors:
+			var at: Array = data.actors[name].at
+			var p := Vector3(float(at[0]), 0, float(at[1]))
+			assert_true(map._circle_free(p, 0.35), "%s/%s stands free at %s" % [pair[0], name, at])
+			assert_lt(p.distance_to(point), 8.0, "%s/%s near %s" % [pair[0], name, pair[1]])
+		for track: Array in data.tracks:
+			for step: Dictionary in track:
+				for to: Array in step.get("to", []):
+					assert_true(map._circle_free(Vector3(float(to[0]), 0, float(to[1])), 0.35), "%s: walks to free ground %s" % [pair[0], to])

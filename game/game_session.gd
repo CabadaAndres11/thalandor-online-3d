@@ -590,6 +590,9 @@ func play_cutscene(scene_id: String) -> CutscenePlayer:
 	var own := player_avatar(client.my_id)
 	if own != null:
 		own.visible = false
+	for v: Variant in [zone_view, _stage_view]:
+		if v is ZoneView3D:
+			(v as ZoneView3D).set_scene_focus(true)
 	cutscene = CutscenePlayer.new()
 	cutscene.name = "Cutscene"
 	add_child(cutscene)
@@ -646,6 +649,8 @@ func _cutscene_actor(spec: Dictionary) -> Node3D:
 	if spec.has("npc"):
 		var npc := NpcAvatar.new()
 		npc.setup(str(spec.npc), Vector3.ZERO, 0.0)
+		if npc.rig is ModelRig:
+			(npc.rig as ModelRig).works = false # in a scene nobody hammers at the forge
 		return npc
 	if spec.has("monster"):
 		return MonsterAvatar.for_scene(str(spec.monster))
@@ -664,6 +669,9 @@ func _end_cutscene() -> void:
 		return
 	cutscene.queue_free()
 	cutscene = null
+	for v: Variant in [zone_view, _stage_view]:
+		if is_instance_valid(v) and v is ZoneView3D:
+			(v as ZoneView3D).set_scene_focus(false)
 	for n: Variant in _scene_fx_nodes: # some may be gone already (a zone change freed them)
 		if is_instance_valid(n):
 			(n as Node).queue_free()

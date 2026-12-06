@@ -19,6 +19,7 @@ var doors: Array = []
 var faders: Array = []
 var _player := Vector3(-1000, 0, -1000)
 var _time := 0.0
+var _attrs: CameraAttributesPractical
 
 
 func build_steps(p_layout: ZoneLayout, quality_level: int = GraphicsQuality.MEDIUM) -> Array[Callable]:
@@ -100,6 +101,7 @@ func _apply_lighting() -> void:
 	env.adjustment_contrast = 1.12
 	_world_env.environment = env
 	var attrs := CameraAttributesPractical.new() # the tilt-shift look of the prototype
+	_attrs = attrs
 	attrs.dof_blur_far_enabled = quality >= GraphicsQuality.MEDIUM
 	attrs.dof_blur_far_distance = 21.0
 	attrs.dof_blur_far_transition = 9.0
@@ -108,6 +110,14 @@ func _apply_lighting() -> void:
 	attrs.dof_blur_near_transition = 4.0
 	attrs.dof_blur_amount = 0.14
 	_world_env.camera_attributes = attrs
+
+
+## A cutscene's close shots (Plan HD-0): no near blur and a farther far blur while it plays.
+func set_scene_focus(on: bool) -> void:
+	if _attrs == null:
+		return
+	_attrs.dof_blur_near_enabled = not on and quality >= GraphicsQuality.MEDIUM
+	_attrs.dof_blur_far_distance = 30.0 if on else 21.0
 
 
 ## One light set for now: the ambience stays the dusk (other ambiences come with their stretch).
