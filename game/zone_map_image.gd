@@ -18,6 +18,8 @@ static var _instanced: Dictionary = {} # zone id -> instanced (exits that lead t
 
 
 static func make(layout: ZoneLayout, px: int = PX) -> Image:
+	if layout.style == "3d":
+		return _make_3d(layout, px)
 	var img := Image.create(layout.size.x * px, layout.size.y * px, false, Image.FORMAT_RGBA8)
 	var cells := ZoneView.ground_cells_of(layout)
 	for c: Vector2i in cells:
@@ -204,3 +206,46 @@ static func _is_instanced(zone_id: String) -> bool:
 		var z := ZoneLayout.load_id(zone_id) if FileAccess.file_exists(ZoneLayout.DIR + zone_id + ".json") else null
 		_instanced[zone_id] = z != null and z.instanced
 	return _instanced[zone_id]
+
+
+## A 3D zone (Plan HD-0) from above: grass, painted areas, roads, buildings, pieces and plants.
+static func _make_3d(layout: ZoneLayout, px: int) -> Image:
+	var d := layout.data3d
+	var img := Image.create(layout.size.x * px, layout.size.y * px, false, Image.FORMAT_RGBA8)
+	img.fill(ZoneView.GROUND.grass)
+	var k := float(px)
+	var box := func(r: Rect2, col: Color) -> void:
+		var ri := Rect2i(Vector2i(floori(r.position.x * k), floori(r.position.y * k)), Vector2i(maxi(1, ceili(r.size.x * k)), maxi(1, ceili(r.size.y * k))))
+		ri = ri.intersection(Rect2i(Vector2i.ZERO, img.get_size()))
+		if ri.has_area():
+			img.fill_rect(ri, col)
+	var area_col := {"dirt": ZoneView.GROUND.dirt, "water": ZoneView.GROUND.water, "bridge": ZoneView.GROUND.planks}
+	for a: Dictionary in d.get("areas", []):
+		if str(a.kind) == "plaza":
+			var c := Vector2(float(a.center[0]), float(a.center[1]))
+			var r := float(a.radius)
+			for x in range(floori((c.x - r) * k), ceili((c.x + r) * k)):
+				for z in range(floori((c.y - r) * k), ceili((c.y + r) * k)):
+					if Vector2((x + 0.5) / k, (z + 0.5) / k).distance_to(c) <= r and x >= 0 and z >= 0 and x < img.get_width() and z < img.get_height():
+						img.set_pixel(x, z, ZoneView.GROUND.cobble)
+		elif area_col.has(str(a.kind)):
+			var ar: Array = a.area
+			box.call(Rect2(float(ar[0]), float(ar[1]), float(ar[2]), float(ar[3])), area_col[str(a.kind)])
+	for p: Dictionary in d.get("paths", []):
+		var from := Vector2(float(p.points[0][0]), float(p.points[0][1]))
+		var to := Vector2(float(p.points[1][0]), float(p.points[1][1]))
+		var hw := float(p.width) / 2.0
+		box.call(Rect2(minf(from.x, to.x) - hw, minf(from.y, to.y) - hw, absf(to.x - from.x) + hw * 2.0, absf(to.y - from.y) + hw * 2.0),
+			ZoneView.GROUND.road if str(p.get("terrain", "road")) == "road" else ZoneView.GROUND.dirt)
+	for b: Dictionary in d.get("buildings", []):
+		box.call(Rect2(float(b.at[0]), float(b.at[1]), float(b.size[0]), float(b.size[1])), HOUSE)
+	for p: Dictionary in d.get("pieces", []):
+		var r := Village3D.piece_rect(p, d)
+		if r.size.x > 0.0:
+			box.call(r, ROCK if str(p.id).begins_with("rock") or str(p.id) == "tomb" else PIECE)
+	for p: Dictionary in d.get("plants", []):
+		var c := Vector2(float(p.at[0]), float(p.at[1]))
+		var rock := str(p.kind) == "rock_small"
+		var r := 0.4 if rock else (1.0 if str(p.kind).contains("Tree") else 0.5)
+		box.call(Rect2(c - Vector2(r, r), Vector2(r, r) * 2.0), ROCK if rock else TREE)
+	return img

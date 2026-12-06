@@ -37,6 +37,29 @@ func _ready() -> void:
 	_apply()
 
 
+## The 3D zones (Plan HD-0) are seen like the prototype: from the south, low and narrow.
+const STYLE_3D := {"pitch": 31.0, "yaw": 0.0, "distance": 14.6, "min": 9.0, "max": 22.0, "fov": 38.0}
+var style_3d := false
+
+
+## Switches between the voxel look (isometric corner) and the 3D zones' view from the south.
+func set_style_3d(on: bool) -> void:
+	if on == style_3d:
+		return
+	style_3d = on
+	if mode != Mode.ISOMETRIC:
+		return
+	var cfg: Dictionary = STYLE_3D if on else {"pitch": ISO.pitch, "yaw": 45.0, "distance": ISO.distance, "min": ISO.min, "max": ISO.max, "fov": ISO.fov}
+	pitch_deg = cfg.pitch
+	yaw_deg = cfg.yaw
+	distance = cfg.distance
+	min_distance = cfg.min
+	max_distance = cfg.max
+	fov = cfg.fov
+	_distances[Mode.ISOMETRIC] = distance
+	_apply()
+
+
 func follow(target: Vector3) -> void:
 	_target = target
 	if bounds.has_area():
@@ -87,6 +110,10 @@ func toggle_mode() -> void:
 	if mode == Mode.ISOMETRIC:
 		yaw_deg = 45.0 # the isometric view always looks from the same corner
 		distance = ISO.distance
+		if style_3d:
+			style_3d = false
+			set_style_3d(true)
+			return
 	_apply()
 
 

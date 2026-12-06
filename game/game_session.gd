@@ -118,6 +118,8 @@ func _init() -> void:
 	_avatar_root = Node3D.new()
 	_avatar_root.name = "Players"
 	add_child(_avatar_root)
+	if zone_view is ZoneView3D:
+		(zone_view as ZoneView3D).actors_root = _avatar_root
 	_place_npcs()
 	place_walkers(ZoneLayout.load_id(START_ZONE)) # the start zone walks too (Plan 8.3c)
 	camera = IsoCamera.new()
@@ -125,6 +127,7 @@ func _init() -> void:
 	camera.bounds = Rect2(Vector2.ZERO, Vector2(map.size))
 	camera.inset = float(zone_view.layout.band) if zone_view.layout.band > 0 else IsoCamera.BOUNDS_INSET
 	add_child(camera)
+	camera.set_style_3d(zone_view.layout.style == "3d")
 	camera.follow(map.spawn_point())
 	fx = CombatFX.new()
 	fx.name = "CombatFX"
@@ -360,12 +363,15 @@ func build_zone(layout: ZoneLayout, waits: Array = ["build", "ready"], show_load
 	if zone_view != null:
 		remove_child(zone_view)
 		zone_view.free()
-	zone_view = ZoneView.new()
+	zone_view = ZoneView3D.new() if layout.style == "3d" else ZoneView.new()
 	zone_view.name = "Zone"
+	if zone_view is ZoneView3D:
+		(zone_view as ZoneView3D).actors_root = _avatar_root
 	add_child(zone_view)
 	move_child(zone_view, 0)
 	map = layout.collision()
 	if camera != null:
+		camera.set_style_3d(layout.style == "3d")
 		camera.bounds = Rect2(Vector2.ZERO, Vector2(layout.size))
 		camera.inset = float(layout.band) if layout.band > 0 else IsoCamera.BOUNDS_INSET
 	_build_steps = zone_view.build_steps(layout, _quality)
@@ -965,7 +971,11 @@ func _hide_labels() -> void:
 ## drawing stands on the relief.
 func ground_y(x: float, z: float) -> float:
 	var view := _stage_view if _stage_view != null else zone_view
-	if view == null or view.layout == null or view.layout.relief.is_empty():
+	if view == null or view.layout == null:
+		return 0.0
+	if view.layout.style == "3d":
+		return view.layout.height_at(x, z) # smooth hills (Plan HD-0)
+	if view.layout.relief.is_empty():
 		return 0.0
 	return view.layout.height_at(x, z)
 
