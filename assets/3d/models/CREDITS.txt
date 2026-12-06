@@ -10,3 +10,8 @@ goblin_rigged.glb
   https://sketchfab.com/3d-models/goblin-backstabber-male-19bb180a0dd3486da3a10446faca52de
   Cambios: brazos bajados, malla reducida, esqueleto propio con sus pesos, animaciones de la
   Universal Animation Library de Quaternius (CC0) y daga añadida (tools/blender/prepose.py y rig_character.py).
+
+cow.glb
+  "Cow" del Ultimate Animated Animals / Farm Animal Pack de Quaternius (CC0)
+  https://quaternius.itch.io
+  Cambios: materiales pasados a Principled para exportar sus colores.

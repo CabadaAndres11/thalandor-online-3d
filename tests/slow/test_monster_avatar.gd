@@ -279,3 +279,12 @@ func test_dummy_is_drawn_from_its_piece() -> void:
 	a.setup(MonsterDB.load_default().get_type("training_dummy"))
 	assert_gt(a.body.find_children("*", "MeshInstance3D", true, false).size(), 0, "Plan HD-0: the dummy is the 3D model glb:dummy")
 	assert_eq(a.display_name(), "Muñeco de práctica")
+
+
+## Playtest HD-0: the dummy shows its life bar even untouched, with its name right over its head.
+func test_dummy_bar_always_shown_over_its_head() -> void:
+	var a := _avatar("training_dummy")
+	a.apply_state({"position": Vector3.ZERO, "facing": 0.0}, {"hp": 500.0, "max_hp": 500.0, "status_bits": 0}, DT)
+	assert_true(a.bar.bar_visible(), "bar shown at full health")
+	assert_lt(a.bar.position.y, 2.0, "bar close over the 1.8 m dummy")
+	assert_gt(a.bar.position.y, 1.8)

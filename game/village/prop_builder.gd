@@ -6,6 +6,9 @@ extends RefCounted
 ## "flames": [[mesh, phase, base y, height]]}) for ZoneView3D to animate. Collisions are Village3D's.
 
 
+const COW := "res://assets/3d/models/cow.glb"
+
+
 ## A piece as a node standing at `pos` (ground level), turned `rot` degrees.
 static func make(id: String, pos: Vector3, rot: int, art: VillageArt) -> Node3D:
 	var n := Node3D.new()
@@ -39,9 +42,21 @@ static func make(id: String, pos: Vector3, rot: int, art: VillageArt) -> Node3D:
 				P.part(P.bx(Vector3(0.14, 1.0, 0.14)), Vector3(x, 0.5, 0), wood, n)
 			for y: float in [0.4, 0.8]:
 				P.part(P.bx(Vector3(2.1, 0.08, 0.06)), Vector3(0, y, 0), wood, n)
+		"cow":
+			# playtest HD-0: Quaternius' farm cow (CC0), grazing on a loop from its own start
+			var cow: Node3D = (load(COW) as PackedScene).instantiate()
+			cow.scale = Vector3.ONE * 0.27
+			n.add_child(cow)
+			var ap: AnimationPlayer = cow.find_children("*", "AnimationPlayer", true, false)[0]
+			if ap.has_animation("Idle"):
+				ap.get_animation("Idle").loop_mode = Animation.LOOP_LINEAR
+				ap.play("Idle")
+				ap.seek(seed_rng.randf() * ap.current_animation_length, true)
 		"well":
 			P.part(P.cy(0.65, 0.8, -1.0, 14), Vector3(0, 0.4, 0), stone, n)
-			P.part(P.cy(0.5, 0.02), Vector3(0, 0.75, 0), P.flat(Color(0.1, 0.16, 0.2)), n)
+			# playtest HD-0: the shaft opens on top (the water disc used to sit inside the solid stone)
+			P.part(P.cy(0.5, 0.012), Vector3(0, 0.806, 0), P.flat(Color(0.03, 0.04, 0.05)), n)
+			P.part(P.cy(0.42, 0.01), Vector3(0, 0.812, 0), P.flat(Color(0.05, 0.1, 0.14)), n)
 			for x: float in [-0.6, 0.6]:
 				P.part(P.bx(Vector3(0.12, 1.8, 0.12)), Vector3(x, 0.9, 0), wood, n)
 			P.part(P.cy(0.06, 1.3), Vector3(0, 1.5, 0), wood, n, Vector3(0, 0, 90))

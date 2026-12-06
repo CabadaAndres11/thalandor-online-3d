@@ -118,7 +118,7 @@ func setup(type: Dictionary, elite: bool = false, elite_scale: float = 1.3, ally
 	bar = OverheadBar.new()
 	bar.position.y = _height + 0.35
 	add_child(bar)
-	bar.setup(_display_name, true, Color(0.3, 0.85, 0.35) if ally else Color(0.85, 0.2, 0.2)) # allies: green bar
+	bar.setup(_display_name, not bool(type.get("bar_always", false)), Color(0.3, 0.85, 0.35) if ally else Color(0.85, 0.2, 0.2)) # allies: green bar
 
 
 ## A HumanRig look (see HumanRig.build) from a monster's "look" data.

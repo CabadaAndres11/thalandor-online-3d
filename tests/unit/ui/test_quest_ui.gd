@@ -182,3 +182,10 @@ func test_every_objective_is_marked_at_once() -> void:
 	var z := ZoneLayout.from_dict("bosque", {"size": [40, 40], "quest_points": [
 		{"id": "a", "at": [2, 2], "radius": 2}, {"id": "b", "at": [5, 5], "radius": 2}, {"id": "c", "at": [9, 9], "radius": 2}]})
 	assert_eq(ZoneMapImage.quest_targets(z, log, quests), [{"at": Vector2(2.5, 2.5)}, {"at": Vector2(9.5, 9.5)}], "both left, the done one not")
+
+
+## Playtest HD-0: an objective's glow by an NPC with a «?» gives way to the sign.
+func test_objective_glow_gives_way_to_a_hand_in_sign() -> void:
+	var signs: Array[Vector2] = [Vector2(52.5, 27.2)]
+	assert_true(QuestText.under_a_sign(Vector2(52.5, 27.5), signs))
+	assert_false(QuestText.under_a_sign(Vector2(44, 34), signs))

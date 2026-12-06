@@ -713,6 +713,13 @@ func refresh_quest_marks() -> void:
 		npc.set_dead(NpcTalk.is_dead(NpcDB.load_default().npc(npc.npc_id), client.quests))
 		npc.set_mark(NpcTalk.mark(npc.npc_id, client.quests, client.progress.level, client.class_id, db))
 	var want := QuestText.visible_points(map.quest_points, client.quests, db, map.zone_id)
+	var signs: Array[Vector2] = []
+	for npc: NpcAvatar in _npc_avatars:
+		if npc.mark_text() == "?":
+			signs.append(Vector2(npc.position.x, npc.position.z))
+	want = want.filter(func(id: String) -> bool:
+		var spot := map.cell_center(map.quest_points[id].at)
+		return not QuestText.under_a_sign(Vector2(spot.x, spot.z), signs))
 	for id: String in _point_marks.keys():
 		if not id in want:
 			(_point_marks[id] as Node).queue_free()

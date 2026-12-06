@@ -99,3 +99,32 @@ func test_dummy_is_the_3d_prop() -> void:
 	m.setup(MonsterDB.load_default().get_type("training_dummy"))
 	assert_gt(m.find_children("*", "MeshInstance3D", true, false).size(), 0)
 	assert_eq(m._kind, "glb")
+
+
+## Playtest HD-0: walking away from the mouse, the body turns to where it walks (no moonwalk).
+func test_hero_body_faces_where_it_walks() -> void:
+	var rig := _rig("hero") # the rig faces +z (yaw 0)
+	rig.set_moving_dir(Vector2(0, -1))
+	rig.set_moving_speed(5.0, 5.0)
+	for i in 30:
+		rig.update(0.1)
+	assert_almost_eq(absf(angle_difference(rig.body.rotation.y, PI)), 0.0, 0.05)
+	rig.set_moving_speed(0.0, 5.0)
+	for i in 30:
+		rig.update(0.1)
+	assert_almost_eq(rig.body.rotation.y, 0.0, 0.05, "standing still it faces the mouse again")
+
+
+## Playtest HD-0: stopping goes to the standing pose at once (the drawn speed fades fast).
+func test_avatar_stops_walking_quickly() -> void:
+	var a := PlayerAvatar.new()
+	add_child_autofree(a)
+	a.setup("Ana", 0, CharacterCatalog.DEFAULT_CLASS, {}, "", [], true)
+	var pos := Vector3(5, 0, 5)
+	for i in 10:
+		pos.x += 5.0 / 30.0
+		a.apply_state({"position": pos, "aim": pos, "facing": 0.0}, 1.0 / 30.0)
+	assert_eq(a.rig.current_action(), "Jog_Fwd")
+	for i in 6: # 0.2 s standing still
+		a.apply_state({"position": pos, "aim": pos, "facing": 0.0}, 1.0 / 30.0)
+	assert_ne(a.rig.current_action(), "Jog_Fwd")

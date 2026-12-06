@@ -88,7 +88,8 @@ static func piece_rect(p: Dictionary, d: Dictionary) -> Rect2:
 		sz = [2.0, 0.2]
 	var w := float(sz[0])
 	var h := float(sz[1])
-	if id == "fence" and int(p.get("rot", 0)) == 90:
+	var rot := int(p.get("rot", 0))
+	if rot == 90 or rot == 270:
 		var t := w
 		w = h
 		h = t
@@ -186,6 +187,23 @@ static func _blocked_for_plants(d: Dictionary, x: float, z: float, obstacles: Ar
 	return false
 
 
+## Where the edge band may not grow: water, buildings and anything solid (it does cover the paths).
+static func _blocked_for_border(d: Dictionary, x: float, z: float, obstacles: Array[Rect2]) -> bool:
+	var at := Vector2(x, z)
+	for a: Dictionary in d.get("areas", []):
+		if str(a.kind) in ["water", "bridge"]:
+			var r: Array = a.area
+			if Rect2(float(r[0]) - 0.5, float(r[1]) - 0.5, float(r[2]) + 1, float(r[3]) + 1).has_point(at):
+				return true
+	for b: Dictionary in d.get("buildings", []):
+		if Rect2(float(b.at[0]) - 1.0, float(b.at[1]) - 3.0, float(b.size[0]) + 2.0, float(b.size[1]) + 4.0).has_point(at):
+			return true
+	for c: Rect2 in obstacles:
+		if c.grow(0.45).has_point(at):
+			return true
+	return false
+
+
 ## Trees, bushes and rocks of the "scatter" areas, each area with its own seed (the generator of
 ## the prototype). Run once by tools/freeze_plants.gd: the result is kept in the zone's "plants".
 ## [{kind, at: [x, z], scale, rot (radians), collide: [w, d] or absent}]
@@ -195,13 +213,27 @@ static func scatter_plants(d: Dictionary) -> Array:
 	for sc: Dictionary in d.get("scatter", []):
 		var rng := RandomNumberGenerator.new()
 		rng.seed = int(sc.get("seed", 7))
-		var r: Array = sc.area
-		var n := int(float(r[2]) * float(r[3]) * float(sc.density) * 0.6)
-		for i in n:
+		# "border": a band that wide along the inside of the whole edge (it closes the map, paths too)
+		var border := float(sc.get("border", 0.0))
+		var r: Array = sc.area if border <= 0.0 else [0.4, 0.4, float(d.size[0]) - 0.8, float(d.size[1]) - 0.8]
+		var band_area := float(r[2]) * float(r[3])
+		if border > 0.0:
+			band_area -= (float(r[2]) - 2.0 * border) * (float(r[3]) - 2.0 * border)
+		var n := int(band_area * float(sc.density) * 0.6)
+		var tries := n if border <= 0.0 else n * 8
+		var placed := 0
+		for i in tries:
+			if placed >= n:
+				break
 			var x := snappedf(rng.randf_range(float(r[0]), float(r[0]) + float(r[2])), 0.01)
 			var z := snappedf(rng.randf_range(float(r[1]), float(r[1]) + float(r[3])), 0.01)
-			if _blocked_for_plants(d, x, z, obstacles):
+			if border > 0.0:
+				var inside := minf(minf(x - float(r[0]), float(r[0]) + float(r[2]) - x), minf(z - float(r[1]), float(r[1]) + float(r[3]) - z))
+				if inside > border or _blocked_for_border(d, x, z, obstacles):
+					continue
+			elif _blocked_for_plants(d, x, z, obstacles):
 				continue
+			placed += 1
 			var pick := rng.randf()
 			var plant := {"at": [x, z], "rot": snappedf(rng.randf() * TAU, 0.01)}
 			if pick < 0.72:

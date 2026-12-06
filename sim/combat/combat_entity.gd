@@ -6,6 +6,8 @@ extends RefCounted
 enum { TEAM_PLAYERS, TEAM_MONSTERS }
 enum { ALIVE, DOWNED, DEAD }
 
+## Ticks left without walking (a melee swing in a 3D zone).
+var move_lock_ticks: int = 0
 var id: int = 0
 ## Character or monster level (players: PlayerProgress.level via Progression.rebuild).
 var level: int = 1
@@ -70,6 +72,8 @@ func can_act(_tick: int) -> bool:
 
 ## Movement speed factor from statuses (rooted, stunned or frozen = 0).
 func move_mult() -> float:
+	if move_lock_ticks > 0:
+		return 0.0 # swinging a sword (Combat._attack_step)
 	if not is_alive() or has_status("stun") or has_status("freeze") or has_status("root") or has_status("ice_block"):
 		return 0.0
 	return stats.move_speed_mult * (1.0 + status_magnitude("speed_buff")) * maxf(0.0, 1.0 - status_magnitude("slow"))

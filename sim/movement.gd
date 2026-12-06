@@ -8,6 +8,9 @@ const FACE_EPSILON := 0.001
 ## A circle touching a cell side within this distance only grazes it: it does not
 ## block movement along that side (float rounding leaves tiny overlaps when sliding).
 const CONTACT_EPSILON := 0.001
+## How far sideways a blocked circle looks for a gap to slide into, and in what steps (metres).
+const CORNER_REACH := 0.45
+const CORNER_STEP := 0.05
 
 
 static func apply(state: PlayerState, input: PlayerInput, dt: float, balance: Balance, map: CollisionMap,
@@ -56,10 +59,35 @@ static func move_circle(position: Vector3, delta: Vector2, radius: float, map: C
 	var z := position.z
 	for i in steps:
 		if step.x != 0.0:
-			x = _resolve_x(x + step.x, z, step.x, radius, map)
+			var nx := _resolve_x(x + step.x, z, step.x, radius, map)
+			if map.resolution > 1 and absf(nx - (x + step.x)) > FACE_EPSILON and absf(step.y) < absf(step.x) * 0.5:
+				z = _round_corner(Vector2(nx, z), Vector2(signf(step.x), 0.0), absf(step.x), radius, map).y
+			x = nx
 		if step.y != 0.0:
-			z = _resolve_z(x, z + step.y, step.y, radius, map)
+			var nz := _resolve_z(x, z + step.y, step.y, radius, map)
+			if map.resolution > 1 and absf(nz - (z + step.y)) > FACE_EPSILON and absf(step.x) < absf(step.y) * 0.5:
+				x = _round_corner(Vector2(x, nz), Vector2(0.0, signf(step.y)), absf(step.y), radius, map).x
+			z = nz
 	return Vector3(x, position.y, z)
+
+
+## Playtest HD-0 (doors): blocked head-on by the edge of a gap, the circle slides sideways toward
+## the gap when one opens within CORNER_REACH, so walking a little off a door's middle still goes
+## in. Returns the new position (only the sideways coordinate changes). 3D zones only.
+static func _round_corner(at: Vector2, forward: Vector2, slide: float, r: float, map: CollisionMap) -> Vector2:
+	var side := Vector2(forward.y, forward.x) # the other axis
+	var d := CORNER_STEP
+	while d <= CORNER_REACH + 0.0001:
+		for sgn: float in [1.0, -1.0]:
+			var off := side * sgn * d
+			var ahead := at + off + forward * (r + 0.1)
+			if map._circle_free(Vector3(at.x + off.x, 0, at.y + off.y), r * 0.98) and map._circle_free(Vector3(ahead.x, 0, ahead.y), r * 0.98):
+				var move := side * sgn * minf(slide, d)
+				if side.x != 0.0:
+					return Vector2(_resolve_x(at.x + move.x, at.y, move.x, r, map), at.y)
+				return Vector2(at.x, _resolve_z(at.x, at.y + move.y, move.y, r, map))
+		d += CORNER_STEP
+	return at
 
 
 ## Moves along one axis and stops at the face of any solid cell the circle crosses in this

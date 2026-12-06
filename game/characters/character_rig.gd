@@ -12,6 +12,11 @@ func set_moving_speed(_speed_mps: float, _move_speed: float) -> void:
 	pass
 
 
+## The world direction it walks (XZ), for bodies that turn to it (ModelRig).
+func set_moving_dir(_dir: Vector2) -> void:
+	pass
+
+
 ## Starts an action ("melee", "dash", "die", "talk"...; "idle" cancels it). Returns its seconds.
 ## combo: a basic melee attack, which chains its swings.
 func play_action(_kind: String, _combo: bool = false) -> float:

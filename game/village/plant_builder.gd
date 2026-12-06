@@ -5,7 +5,7 @@ extends RefCounted
 ## the same). Trees and bushes that would hide the hero register in `faders` [node, meshes, half
 ## width, alpha] for ZoneView3D to fade.
 
-const RING_TREES := 520
+const RING_TREES := 900
 const RING_SEED := 7
 const RING_MARGIN := 22.0
 
@@ -24,17 +24,37 @@ static func build(d: Dictionary, root: Node3D, art: VillageArt, faders: Array) -
 	var rng := RandomNumberGenerator.new()
 	rng.seed = RING_SEED
 	var size := Vector2(float(d.size[0]), float(d.size[1]))
+	var perimeter := 2.0 * (size.x + size.y)
 	for i in RING_TREES:
-		var x := rng.randf_range(-RING_MARGIN, size.x + RING_MARGIN)
-		var z := rng.randf_range(-RING_MARGIN, size.y + RING_MARGIN)
-		var kind := "CommonTree_%d" % rng.randi_range(1, 5) if rng.randf() < 0.5 else "Pine_%d" % rng.randi_range(1, 5)
-		var scale := rng.randf_range(0.7, 0.95)
+		# playtest HD-0: thick by the edge (most within a few metres), thinning into the fog
+		var out := RING_MARGIN * pow(rng.randf(), 1.8)
+		var along := rng.randf() * perimeter
+		var at := _ring_point(size, along, out)
+		var bush := out < 4.0 and rng.randf() < 0.35
+		var kind: String
+		if bush:
+			kind = "Bush_Common_Flowers" if rng.randf() < 0.25 else "Bush_Common"
+		else:
+			kind = "CommonTree_%d" % rng.randi_range(1, 5) if rng.randf() < 0.5 else "Pine_%d" % rng.randi_range(1, 5)
+		var scale := rng.randf_range(0.8, 1.15) if bush else rng.randf_range(0.7, 1.0)
 		var rot := rng.randf() * TAU
-		if x > -1 and x < size.x + 1 and z > -1 and z < size.y + 1:
-			continue
-		var n := art.nature(kind, Vector3(x, 0, z), scale, rot)
+		var n := art.nature(kind, Vector3(at.x, 0, at.y), scale, rot)
 		root.add_child(n)
-		_fader(n, 1.4, faders)
+		if at.y > size.y: # only the south ring can stand between the camera and the hero
+			_fader(n, 1.4 if not bush else 1.0, faders)
+
+
+## A point `out` metres outside the edge, `along` metres around it (clockwise from the north-west corner).
+static func _ring_point(size: Vector2, along: float, out: float) -> Vector2:
+	if along < size.x:
+		return Vector2(along, -out)
+	along -= size.x
+	if along < size.y:
+		return Vector2(size.x + out, along)
+	along -= size.y
+	if along < size.x:
+		return Vector2(size.x - along, size.y + out)
+	return Vector2(-out, size.y - (along - size.x))
 
 
 static func _fader(n: Node3D, half_width: float, faders: Array) -> void:

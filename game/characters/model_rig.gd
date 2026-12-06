@@ -11,7 +11,7 @@ const PATH := "res://assets/3d/models/%s_rigged.glb"
 const BLEND := 0.12
 const TURN_SPEED := 8.0
 const NEAR := 3.5 # metres: closer than this a worker stops and waits for the player
-const WALK_MIN_SPEED := 0.2 # m/s
+const WALK_MIN_SPEED := 0.4 # m/s (below it, small corrections slide the drawn player)
 const WALK_REF := 1.2 # m/s the Walk animation is made for
 ## A combo click this soon after the previous hit ends chains the next hit.
 const COMBO_WINDOW := 0.6
@@ -47,6 +47,7 @@ var _combo_i: int = -1
 var _combo_end: float = -1000.0 # when the last combo hit ends (_time)
 var _recovering: bool = false
 var _near: bool = false
+var _move_dir := Vector2.ZERO # world XZ it walks
 var _yaw_goal: Variant = null # world yaw the body turns to; null: the way the rig faces
 var _time: float = 0.0
 
@@ -95,6 +96,11 @@ func set_moving_speed(speed_mps: float, move_speed: float) -> void:
 		if _recovering: # walking cuts a recovery short
 			_once = ""
 			_recovering = false
+
+
+## The body turns to where it walks (the hero walking away from the mouse does not moonwalk).
+func set_moving_dir(dir: Vector2) -> void:
+	_move_dir = dir.normalized()
 
 
 func play_action(kind: String, combo: bool = false) -> float:
@@ -163,6 +169,9 @@ func update(delta: float) -> void:
 		var d := Vector2(player.global_position.x - global_position.x, player.global_position.z - global_position.z)
 		_near = d.length() < NEAR
 		_yaw_goal = atan2(d.x, d.y) if _near and _once == "" and _hold == "" else null
+	elif not works:
+		var walking := _speed >= WALK_MIN_SPEED and _once == "" and _hold == "" and _move_dir != Vector2.ZERO
+		_yaw_goal = atan2(_move_dir.x, _move_dir.y) if walking else null
 	if body != null and is_inside_tree():
 		var goal := 0.0 if _yaw_goal == null else angle_difference(global_rotation.y, float(_yaw_goal))
 		body.rotation.y = lerp_angle(body.rotation.y, goal, 1.0 - exp(-delta * TURN_SPEED))

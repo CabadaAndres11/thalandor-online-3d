@@ -12,8 +12,10 @@ func before_each() -> void:
 
 func test_builds_from_data() -> void:
 	assert_eq(scene.cultists.size(), 6)
-	for c: HumanRig in scene.cultists:
-		assert_eq(c.current_animation(), "pray")
+	for c: Node3D in scene.cultists: # playtest HD-0: the rigged 3D cultist chanting
+		var ap: AnimationPlayer = c.find_children("*", "AnimationPlayer", true, false)[0]
+		assert_eq(ap.current_animation, MenuScene.CHANT)
+	assert_eq(scene.find_children("*", "HumanRig", true, false).size(), 0, "no voxel bodies left")
 	assert_not_null(scene.find_child("altar_sun", true, false))
 	assert_gte(scene.lights.size(), 1)
 
@@ -47,7 +49,7 @@ func test_show_character_replaces_hero() -> void:
 	scene.show_character(look)
 	var second := scene.show_character(look)
 	assert_eq(scene.hero, second)
-	assert_eq(scene.find_children("*", "HumanRig", true, false).size(), 7, "6 cultists and one hero")
+	assert_eq(scene.find_children("*", "HumanRig", true, false).size(), 1, "one hero")
 	assert_almost_eq(second.position, Vector3(0, 0, 3.8), Vector3.ONE * 0.01)
 	assert_null(scene.show_character({}))
 	assert_null(scene.hero)

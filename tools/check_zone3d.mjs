@@ -59,7 +59,8 @@ for (const p of L.pieces) {
   if (p.id === "fence") { obs.push(p.rot === 90 ? rect(p.at[0] - 0.1, p.at[1], 0.2, 2) : rect(p.at[0], p.at[1] - 0.1, 2, 0.2)); continue; }
   const sz = PROPS[p.id]; if (!sz) { errors.push(`unknown piece ${p.id}`); continue; }
   if (sz[0] === 0) continue;
-  obs.push(rect(p.at[0] - sz[0] / 2, p.at[1] - sz[1] / 2, sz[0], sz[1]));
+  const [w, d] = p.rot === 90 || p.rot === 270 ? [sz[1], sz[0]] : sz;
+  obs.push(rect(p.at[0] - w / 2, p.at[1] - d / 2, w, d));
 }
 for (const t of L.torches) obs.push(rect(t[0] - 0.15, t[1] - 0.15, 0.3, 0.3));
 if (L.dummy) obs.push(rect(L.dummy[0] - 0.3, L.dummy[1] - 0.2, 0.6, 0.4));

@@ -3,7 +3,7 @@ extends RefCounted
 ## What an NPC says to one player (Plan 8.2), from that player's quest log only: handing in
 ## a finished quest first, then a talk or delivery objective with that NPC, then a quest to
 ## offer, then the quest in progress, then the NPC's own "talk" entries, then a greeting.
-## mark() is the sign over its head: "?" (something to hand in or say), "!" (a quest for
+## mark() is the sign over its head: "?" (something to hand in, or the talk that ends a quest), "!" (a quest for
 ## you), "!grey" (one for you at a higher level) or "".
 
 
@@ -44,6 +44,11 @@ static func is_dead(npc: Dictionary, log: QuestLog) -> bool:
 	return qid != "" and (log.is_active(qid) or log.is_done(qid))
 
 
+## The talk in hand ends the quest: last step and nobody to hand it in to.
+static func _closes(log: QuestLog, q: Dictionary, id: String) -> bool:
+	return str(q.get("turn_in", "")) == "" and log.is_active(id) and int(log.active[id].step) >= (q.steps as Array).size() - 1
+
+
 static func _ready(log: QuestLog, q: Dictionary, id: String) -> bool:
 	return not q.is_empty() and log.is_active(id) and int(log.active[id].step) >= (q.steps as Array).size()
 
@@ -55,8 +60,8 @@ static func mark(npc_id: String, log: QuestLog, level: int, class_id: String, qu
 	var side := ""
 	if str(p.quest) != "" and not bool(quests.quest(str(p.quest)).get("story", true)):
 		side = "arc" if str(quests.quest(str(p.quest)).get("arc", "")) != "" else "side" # Plan 9.4: "!arc", "?arc"
-	if k in ["turn_in", "talk"]:
-		return "?" + side
+	if k == "turn_in" or (k == "talk" and _closes(log, quests.quest(str(p.quest)), str(p.quest))):
+		return "?" + side # playtest HD-0: a talk along the way shows no sign, only the one that closes it
 	if k == "offer":
 		return "!" + side
 	for id: String in quests.by_giver(npc_id):

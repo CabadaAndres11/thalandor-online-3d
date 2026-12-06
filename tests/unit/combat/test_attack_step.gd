@@ -45,3 +45,23 @@ func test_ranged_basic_does_not_step() -> void:
 
 func p_radius() -> float:
 	return CombatEntity.new().radius
+
+
+## Playtest HD-0: no walking while the sword swings (attack_lock_s), and a rooted hero does not lunge.
+func test_melee_attack_locks_movement() -> void:
+	var f := _fixture(true)
+	var p := f.player(1, Vector3(5, 0, 5))
+	Combat.try_cast(f.world, p, "t_arc", Vector3(8, 0, 5))
+	assert_eq(p.move_mult(), 0.0, "stands still while swinging")
+	assert_almost_eq(f.world.balance.attack_lock_s, 0.45, 0.001)
+	for i in f.world.ticks(f.world.balance.attack_lock_s):
+		f.world.step({})
+	assert_gt(p.move_mult(), 0.0, "free again once the swing ends")
+
+
+func test_rooted_attack_does_not_step() -> void:
+	var f := _fixture(true)
+	var p := f.player(1, Vector3(5, 0, 5))
+	p.add_status(StatusEffect.make("root", f.world.tick + 100), 1)
+	Combat.try_cast(f.world, p, "t_arc", Vector3(8, 0, 5))
+	assert_eq(p.position, Vector3(5, 0, 5))

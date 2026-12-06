@@ -130,6 +130,9 @@ func on_zero_hp(e: CombatEntity) -> void:
 
 ## Advances one tick. `inputs` maps player id -> PlayerInput; players without input stay still.
 func step(inputs: Dictionary) -> void:
+	for p: PlayerState in players.values():
+		if p.move_lock_ticks > 0:
+			p.move_lock_ticks -= 1
 	for id: int in inputs:
 		if players.has(id):
 			var p: PlayerState = players[id]

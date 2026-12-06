@@ -183,3 +183,11 @@ static func interact_point_near(points: Dictionary, log: QuestLog, quests: Quest
 			if pt != null and Vector2(pos.x - (pt.at.x + 0.5), pos.z - (pt.at.y + 0.5)).length() <= maxf(QuestRules.INTERACT_RANGE, float(pt.radius)):
 				return str(o.point)
 	return ""
+
+
+## Playtest HD-0: a quest point this close to an NPC with a «?» hides its glow (the sign wins).
+const SIGN_COVER_M := 2.5
+
+
+static func under_a_sign(at: Vector2, signs: Array[Vector2]) -> bool:
+	return signs.any(func(s: Vector2) -> bool: return s.distance_to(at) < SIGN_COVER_M)

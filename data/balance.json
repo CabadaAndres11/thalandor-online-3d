@@ -19,6 +19,7 @@
 	"gcd_s": 0.5,
 	"dodge_distance": 3,
 	"attack_step_m": 0.3,
+	"attack_lock_s": 0.45,
 	"dodge_s": 0.2,
 	"dodge_invuln_s": 0.3,
 	"dodge_cooldown_s": 3,

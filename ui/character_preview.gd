@@ -6,7 +6,7 @@ extends SubViewportContainer
 const TURN_DEG_PER_S := 6.0 # slow enough to look at the details
 const DRAG_DEG_PER_PX := 0.6
 
-var rig: HumanRig
+var rig: CharacterRig
 ## The gear the shown character wears (Inventory.VISIBLE base ids; [] = the class outfit).
 var gear: Array = []
 ## false: the character stays facing the camera (character window).
@@ -50,6 +50,15 @@ func show_character(class_id: String, appearance: Dictionary, gear: Array = []) 
 	if rig != null:
 		rig.queue_free()
 	rig = HumanRig.create(class_id, appearance, null, "", gear)
+	_pivot.add_child(rig)
+	rig.set_moving_speed(0.0, 1.0)
+
+
+## Plan HD-0 playtest: the one protagonist, the rigged 3D hero standing in idle.
+func show_hero() -> void:
+	if rig != null:
+		rig.queue_free()
+	rig = ModelRig.create("hero")
 	_pivot.add_child(rig)
 	rig.set_moving_speed(0.0, 1.0)
 

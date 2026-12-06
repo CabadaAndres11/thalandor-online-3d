@@ -4,6 +4,8 @@
 	"model": "glb:dummy",
 	"tint": "#c8a35a",
 	"scale": 1,
+	"bar_height": 1.5,
+	"bar_always": true,
 	"radius": 0.4,
 	"speed": 0,
 	"stats": {"max_hp": 500, "armor": 0, "attack_power": 0, "crit_chance": 0},

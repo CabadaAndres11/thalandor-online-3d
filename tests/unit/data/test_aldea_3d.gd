@@ -64,3 +64,76 @@ func test_prologo_1_points_exist() -> void:
 
 func test_plants_are_frozen() -> void:
 	assert_gt((layout.data3d.plants as Array).size(), 50)
+
+
+## Playtest HD-0: doors were hard to hit. A walk aimed 0.35 m off the door's middle still goes in.
+func test_doors_forgive_an_off_centre_walk() -> void:
+	var r := Balance.load_from().player_radius
+	for b: Dictionary in layout.data3d.buildings:
+		var x := float(b.at[0])
+		var z := float(b.at[1])
+		var w := float(b.size[0])
+		var d := float(b.size[1])
+		for off: float in [-0.35, 0.35]:
+			var out: Vector2
+			var dir: Vector2
+			match str(b.door):
+				"south": out = Vector2(x + w / 2.0 + off, z + d + 1.5); dir = Vector2(0, -3)
+				"north": out = Vector2(x + w / 2.0 + off, z - 1.5); dir = Vector2(0, 3)
+				"west": out = Vector2(x - 1.5, z + d / 2.0 + off); dir = Vector2(3, 0)
+				_: out = Vector2(x + w + 1.5, z + d / 2.0 + off); dir = Vector2(-3, 0)
+			var to := Movement.move_circle(Vector3(out.x, 0, out.y), dir, r, map)
+			assert_gt(Vector2(to.x, to.z).distance_to(out), 2.5, "door of %s, %+.2f m off" % [b.id, off])
+
+
+## Playtest HD-0: the camera looks from the south, so a door on an east or west wall is seen
+## edge-on and seems not to open (the barn). Doors go on the north or south walls.
+func test_doors_face_the_camera_axis() -> void:
+	for b: Dictionary in layout.data3d.buildings:
+		assert_true(str(b.door) in ["north", "south"], "%s has its door on the %s wall" % [b.id, b.door])
+
+
+## Playtest HD-0: cows graze in the paddock by the barn (x 5-23, z 37.5-51.5), solid like the fences.
+func test_cows_in_the_paddock() -> void:
+	var cows := (layout.data3d.pieces as Array).filter(func(p: Dictionary) -> bool: return str(p.id) == "cow")
+	assert_gte(cows.size(), 2)
+	for c: Dictionary in cows:
+		var at := Vector2(float(c.at[0]), float(c.at[1]))
+		assert_true(Rect2(5, 37.5, 18, 14).has_point(at), "cow at %s" % at)
+		assert_true(map.is_solid(map.to_cell(at.x, at.y)), "cow at %s blocks" % at)
+	var node := PropBuilder.make("cow", Vector3.ZERO, 90, VillageArt.new())
+	add_child_autofree(node)
+	assert_eq(node.find_children("*", "AnimationPlayer", true, false).size(), 1, "the cow is the animated model")
+
+
+## Playtest HD-0: a dense band of trees and bushes closes the map inside its edge (water aside),
+## every 3 m of the north, west and east edges has a plant within 3 m of it.
+func test_a_forest_band_closes_the_edges() -> void:
+	var size := Vector2(layout.data3d.size[0], layout.data3d.size[1])
+	var near := (layout.data3d.plants as Array).filter(func(p: Dictionary) -> bool: return p.has("collide"))
+	var gaps := []
+	var probes := []
+	for x in range(1, int(size.x) - 1, 3):
+		probes.append([Vector2(x, 0), Vector2(x + 3, 3)])
+	for z in range(1, 56, 3):
+		probes.append([Vector2(0, z), Vector2(3, z + 3)])
+		probes.append([Vector2(size.x - 3, z), Vector2(size.x, z + 3)])
+	for pr: Array in probes:
+		var r := Rect2(pr[0], pr[1] - pr[0]).grow(0.2)
+		if not near.any(func(p: Dictionary) -> bool: return r.has_point(Vector2(p.at[0], p.at[1]))):
+			gaps.append(r.position)
+	assert_eq(gaps, [], "gaps in the edge forest")
+
+
+## Outside the map the forest is thick right from the edge, so its end is never seen.
+func test_outer_forest_is_dense_by_the_edge() -> void:
+	var root := Node3D.new()
+	add_child_autofree(root)
+	PlantBuilder.build({"size": [40, 30], "plants": []}, root, VillageArt.new(), [])
+	var close := 0
+	for n: Node in root.get_children():
+		var p: Vector3 = (n as Node3D).position
+		var out := maxf(maxf(-p.x, p.x - 40.0), maxf(-p.z, p.z - 30.0))
+		if out > 0.0 and out < 5.0:
+			close += 1
+	assert_gte(close, 60, "trees and bushes within 5 m outside the edge (%d)" % close)

@@ -159,3 +159,12 @@ func test_eye_toggles_the_helmet() -> void:
 	win.show_for("Ana", "warrior", pr, Progression.preview_stats("warrior", pr, balance), balance, {}, inv)
 	assert_true(win.head_hidden())
 	assert_true(win.eye_button.tooltip_text != "")
+
+
+## Playtest HD-0: the C window shows the 3D protagonist standing in idle, not a voxel body.
+func test_model_is_the_3d_hero_in_idle() -> void:
+	_show(1)
+	var rig: Variant = win.model_rig()
+	assert_true(rig is ModelRig, "the rigged hero")
+	await wait_frames(3)
+	assert_has(["Idle", "Sword_Idle"], (rig as ModelRig).current_action())

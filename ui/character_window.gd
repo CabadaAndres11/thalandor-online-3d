@@ -192,10 +192,9 @@ func show_for(char_name: String, class_id: String, progress: PlayerProgress, sta
 		slot.ghost = main if id == "offhand" and two else null
 		slot.set_item(inventory.equipment.get(id) if inventory != null else null)
 	# The model is rebuilt only when the class, the look or the gear changes (progress updates keep it turning).
-	var key := class_id + JSON.stringify(appearance) + JSON.stringify(gear)
-	if key != _preview_key:
-		_preview_key = key
-		_preview.show_character(class_id, appearance, gear)
+	if _preview_key != "hero": # playtest HD-0: the 3D protagonist (gear is not drawn on it yet)
+		_preview_key = "hero"
+		_preview.show_hero()
 	visible = true
 
 
@@ -312,6 +311,10 @@ func model_turns() -> bool:
 
 func has_model() -> bool:
 	return _preview.rig != null
+
+
+func model_rig() -> CharacterRig:
+	return _preview.rig
 
 
 func panel_rect() -> Rect2:

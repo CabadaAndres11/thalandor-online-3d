@@ -8,7 +8,7 @@ const SLOT_COLORS := [Color("#E5533D"), Color("#3D8BE5"), Color("#4CC26A"), Colo
 const NAME_HEIGHT := 2.25
 ## Speed smoothing time constant: drawn positions of the own player only change on
 ## physics ticks, so raw per-frame speed alternates between 0 and double.
-const SPEED_SMOOTHING_S := 0.1
+const SPEED_SMOOTHING_S := 0.05 # playtest HD-0: 0.1 left the walk running after stopping
 ## A jump longer than this in one frame (spawn, big correction) is not walking.
 const TELEPORT_DISTANCE := 2.0
 
@@ -69,11 +69,14 @@ func apply_state(state: Dictionary, delta: float) -> void:
 	if not state.is_empty():
 		var pos: Vector3 = state.position
 		if _last_position != null and delta > 0.0:
-			var step := Vector2(pos.x - _last_position.x, pos.z - _last_position.z).length()
+			var moved := Vector2(pos.x - _last_position.x, pos.z - _last_position.z)
+			var step := moved.length()
 			if step > TELEPORT_DISTANCE:
 				_speed = 0.0 # a jump, not movement
 			else:
 				measured = step / delta
+				if step > 0.001 and rig != null:
+					rig.set_moving_dir(moved)
 		_last_position = pos
 		position = pos
 		if not _dead:

@@ -1,6 +1,6 @@
 {
 	"images": {
-		"aldea": ["res://assets/ui/loading/aldea_1.jpg", "res://assets/ui/loading/aldea_2.jpg", "res://assets/ui/loading/aldea_3.jpg"],
+		"aldea": ["res://assets/ui/loading/aldea_1.jpg", "res://assets/ui/loading/aldea_2.jpg", "res://assets/ui/loading/aldea_3.jpg", "res://assets/ui/loading/aldea_4.jpg"],
 		"bosque": [
 			"res://assets/ui/loading/bosque_1.jpg",
 			"res://assets/ui/loading/bosque_2.jpg",

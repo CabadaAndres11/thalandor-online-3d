@@ -75,8 +75,15 @@ static func _attack_step(world: SimWorld, caster: CombatEntity, ab: Dictionary) 
 		return
 	if str(ab.get("kind", "")) != "basic" or str(ab.get("anim", "")) != "melee":
 		return
+	var held := caster.move_lock_ticks # the previous swing's lock does not stop the next hit's lunge
+	caster.move_lock_ticks = 0
+	var can_move := caster.move_mult() > 0.0
+	caster.move_lock_ticks = held
+	if not can_move:
+		return # rooted, stunned or frozen: no lunge
 	var step := Vector2(sin(caster.facing), cos(caster.facing)) * world.balance.attack_step_m
 	caster.position = Movement.move_circle(caster.position, step, caster.radius, world.map)
+	caster.move_lock_ticks = world.ticks(world.balance.attack_lock_s)
 
 
 ## Whether this entity is in the middle of a channelled ability.

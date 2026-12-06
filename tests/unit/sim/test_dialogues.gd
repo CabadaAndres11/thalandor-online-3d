@@ -146,3 +146,15 @@ func test_from_lines_runs_plain_lines_then_ends() -> void:
 	assert_false(r.advance())
 	assert_true(r.finished())
 	assert_true(r.choices().is_empty())
+
+
+## Playtest HD-0: «?» is only for closing a quest; a talk along the way shows no sign.
+func test_mid_quest_talk_has_no_mark() -> void:
+	var l := _log()
+	l.active = {"q_one": {"step": 1, "counts": [0]}}
+	assert_eq(NpcTalk.mark("brann", l, 5, "warrior", quests), "", "brann still waits for the hand-in")
+	var q := QuestDB.new()
+	q.add({"id": "q_last", "giver": "", "turn_in": "", "story": true, "steps": [{"objectives": [{"type": "talk", "npc": "mira", "dialogue": "d_test"}]}]})
+	var l2 := _log()
+	l2.active = {"q_last": {"step": 0, "counts": [0]}}
+	assert_eq(NpcTalk.mark("mira", l2, 5, "warrior", q), "?", "the talk that ends the quest")
