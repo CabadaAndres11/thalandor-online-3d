@@ -26,14 +26,9 @@ func _initialize() -> void:
 func _process(_delta: float) -> bool:
 	_frames += 1
 	if _frames == 3:
-		_main._show_select()
-	elif _frames == 40:
-		_save("ui_select")
-		_main._show_create()
-		_main.create_screen.name_edit.text = "Nombre-Largo-16c"
-		_main.create_screen.name_edit.text_changed.emit("Nombre-Largo-16c")
+		_main._show_title()
 	elif _frames == 80:
-		_save("ui_create")
+		_save("ui_title")
 		_main._on_play("Lyra", "archer")
 	elif _frames == 200:
 		_save("ui_hud")

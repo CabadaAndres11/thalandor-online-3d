@@ -1,10 +1,13 @@
 class_name TitleScreen
 extends Control
 ## Title screen (Plan 7): the logo over the black sun altar scene (MenuScene, behind the
-## UI), Play in the bottom-left corner, settings, credits and quit icons in the top-right
-## one and the version in the bottom-right. No background of its own: the scene shows.
+## UI), the game buttons in the bottom-left corner (Plan HD-0: one save, so New game, Continue
+## when there is a save, and Join a group), settings, credits and quit icons in the top-right one
+## and the version in the bottom-right. No background of its own: the scene shows.
 
-signal play_requested()
+signal new_game_requested()
+signal continue_requested()
+signal join_requested()
 signal quit_requested()
 signal options_requested()
 signal credits_requested()
@@ -13,7 +16,9 @@ const MARGIN := 40
 const ICON_SIZE := 48
 const ICONS := "res://assets/icons/ui/"
 
-var play_button: Button
+var new_button: Button
+var continue_button: Button
+var join_button: Button
 var quit_button: Button
 var options_button: Button
 var credits_button: Button
@@ -36,17 +41,21 @@ func _init() -> void:
 	logo.offset_bottom = 56 + 220
 	add_child(logo)
 
-	play_button = Button.new()
-	play_button.name = "Play"
-	play_button.text = tr("BTN_PLAY")
-	StoneTheme.primary_button(play_button)
-	play_button.set_anchors_preset(PRESET_BOTTOM_LEFT)
-	play_button.offset_left = MARGIN
-	play_button.offset_right = MARGIN + 300
-	play_button.offset_top = -MARGIN - 76
-	play_button.offset_bottom = -MARGIN
-	play_button.pressed.connect(play_requested.emit)
-	add_child(play_button)
+	var games := VBoxContainer.new()
+	games.name = "Games"
+	games.add_theme_constant_override("separation", 12)
+	games.alignment = BoxContainer.ALIGNMENT_END
+	games.set_anchors_preset(PRESET_BOTTOM_LEFT)
+	games.offset_left = MARGIN
+	games.offset_right = MARGIN + 300
+	games.offset_top = -MARGIN - 3 * 64 - 2 * 12
+	games.offset_bottom = -MARGIN
+	add_child(games)
+	continue_button = _game_button(games, "Continue", "BTN_CONTINUE", continue_requested.emit)
+	StoneTheme.primary_button(continue_button)
+	new_button = _game_button(games, "NewGame", "BTN_NEW_GAME", new_game_requested.emit)
+	join_button = _game_button(games, "Join", "BTN_JOIN_GROUP", join_requested.emit)
+	continue_button.visible = false
 
 	var icons := HBoxContainer.new()
 	icons.add_theme_constant_override("separation", 10)
@@ -71,8 +80,23 @@ func _init() -> void:
 	version_label.offset_top = -MARGIN - 34
 	version_label.offset_bottom = -MARGIN
 	add_child(version_label)
-	MenuFx.decorate(play_button, MenuFx.CALL)
+	MenuFx.decorate(continue_button, MenuFx.CALL)
 	MenuFx.decorate_tree(self)
+
+
+## Shows Continue (and makes it the call to action) only when there is a save.
+func set_has_save(on: bool) -> void:
+	continue_button.visible = on
+
+
+func _game_button(parent: Control, node_name: String, key: String, handler: Callable) -> Button:
+	var b := Button.new()
+	b.name = node_name
+	b.text = tr(key)
+	b.custom_minimum_size = Vector2(300, 64)
+	b.pressed.connect(handler)
+	parent.add_child(b)
+	return b
 
 
 func _icon(parent: Control, node_name: String, icon: String, tip: String, handler: Callable) -> Button:

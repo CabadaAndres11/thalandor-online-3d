@@ -12,12 +12,26 @@ func _host(control: Control) -> Control:
 	return root
 
 
-func test_play_opens_characters() -> void:
+func test_buttons_emit_their_signals() -> void:
 	var title := TitleScreen.new()
 	_host(title)
 	watch_signals(title)
-	title.play_button.pressed.emit()
-	assert_signal_emitted(title, "play_requested")
+	title.set_has_save(true)
+	title.new_button.pressed.emit()
+	title.continue_button.pressed.emit()
+	title.join_button.pressed.emit()
+	assert_signal_emitted(title, "new_game_requested")
+	assert_signal_emitted(title, "continue_requested")
+	assert_signal_emitted(title, "join_requested")
+
+
+func test_continue_hidden_without_save() -> void:
+	var title := TitleScreen.new()
+	_host(title)
+	title.set_has_save(false)
+	assert_false(title.continue_button.visible)
+	title.set_has_save(true)
+	assert_true(title.continue_button.visible)
 
 
 func test_shows_logo() -> void:
@@ -64,19 +78,7 @@ func test_all_ui_fits_1280x720() -> void:
 	var debug := DebugOverlay.new()
 	var r5 := _host(debug)
 	debug.show()
-	var select := CharacterSelectScreen.new()
-	var r6 := _host(select)
-	var list: Array[CharacterData] = []
-	for i in CharacterStore.MAX_CHARACTERS:
-		var c := CharacterData.new()
-		c.id = "%016x" % (i + 1)
-		c.name = "Nombre-Largo-16c"
-		c.class_id = "assassin"
-		list.append(c)
-	select.set_characters(list, list[0].id)
-	var create := CharacterCreateScreen.new()
-	var r7 := _host(create)
-	create.reset("Nombre-Largo-16c")
+	title.set_has_save(true)
 	var asking := MessageDialog.new()
 	var r8 := _host(asking)
 	asking.ask_text(TranslationServer.translate("IMPORT_NEW_NAME") % "Nombre-Largo-16c", "Nombre-Largo-16c")
@@ -90,7 +92,7 @@ func test_all_ui_fits_1280x720() -> void:
 	hud.bind(client, client.bar, AbilityDB.load_default())
 	hud.advance(0.0)
 	await wait_frames(3)
-	for r: Control in [r1, r2, r3, r4, r5, r6, r7, r8, r9]:
+	for r: Control in [r1, r2, r3, r4, r5, r8, r9]:
 		_assert_fits(r)
 
 
@@ -144,14 +146,16 @@ func _center(c: Control) -> Vector2:
 	return c.get_global_rect().get_center()
 
 
-func test_play_bottom_left() -> void:
+func test_game_buttons_bottom_left() -> void:
 	var title := TitleScreen.new()
 	_host(title)
+	title.set_has_save(true)
 	await wait_frames(2)
-	var c := _center(title.play_button)
-	assert_lt(c.x, SCREEN.x / 2.0)
-	assert_gt(c.y, SCREEN.y * 0.75)
-	assert_gte(title.play_button.size.x, 260.0)
+	for b: Button in [title.new_button, title.continue_button, title.join_button]:
+		var c := _center(b)
+		assert_lt(c.x, SCREEN.x / 2.0, b.name)
+		assert_gt(c.y, SCREEN.y * 0.5, b.name)
+		assert_gte(b.size.x, 260.0, b.name)
 
 
 func test_icons_top_right_in_order() -> void:

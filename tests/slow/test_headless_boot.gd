@@ -25,19 +25,28 @@ func test_boot_play_join_move_chat_leave() -> void:
 	var received := []
 	guest.chat_received.connect(func(a: String, t: String, _s: bool) -> void: received.append([a, t]))
 
+	# The 3D village has walls, people and steps around the start: a way that stops is swapped.
+	var ways := [Vector2(1, 0), Vector2(0, 1), Vector2(-1, 0), Vector2(0, -1)]
 	var start := Vector3.ZERO
-	for i in 45:
+	var last := Vector3.ZERO
+	for i in 75:
 		net.advance(1000.0 / 30.0)
-		guest.tick(Vector2(1, 0), Vector3.ZERO)
-		guest.update(1.0 / 30.0)
+		var at: Vector3 = guest.render_state(guest.my_id).get("position", Vector3.ZERO)
 		if i == 5:
-			start = guest.render_state(guest.my_id).get("position", Vector3.ZERO)
+			start = at
+		if i > 5 and i % 10 == 5:
+			if at.distance_to(last) < 0.3:
+				ways.pop_front()
+				start = at
+			last = at
+		guest.tick(ways[0] if i >= 5 and not ways.is_empty() else Vector2.ZERO, Vector3.ZERO)
+		guest.update(1.0 / 30.0)
 		await wait_physics_frames(1)
 
 	assert_eq(guest.status, ClientSession.Status.IN_GAME)
 	assert_eq(main.game.avatar_count(), 2, "the guest is drawn in the host's scene")
 	var host_view: Vector3 = main.game.client.render_state(guest.my_id).position
-	assert_gt(host_view.x, start.x + 1.0, "host sees the guest moving")
+	assert_gt(Vector2(host_view.x - start.x, host_view.z - start.z).length(), 1.0, "host sees the guest moving")
 
 	main.chat.open_input()
 	main.chat.submit("hola desde el host")
@@ -52,5 +61,6 @@ func test_boot_play_join_move_chat_leave() -> void:
 		net.advance(1000.0 / 30.0)
 		guest.tick(Vector2.ZERO, Vector3.ZERO)
 	assert_eq(guest.status, ClientSession.Status.CLOSED, "guest notices the host left")
-	assert_true(main.select_screen.visible)
+	assert_true(main.title.visible)
 	guest.leave()
+

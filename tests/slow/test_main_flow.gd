@@ -77,13 +77,12 @@ func test_join_code_starts_empty() -> void:
 	assert_eq(saved.last_code, "", "the code is not kept (Plan 8.3d)")
 
 
-func test_leave_returns_to_characters() -> void:
+func test_leave_returns_to_title() -> void:
 	main._on_play("Prueba")
 	await wait_physics_frames(3)
 	main._leave_game()
 	assert_false(main.in_game())
-	assert_true(main.select_screen.visible)
-	assert_false(main.title.visible)
+	assert_true(main.title.visible)
 	assert_false(main.chat.visible)
 
 
@@ -97,124 +96,21 @@ func _clear(dir: String) -> void:
 
 
 func _create(char_name: String, class_id: String, appearance := {}) -> CharacterData:
-	main._on_create_requested(char_name, appearance)
-	for c in main.store.load_all():
-		if c.name == char_name:
-			if class_id != c.class_id: # tests of classed characters: as if trained by Brann
-				c.class_id = class_id
-				c.bar = AbilityDB.load_default().default_bar(class_id)
-				main.store.save(c)
-			return c
-	return null
+	var c := main.store.create(char_name, CharacterCatalog.DEFAULT_CLASS, appearance)
+	if c != null and class_id != c.class_id: # tests of classed characters: as if trained by Brann
+		c.class_id = class_id
+		c.bar = AbilityDB.load_default().default_bar(class_id)
+		main.store.save(c)
+	return c
 
 
-func test_title_play_opens_characters() -> void:
-	main.title.play_requested.emit()
-	assert_true(main.select_screen.visible)
-	assert_false(main.title.visible)
-
-
-func test_create_then_play_enters_game_with_that_class() -> void:
-	main._show_create()
-	var c := _create("Lyra", "archer", {"hair_style": "hair_bun"})
-	assert_not_null(c)
-	assert_true(main.select_screen.visible, "back to the list after creating")
-	assert_eq(main.select_screen.selected_id(), c.id, "the new character is selected")
-	main._on_select_play(c.id)
-	await wait_physics_frames(5)
-	assert_true(main.in_game())
-	var me: Dictionary = main.game.client.roster[main.game.client.my_id]
-	assert_eq(me.class_id, "archer")
-	assert_eq(me.appearance.hair_style, "hair_bun")
-	assert_eq(me.name, "Lyra")
-
-
-func test_create_with_taken_name_shows_error() -> void:
-	_create("Lyra", "archer")
-	main._show_create()
-	main._on_create_requested("lyra", {})
-	assert_true(main.dialog.visible)
-	assert_eq(main.dialog.message(), tr("ERR_NAME_TAKEN"))
-	assert_true(main.create_screen.visible, "stays on the create screen")
-
-
-func test_join_from_select_uses_selected_character() -> void:
+func test_join_uses_the_saved_character() -> void:
 	var c := _create("Viajera", "cleric")
-	main._on_select_join(c.id, GroupCode.encode("127.0.0.1"))
+	main._join_saved(c.id, GroupCode.encode("127.0.0.1"))
 	assert_true(main.in_game())
 	assert_eq(main.game.client.class_id, "cleric")
 	assert_eq(main.game.client.player_name, "Viajera")
 	main._leave_game()
-
-
-func test_last_character_is_preselected() -> void:
-	_create("Uno", "warrior")
-	var dos := _create("Dos", "mage")
-	main._on_select_play(dos.id)
-	await wait_physics_frames(2)
-	main._leave_game()
-	var again := Main.new()
-	again.settings_path = SETTINGS
-	again.characters_dir = CHARS
-	add_child_autofree(again)
-	again._show_select()
-	assert_eq(again.select_screen.selected_id(), dos.id)
-
-
-func test_delete_asks_confirmation() -> void:
-	var c := _create("Borrable", "warrior")
-	main._on_select_delete(c.id)
-	assert_true(main.dialog.visible)
-	assert_eq(main.store.load_all().size(), 1, "nothing deleted before answering")
-	main.dialog.no_button.pressed.emit()
-	assert_eq(main.store.load_all().size(), 1)
-	main._on_select_delete(c.id)
-	main.dialog.yes_button.pressed.emit()
-	assert_eq(main.store.load_all().size(), 0)
-
-
-func test_cancelled_export_does_nothing() -> void:
-	var c := _create("Viajero", "warrior")
-	main._on_select_export(c.id)
-	main._on_file_canceled()
-	assert_false(main.dialog.visible)
-	main._on_file_selected(EXPORTS.path_join("x.json"))
-	assert_false(FileAccess.file_exists(EXPORTS.path_join("x.json")), "a stale pick does nothing after cancelling")
-
-
-func test_export_then_import_creates_a_copy_after_asking_a_name() -> void:
-	var c := _create("Gemelo", "archer")
-	DirAccess.make_dir_recursive_absolute(ProjectSettings.globalize_path(EXPORTS))
-	var path := EXPORTS.path_join("gemelo.json")
-	main._on_select_export(c.id)
-	main._on_file_selected(path)
-	assert_true(FileAccess.file_exists(path))
-	main._on_select_import()
-	main._on_file_selected(path)
-	assert_true(main.dialog.visible, "the name is taken: asks for another")
-	main.dialog.text_edit.text = "Gemelo Dos"
-	main.dialog.accept_button.pressed.emit()
-	var names := main.store.load_all().map(func(x: CharacterData) -> String: return x.name)
-	names.sort()
-	assert_eq(names, ["Gemelo", "Gemelo Dos"])
-
-
-func test_import_invalid_file_shows_error() -> void:
-	main._on_select_import()
-	main._on_file_selected("user://nope/none.json")
-	assert_true(main.dialog.visible)
-	assert_eq(main.dialog.message(), tr("ERR_IMPORT_INVALID"))
-
-
-func test_damaged_files_are_reported() -> void:
-	DirAccess.make_dir_recursive_absolute(ProjectSettings.globalize_path(CHARS))
-	var f := FileAccess.open(CHARS.path_join("roto.json"), FileAccess.WRITE)
-	f.store_string("{ roto")
-	f.close()
-	main._show_select()
-	assert_true(main.dialog.visible)
-	assert_true(main.dialog.message().contains("1"))
-	assert_true(FileAccess.file_exists(CHARS.path_join("roto.json")))
 
 
 func test_monsters_appear_in_solo_game() -> void:
@@ -262,11 +158,10 @@ func test_k_toggles_abilities_window_in_game_only() -> void:
 
 
 func test_bar_change_sends_set_bar_and_saves() -> void:
-	main._show_create()
 	var c := _create("Brann", "warrior")
 	c.progress.level = 20 # the bar needs unlocked abilities
 	main.store.save(c)
-	main._on_select_play(c.id)
+	main._play_saved(c.id)
 	await wait_until(func() -> bool: return main.game.client.status == ClientSession.Status.IN_GAME, 3.0)
 	_press("abilities_window")
 	var new_bar := ["warrior_shield_wall", "warrior_charge", "warrior_taunt", "", "", "", "", "", ""]
@@ -276,7 +171,7 @@ func test_bar_change_sends_set_bar_and_saves() -> void:
 	assert_eq(main.combat_hud.slot_ability(2), "warrior_shield_wall", "the HUD shows the new bar")
 	assert_eq(main.store.load_all()[0].bar, new_bar, "saved with the character")
 	main._leave_game()
-	main._on_select_play(c.id)
+	main._play_saved(c.id)
 	assert_eq(main.game.client.bar, new_bar, "the saved bar is used next time")
 	await wait_until(func() -> bool: return main.game.client.status == ClientSession.Status.IN_GAME, 3.0)
 	await wait_physics_frames(3)
@@ -284,12 +179,11 @@ func test_bar_change_sends_set_bar_and_saves() -> void:
 
 
 func test_progress_is_saved_with_the_character() -> void:
-	main._show_create()
 	var c := _create("Brann", "warrior")
 	c.progress.level = 7
 	c.progress.attributes["strength"] = 3
 	main.store.save(c)
-	main._on_select_play(c.id)
+	main._play_saved(c.id)
 	await wait_until(func() -> bool: return main.game.client.status == ClientSession.Status.IN_GAME, 3.0)
 	assert_eq(main.game.client.progress.level, 7, "the host echoed the saved progress")
 	var p: PlayerState = main.game.host.world.players[main.game.client.my_id]
@@ -455,25 +349,6 @@ func test_leaving_clears_the_chat() -> void:
 
 # --- The altar scene behind the menus (Plan 7) --------------------------------------
 
-func test_menu_scene_follows_screens() -> void:
-	assert_not_null(main.menu_scene, "the title stands on the altar scene")
-	assert_eq(main.menu_scene.hero, null, "nobody in front of the altar on the title")
-	main._show_create()
-	assert_not_null(main.menu_scene.hero, "the new character stands in front of the altar")
-	main.create_screen.next_option("race")
-	var elf := HumanRig.create("villager", {"race": "elf"})
-	assert_almost_eq(main.menu_scene.hero.height(), elf.height(), 0.01)
-	elf.free()
-	main.title.play_requested.emit()
-	assert_eq(main.menu_scene.hero, null, "no characters yet: nobody")
-
-
-func test_dragging_the_create_screen_turns_the_hero() -> void:
-	main._show_create()
-	var before := main.menu_scene.hero.rotation_degrees.y
-	main.create_screen.turn_requested.emit(25.0)
-	assert_almost_eq(main.menu_scene.hero.rotation_degrees.y, before + 25.0, 0.01)
-
 
 func test_menu_scene_freed_in_game_and_back() -> void:
 	main._on_play("Prueba")
@@ -483,7 +358,7 @@ func test_menu_scene_freed_in_game_and_back() -> void:
 	main._leave_game()
 	await wait_physics_frames(1)
 	assert_not_null(main.menu_scene, "back on the altar")
-	assert_true(main.select_screen.visible)
+	assert_true(main.title.visible)
 
 
 func test_credits_open_and_close() -> void:
@@ -494,7 +369,7 @@ func test_credits_open_and_close() -> void:
 
 
 func test_menus_use_stone_theme() -> void:
-	for screen: Control in [main.title, main.select_screen, main.create_screen]:
+	for screen: Control in [main.title]:
 		var normal := screen.theme.get_stylebox("normal", "Button") as StyleBoxFlat
 		assert_eq(normal.border_color, StoneTheme.GOLD_DIM, screen.name)
 	var holo := main.combat_hud.theme
@@ -523,6 +398,7 @@ func test_loading_overlay_until_first_snapshot() -> void:
 	assert_true(main.game.loading.visible)
 	await wait_physics_frames(5)
 	assert_true(main.game.loading.visible, "at least LoadingOverlay.MIN_SHOW_S (Plan 8.1.1)")
+	main.game.finish_zone_build() # the 3D village and the monster prewarm take longer than the wait
 	await wait_until(func() -> bool: return not main.game.loading.visible, 5.0)
 	assert_false(main.game.loading.visible, "gone once built, snapshot in and time over")
 
@@ -546,9 +422,8 @@ func test_dungeon_offer_opens_the_window() -> void:
 
 
 func test_main_saves_place_on_message() -> void:
-	main._show_create()
 	var c := _create("Lyra", "archer")
-	main._on_select_play(c.id)
+	main._play_saved(c.id)
 	await wait_physics_frames(5)
 	main.game.client.place_changed.emit({"zone": "bosque", "at": [40, 12]})
 	var saved: CharacterData = main.store.load_all().filter(func(x: CharacterData) -> bool: return x.id == c.id)[0]
@@ -558,18 +433,15 @@ func test_main_saves_place_on_message() -> void:
 # --- Group locked until the village tutorial (Plan 8.1) --------------------------------
 
 func _new_character(done: bool) -> CharacterData:
-	main._show_create()
 	var c := _create("Lyra", "archer")
 	c.tutorial_done = done
 	main.store.save(c)
-	main._show_select()
 	return c
 
 
 func test_new_character_cannot_open_group_or_join() -> void:
 	var c := _new_character(false)
-	main.select_screen.set_characters(main.store.load_all(), c.id)
-	main._on_select_play(c.id)
+	main._play_saved(c.id)
 	await wait_physics_frames(3)
 	assert_true(main.pause_menu.open_group_button.disabled)
 	main.pause_menu.join_code_edit.text = "abcd-efgh"
@@ -580,8 +452,7 @@ func test_new_character_cannot_open_group_or_join() -> void:
 
 func test_old_character_can() -> void:
 	var c := _new_character(true)
-	main.select_screen.set_characters(main.store.load_all(), c.id)
-	main._on_select_play(c.id)
+	main._play_saved(c.id)
 	await wait_physics_frames(3)
 	assert_false(main.pause_menu.open_group_button.disabled)
 	main.pause_menu.join_code_edit.text = "abcd-efgh"
@@ -591,7 +462,7 @@ func test_old_character_can() -> void:
 
 func test_tutorial_command_unlocks_and_saves() -> void:
 	var c := _new_character(false)
-	main._on_select_play(c.id)
+	main._play_saved(c.id)
 	await wait_physics_frames(3)
 	main._on_chat_submitted("/tutorial hecho")
 	assert_false(main.pause_menu.open_group_button.disabled)
@@ -613,7 +484,7 @@ func test_pause_join_saves_and_connects() -> void:
 	var c := _create("Viajera", "cleric")
 	c.tutorial_done = true
 	main.store.save(c)
-	main._on_select_play(c.id)
+	main._play_saved(c.id)
 	await wait_physics_frames(3)
 	var solo := main.game
 	main._on_pause_join(GroupCode.encode("127.0.0.1"))
@@ -679,7 +550,7 @@ func test_pause_join_bad_code_keeps_the_game() -> void:
 	var c := _create("Viajera", "cleric")
 	c.tutorial_done = true
 	main.store.save(c)
-	main._on_select_play(c.id)
+	main._play_saved(c.id)
 	await wait_physics_frames(3)
 	var solo := main.game
 	main._on_pause_join("no-es-un-codigo")
@@ -945,7 +816,7 @@ func test_a_greeting_opens_the_dialogue_window_not_the_chat() -> void:
 
 func test_leaving_the_group_goes_on_alone() -> void:
 	var c: CharacterData = main.store.create("Lyra", "warrior", {})
-	main._on_select_play(c.id)
+	main._play_saved(c.id)
 	await wait_physics_frames(5)
 	var id: String = main._playing.id
 	main._on_leave_group()
@@ -953,3 +824,46 @@ func test_leaving_the_group_goes_on_alone() -> void:
 	assert_true(main.in_game(), "still playing")
 	assert_eq(main._playing.id, id, "the same character")
 	assert_true(main.game.is_hosting(), "alone, as its own host")
+
+
+# --- Plan HD-0: one save, new game and continue -------------------------------------
+
+func test_new_game_enters_the_eve() -> void:
+	QuestDB._default = QuestDB.load_dir(QuestDB.DIR)
+	main._on_new_game()
+	assert_true(main.in_game())
+	await wait_until(func() -> bool: return main.game.host != null and main.game.host.state_of(main.game.client.my_id) != null, 5.0)
+	await wait_physics_frames(5)
+	var id := main.game.client.my_id
+	assert_eq(str(main.game.host._players[id].zone_key), "aldea~vispera#p%d" % id)
+	assert_true(main.game.host.state_of(id).quests.is_active("prologo_1"))
+	assert_eq(main.store.load_all().size(), 1)
+	assert_eq(main._playing.name, tr("PROTAGONIST_NAME"))
+
+
+func test_new_game_asks_before_replacing_the_save() -> void:
+	var old := _create("Vieja", "villager")
+	main._on_new_game()
+	assert_false(main.in_game(), "asks first")
+	assert_true(main.dialog.visible)
+	main._on_dialog_answered(true)
+	assert_true(main.in_game())
+	var saves := main.store.load_all()
+	assert_eq(saves.size(), 1, "one save")
+	assert_ne(saves[0].id, old.id, "a new one")
+	main._leave_game()
+
+
+func test_continue_plays_the_save() -> void:
+	var c := _create("Lyra", "villager")
+	main._show_title()
+	assert_true(main.title.continue_button.visible)
+	main._on_continue()
+	assert_true(main.in_game())
+	assert_eq(main._playing.id, c.id)
+	main._leave_game()
+
+
+func test_continue_hidden_without_save() -> void:
+	main._show_title()
+	assert_false(main.title.continue_button.visible)

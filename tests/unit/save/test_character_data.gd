@@ -251,7 +251,7 @@ func test_version_7_loses_talents_and_keeps_points() -> void:
 	var d := {"version": 7, "id": "c7", "name": "Ana", "class_id": "warrior", "appearance": {}, "bar": [],
 		"progress": {"level": 20, "talents": ["might_1", "might_2", "might_3"], "masteries": {"might": 2}}}
 	var c := CharacterData.from_dict(d, catalog)
-	assert_eq(c.to_dict().version, 8)
+	assert_eq(c.to_dict().version, CharacterData.VERSION)
 	assert_eq(c.progress.talents, [])
 	assert_eq(c.progress.masteries, {})
 	assert_eq(c.progress.level, 20)

@@ -23,8 +23,6 @@ var net_mode: String = ""
 var store: CharacterStore
 var game: GameSession
 var title: TitleScreen
-var select_screen: CharacterSelectScreen
-var create_screen: CharacterCreateScreen
 ## The black sun altar behind the menus (Plan 7); freed while a game runs.
 var menu_scene: MenuScene
 var credits_window: CreditsWindow
@@ -80,7 +78,6 @@ var debug_overlay: DebugOverlay
 var status_label: Label
 
 var _ui: CanvasLayer
-var _file_dialog: FileDialog
 ## What the open dialog / file picker is for: {"action": "delete"|"export"|"import"|
 ## "import_rename", "id", "path"}; {} when nothing is pending.
 var _pending: Dictionary = {}
@@ -112,30 +109,13 @@ func _ready() -> void:
 
 	title = TitleScreen.new()
 	title.theme = menu_theme
-	title.play_requested.connect(_show_select)
+	title.new_game_requested.connect(_on_new_game)
+	title.continue_requested.connect(_on_continue)
+	title.join_requested.connect(_on_title_join)
 	title.quit_requested.connect(_quit)
 	title.options_requested.connect(_show_options)
 	title.credits_requested.connect(_show_credits)
 	_add_screen(title)
-
-	select_screen = CharacterSelectScreen.new()
-	select_screen.theme = menu_theme
-	select_screen.look_changed.connect(_on_menu_look)
-	select_screen.play_requested.connect(_on_select_play)
-	select_screen.create_requested.connect(_show_create)
-	select_screen.delete_requested.connect(_on_select_delete)
-	select_screen.export_requested.connect(_on_select_export)
-	select_screen.import_requested.connect(_on_select_import)
-	select_screen.back_requested.connect(_show_title)
-	_add_screen(select_screen)
-
-	create_screen = CharacterCreateScreen.new()
-	create_screen.theme = menu_theme
-	create_screen.look_changed.connect(_on_menu_look)
-	create_screen.turn_requested.connect(_on_turn_hero)
-	create_screen.create_requested.connect(_on_create_requested)
-	create_screen.back_requested.connect(_show_select)
-	_add_screen(create_screen)
 
 	credits_window = CreditsWindow.new()
 	credits_window.theme = menu_theme
@@ -312,13 +292,6 @@ func _ready() -> void:
 	dialog.text_answered.connect(_on_dialog_text)
 	_ui.add_child(dialog)
 
-	_file_dialog = FileDialog.new()
-	_file_dialog.use_native_dialog = true
-	_file_dialog.access = FileDialog.ACCESS_FILESYSTEM
-	_file_dialog.filters = PackedStringArray(["*.json"])
-	_file_dialog.file_selected.connect(_on_file_selected)
-	_file_dialog.canceled.connect(_on_file_canceled)
-	add_child(_file_dialog)
 	_show_title()
 
 
@@ -875,7 +848,7 @@ func _add_screen(screen: Control) -> void:
 
 
 func _show_only(screen: Control) -> void:
-	for s: Control in [title, select_screen, create_screen]:
+	for s: Control in [title]:
 		s.visible = s == screen
 
 
@@ -883,29 +856,8 @@ func _show_title() -> void:
 	_ensure_menu_scene()
 	menu_scene.set_shot("title")
 	menu_scene.show_character({})
+	title.set_has_save(store.the_one() != null)
 	_show_only(title)
-
-
-func _show_select() -> void:
-	_ensure_menu_scene()
-	menu_scene.set_shot("select")
-	var list := store.load_all()
-	select_screen.set_characters(list, settings.last_character_id)
-	_show_only(select_screen)
-	if CharacterStore.should_notice(store.retired, settings):
-		settings.old_characters_notice_seen = true
-		settings.save_to(settings_path)
-		dialog.show_message(tr("UI_OLD_CHARACTERS"))
-	elif not store.skipped_files.is_empty():
-		dialog.show_message(tr("ERR_CHAR_SKIPPED") % store.skipped_files.size())
-
-
-func _show_create() -> void:
-	# The name typed in 0.1.x is suggested for the first character.
-	_ensure_menu_scene()
-	menu_scene.set_shot("create")
-	create_screen.reset(settings.player_name if store.load_all().is_empty() else "")
-	_show_only(create_screen)
 
 
 ## The altar scene, built when a menu needs it (at start and back from a game).
@@ -926,27 +878,44 @@ func _free_menu_scene() -> void:
 		menu_scene = null
 
 
-func _on_menu_look(look: Dictionary) -> void:
-	_ensure_menu_scene()
-	menu_scene.show_character(look)
-
-
-func _on_turn_hero(deg: float) -> void:
-	if menu_scene != null:
-		menu_scene.turn_hero(deg)
-
-
 func _show_credits() -> void:
 	credits_window.visible = true
 
 
-func _on_create_requested(char_name: String, appearance: Dictionary) -> void:
-	var c := store.create(char_name, CharacterCatalog.DEFAULT_CLASS, appearance)
+## New game (Plan HD-0: one save): asks first when it would replace the save there is.
+func _on_new_game() -> void:
+	if store.the_one() != null:
+		_pending = {"action": "new_game"}
+		dialog.ask(tr("CONFIRM_NEW_GAME"))
+		return
+	_start_new()
+
+
+## Deletes every save and starts the story with the protagonist.
+func _start_new() -> void:
+	var c := _new_save()
 	if c == null:
 		dialog.show_message(tr(store.last_error))
 		return
-	_remember_character(c.id)
-	_show_select()
+	_play_saved(c.id)
+
+
+func _new_save() -> CharacterData:
+	for old in store.load_all():
+		store.delete(old.id)
+	return store.create(tr("PROTAGONIST_NAME"), CharacterCatalog.DEFAULT_CLASS, {})
+
+
+func _on_continue() -> void:
+	var c := store.the_one()
+	if c != null:
+		_play_saved(c.id)
+
+
+## Joining a friend from the title: the save (a new one when there is none) joins their group.
+func _on_title_join() -> void:
+	_pending = {"action": "join"}
+	dialog.ask_text(tr("JOIN_CODE_HINT"), "")
 
 
 func _find(id: String) -> CharacterData:
@@ -961,7 +930,7 @@ func _remember_character(id: String) -> void:
 	settings.save_to(settings_path)
 
 
-func _on_select_play(id: String) -> void:
+func _play_saved(id: String) -> void:
 	var c := _find(id)
 	if c != null:
 		_remember_character(id)
@@ -969,7 +938,7 @@ func _on_select_play(id: String) -> void:
 		_on_play(c.name, c.class_id, c.appearance, c.progress.to_dict())
 
 
-func _on_select_join(id: String, code: String) -> void:
+func _join_saved(id: String, code: String) -> void:
 	var c := _find(id)
 	if c != null:
 		_remember_character(id)
@@ -986,7 +955,7 @@ func _on_leave_group() -> void:
 		return
 	var id := _playing.id
 	_leave_game()
-	_on_select_play(id)
+	_play_saved(id)
 
 
 func _on_pause_join(code: String) -> void:
@@ -997,63 +966,7 @@ func _on_pause_join(code: String) -> void:
 		return
 	var id := _playing.id
 	_leave_game()
-	_on_select_join(id, code)
-
-
-func _on_select_delete(id: String) -> void:
-	var c := _find(id)
-	if c == null:
-		return
-	_pending = {"action": "delete", "id": id}
-	dialog.ask(tr("CONFIRM_DELETE") % c.name)
-
-
-func _on_select_export(id: String) -> void:
-	var c := _find(id)
-	if c == null:
-		return
-	_pending = {"action": "export", "id": id}
-	_file_dialog.file_mode = FileDialog.FILE_MODE_SAVE_FILE
-	_file_dialog.current_file = "%s.json" % c.name
-	_file_dialog.popup_centered_ratio(0.6)
-
-
-func _on_select_import() -> void:
-	_pending = {"action": "import"}
-	_file_dialog.file_mode = FileDialog.FILE_MODE_OPEN_FILE
-	_file_dialog.popup_centered_ratio(0.6)
-
-
-func _on_file_selected(path: String) -> void:
-	var pending := _pending
-	_pending = {}
-	match pending.get("action", ""):
-		"export":
-			if store.export_to(pending.id, path) == OK:
-				dialog.show_message(tr("EXPORT_DONE"))
-			else:
-				dialog.show_message(tr("ERR_EXPORT"))
-		"import":
-			_import(path, "")
-
-
-func _on_file_canceled() -> void:
-	_pending = {}
-
-
-func _import(path: String, new_name: String) -> void:
-	var c := store.import_from(path, new_name)
-	if c != null:
-		_remember_character(c.id)
-		_show_select()
-		return
-	if store.last_error == "ERR_NAME_TAKEN":
-		var original := store.peek(path)
-		var shown := new_name if new_name != "" else (original.name if original != null else "")
-		_pending = {"action": "import_rename", "path": path}
-		dialog.ask_text(tr("IMPORT_NEW_NAME") % shown, shown)
-		return
-	dialog.show_message(tr(store.last_error))
+	_join_saved(id, code)
 
 
 func _on_dialog_answered(yes: bool) -> void:
@@ -1066,18 +979,19 @@ func _on_dialog_answered(yes: bool) -> void:
 		_request_item("sell", [int(pending.index)])
 	if pending.get("action", "") == "reset" and yes and game != null and game.client != null:
 		game.client.reset_progress(str(pending.what))
-	if pending.get("action", "") == "delete" and yes:
-		var deleted := store.delete(pending.id)
-		_show_select()
-		if not deleted:
-			dialog.show_message(tr("ERR_DELETE"))
+	if pending.get("action", "") == "new_game" and yes:
+		_start_new()
 
 
 func _on_dialog_text(text: String) -> void:
 	var pending := _pending
 	_pending = {}
-	if pending.get("action", "") == "import_rename" and text != "":
-		_import(pending.path, text)
+	if pending.get("action", "") == "join" and text.strip_edges() != "":
+		var c := store.the_one()
+		if c == null:
+			c = _new_save()
+		if c != null:
+			_join_saved(c.id, text.strip_edges())
 
 
 func _quit() -> void:
@@ -1427,4 +1341,4 @@ func _leave_game() -> void:
 	chat.visible = false
 	status_label.visible = false
 	pause_menu.reset()
-	_show_select()
+	_show_title()

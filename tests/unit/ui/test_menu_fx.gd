@@ -67,7 +67,7 @@ func test_decorate_tree_covers_buttons_and_panels() -> void:
 
 
 func test_menus_are_lit() -> void:
-	for screen: Control in [TitleScreen.new(), CharacterSelectScreen.new(), CharacterCreateScreen.new()]:
+	for screen: Control in [TitleScreen.new()]:
 		add_child_autofree(screen)
 		for b: Node in screen.find_children("*", "Button", true, false):
 			assert_not_null((b as Node).get_node_or_null(MenuFx.FX_NAME), "%s: %s" % [screen.get_class(), b.name])

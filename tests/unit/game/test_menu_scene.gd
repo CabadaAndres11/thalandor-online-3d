@@ -51,20 +51,3 @@ func test_show_character_replaces_hero() -> void:
 	assert_almost_eq(second.position, Vector3(0, 0, 3.8), Vector3.ONE * 0.01)
 	assert_null(scene.show_character({}))
 	assert_null(scene.hero)
-
-
-func test_turn_hero() -> void:
-	scene.show_character(CharacterCatalog.load_default().resolve("villager", {}))
-	var before := scene.hero.rotation_degrees.y
-	scene.turn_hero(30.0)
-	assert_almost_eq(scene.hero.rotation_degrees.y, before + 30.0, 0.01)
-
-
-## Dragging the hero round and then changing the hair must not turn it back to the front.
-func test_new_look_keeps_the_turn() -> void:
-	var catalog := CharacterCatalog.load_default()
-	scene.show_character(catalog.resolve("villager", {}))
-	scene.turn_hero(120.0)
-	var turned := scene.hero.rotation.y
-	scene.show_character(catalog.resolve("villager", {"hair_style": "hair_long"}))
-	assert_almost_eq(scene.hero.rotation.y, turned, 0.001)

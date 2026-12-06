@@ -4,9 +4,9 @@ extends RefCounted
 ## Files are versioned; from_dict() migrates old versions and sanitizes everything
 ## (a file may be old, hand-edited or imported from elsewhere).
 
-const VERSION := 8
-## Older characters are set aside by CharacterStore: the story starts again (Plan 8.3a).
-const MIN_VERSION := 7
+const VERSION := 9
+## Older saves are deleted by CharacterStore: the 3D village starts the story again (Plan HD-0).
+const MIN_VERSION := 9
 
 var id: String = ""
 var name: String = ""

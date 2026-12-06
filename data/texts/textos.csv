@@ -6,6 +6,10 @@ VERSION_LABEL,"Versión %s"
 NAME_LABEL,Tu nombre
 NAME_PLACEHOLDER,Escribe tu nombre (2–16 letras)
 BTN_PLAY,Jugar
+BTN_NEW_GAME,Nueva partida
+BTN_CONTINUE,Continuar
+PROTAGONIST_NAME,Protagonista
+CONFIRM_NEW_GAME,Se borrará la partida actual. ¿Empezar una nueva?
 CODE_PLACEHOLDER,Código del grupo (ABCD-EFGH)
 BTN_JOIN,Unirse a un amigo
 BTN_QUIT,Salir

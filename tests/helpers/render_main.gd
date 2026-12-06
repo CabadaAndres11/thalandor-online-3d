@@ -27,13 +27,8 @@ func _process(_delta: float) -> bool:
 	_frames += 1
 	if _frames == 2:
 		match _screen:
-			"select":
-				if _main.store.load_all().is_empty():
-					_main.store.create("Brunhild", CharacterCatalog.DEFAULT_CLASS, {"race": "dwarf", "hair_style": "hair_warrior_braid", "beard": "dwarf_braided", "hair_color": "auburn"})
-					_main.store.create("Sslith", CharacterCatalog.DEFAULT_CLASS, {"race": "lizard", "skin": "lizard_jade"})
-				_main._show_select()
-			"create":
-				_main._show_create()
+			"title":
+				_main._show_title()
 			"game", "map", "loading":
 				_main._on_play("Prueba") # Plan 8.1.1: the HUD, minimap, icon bar (and map)
 	if _frames == 90 and _screen == "map":

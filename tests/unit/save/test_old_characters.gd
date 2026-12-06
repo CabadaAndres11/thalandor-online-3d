@@ -1,6 +1,6 @@
 extends GutTest
-## Characters from before the prologue (Plan 8.3a): set aside in antiguos/, never loaded or
-## imported; a notice says so once.
+## Saves from before the 3D village (Plan HD-0): deleted at start (no migration), with whatever
+## an older version set aside in antiguos/. Never loaded or imported.
 
 const DIR := "user://test_old_chars"
 
@@ -36,27 +36,35 @@ func _old(id: String, version := 6) -> String:
 	return path
 
 
-func test_version_is_8_and_7_still_loads() -> void:
-	assert_eq(CharacterData.VERSION, 8)
-	assert_eq(CharacterData.MIN_VERSION, 7, "version 7 loads, it only loses its talents (Plan 8.3g)")
+func test_version_is_9() -> void:
+	assert_eq(CharacterData.VERSION, 9)
+	assert_eq(CharacterData.MIN_VERSION, 9, "Plan HD-0: older saves are deleted")
 
 
-func test_v6_moved_to_antiguos() -> void:
-	_old("aaaa1111")
-	var list := store.load_all()
-	assert_eq(list.size(), 0)
-	assert_eq(store.retired, 1)
-	assert_false(FileAccess.file_exists(DIR.path_join("aaaa1111.json")))
-	assert_true(FileAccess.file_exists(DIR.path_join(CharacterStore.OLD_DIR).path_join("aaaa1111.json")))
-	assert_eq(store.skipped_files, [] as Array[String], "set aside, not reported as damaged")
-
-
-func test_v7_loads() -> void:
+func test_purge_deletes_old_saves() -> void:
 	var c := store.create("Nueva", "villager", {})
-	var list := store.load_all()
-	assert_eq(list.size(), 1)
-	assert_eq(list[0].id, c.id)
-	assert_eq(store.retired, 0)
+	_old("aaaa1111", 8)
+	var old_dir := DIR.path_join(CharacterStore.OLD_DIR)
+	DirAccess.make_dir_recursive_absolute(ProjectSettings.globalize_path(old_dir))
+	var f := FileAccess.open(old_dir.path_join("bbbb2222.json"), FileAccess.WRITE)
+	f.store_string("{}")
+	f.close()
+	assert_eq(store.purge_old(), 2)
+	assert_false(FileAccess.file_exists(DIR.path_join("aaaa1111.json")))
+	assert_false(DirAccess.dir_exists_absolute(ProjectSettings.globalize_path(old_dir)))
+	assert_true(FileAccess.file_exists(DIR.path_join(c.id + ".json")), "a version 9 save stays")
+
+
+func test_load_all_never_sees_old_saves() -> void:
+	_old("aaaa1111")
+	assert_eq(store.load_all().size(), 0)
+	assert_eq(store.skipped_files, [] as Array[String], "deleted, not reported as damaged")
+
+
+func test_the_one_is_the_single_save() -> void:
+	assert_null(store.the_one())
+	var c := store.create("Protagonista", "villager", {})
+	assert_eq(store.the_one().id, c.id)
 
 
 func test_import_old_refused() -> void:
@@ -66,11 +74,3 @@ func test_import_old_refused() -> void:
 	assert_null(store.import_from(copy))
 	assert_eq(store.last_error, "ERR_OLD_CHARACTER")
 	DirAccess.remove_absolute(ProjectSettings.globalize_path(copy))
-
-
-func test_notice_once() -> void:
-	var s := SettingsStore.new()
-	assert_true(CharacterStore.should_notice(1, s))
-	s.old_characters_notice_seen = true
-	assert_false(CharacterStore.should_notice(1, s))
-	assert_false(CharacterStore.should_notice(0, SettingsStore.new()))

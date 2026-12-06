@@ -72,12 +72,6 @@ func show_character(look: Dictionary) -> HumanRig:
 	return hero
 
 
-## Turns the character in front of the altar (dragged with the mouse).
-func turn_hero(deg: float) -> void:
-	if hero != null:
-		hero.rotation_degrees.y += deg
-
-
 func set_quality(q: int) -> void:
 	_quality = GraphicsQuality.clamp_level(q)
 	_apply_ambience()
