@@ -67,33 +67,41 @@ static func move_circle(position: Vector3, delta: Vector2, radius: float, map: C
 ## overlaps by a rounding error) must not be pushed out of the cell's far face.
 static func _resolve_x(x: float, z: float, dx: float, r: float, map: CollisionMap) -> float:
 	var prev := x - dx
-	for cz in range(floori(z - r), floori(z + r) + 1):
-		for cx in range(floori(x - r), floori(x + r) + 1):
+	var k := float(map.resolution)
+	var s := 1.0 / k
+	for cz in range(floori((z - r) * k), floori((z + r) * k) + 1):
+		for cx in range(floori((x - r) * k), floori((x + r) * k) + 1):
 			if not map.is_solid(Vector2i(cx, cz)):
 				continue
-			var off_z := z - clampf(z, cz, cz + 1)
+			var x0 := cx * s
+			var x1 := (cx + 1) * s
+			var off_z := z - clampf(z, cz * s, (cz + 1) * s)
 			if absf(off_z) >= r - CONTACT_EPSILON:
 				continue
 			var reach := sqrt(r * r - off_z * off_z)
-			if dx > 0.0 and x + reach > cx and prev + reach <= cx + FACE_EPSILON:
-				x = cx - reach
-			elif dx < 0.0 and x - reach < cx + 1 and prev - reach >= cx + 1 - FACE_EPSILON:
-				x = cx + 1 + reach
+			if dx > 0.0 and x + reach > x0 and prev + reach <= x0 + FACE_EPSILON:
+				x = x0 - reach
+			elif dx < 0.0 and x - reach < x1 and prev - reach >= x1 - FACE_EPSILON:
+				x = x1 + reach
 	return x
 
 
 static func _resolve_z(x: float, z: float, dz: float, r: float, map: CollisionMap) -> float:
 	var prev := z - dz
-	for cx in range(floori(x - r), floori(x + r) + 1):
-		for cz in range(floori(z - r), floori(z + r) + 1):
+	var k := float(map.resolution)
+	var s := 1.0 / k
+	for cx in range(floori((x - r) * k), floori((x + r) * k) + 1):
+		for cz in range(floori((z - r) * k), floori((z + r) * k) + 1):
 			if not map.is_solid(Vector2i(cx, cz)):
 				continue
-			var off_x := x - clampf(x, cx, cx + 1)
+			var z0 := cz * s
+			var z1 := (cz + 1) * s
+			var off_x := x - clampf(x, cx * s, (cx + 1) * s)
 			if absf(off_x) >= r - CONTACT_EPSILON:
 				continue
 			var reach := sqrt(r * r - off_x * off_x)
-			if dz > 0.0 and z + reach > cz and prev + reach <= cz + FACE_EPSILON:
-				z = cz - reach
-			elif dz < 0.0 and z - reach < cz + 1 and prev - reach >= cz + 1 - FACE_EPSILON:
-				z = cz + 1 + reach
+			if dz > 0.0 and z + reach > z0 and prev + reach <= z0 + FACE_EPSILON:
+				z = z0 - reach
+			elif dz < 0.0 and z - reach < z1 and prev - reach >= z1 - FACE_EPSILON:
+				z = z1 + reach
 	return z

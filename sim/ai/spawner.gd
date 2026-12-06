@@ -139,14 +139,14 @@ func left(world: SimWorld, m: MonsterState) -> void:
 func _spawn(world: SimWorld, index: int) -> void:
 	var p: Dictionary = points[index]
 	var at: Array = p.get("at", [0, 0])
-	var center := Vector3(float(at[0]) + 0.5, 0, float(at[1]) + 0.5)
+	var center := world.map.point_world(at)
 	var radius := float(p.get("radius", 0.0))
 	var pos := center
 	for attempt in PLACE_TRIES:
 		var a := world.rng.randf_range(0.0, TAU)
 		var r := world.rng.randf_range(0.0, radius)
 		var c := center + Vector3(sin(a) * r, 0, cos(a) * r)
-		if not world.map.is_solid(Vector2i(floori(c.x), floori(c.z))):
+		if not world.map.is_solid(world.map.to_cell(c.x, c.z)):
 			pos = c
 			break
 	var type_id := str(p.get("type", ""))
@@ -163,11 +163,11 @@ func _spawn(world: SimWorld, index: int) -> void:
 func _spawn_horde(world: SimWorld, index: int) -> void:
 	var h: Dictionary = hordes[index]
 	var a: Array = h.get("area", [0, 0, 1, 1])
-	var pos := Vector3(float(a[0]) + 0.5, 0, float(a[1]) + 0.5)
+	var pos := world.map.point_world(a)
 	for attempt in PLACE_TRIES:
 		var c := Vector3(world.rng.randf_range(float(a[0]), float(a[0]) + float(a[2])), 0,
 			world.rng.randf_range(float(a[1]), float(a[1]) + float(a[3])))
-		if not world.map.is_solid(Vector2i(floori(c.x), floori(c.z))):
+		if not world.map.is_solid(world.map.to_cell(c.x, c.z)):
 			pos = c
 			break
 	var type_id := _pick_type(world, h.get("monsters", []))

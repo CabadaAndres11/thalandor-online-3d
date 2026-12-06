@@ -1,7 +1,8 @@
 class_name CollisionMap
 extends RefCounted
-## Solid cells of a 1 m grid on the XZ plane. Cell (x, z) covers [x, x+1) × [z, z+1).
-## Anything outside [0, size) is solid, so the map borders are walls.
+## Solid cells of a grid on the XZ plane, `resolution` cells per metre (1 in voxel zones, 4 in 3D
+## zones, Plan HD-0). Cell (x, z) covers [x, x+1) × [z, z+1) / resolution. `size` is in metres;
+## anything outside it is solid, so the map borders are walls.
 
 var size: Vector2i = Vector2i.ZERO
 var spawn_cell: Vector2i = Vector2i.ZERO
@@ -17,6 +18,8 @@ var quest_points: Dictionary = {}
 var hordes: Array = []
 ## The zone this map was made from ("" for a bare layout).
 var zone_id: String = ""
+## Cells per metre.
+var resolution: int = 1
 var _solid: Dictionary = {}
 
 
@@ -42,15 +45,42 @@ func set_solid(cell: Vector2i, solid: bool) -> void:
 		_solid.erase(cell)
 
 
+## Marks solid every cell the rectangle (metres) overlaps, even in part.
+func set_solid_rect(r: Rect2) -> void:
+	var k := float(resolution)
+	var eps := 0.0001
+	for cx in range(floori(r.position.x * k + eps), ceili(r.end.x * k - eps)):
+		for cz in range(floori(r.position.y * k + eps), ceili(r.end.y * k - eps)):
+			set_solid(Vector2i(cx, cz), true)
+
+
 func is_solid(cell: Vector2i) -> bool:
-	if cell.x < 0 or cell.y < 0 or cell.x >= size.x or cell.y >= size.y:
+	if cell.x < 0 or cell.y < 0 or cell.x >= size.x * resolution or cell.y >= size.y * resolution:
 		return true
 	return _solid.has(cell)
 
 
 func spawn_point() -> Vector3:
-	return Vector3(spawn_cell.x + 0.5, 0.0, spawn_cell.y + 0.5)
+	return cell_center(spawn_cell)
 
 
 func respawn_point() -> Vector3:
-	return Vector3(respawn_cell.x + 0.5, 0.0, respawn_cell.y + 0.5)
+	return cell_center(respawn_cell)
+
+
+## The cell holding a world point (metres).
+func to_cell(x: float, z: float) -> Vector2i:
+	return Vector2i(floori(x * resolution), floori(z * resolution))
+
+
+## The centre of a cell, in metres.
+func cell_center(c: Vector2i) -> Vector3:
+	return Vector3((c.x + 0.5) / resolution, 0.0, (c.y + 0.5) / resolution)
+
+
+## A position from the data in world metres: a voxel zone gives cells (their centre), a 3D zone
+## gives metres.
+func point_world(at: Array) -> Vector3:
+	if resolution == 1:
+		return Vector3(float(at[0]) + 0.5, 0.0, float(at[1]) + 0.5)
+	return Vector3(float(at[0]), 0.0, float(at[1]))

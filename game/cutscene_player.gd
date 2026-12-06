@@ -60,7 +60,8 @@ func is_finished() -> bool:
 
 func _cell(at: Variant) -> Vector3:
 	var a: Array = at if at is Array and (at as Array).size() >= 2 else [0, 0]
-	var p := _origin + Vector3(float(a[0]) + 0.5, 0, float(a[1]) + 0.5)
+	var half := float(_ctx.get("half", 0.5)) # 0 in 3D zones: positions in metres (Plan HD-0)
+	var p := _origin + Vector3(float(a[0]) + half, 0, float(a[1]) + half)
 	var ground: Callable = _ctx.get("ground", Callable()) # actors stand on the relief (Plan 8.3d)
 	if ground.is_valid():
 		p.y = float(ground.call(p.x, p.z))

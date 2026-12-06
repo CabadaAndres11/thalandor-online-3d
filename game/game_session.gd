@@ -580,6 +580,7 @@ func play_cutscene(scene_id: String) -> CutscenePlayer:
 	add_child(cutscene)
 	cutscene.finished.connect(_end_cutscene, CONNECT_ONE_SHOT | CONNECT_DEFERRED)
 	cutscene.play(data, {"camera": camera, "actor_factory": _cutscene_actor, "fx": _scene_fx, "origin": origin, "ground": ground_y,
+		"half": 0.5 if map.resolution == 1 else 0.0,
 		"set_ambience": func(id: String) -> void:
 			if view != null:
 				view.set_ambience(id)})
@@ -708,7 +709,8 @@ func refresh_quest_marks() -> void:
 		mat.emission_enabled = true
 		mat.emission = tint
 		glow.material_override = mat
-		glow.position = Vector3(at.x + 0.5, 1.2 + ground_y(at.x + 0.5, at.y + 0.5), at.y + 0.5)
+		var spot := map.cell_center(at)
+		glow.position = spot + Vector3(0, 1.2 + ground_y(spot.x, spot.z), 0)
 		glow.name = "QuestPoint_" + id
 		var tag := Label3D.new() # "[E] Investigar", shown while the player stands at the point
 		tag.text = tr("UI_QUEST_EXAMINE_PROMPT")
@@ -748,13 +750,15 @@ func place_walkers(layout: ZoneLayout) -> void:
 	for spec: Variant in layout.walkers:
 		if not spec is Dictionary:
 			continue
-		var route: Array = (spec.get("route", []) as Array).map(func(p: Array) -> Vector2: return Vector2(float(p[0]), float(p[1])))
+		var route: Array = (spec.get("route", []) as Array).map(func(p: Array) -> Vector2:
+			var w := map.point_world(p)
+			return Vector2(w.x, w.z)) # world points (Plan HD-0)
 		if route.is_empty():
 			continue
 		var npc := NpcAvatar.new()
 		npc.name = "Walker_%d" % _walkers.size()
 		_avatar_root.add_child(npc)
-		var start := Vector3(route[0].x + 0.5, 0, route[0].y + 0.5)
+		var start := Vector3(route[0].x, 0, route[0].y)
 		var model := str(spec.get("model", ""))
 		if model.begins_with("piece:"):
 			npc.setup_piece(model.trim_prefix("piece:"), start) # an animal (Plan 8.3d)
@@ -767,7 +771,7 @@ func place_walkers(layout: ZoneLayout) -> void:
 ## Moves every walker to where the host's clock (seconds) puts it.
 func move_walkers(t: float) -> void:
 	for w: Dictionary in _walkers:
-		var s := WalkerPath.at(w.route, w.speed, w.pause_s, w.loop, t)
+		var s := WalkerPath.at(w.route, w.speed, w.pause_s, w.loop, t, 0.0)
 		var a: NpcAvatar = w.avatar
 		a.position = s.position + Vector3(0, ground_y(s.position.x, s.position.z), 0)
 		a.rotation.y = s.facing
@@ -782,14 +786,15 @@ func free_captive(point: String) -> void:
 	var f: Dictionary = (map.quest_points.get(point, {}) as Dictionary).get("frees", {})
 	if f.is_empty() or QuestText.point_done(client.quests, QuestDB.load_default(), point):
 		return
-	var at: Vector2i = map.quest_points[point].at
-	var route: Array = [Vector2(at.x, at.y)]
+	var spot := map.cell_center(map.quest_points[point].at)
+	var route: Array = [Vector2(spot.x, spot.z)]
 	for p: Variant in f.get("route", []):
-		route.append(Vector2(float(p[0]), float(p[1])))
+		var w := map.point_world(p)
+		route.append(Vector2(w.x, w.z))
 	var npc := NpcAvatar.new()
 	npc.name = "Freed_%s" % point
 	_avatar_root.add_child(npc)
-	npc.setup(str(f.get("npc", "")), Vector3(at.x + 0.5, 0, at.y + 0.5), 0.0)
+	npc.setup(str(f.get("npc", "")), spot, 0.0)
 	_freed.append({"avatar": npc, "route": route, "t": -FREED_WAKE_S})
 
 
@@ -802,7 +807,7 @@ func move_freed(delta: float) -> void:
 	for w: Dictionary in _freed.duplicate():
 		w.t = float(w.t) + delta
 		var a: NpcAvatar = w.avatar
-		var s := WalkerPath.at(w.route, FREED_SPEED, 0.0, false, maxf(0.0, float(w.t)))
+		var s := WalkerPath.at(w.route, FREED_SPEED, 0.0, false, maxf(0.0, float(w.t)), 0.0)
 		a.position = s.position + Vector3(0, ground_y(s.position.x, s.position.z), 0)
 		a.rotation.y = s.facing
 		if a.rig != null:

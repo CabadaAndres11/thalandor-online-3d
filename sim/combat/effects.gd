@@ -234,7 +234,7 @@ static func _summon(world: SimWorld, caster: CombatEntity, effect: Dictionary) -
 		world.emit(["summon_end", old.id])
 	var side := forward(caster.facing).rotated(PI / 2.0) * 1.8
 	var pos := caster.position + Vector3(side.x, 0, side.y)
-	if world.map.is_solid(Vector2i(floori(pos.x), floori(pos.z))):
+	if world.map.is_solid(world.map.to_cell(pos.x, pos.z)):
 		pos = caster.position
 	var s := MonsterDB.load_default().make(type_id, world.next_monster_id(), pos, world, caster.level)
 	s.team = caster.team

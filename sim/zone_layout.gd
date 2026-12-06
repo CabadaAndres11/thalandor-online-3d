@@ -71,6 +71,8 @@ var relief: Array = []
 var story_pieces: Array = []
 var _corner_cache: Dictionary = {}
 var variant: String = ""
+## Collision cells per metre (4 in 3D zones, Plan HD-0); entries, respawn and quest points are in these cells.
+var resolution: int = 1
 var _raw: Dictionary = {}
 var _pieces_path: String = PIECES_PATH
 var _zone_dir: String = DIR
@@ -413,7 +415,19 @@ func walkable(c: Vector2i) -> bool:
 
 func entry(entry_name: String) -> Vector3:
 	var c: Vector2i = entries.get(entry_name, entries.default)
-	return Vector3(c.x + 0.5, 0.0, c.y + 0.5)
+	return Vector3((c.x + 0.5) / resolution, 0.0, (c.y + 0.5) / resolution)
+
+
+## A data position in world metres: cells (their centre) in a voxel zone, metres in a 3D zone.
+func point_world(at: Array) -> Vector3:
+	if resolution == 1:
+		return Vector3(float(at[0]) + 0.5, 0.0, float(at[1]) + 0.5)
+	return Vector3(float(at[0]), 0.0, float(at[1]))
+
+
+## The centre of a collision cell (entries, respawn, quest points), in metres.
+func cell_center(c: Vector2i) -> Vector3:
+	return Vector3((c.x + 0.5) / resolution, 0.0, (c.y + 0.5) / resolution)
 
 
 ## The exit whose area holds `pos`, or {}.

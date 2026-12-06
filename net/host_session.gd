@@ -300,8 +300,10 @@ func _place_for(place: Dictionary, spawn: Vector3) -> Dictionary:
 	var key := zones.open(zone)
 	var at: Array = place.get("at", [])
 	var map := zones.world(key).map
-	if at.size() == 2 and not map.is_solid(Vector2i(int(at[0]), int(at[1]))):
-		return {"key": key, "at": Vector3(int(at[0]) + 0.5, 0, int(at[1]) + 0.5)}
+	if at.size() == 2:
+		var c := map.to_cell(int(at[0]) + 0.5, int(at[1]) + 0.5)
+		if not map.is_solid(c):
+			return {"key": key, "at": map.cell_center(c)}
 	return {"key": key, "at": zones.layout(key).entry("default")}
 
 

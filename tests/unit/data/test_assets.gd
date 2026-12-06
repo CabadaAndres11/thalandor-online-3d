@@ -1,5 +1,6 @@
 extends GutTest
-## All the art is made by the project's own scripts: no third-party model packs.
+## The voxel art is made by the project's own scripts: no third-party model packs. The 3D art
+## (D-028, assets/3d) is the exception: rigged models and CC0 packs.
 
 
 func _files(dir: String, out: Array) -> void:
@@ -16,6 +17,8 @@ func test_no_kenney_left() -> void:
 	var files: Array = []
 	_files("res://assets", files)
 	for f: String in files:
+		if f.begins_with("res://assets/3d/"):
+			continue
 		assert_false(f.ends_with(".glb") or f.ends_with(".glb.import"), f)
 		assert_false(f.contains("characters/base/") or f.contains("characters/layers/"), f)
 		assert_false(f.ends_with("character.gdshader"), f)

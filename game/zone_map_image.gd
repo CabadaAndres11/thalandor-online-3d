@@ -50,7 +50,8 @@ static func markers(layout: ZoneLayout, client: ClientSession) -> Array:
 	var out := []
 	var npcs := NpcDB.load_default()
 	for n: Dictionary in layout.npcs:
-		var cell := Vector2(float(n.at[0]) + 0.5, float(n.at[1]) + 0.5)
+		var w := layout.point_world(n.at)
+		var cell := Vector2(w.x, w.z)
 		# Plan 9.1: an NPC with a quest to give or to hand in shows its "!" or "?" in the quest's colour.
 		var sign := NpcTalk.mark(str(n.id), client.quests, client.progress.level, client.class_id, QuestDB.load_default()) if client != null else ""
 		if sign != "":
@@ -125,13 +126,14 @@ static func quest_targets(layout: ZoneLayout, log: QuestLog, quests: QuestDB) ->
 						out.append(spot)
 			continue
 		if str(o.type) in ["reach", "interact"] and layout.quest_points.has(str(o.get("point", ""))):
-			var at: Vector2i = layout.quest_points[str(o.point)].at
-			out.append({"at": Vector2(at.x + 0.5, at.y + 0.5)})
+			var at := layout.cell_center(layout.quest_points[str(o.point)].at)
+			out.append({"at": Vector2(at.x, at.z)})
 			continue
 		if o.has("npc"):
 			for n: Dictionary in layout.npcs:
 				if str(n.id) == str(o.npc):
-					out.append({"at": Vector2(float(n.at[0]) + 0.5, float(n.at[1]) + 0.5)})
+					var w := layout.point_world(n.at)
+					out.append({"at": Vector2(w.x, w.z)})
 					break
 	return out
 

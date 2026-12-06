@@ -646,7 +646,7 @@ static func _advance_projectile(world: SimWorld, p: Projectile) -> bool:
 	for i in steps:
 		p.pos += p.dir * step
 		p.remaining -= step
-		if world.map.is_solid(Vector2i(floori(p.pos.x), floori(p.pos.y))):
+		if world.map.is_solid(world.map.to_cell(p.pos.x, p.pos.y)):
 			_end_projectile(world, p)
 			return false
 		for o: CombatEntity in Effects.enemies_of(world, p.owner):

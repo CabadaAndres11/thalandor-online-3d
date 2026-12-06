@@ -432,7 +432,7 @@ static func step_reach(world: SimWorld) -> void:
 		var p: PlayerState = w[0]
 		var pt: Dictionary = w[3]
 		reach_checks += 1
-		if p.life != CombatEntity.DEAD and _flat_dist(p.position, Vector3(pt.at.x + 0.5, 0, pt.at.y + 0.5)) <= float(pt.radius):
+		if p.life != CombatEntity.DEAD and _flat_dist(p.position, world.map.cell_center(pt.at)) <= float(pt.radius):
 			arrived.append([pt, p.position])
 	if arrived.is_empty():
 		return
@@ -467,7 +467,7 @@ static func report(world: SimWorld, p: PlayerState, kind: String, arg: String, a
 		return false
 	if kind == "interact":
 		var pt: Variant = world.map.quest_points.get(arg)
-		if pt == null or _flat_dist(p.position, Vector3(pt.at.x + 0.5, 0, pt.at.y + 0.5)) > maxf(INTERACT_RANGE, float(pt.radius)):
+		if pt == null or _flat_dist(p.position, world.map.cell_center(pt.at)) > maxf(INTERACT_RANGE, float(pt.radius)):
 			return false
 	var done := false
 	for id: String in p.quests.active.keys():

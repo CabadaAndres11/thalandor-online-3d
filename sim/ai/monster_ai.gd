@@ -413,7 +413,7 @@ static func _maybe_summon(world: SimWorld, m: MonsterState) -> void:
 	for i in count:
 		var a := TAU * float(i) / float(maxi(count, 1)) + m.facing
 		var pos := m.position + Vector3(sin(a), 0, cos(a)) * (m.radius + 1.5)
-		if world.map.is_solid(Vector2i(floori(pos.x), floori(pos.z))):
+		if world.map.is_solid(world.map.to_cell(pos.x, pos.z)):
 			pos = m.position
 		var g_type := str(s.get("type", "cultist"))
 		var g := MonsterDB.load_default().make(g_type, world.next_monster_id(), pos, world,

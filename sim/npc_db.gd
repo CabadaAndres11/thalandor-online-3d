@@ -32,7 +32,7 @@ static func placed(map: CollisionMap) -> Array:
 	var out := []
 	for n: Dictionary in map.npcs:
 		var at: Array = n.get("at", [0, 0])
-		out.append({"id": str(n.get("id", "")), "position": Vector3(float(at[0]) + 0.5, 0.0, float(at[1]) + 0.5),
+		out.append({"id": str(n.get("id", "")), "position": map.point_world(at),
 			"facing": deg_to_rad(float(n.get("facing", 0.0)))})
 	return out
 
