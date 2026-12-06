@@ -73,6 +73,10 @@ var _corner_cache: Dictionary = {}
 var variant: String = ""
 ## Collision cells per metre (4 in 3D zones, Plan HD-0); entries, respawn and quest points are in these cells.
 var resolution: int = 1
+## "voxel" or "3d" (Plan HD-0: built from data/zones/pieces_3d.json and the zone's buildings).
+var style: String = "voxel"
+## A 3D zone's data with the shared definitions merged in (Village3D.with_defs).
+var data3d: Dictionary = {}
 var _raw: Dictionary = {}
 var _pieces_path: String = PIECES_PATH
 var _zone_dir: String = DIR
@@ -142,6 +146,8 @@ static func load_path(path: String, pieces_path: String = PIECES_PATH) -> ZoneLa
 
 
 static func from_dict(zone_id: String, d: Dictionary, pieces_path: String = PIECES_PATH, zone_dir: String = DIR) -> ZoneLayout:
+	if str(d.get("style", "")) == "3d":
+		return _from_3d(zone_id, d, pieces_path, zone_dir)
 	var z := ZoneLayout.new()
 	z.id = zone_id
 	z._piece_defs = _load_pieces(pieces_path)
@@ -219,6 +225,65 @@ static func from_dict(zone_id: String, d: Dictionary, pieces_path: String = PIEC
 	for e: Dictionary in z.exits:
 		if not FileAccess.file_exists(zone_dir + str(e.to) + ".json"):
 			z.warnings.append("exit to unknown zone " + str(e.to))
+	return z
+
+
+## A 3D zone (Plan HD-0): positions in metres with decimals; entries, respawn and quest points are
+## kept in collision cells (Village3D.RESOLUTION per metre) so their users stay in cells.
+static func _from_3d(zone_id: String, d: Dictionary, pieces_path: String, zone_dir: String) -> ZoneLayout:
+	var z := ZoneLayout.new()
+	z.id = zone_id
+	z.style = "3d"
+	z.resolution = Village3D.RESOLUTION
+	z._raw = d
+	z._pieces_path = pieces_path
+	z._zone_dir = zone_dir
+	z.data3d = Village3D.with_defs(d)
+	z.name = str(d.get("name", ""))
+	z.size = _v2i(d.get("size", [0, 0]))
+	z.ambience = str(d.get("ambience", DEFAULT_AMBIENCE))
+	z.levels = _v2i(d.get("levels", [0, 0]))
+	z.safe = bool(d.get("safe", false))
+	z.margin_kind = "none"
+	z.npcs = (d.get("npcs", []) as Array).duplicate(true)
+	z.variants = d.get("variants", {}) if d.get("variants") is Dictionary else {}
+	z.walkers = (d.get("walkers", []) as Array).duplicate(true) if d.get("walkers") is Array else []
+	z.spawns = d.get("spawns", [])
+	z.hordes = d.get("hordes", [])
+	var k := float(z.resolution)
+	var cell := func(a: Variant) -> Vector2i:
+		var arr: Array = a if a is Array and (a as Array).size() >= 2 else [0, 0]
+		return Vector2i(floori(float(arr[0]) * k), floori(float(arr[1]) * k))
+	for qp: Variant in d.get("quest_points", []):
+		if qp is Dictionary and str((qp as Dictionary).get("id", "")) != "":
+			z.quest_points[str(qp.id)] = {"at": cell.call(qp.get("at", [0, 0])), "radius": float(qp.get("radius", 2.0)),
+				"look": str(qp.get("look", "")), "text": str(qp.get("text", "")),
+				"frees": qp.get("frees", {}) if qp.get("frees") is Dictionary else {}}
+	for e: String in d.get("entries", {}):
+		z.entries[e] = cell.call(d.entries[e])
+	if not z.entries.has("default"):
+		z.entries["default"] = Vector2i.ZERO
+	z.respawn = cell.call(d.get("respawn", d.get("entries", {}).get("default", [0, 0])))
+	var monsters := MonsterDB.load_default()
+	for sp: Dictionary in z.spawns:
+		if monsters.get_type(str(sp.get("type", ""))).is_empty():
+			z.errors.append("unknown monster " + str(sp.get("type", "")))
+	for b: Dictionary in z.data3d.get("buildings", []):
+		if not (z.data3d.building_types as Dictionary).has(str(b.get("type", ""))):
+			z.errors.append("building %s: unknown type %s" % [b.get("id", "?"), b.get("type", "")])
+		for f: Dictionary in b.get("interior", []):
+			if not (z.data3d.furniture as Dictionary).has(str(f.get("item", ""))):
+				z.errors.append("building %s: unknown furniture %s" % [b.get("id", "?"), f.get("item", "")])
+	for p: Dictionary in z.data3d.get("pieces", []):
+		if not (z.data3d.props as Dictionary).has(str(p.get("id", ""))) and not str(p.get("id", "")) in ["fence", "forge_shed"]:
+			z.errors.append("unknown piece " + str(p.get("id", "")))
+	if not z.walkers.is_empty():
+		var map := z.collision()
+		for w: Variant in z.walkers:
+			for pt: Variant in (w.get("route", []) if w is Dictionary else []):
+				var c := map.to_cell(float(pt[0]), float(pt[1]))
+				if map.is_solid(c):
+					z.errors.append("walker %s: punto (%.1f, %.1f) sólido o fuera del mapa" % [w.get("npc", "?"), float(pt[0]), float(pt[1])])
 	return z
 
 
@@ -306,6 +371,9 @@ func collision() -> CollisionMap:
 	map.hordes = hordes
 	map.npcs = npcs.duplicate(true)
 	map.quest_points = quest_points.duplicate(true)
+	if style == "3d":
+		Village3D.fill_map(map, data3d)
+		return map
 	for p: Dictionary in pieces:
 		if bool(piece_def(str(p.id)).get("walkable", false)):
 			continue # thin posts (the festival garlands): a whole blocked cell stops you short of them
@@ -355,12 +423,16 @@ func cliff_cells() -> Array:
 ## hill / hollow: {at, radius, height} with a cosine fall; plateau: {area, height, slope}
 ## flat inside its area and falling linearly over `slope` cells outside it.
 func height_at(x: float, z: float) -> float:
+	if style == "3d":
+		return Village3D.height_at(data3d, x, z) # smooth hills (Plan HD-0)
 	# Voxel ground: one height per cell, in steps of a voxel (hills are terraces).
 	return snappedf(smooth_height_at(floorf(x) + 0.5, floorf(z) + 0.5), VOXEL_M)
 
 
 ## The relief before it is cut into voxel steps.
 func smooth_height_at(x: float, z: float) -> float:
+	if style == "3d":
+		return Village3D.height_at(data3d, x, z)
 	var h := 0.0
 	for f: Variant in relief:
 		if not f is Dictionary:
