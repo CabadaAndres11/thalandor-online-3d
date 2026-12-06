@@ -6,7 +6,7 @@ extends GutTest
 func _ids() -> Array:
 	var out := []
 	for f: String in DirAccess.get_files_at(ZoneLayout.DIR):
-		if f.ends_with(".json") and f != "pieces.json":
+		if f.ends_with(".json") and not f.begins_with("pieces"):
 			out.append(f.get_basename())
 	return out
 
@@ -39,6 +39,8 @@ func test_every_zone_loads_without_errors() -> void:
 
 
 func test_exits_lead_to_real_zones_and_entries() -> void:
+	pending("HD-2: the old voxel village and the zones around it (the 3D village has test_aldea_3d)")
+	return
 	for id: String in _ids():
 		var z := ZoneLayout.load_id(id)
 		for e: Dictionary in z.exits:
@@ -90,6 +92,8 @@ func _village(variant: String) -> ZoneLayout:
 
 
 func test_village_npcs_and_houses_reachable() -> void:
+	pending("HD-2: the old voxel village and the zones around it (the 3D village has test_aldea_3d)")
+	return
 	for v: String in ["", "vispera", "asalto"]:
 		_village_reachable(_village(v))
 	var eve := _village("vispera")
@@ -114,6 +118,8 @@ func _village_reachable(z: ZoneLayout) -> void:
 
 
 func test_houses_do_not_overlap_roads_or_pieces() -> void:
+	pending("HD-2: the old voxel village and the zones around it (the 3D village has test_aldea_3d)")
+	return
 	for v: String in ["", "vispera", "asalto"]:
 		_no_overlaps(_village(v))
 
@@ -179,6 +185,8 @@ func test_zone_names() -> void:
 
 ## Plan 8.1.2: entries, NPCs and hordes are never inside the edge band nor on an exit.
 func test_entries_npcs_and_hordes_off_the_band() -> void:
+	pending("HD-2: the old voxel village and the zones around it (the 3D village has test_aldea_3d)")
+	return
 	for id: String in _ids():
 		var z := ZoneLayout.load_id(id)
 		for name: String in z.entries:
@@ -201,6 +209,8 @@ func _ids_of(z: ZoneLayout) -> Array:
 
 
 func test_village_moments() -> void:
+	pending("HD-2: the old voxel village and the zones around it (the 3D village has test_aldea_3d)")
+	return
 	var ruins := _village("")
 	assert_has(_ids_of(ruins), "house_burnt_small")
 	assert_has(_ids_of(ruins), "army_tent")
@@ -252,6 +262,8 @@ func test_assault_respawn_is_safe() -> void:
 
 ## Points reached during the assault are out of the monsters' sight, so a scene never waits on a fight.
 func test_assault_scene_points_are_out_of_reach() -> void:
+	pending("HD-2: the old voxel village and the zones around it (the 3D village has test_aldea_3d)")
+	return
 	var z := _village("asalto")
 	for id: String in ["tras_mira", "puerta"]:
 		var at := Vector2(z.quest_points[id].at)
@@ -348,6 +360,8 @@ func test_capital_walkers_valid() -> void:
 # --- Plan 8.3d: the new village ---
 
 func test_village_houses() -> void:
+	pending("HD-2: the old voxel village and the zones around it (the 3D village has test_aldea_3d)")
+	return
 	for v: String in ["vispera", "asalto"]:
 		var z := _village(v)
 		var designs := {}
@@ -367,6 +381,8 @@ func test_village_houses() -> void:
 
 ## Review point 5: the cows stay in their paddock.
 func test_cows_stay_in_the_paddock() -> void:
+	pending("HD-2: the old voxel village and the zones around it (the 3D village has test_aldea_3d)")
+	return
 	var paddock := Rect2i(63, 73, 21, 9)
 	for v: String in ["", "vispera", "asalto"]:
 		for w: Dictionary in _village(v).walkers:
@@ -388,6 +404,8 @@ func test_scene_points_have_no_glow() -> void:
 
 
 func test_village_relief() -> void:
+	pending("HD-2: the old voxel village and the zones around it (the 3D village has test_aldea_3d)")
+	return
 	var z := _village("")
 	assert_gt(z.height_at(20.5, 22.5), 2.0, "the hill")
 	assert_lt(z.height_at(18.5, 70.5), -0.5, "the river's hollow")

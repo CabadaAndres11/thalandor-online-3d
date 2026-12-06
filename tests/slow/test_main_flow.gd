@@ -450,6 +450,15 @@ func test_new_character_cannot_open_group_or_join() -> void:
 	assert_eq(main.pause_menu.lock_hint(), tr("GROUP_LOCKED_TUTORIAL"))
 
 
+## Plan HD-0 review: the eve has no tutorial to finish, so a new save can open or join a group.
+func test_new_character_can_group_in_the_eve() -> void:
+	QuestDB._default = QuestDB.load_dir(QuestDB.DIR)
+	var c := _new_character(false)
+	main._play_saved(c.id)
+	await wait_physics_frames(3)
+	assert_false(main.pause_menu.open_group_button.disabled)
+
+
 func test_old_character_can() -> void:
 	var c := _new_character(true)
 	main._play_saved(c.id)

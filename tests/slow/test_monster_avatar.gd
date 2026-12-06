@@ -277,5 +277,5 @@ func test_dummy_is_drawn_from_its_piece() -> void:
 	var a := MonsterAvatar.new()
 	add_child_autofree(a)
 	a.setup(MonsterDB.load_default().get_type("training_dummy"))
-	assert_eq(a.body.find_children("*", "MeshInstance3D", true, false).size(), 1)
+	assert_gt(a.body.find_children("*", "MeshInstance3D", true, false).size(), 0, "Plan HD-0: the dummy is the 3D model glb:dummy")
 	assert_eq(a.display_name(), "Muñeco de práctica")

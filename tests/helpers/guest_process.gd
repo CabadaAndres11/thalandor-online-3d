@@ -1,6 +1,6 @@
 extends SceneTree
 ## Second game process for tests/slow/test_two_processes.gd. Boots the real main
-## scene headless, joins with the group code (like "Unirse a un amigo"), walks right,
+## scene headless, joins with the group code (like "Unirse a un amigo"), walks left,
 ## chats, then reports what it sees as JSON in user://<out> and leaves.
 ## User args: --code=ABCD-EFGH --out=<file name> --name=<player> [--lag=<ms> --loss=<pct>]
 
@@ -78,7 +78,7 @@ func _process(delta: float) -> bool:
 			elif _main.game.client.status == ClientSession.Status.IN_GAME:
 				var client := _main.game.client
 				_guest_start = client.render_state(client.my_id).get("position", Vector3.ZERO)
-				Input.action_press("move_right")
+				Input.action_press("move_left") # the eve starts in the forge house: open to the west
 				_next("walking")
 			elif _t > JOIN_TIMEOUT_S:
 				_finish("join_timeout")
@@ -86,7 +86,7 @@ func _process(delta: float) -> bool:
 			if _main.game == null:
 				_finish("disconnected")
 			elif _t > WALK_S:
-				Input.action_release("move_right")
+				Input.action_release("move_left")
 				_main.game.client.send_chat(CHAT_TEXT)
 				_next("settling")
 		"settling":

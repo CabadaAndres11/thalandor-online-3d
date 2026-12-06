@@ -97,6 +97,16 @@ func test_host_rejects_guest_without_tutorial() -> void:
 	assert_eq(host.player_count(), 1)
 
 
+## Plan HD-0 review: while the quest that gives tutorial_done is inactive, anyone can join.
+func test_host_accepts_guest_when_no_tutorial_is_active() -> void:
+	host.set_quests(QuestDB.load_dir(QuestDB.DIR))
+	_guest({"zone": "zone_b", "at": [12, 14], "tutorial_done": true})
+	var c := net.connect_client(host_t)
+	c.send(Transport.HOST_PEER, Protocol.hello(VERSION, Protocol.VERSION, "Bea", "warrior", {}, [], {}, {}, {"zone": "zone_b", "at": [], "tutorial_done": false}), true)
+	host.tick()
+	assert_eq(host.player_count(), 2, "the eve has no tutorial to finish")
+
+
 # --- Final review fixes ----------------------------------------------------------------
 
 func test_joining_outside_the_start_zone_tells_the_client() -> void:

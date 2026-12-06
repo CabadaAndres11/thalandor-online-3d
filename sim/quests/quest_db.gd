@@ -108,6 +108,19 @@ func end_place() -> Dictionary:
 	return _end_place
 
 
+## Whether the group stays locked until the character has the tutorial_done mark: while some
+## loaded quest gives it (prologo_2), or when there is no active list at all (the old world, tests).
+## Plan HD-0: with only the eve active nobody could ever earn it, so the group is open.
+func tutorial_locks() -> bool:
+	if _active.is_empty():
+		return true
+	for id: String in _by_id:
+		var marks: Variant = (_by_id[id].on_done as Dictionary).get("marks", [])
+		if marks is Array and "tutorial_done" in marks:
+			return true
+	return false
+
+
 ## The scenes the loaded quests play (objectives and on_done).
 func scene_ids() -> Array[String]:
 	var out: Array[String] = []

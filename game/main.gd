@@ -958,8 +958,13 @@ func _on_leave_group() -> void:
 	_play_saved(id)
 
 
+## Groups wait for the village tutorial, but only while the quest that ends it is active.
+func _group_locked() -> bool:
+	return _playing != null and not _playing.tutorial_done and QuestDB.load_default().tutorial_locks()
+
+
 func _on_pause_join(code: String) -> void:
-	if _playing == null or not _playing.tutorial_done:
+	if _playing == null or _group_locked():
 		return
 	if GroupCode.decode(code) == "":
 		dialog.show_message(tr("ERR_BAD_CODE")) # the solo game goes on
@@ -1245,7 +1250,7 @@ func _attach_client() -> void:
 	downed_overlay.bind(client)
 	downed_overlay.visible = true
 	pause_menu.set_can_open_group(game.is_hosting())
-	pause_menu.set_group_locked(_playing != null and not _playing.tutorial_done)
+	pause_menu.set_group_locked(_group_locked())
 
 
 ## A new bar from the K window: the host, the HUD and the saved character get it.

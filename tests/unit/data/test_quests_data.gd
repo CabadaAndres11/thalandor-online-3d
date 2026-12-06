@@ -43,3 +43,11 @@ func test_only_active_quests_load() -> void:
 	assert_false(db.quest("prologo_1").is_empty())
 	assert_true(db.quest("prologo_2").is_empty())
 	assert_true(db.quest("cripta_1").is_empty())
+
+
+## Review fix (HD-0): with prologo_2 inactive nothing gives tutorial_done, so the group lock is off;
+## a folder without active.json keeps the lock (the old world, tests).
+func test_tutorial_lock_only_while_its_quest_is_active() -> void:
+	assert_false(QuestDB.load_dir(QuestDB.DIR).tutorial_locks())
+	assert_true(QuestDB.load_dir(QuestDB.DIR, false).tutorial_locks())
+	assert_true(QuestDB.new().tutorial_locks())

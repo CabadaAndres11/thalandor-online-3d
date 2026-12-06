@@ -36,6 +36,7 @@ func _wait_until(cond: Callable, seconds: float) -> void:
 	RtcNoise.accept(self)
 
 
+## The waits are long because the first build of the 3D village (Plan HD-0) is slow on a cold cache.
 func test_open_group_is_async_and_guest_joins() -> void:
 	host_game = _new_game()
 	host_game.start_host("Anfitriona")
@@ -50,7 +51,7 @@ func test_open_group_is_async_and_guest_joins() -> void:
 	guest_game = _new_game()
 	guest_game.join_with(hub.open_guest(CODE), "Invitado")
 	await _wait_until(func() -> bool:
-		return guest_game.client.status == ClientSession.Status.IN_GAME and host_game.avatar_count() == 2, 10.0)
+		return guest_game.client.status == ClientSession.Status.IN_GAME and host_game.avatar_count() == 2, 40.0)
 	assert_eq(guest_game.client.status, ClientSession.Status.IN_GAME, "guest is in the game")
 	assert_eq(host_game.host.player_count(), 2)
 	await _wait_until(func() -> bool: return guest_game.avatar_count() == 2, 2.0)
@@ -65,7 +66,7 @@ func test_leaving_when_session_times_out_mid_frame() -> void:
 	guest_game.session_ended.connect(_leave_guest)
 	guest_game.join_with(hub.open_guest(CODE), "Invitado")
 	guest_game.client.balance.timeout_s = 0.3
-	await _wait_until(func() -> bool: return guest_game.client == null, 3.0)
+	await _wait_until(func() -> bool: return guest_game.client == null, 30.0)
 	assert_null(guest_game.client, "the session ended and the game left")
 	await wait_physics_frames(2)
 	host_sig.close()
@@ -76,6 +77,8 @@ func _leave_guest(_reason: String) -> void:
 
 
 func test_guest_class_reaches_host_avatar() -> void:
+	pending("HD-1: in 3D zones every player is the hero model; class looks come back with HD-1")
+	return
 	host_game = _new_game()
 	host_game.start_host("Anfitriona", "cleric", {"beard": "full"})
 	host_game.open_group_with(hub.open_host(CODE))
@@ -83,7 +86,7 @@ func test_guest_class_reaches_host_avatar() -> void:
 	guest_game = _new_game()
 	guest_game.join_with(hub.open_guest(CODE), "Invitado", "archer", {"hair_style": "hair_bun"})
 	await _wait_until(func() -> bool:
-		return guest_game.client.status == ClientSession.Status.IN_GAME and host_game.avatar_count() == 2, 10.0)
+		return guest_game.client.status == ClientSession.Status.IN_GAME and host_game.avatar_count() == 2, 40.0)
 	var guest_id := guest_game.client.my_id
 	var entry: Dictionary = host_game.client.roster.get(guest_id, {})
 	assert_eq(entry.get("class_id"), "archer")

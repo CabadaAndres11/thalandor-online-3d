@@ -153,7 +153,7 @@ static func _graph() -> Dictionary:
 		var dir := DirAccess.open(ZoneLayout.DIR)
 		if dir != null:
 			for f: String in dir.get_files():
-				if not f.ends_with(".json") or f == "pieces.json":
+				if not f.ends_with(".json") or f.begins_with("pieces"): # pieces.json, pieces_3d.json
 					continue
 				var d: Variant = JSON.parse_string(FileAccess.get_file_as_string(ZoneLayout.DIR + f))
 				if not d is Dictionary:

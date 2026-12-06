@@ -519,7 +519,8 @@ func _on_hello(index: int, peer: int, key: String, msg: Dictionary) -> void:
 		t.send(peer, Protocol.reject("full", game_version), true)
 		return
 	# A guest who has not finished the village tutorial cannot join (Plan 8.1).
-	if _host_player_id != 0 and (msg.place as Dictionary).get("tutorial_done", true) == false:
+	var quest_db: QuestDB = zones.quests if zones.quests != null else QuestDB.load_default()
+	if _host_player_id != 0 and (msg.place as Dictionary).get("tutorial_done", true) == false and quest_db.tutorial_locks():
 		t.send(peer, Protocol.reject("tutorial", game_version), true)
 		return
 	var id := _next_id
