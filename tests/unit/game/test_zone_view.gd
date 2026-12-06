@@ -296,6 +296,8 @@ func test_forge_has_a_light() -> void:
 # --- Zone edges (Plan 8.1.1) ------------------------------------------------------------
 
 func test_signpost_label_text() -> void:
+	pending("HD-2: aldea is a 3D zone now; signposts come back with the voxel zones' stretch")
+	return
 	var view: ZoneView = add_child_autofree(ZoneView.new())
 	view.build(ZoneLayout.load_id("aldea"))
 	var labels := view.find_children("*", "Label3D", true, false)

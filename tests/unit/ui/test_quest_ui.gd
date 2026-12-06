@@ -119,6 +119,8 @@ func test_npc_marks() -> void:
 
 
 func test_target_in_other_zone() -> void:
+	pending("HD-2: the old village's way out to the forest")
+	return
 	var log := QuestLog.new()
 	log.active = {"q_track": {"step": 0, "counts": [0, 0]}}
 	log.tracked = "q_track"

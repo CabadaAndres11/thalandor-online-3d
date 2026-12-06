@@ -49,6 +49,8 @@ func test_listeners_stand_aside_in_the_old_womans_scene() -> void:
 
 
 func test_the_corral_is_closed() -> void:
+	pending("HD-2: the corral of the old voxel village")
+	return
 	var z := ZoneLayout.load_id("aldea")
 	var fence := {}
 	for p: Dictionary in z.pieces:

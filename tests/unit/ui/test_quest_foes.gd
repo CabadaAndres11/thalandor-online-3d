@@ -29,6 +29,8 @@ func test_quest_glow() -> void:
 
 
 func test_house_opens_when_it_hides_you() -> void:
+	pending("HD-2: the eve village is 3D, the voxel house views are not used there")
+	return
 	var z := ZoneLayout.load_variant("aldea", "vispera")
 	var view := ZoneView.new()
 	add_child_autofree(view)

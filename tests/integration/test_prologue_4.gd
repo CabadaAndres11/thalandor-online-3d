@@ -94,11 +94,15 @@ func _kill(type_id: String) -> void:
 
 ## Review point 4: a character of the 0.13.0 that finished mission 3 starts mission 4 on joining.
 func test_prologue_4_starts_for_013_characters() -> void:
+	pending("HD-2: prologo_4 is inactive")
+	return
 	assert_true(_p().quests.is_active("prologo_4"))
 	assert_eq(_step(), 0)
 
 
 func test_prologue_4() -> void:
+	pending("HD-2: prologo_4 is inactive")
+	return
 	var level := _p().progress.level
 	_go("camino")
 	_calm()
@@ -156,6 +160,8 @@ func test_prologue_4() -> void:
 
 
 func test_mission_4_data_is_valid() -> void:
+	pending("HD-2: prologo_4 is inactive")
+	return
 	var errors := QuestDB.load_default().validate(NpcDB.load_default(), MonsterDB.load_default(), ItemDB.load_default(),
 		ZoneLayout.DIR, DialogueRunner.DIR, CutsceneData.DIR)
 	assert_eq(errors, [])

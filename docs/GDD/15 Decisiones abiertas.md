@@ -1,7 +1,7 @@
 ---
 tags: [gdd]
 estado: diseñado
-actualizado: 2026-12-04
+actualizado: 2026-12-06
 ---
 
 # 15. Decisiones abiertas **[Abierto]**
@@ -28,7 +28,7 @@ actualizado: 2026-12-04
 - Dónde se reinicia y se elige mejora (provisional): [[D-012 Brann como instructor provisional y arena que escala]].
 - **Tras el protagonista fijo ([[D-027 Protagonista fijo con animaciones generadas por IA]]):**
   - ¿Se mantienen las 5 clases, y qué armas lleva el protagonista en cada una? (antes se decidió mantenerlas).
-  - ¿Qué pasa con la creación de personaje, las razas ([[D-016 Razas solo de aspecto con cabeza propia]]) y los otros jugadores del cooperativo (¿clones del protagonista?).
+  - ~~Creación de personaje~~: no hay; protagonista y partida únicos ([[D-030 Protagonista único, partida única y mundo por tramos|D-030]]). Siguen abiertos las razas ([[D-016 Razas solo de aspecto con cabeza propia]]) y el aspecto de los otros jugadores del cooperativo (¿clones del protagonista?).
   - Lista cerrada de animaciones por familia de arma.
   - Enemigos: se generan como el protagonista, con Meshy y Blender ([[D-028 Todo en 3D con modelos de IA y assets libres|D-028]]).
   - ~~Animaciones de los modelos de Meshy~~: decidido, Universal Animation Library de Quaternius adaptada por script ([[D-028 Todo en 3D con modelos de IA y assets libres|D-028]]). Para lo que no exista en la librería (un golpe de herrero sobre el yunque, conjuros propios…), ¿animaciones a mano en Blender o se aprovecha la más parecida?

@@ -1,7 +1,7 @@
 ---
 tags: [gdd]
 estado: diseñado
-actualizado: 2026-12-04
+actualizado: 2026-12-06
 ---
 
 # 14. Hoja de ruta **[En curso]** (revisada el 2026-12-03, tras la 0.18.0)
@@ -27,8 +27,8 @@ El juego pasa de vóxel a **3D**, con personajes generados por IA (Meshy) y rigu
 
 | Tramo | Contenido |
 |---|---|
-| HD-0 · Cimientos | Protagonista fijo en 3D (modelo de Meshy con esqueleto y animaciones básicas); texturas HD y modelos 3D por código, cámara y posproceso, visor y láminas de revisión. Prototipo terminado: aldea (HD-A) y personajes (HD-B), con protagonista, Brann, aldeanos, soldado, cultista, lobo y goblin rigueados, muebles, puertas, vegetación y relieve. Falta llevarlo al juego (spec y plan por rehacer). |
-| HD-1 · Héroes e interfaz | Resto de animaciones del protagonista (ataques por arma, conjuros, esquiva, daño, muerte) y los VFX de las habilidades; pantalla de inicio; Brann y el muñeco; **toda la interfaz** (HUD, menús, inventario, diálogos con retratos, mapa). La creación de personaje y el equipo visible quedan en duda ([[15 Decisiones abiertas]]) |
+| HD-0 · Cimientos | Protagonista fijo en 3D (modelo de Meshy con esqueleto y animaciones básicas); texturas HD y modelos 3D por código, cámara y posproceso, visor y láminas de revisión. **[Implementado]** (plan HD-0): la aldea 3D del prototipo ya está en el juego, con el protagonista, Brann, aldeanos y el muñeco rigueados, la víspera y `prologo_1` jugables, partida única y «Continuará» al final ([[D-030 Protagonista único, partida única y mundo por tramos|D-030]]). |
+| HD-1 · Héroes e interfaz | Resto de animaciones del protagonista (ataques por arma, conjuros, esquiva, daño, muerte) y los VFX de las habilidades; pantalla de inicio; Brann y el muñeco; **toda la interfaz** (HUD, menús, inventario, diálogos con retratos, mapa). Sin creación de personaje ([[D-030 Protagonista único, partida única y mundo por tramos|D-030]]); el equipo visible queda en duda ([[15 Decisiones abiertas]]) |
 | HD-2 · Prólogo | Aldea (sus tres momentos) y bosque; aldeanos, culto, sabuesos, jabalíes y lobos; escenas del prólogo |
 | HD-3 · Capital | Camino, capital, palacio y cripta; ciudadanos, rey y corte, caravana, bandidos y arañas |
 | HD-4 · Secundarias | Cementerio, mansión y aldea goblin; zombis, ratas, heraldo y reina no muertos, goblins, rey goblin, ogro, trasgos, limo y cocodrilo |
