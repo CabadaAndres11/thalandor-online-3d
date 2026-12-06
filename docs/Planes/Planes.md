@@ -49,7 +49,7 @@ Cada plan de la [[14 Hoja de ruta]] tiene su **spec** (diseño acordado) y su **
 | 9.7 · El Reino Bajo la Espora: Mycathra (misiones 8–10) | Hecho (0.18.0) |
 | HD-0 · Cimientos HD-2D | Spec y plan obsoletos tras [[D-027 Protagonista fijo con animaciones generadas por IA]]: rehacer ([[Plan HD-0 — Cimientos HD-2D (spec)|spec]], [[Plan HD-0 — Cimientos HD-2D (plan)|plan]]) |
 | HD-A · Aldea HD-2D (en el prototipo) | En curso (pendiente la prueba de juego): [[Plan HD-A — Aldea HD-2D (spec)|spec]] y [[Plan HD-A — Aldea HD-2D (plan)|plan]] |
-| HD-B · Personajes 3D por código (en el prototipo) | En curso (pendiente la prueba de juego): [[Plan HD-B — Personajes 3D por código (spec)|spec]] y [[Plan HD-B — Personajes 3D por código (plan)|plan]] |
+| HD-B · Personajes 3D por código (en el prototipo) | En curso, reorientado: personajes generados con IA (Meshy) y terminados en Blender, ver [[D-028 Todo en 3D low-poly generado por código|D-028]]. Siguiente paso: esqueleto y animación del protagonista texturizado. [[Plan HD-B — Personajes 3D por código (spec)|spec]] y [[Plan HD-B — Personajes 3D por código (plan)|plan]] |
 | HD-1 · Héroes e interfaz | Pendiente |
 | HD-2 · Prólogo | Pendiente |
 | HD-3 · Capital | Pendiente |

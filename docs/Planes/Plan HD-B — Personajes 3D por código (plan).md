@@ -6,6 +6,8 @@ estado: en curso
 ---
 # Plan HD-B — Personajes 3D por código: implementación
 
+> **Estado (2026-12-06):** las tareas 1 a 7 están hechas con modelos por código, pero el resultado se rechazó. El plan sigue con los modelos de Meshy terminados en Blender (ver la revisión en [[D-028 Todo en 3D low-poly generado por código]]). Siguientes tareas: esqueleto y pesos del GLB texturizado, exportarlo a Godot, reaprovechar las animaciones de `data/anims.json` y sustituir al protagonista en la aldea.
+
 Spec: [[Plan HD-B — Personajes 3D por código (spec)]]. Todo se hace dentro de `prototypes/hd2d/`, salvo la documentación en `docs/`.
 
 ## Tareas

@@ -18,3 +18,5 @@ Demo independiente del juego principal para valorar un cambio de estilo gráfico
 **Controles:** WASD mover · E hablar · clic atacar · Espacio esquivar · J diario.
 
 **Personajes 3D por código (plan HD-B, D-028):** el protagonista, un lobo (prado) y un goblin (camino norte) son modelos low-poly de primitivas, definidos en `data/models.json` y animados con poses clave de `data/anims.json` (idle, andar, ataque y golpe). Se generan con `node tools/make_models.mjs` y se funden en una malla única con piel con `node tools/make_meshes.mjs` (unos 30 s; sale en `data/meshes/`), se validan con `node tools/check_models.mjs` y la lámina sale con `godot --path . -s tools/models_sheet.gd -- capturas`. El lobo y el goblin reaccionan al golpe y atacan al aire. Los PNJ de la misión siguen en sprite.
+
+**Modelos de IA (revisión de D-028):** los personajes se generan en Meshy a partir de su imagen de referencia y se guardan en `art/models/`. El protagonista es `hero_meshy_textured.glb`, con textura. Los scripts de Blender están en `tools/blender/` y se ejecutan con `blender -b -P <script> -- <args>`. Pendiente: esqueleto, animación e integración en la aldea.
