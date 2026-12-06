@@ -52,6 +52,7 @@ func _initialize() -> void:
 			r.base_t = 0.0
 			r._process(0.0)
 			r.body.rotation.y = deg_to_rad(c[2])
+			r._sync_skeleton()
 			r.frozen = true
 	var cam := Camera3D.new()
 	cam.fov = 40 if not OS.get_cmdline_user_args().has("cerca") else 12

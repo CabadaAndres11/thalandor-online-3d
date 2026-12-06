@@ -29,6 +29,7 @@ var once_t := 0.0
 var body: Node3D  # turns to face the walking direction
 var mats := {}  # colour -> material (shared)
 var frozen := false  # contact sheets: keep the pose set by hand
+var skeleton: Skeleton3D  # drives the fused skinned mesh (data/meshes/<id>), copied from the joint nodes
 
 
 static func load_json(path: String) -> Dictionary:
@@ -59,7 +60,10 @@ func setup(id: String, models: Dictionary, anims: Dictionary, mat_fn := Callable
 			joints[jn] = j
 			rest_pos[jn] = j.position
 			pending.erase(jn)
+	var fused := _fused_mesh(id)
 	for p in m.parts:
+		if fused and not p.get("detail", false):
+			continue
 		var mi := MeshInstance3D.new()
 		mi.mesh = _mesh(p.shape, p.size)
 		mi.position = _v(p.at)
@@ -73,6 +77,80 @@ func setup(id: String, models: Dictionary, anims: Dictionary, mat_fn := Callable
 		mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_ON
 		joints[p.joint].add_child(mi)
 	_blob_shadow(float(m.get("height", 1.6)))
+
+
+## One smooth skinned mesh made by tools/make_meshes.mjs; false if it has not been generated.
+func _fused_mesh(id: String) -> bool:
+	var hp := "res://data/meshes/%s.json" % id
+	if not FileAccess.file_exists(hp):
+		return false
+	var h: Dictionary = load_json(hp)
+	var raw := FileAccess.get_file_as_bytes("res://data/meshes/%s.bin" % id)
+	var nv := int(h.vertices)
+	var fl := raw.slice(0, nv * 56).to_float32_array()
+	var bi := raw.slice(nv * 56, nv * 72).to_int32_array()
+	var ix := raw.slice(nv * 72, nv * 72 + int(h.indices) * 4).to_int32_array()
+	var pos := PackedVector3Array()
+	var nrm := PackedVector3Array()
+	var col := PackedColorArray()
+	var wts := PackedFloat32Array()
+	pos.resize(nv)
+	nrm.resize(nv)
+	col.resize(nv)
+	wts.resize(nv * 4)
+	for i in nv:
+		var o := i * 14
+		pos[i] = Vector3(fl[o], fl[o + 1], fl[o + 2])
+		nrm[i] = Vector3(fl[o + 3], fl[o + 4], fl[o + 5])
+		col[i] = Color(fl[o + 6], fl[o + 7], fl[o + 8], fl[o + 9])
+		for k in 4:
+			wts[i * 4 + k] = fl[o + 10 + k]
+	var arr := []
+	arr.resize(Mesh.ARRAY_MAX)
+	arr[Mesh.ARRAY_VERTEX] = pos
+	arr[Mesh.ARRAY_NORMAL] = nrm
+	arr[Mesh.ARRAY_COLOR] = col
+	arr[Mesh.ARRAY_BONES] = bi
+	arr[Mesh.ARRAY_WEIGHTS] = wts
+	arr[Mesh.ARRAY_INDEX] = ix
+	var am := ArrayMesh.new()
+	am.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, arr)
+	var mat := StandardMaterial3D.new()
+	mat.vertex_color_use_as_albedo = true
+	mat.vertex_color_is_srgb = true
+	mat.roughness = 0.75
+	mat.cull_mode = BaseMaterial3D.CULL_DISABLED
+	am.surface_set_material(0, mat)
+	skeleton = Skeleton3D.new()
+	body.add_child(skeleton)
+	var names: Array = h.bones
+	for bn in names:
+		skeleton.add_bone(bn)
+	var skin := Skin.new()
+	for i in names.size():
+		var j: Node3D = joints[names[i]]
+		var parent := j.get_parent()
+		if parent != body:
+			skeleton.set_bone_parent(i, names.find(String(parent.name)))
+		skeleton.set_bone_rest(i, Transform3D(Basis(), rest_pos[names[i]]))
+		var b: Array = h.binds[i]
+		skin.add_bind(i, Transform3D(Basis(Vector3(b[0], b[1], b[2]), Vector3(b[3], b[4], b[5]), Vector3(b[6], b[7], b[8])), Vector3(b[9], b[10], b[11])))
+	skeleton.reset_bone_poses()
+	var mi := MeshInstance3D.new()
+	mi.mesh = am
+	mi.skin = skin
+	skeleton.add_child(mi)
+	mi.skeleton = NodePath("..")
+	return true
+
+
+func _sync_skeleton() -> void:
+	if skeleton == null:
+		return
+	for i in skeleton.get_bone_count():
+		var j: Node3D = joints[skeleton.get_bone_name(i)]
+		skeleton.set_bone_pose_rotation(i, j.quaternion)
+		skeleton.set_bone_pose_position(i, j.position)
 
 
 func _v(a: Array) -> Vector3:
@@ -230,3 +308,4 @@ func _process(delta: float) -> void:
 	for jn in joints:
 		joints[jn].quaternion = pose[jn]
 	joints[root_joint].position = rest_pos[root_joint] + Vector3(0, bob, 0)
+	_sync_skeleton()

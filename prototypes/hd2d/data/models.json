@@ -1,7 +1,15 @@
 {
 	"skeletons": {
-		"humanoid": {"root": "hips", "upper": ["spine", "head", "arm_l", "forearm_l", "arm_r", "forearm_r"] },
-		"quadruped": {"root": "body", "upper": ["body", "neck", "head", "leg_fl", "paw_fl", "leg_fr", "paw_fr", "leg_bl", "paw_bl", "leg_br", "paw_br", "tail", "tail_tip"] }
+		"humanoid": {
+			"root": "hips",
+			"upper": ["spine", "head", "arm_l", "forearm_l", "arm_r", "forearm_r"],
+			"bind": {"arm_l": [0, 0, 42], "arm_r": [0, 0, -42], "thigh_l": [0, 0, 7], "thigh_r": [0, 0, -7] }
+		},
+		"quadruped": {
+			"bind": {},
+			"root": "body",
+			"upper": ["body", "neck", "head", "leg_fl", "paw_fl", "leg_fr", "paw_fr", "leg_bl", "paw_bl", "leg_br", "paw_br", "tail", "tail_tip"]
+		}
 	},
 	"models": {
 		"hero": {
@@ -66,11 +74,9 @@
 				{"joint": "shin_l", "shape": "sphere", "size": [0.16, 0.05, 0.28], "at": [0, -0.4, 0.04], "mat": "#a4a4a0" },
 				{"joint": "shin_r", "shape": "sphere", "size": [0.16, 0.05, 0.28], "at": [0, -0.4, 0.04], "mat": "#a4a4a0" },
 				{"joint": "spine", "shape": "cone", "size": [0.155, 0.185, 0.44], "at": [0, 0.22, -0.01], "mat": "#c8302a", "scale": [1, 1, 0.7] },
-				{"joint": "spine", "shape": "cone", "size": [0.1, 0.12, 0.4], "at": [0, 0.21, 0.035], "mat": "#f6f3ec", "scale": [1, 1, 0.7] },
+				{"joint": "spine", "shape": "cone", "size": [0.095, 0.11, 0.38], "at": [0, 0.2, 0.05], "mat": "#f6f3ec", "scale": [1, 1, 0.7] },
 				{"joint": "spine", "shape": "sphere", "size": [0.37, 0.12, 0.26], "at": [0, 0.43, -0.01], "mat": "#c8302a" },
 				{"joint": "spine", "shape": "cone", "size": [0.11, 0.08, 0.07], "at": [0, 0.47, -0.005], "mat": "#8a1a18", "scale": [1, 1, 0.8] },
-				{"joint": "spine", "shape": "box", "size": [0.035, 0.34, 0.03], "at": [0.085, 0.24, 0.12], "mat": "#8a1a18", "rot": [0, 0, -4] },
-				{"joint": "spine", "shape": "box", "size": [0.035, 0.34, 0.03], "at": [-0.085, 0.24, 0.12], "mat": "#8a1a18", "rot": [0, 0, 4] },
 				{"joint": "spine", "shape": "cylinder", "size": [0.05, 0.1], "at": [0, 0.48, 0], "mat": "#f4c6a0" },
 				{"joint": "arm_l", "shape": "sphere", "size": [0.15, 0.15, 0.15], "at": [0, -0.02, 0], "mat": "#c8302a" },
 				{"joint": "arm_r", "shape": "sphere", "size": [0.15, 0.15, 0.15], "at": [0, -0.02, 0], "mat": "#c8302a" },
@@ -85,16 +91,16 @@
 				{"joint": "forearm_l", "shape": "sphere", "size": [0.04, 0.06, 0.04], "at": [0.045, -0.26, 0.03], "mat": "#f4c6a0" },
 				{"joint": "forearm_r", "shape": "sphere", "size": [0.04, 0.06, 0.04], "at": [-0.045, -0.26, 0.03], "mat": "#f4c6a0" },
 				{"joint": "head", "shape": "sphere", "size": [0.34, 0.36, 0.32], "at": [0, 0.17, 0], "mat": "#f4c6a0" },
-				{"joint": "head", "shape": "sphere", "size": [0.065, 0.09, 0.025], "at": [0.072, 0.165, 0.147], "mat": "#2a1c1a" },
-				{"joint": "head", "shape": "sphere", "size": [0.065, 0.09, 0.025], "at": [-0.072, 0.165, 0.147], "mat": "#2a1c1a" },
-				{"joint": "head", "shape": "sphere", "size": [0.04, 0.055, 0.02], "at": [0.072, 0.155, 0.155], "mat": "#6a3a22" },
-				{"joint": "head", "shape": "sphere", "size": [0.04, 0.055, 0.02], "at": [-0.072, 0.155, 0.155], "mat": "#6a3a22" },
-				{"joint": "head", "shape": "sphere", "size": [0.022, 0.022, 0.012], "at": [0.082, 0.185, 0.16], "mat": "#ffffff" },
-				{"joint": "head", "shape": "sphere", "size": [0.022, 0.022, 0.012], "at": [-0.082, 0.185, 0.16], "mat": "#ffffff" },
-				{"joint": "head", "shape": "box", "size": [0.075, 0.016, 0.015], "at": [0.072, 0.225, 0.145], "mat": "#a02c12", "rot": [0, 0, -8] },
-				{"joint": "head", "shape": "box", "size": [0.075, 0.016, 0.015], "at": [-0.072, 0.225, 0.145], "mat": "#a02c12", "rot": [0, 0, 8] },
-				{"joint": "head", "shape": "sphere", "size": [0.03, 0.025, 0.025], "at": [0, 0.12, 0.165], "mat": "#e0a682" },
-				{"joint": "head", "shape": "sphere", "size": [0.06, 0.016, 0.012], "at": [0, 0.08, 0.14], "mat": "#b05a4a" },
+				{"joint": "head", "shape": "sphere", "size": [0.065, 0.09, 0.025], "at": [0.072, 0.165, 0.147], "mat": "#2a1c1a", "detail": true },
+				{"joint": "head", "shape": "sphere", "size": [0.065, 0.09, 0.025], "at": [-0.072, 0.165, 0.147], "mat": "#2a1c1a", "detail": true },
+				{"joint": "head", "shape": "sphere", "size": [0.04, 0.055, 0.02], "at": [0.072, 0.155, 0.155], "mat": "#6a3a22", "detail": true },
+				{"joint": "head", "shape": "sphere", "size": [0.04, 0.055, 0.02], "at": [-0.072, 0.155, 0.155], "mat": "#6a3a22", "detail": true },
+				{"joint": "head", "shape": "sphere", "size": [0.022, 0.022, 0.012], "at": [0.082, 0.185, 0.16], "mat": "#ffffff", "detail": true },
+				{"joint": "head", "shape": "sphere", "size": [0.022, 0.022, 0.012], "at": [-0.082, 0.185, 0.16], "mat": "#ffffff", "detail": true },
+				{"joint": "head", "shape": "box", "size": [0.075, 0.016, 0.015], "at": [0.072, 0.225, 0.145], "mat": "#a02c12", "rot": [0, 0, -8], "detail": true },
+				{"joint": "head", "shape": "box", "size": [0.075, 0.016, 0.015], "at": [-0.072, 0.225, 0.145], "mat": "#a02c12", "rot": [0, 0, 8], "detail": true },
+				{"joint": "head", "shape": "sphere", "size": [0.03, 0.025, 0.025], "at": [0, 0.12, 0.165], "mat": "#e0a682", "detail": true },
+				{"joint": "head", "shape": "sphere", "size": [0.06, 0.016, 0.012], "at": [0, 0.08, 0.14], "mat": "#b05a4a", "detail": true },
 				{"joint": "head", "shape": "sphere", "size": [0.04, 0.08, 0.06], "at": [0.172, 0.15, 0], "mat": "#f4c6a0" },
 				{"joint": "head", "shape": "sphere", "size": [0.04, 0.08, 0.06], "at": [-0.172, 0.15, 0], "mat": "#f4c6a0" },
 				{"joint": "head", "shape": "sphere", "size": [0.38, 0.26, 0.37], "at": [0, 0.29, -0.02], "mat": "#d8481e" },
@@ -116,10 +122,10 @@
 				{"joint": "head", "shape": "cone", "size": [0.06, 0, 0.14], "at": [-0.08, 0.31, 0.15], "mat": "#d8481e", "rot": [120, 0, 15] },
 				{"joint": "head", "shape": "cone", "size": [0.06, 0, 0.15], "at": [0.02, 0.32, 0.16], "mat": "#d8481e", "rot": [125, 0, -10] },
 				{"joint": "head", "shape": "cone", "size": [0.06, 0, 0.13], "at": [0.1, 0.3, 0.14], "mat": "#d8481e", "rot": [120, 0, -30] },
-				{"joint": "forearm_r", "shape": "cylinder", "size": [0.022, 0.16], "at": [0, -0.28, 0.04], "mat": "#5a3a22", "rot": [90, 0, 0] },
-				{"joint": "forearm_r", "shape": "box", "size": [0.17, 0.035, 0.04], "at": [0, -0.28, 0.13], "mat": "#c8a040" },
-				{"joint": "forearm_r", "shape": "box", "size": [0.05, 0.016, 0.58], "at": [0, -0.28, 0.44], "mat": "#d8dce4" },
-				{"joint": "forearm_r", "shape": "prism", "size": [0.05, 0.08, 0.016], "at": [0, -0.28, 0.77], "mat": "#d8dce4", "rot": [90, 0, 0] }
+				{"joint": "forearm_r", "shape": "cylinder", "size": [0.022, 0.16], "at": [0, -0.28, 0.04], "mat": "#5a3a22", "rot": [90, 0, 0], "detail": true },
+				{"joint": "forearm_r", "shape": "box", "size": [0.17, 0.035, 0.04], "at": [0, -0.28, 0.13], "mat": "#c8a040", "detail": true },
+				{"joint": "forearm_r", "shape": "box", "size": [0.05, 0.016, 0.58], "at": [0, -0.28, 0.44], "mat": "#d8dce4", "detail": true },
+				{"joint": "forearm_r", "shape": "prism", "size": [0.05, 0.08, 0.016], "at": [0, -0.28, 0.77], "mat": "#d8dce4", "rot": [90, 0, 0], "detail": true }
 			]
 		},
 		"goblin": {
@@ -195,20 +201,20 @@
 				{"joint": "forearm_r", "shape": "sphere", "size": [0.09, 0.09, 0.09], "at": [0, -0.2, 0], "mat": "#6aa03e" },
 				{"joint": "head", "shape": "sphere", "size": [0.36, 0.3, 0.3], "at": [0, 0.15, 0.01], "mat": "#6aa03e" },
 				{"joint": "head", "shape": "sphere", "size": [0.1, 0.12, 0.14], "at": [0, 0.12, 0.16], "mat": "#4a7a2a" },
-				{"joint": "head", "shape": "sphere", "size": [0.08, 0.06, 0.03], "at": [0.08, 0.19, 0.14], "mat": "#f0d040" },
-				{"joint": "head", "shape": "sphere", "size": [0.08, 0.06, 0.03], "at": [-0.08, 0.19, 0.14], "mat": "#f0d040" },
-				{"joint": "head", "shape": "sphere", "size": [0.03, 0.05, 0.015], "at": [0.08, 0.19, 0.155], "mat": "#2a1c1a" },
-				{"joint": "head", "shape": "sphere", "size": [0.03, 0.05, 0.015], "at": [-0.08, 0.19, 0.155], "mat": "#2a1c1a" },
-				{"joint": "head", "shape": "box", "size": [0.1, 0.025, 0.015], "at": [0.08, 0.235, 0.14], "mat": "#4a7a2a", "rot": [0, 0, -18] },
-				{"joint": "head", "shape": "box", "size": [0.1, 0.025, 0.015], "at": [-0.08, 0.235, 0.14], "mat": "#4a7a2a", "rot": [0, 0, 18] },
-				{"joint": "head", "shape": "sphere", "size": [0.16, 0.035, 0.02], "at": [0, 0.06, 0.145], "mat": "#2a1a14" },
-				{"joint": "head", "shape": "cone", "size": [0.012, 0, 0.04], "at": [0.05, 0.075, 0.15], "mat": "#f4f0d8" },
-				{"joint": "head", "shape": "cone", "size": [0.012, 0, 0.04], "at": [-0.05, 0.075, 0.15], "mat": "#f4f0d8" },
+				{"joint": "head", "shape": "sphere", "size": [0.08, 0.06, 0.03], "at": [0.08, 0.19, 0.14], "mat": "#f0d040", "detail": true },
+				{"joint": "head", "shape": "sphere", "size": [0.08, 0.06, 0.03], "at": [-0.08, 0.19, 0.14], "mat": "#f0d040", "detail": true },
+				{"joint": "head", "shape": "sphere", "size": [0.03, 0.05, 0.015], "at": [0.08, 0.19, 0.155], "mat": "#2a1c1a", "detail": true },
+				{"joint": "head", "shape": "sphere", "size": [0.03, 0.05, 0.015], "at": [-0.08, 0.19, 0.155], "mat": "#2a1c1a", "detail": true },
+				{"joint": "head", "shape": "box", "size": [0.1, 0.025, 0.015], "at": [0.08, 0.235, 0.14], "mat": "#4a7a2a", "rot": [0, 0, -18], "detail": true },
+				{"joint": "head", "shape": "box", "size": [0.1, 0.025, 0.015], "at": [-0.08, 0.235, 0.14], "mat": "#4a7a2a", "rot": [0, 0, 18], "detail": true },
+				{"joint": "head", "shape": "sphere", "size": [0.16, 0.035, 0.02], "at": [0, 0.06, 0.145], "mat": "#2a1a14", "detail": true },
+				{"joint": "head", "shape": "cone", "size": [0.012, 0, 0.04], "at": [0.05, 0.075, 0.15], "mat": "#f4f0d8", "detail": true },
+				{"joint": "head", "shape": "cone", "size": [0.012, 0, 0.04], "at": [-0.05, 0.075, 0.15], "mat": "#f4f0d8", "detail": true },
 				{"joint": "head", "shape": "cone", "size": [0.06, 0, 0.26], "at": [0.24, 0.2, -0.02], "mat": "#6aa03e", "rot": [0, 0, -75] },
 				{"joint": "head", "shape": "cone", "size": [0.06, 0, 0.26], "at": [-0.24, 0.2, -0.02], "mat": "#6aa03e", "rot": [0, 0, 75] },
 				{"joint": "head", "shape": "sphere", "size": [0.3, 0.12, 0.28], "at": [0, 0.29, -0.02], "mat": "#3a2a1a" },
-				{"joint": "forearm_r", "shape": "cylinder", "size": [0.018, 0.1], "at": [0, -0.2, 0.04], "mat": "#4e3420", "rot": [90, 0, 0] },
-				{"joint": "forearm_r", "shape": "prism", "size": [0.05, 0.3, 0.012], "at": [0, -0.2, 0.24], "mat": "#a8acb4", "rot": [90, 0, 0] }
+				{"joint": "forearm_r", "shape": "cylinder", "size": [0.018, 0.1], "at": [0, -0.2, 0.04], "mat": "#4e3420", "rot": [90, 0, 0], "detail": true },
+				{"joint": "forearm_r", "shape": "prism", "size": [0.05, 0.3, 0.012], "at": [0, -0.2, 0.24], "mat": "#a8acb4", "rot": [90, 0, 0], "detail": true }
 			]
 		},
 		"wolf": {
@@ -279,9 +285,9 @@
 				{"joint": "head", "shape": "sphere", "size": [0.27, 0.24, 0.27], "at": [0, 0.02, 0.04], "mat": "#7e7e86" },
 				{"joint": "head", "shape": "cone", "size": [0.075, 0.05, 0.22], "at": [0, -0.04, 0.22], "mat": "#7e7e86", "rot": [90, 0, 0], "scale": [1, 0.85, 1] },
 				{"joint": "head", "shape": "sphere", "size": [0.12, 0.05, 0.18], "at": [0, -0.09, 0.22], "mat": "#b8b6b2" },
-				{"joint": "head", "shape": "sphere", "size": [0.06, 0.05, 0.04], "at": [0, -0.02, 0.33], "mat": "#1a1a1e" },
-				{"joint": "head", "shape": "sphere", "size": [0.05, 0.035, 0.02], "at": [0.075, 0.05, 0.165], "mat": "#e8c040" },
-				{"joint": "head", "shape": "sphere", "size": [0.05, 0.035, 0.02], "at": [-0.075, 0.05, 0.165], "mat": "#e8c040" },
+				{"joint": "head", "shape": "sphere", "size": [0.06, 0.05, 0.04], "at": [0, -0.02, 0.33], "mat": "#1a1a1e", "detail": true },
+				{"joint": "head", "shape": "sphere", "size": [0.05, 0.035, 0.02], "at": [0.075, 0.05, 0.165], "mat": "#e8c040", "detail": true },
+				{"joint": "head", "shape": "sphere", "size": [0.05, 0.035, 0.02], "at": [-0.075, 0.05, 0.165], "mat": "#e8c040", "detail": true },
 				{"joint": "head", "shape": "cone", "size": [0.045, 0, 0.14], "at": [0.08, 0.18, -0.02], "mat": "#52525a", "rot": [-10, 0, -10], "scale": [1, 1, 0.6] },
 				{"joint": "head", "shape": "cone", "size": [0.045, 0, 0.14], "at": [-0.08, 0.18, -0.02], "mat": "#52525a", "rot": [-10, 0, 10], "scale": [1, 1, 0.6] },
 				{"joint": "leg_fl", "shape": "capsule", "size": [0.06, 0.32], "at": [0, -0.12, 0], "mat": "#7e7e86" },

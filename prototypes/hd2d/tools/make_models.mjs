@@ -67,10 +67,9 @@ const hero = {
     S("shin_l", [0.16, 0.05, 0.28], [0, -0.4, 0.04], SOLE),
     // torso: white T-shirt showing through the open red jacket
     T("spine", 0.155, 0.185, 0.44, [0, 0.22, -0.01], JACKET, null, [1, 1, 0.7]),
-    T("spine", 0.1, 0.12, 0.4, [0, 0.21, 0.035], SHIRT, null, [1, 1, 0.7]),
+    T("spine", 0.095, 0.11, 0.38, [0, 0.2, 0.05], SHIRT, null, [1, 1, 0.7]),
     S("spine", [0.37, 0.12, 0.26], [0, 0.43, -0.01], JACKET),
     T("spine", 0.11, 0.08, 0.07, [0, 0.47, -0.005], JACKET_D, null, [1, 1, 0.8]),
-    both(P("spine", "box", [0.035, 0.34, 0.03], [0.085, 0.24, 0.12], JACKET_D, [0, 0, -4])),
     P("spine", "cylinder", [0.05, 0.1], [0, 0.48, 0], SKIN),
     // arms: red sleeves, bare hands
     S("arm_l", [0.15, 0.15, 0.15], [0, -0.02, 0], JACKET),
@@ -171,13 +170,17 @@ const wolf = {
 };
 
 
+// Small features and props stay rigid meshes on their bone ("detail"); everything else is fused into one skinned mesh.
+const DETAIL_MATS = new Set([EYE, IRIS, "#ffffff", HAIR_D, SKIN_D, "#b05a4a", "#f0d040", "#2a1a14", "#f4f0d8", "#a8acb4", "#1a1a1e", "#e8c040"]);
+const markDetail = (p) => (DETAIL_MATS.has(p.mat) || p.joint === "forearm_r" && !/^(#c8302a|#8a1a18|#f4c6a0|#4a7a2a|#6aa03e)$/.test(p.mat) || p.joint === "head" && p.shape === "box" ? { ...p, detail: true } : p);
 const HUMAN_UPPER = ["spine", "head", "arm_l", "forearm_l", "arm_r", "forearm_r"];
 const models = {
   skeletons: {
-    humanoid: { root: "hips", upper: HUMAN_UPPER },
-    quadruped: { root: "body", upper: ["body", "neck", "head", "leg_fl", "paw_fl", "leg_fr", "paw_fr", "leg_bl", "paw_bl", "leg_br", "paw_br", "tail", "tail_tip"] },
+    // bind: pose the fused mesh is generated in (limbs apart so they do not melt together)
+    humanoid: { root: "hips", upper: HUMAN_UPPER, bind: { arm_l: [0, 0, 42], arm_r: [0, 0, -42], thigh_l: [0, 0, 7], thigh_r: [0, 0, -7] } },
+    quadruped: { bind: {}, root: "body", upper: ["body", "neck", "head", "leg_fl", "paw_fl", "leg_fr", "paw_fr", "leg_bl", "paw_bl", "leg_br", "paw_br", "tail", "tail_tip"] },
   },
-  models: { hero, goblin, wolf },
+  models: Object.fromEntries(Object.entries({ hero, goblin, wolf }).map(([id, m]) => [id, { ...m, parts: m.parts.map(markDetail) }])),
 };
 
 // ---------------------------------------------------------------- animations

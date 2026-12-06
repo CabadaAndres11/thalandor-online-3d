@@ -11,7 +11,7 @@ En la aldea HD-2D del prototipo (plan HD-A), las casas, los muebles y el decorad
 
 ## Decisión
 - **Todo el juego en 3D generado por código:** escenarios, edificios, objetos, personajes y enemigos se modelan con primitivas (cajas, cilindros, esferas, prismas), con texturas también generadas por código (`make_hd.mjs`).
-- **Personajes low-poly con primitivas,** articulados por piezas que giran sobre su unión.
+- **Personajes como malla única con piel:** se describen con primitivas (elipsoides, cápsulas, conos…), pero `tools/make_meshes.mjs` las funde como arcilla (campos de distancia con unión suave, marching tetrahedra) en una sola malla con colores por vértice y pesos de piel, generada en pose A. Los ojos, la boca y las armas son piezas rígidas pegadas a su hueso. Se descartó montarlos como piezas sueltas porque se veían como piezas juntadas (2026-12-06).
 - **Proporciones estilizadas:** de 4 a 5 cabezas, con la cabeza grande y expresiva.
 - **Animación con poses clave en datos:** cada animación es una lista de poses (ángulos por articulación y tiempos) en JSON, y el juego interpola entre ellas con suavizado y puede mezclar animaciones.
 - **Orden:** primero en el prototipo (`prototypes/hd2d`), con el protagonista, un lobo (bestia) y un goblin (humanoide) como muestra. Cuando el estilo convenza, se llevará al juego principal sustituyendo el arte vóxel.
