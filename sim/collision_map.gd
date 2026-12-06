@@ -69,6 +69,37 @@ func respawn_point() -> Vector3:
 
 
 ## The cell holding a world point (metres).
+## The nearest point to `at` where a circle of `radius` stands on free ground (rings of cells out to
+## 6 m; `at` itself when none is free). Plan HD-0: placing a player on a quest point under a prop.
+func free_near(at: Vector3, radius: float) -> Vector3:
+	var c := to_cell(at.x, at.z)
+	var reach := 6 * resolution
+	for r in reach + 1:
+		var best := Vector3.ZERO
+		var best_d := INF
+		for dz in range(-r, r + 1):
+			for dx in range(-r, r + 1):
+				if maxi(absi(dx), absi(dz)) != r:
+					continue
+				var p := cell_center(c + Vector2i(dx, dz))
+				if _circle_free(p, radius) and p.distance_to(at) < best_d:
+					best = p
+					best_d = p.distance_to(at)
+		if best_d < INF:
+			return Vector3(best.x, at.y, best.z)
+	return at
+
+
+func _circle_free(p: Vector3, radius: float) -> bool:
+	var a := to_cell(p.x - radius, p.z - radius)
+	var b := to_cell(p.x + radius, p.z + radius)
+	for z in range(a.y, b.y + 1):
+		for x in range(a.x, b.x + 1):
+			if is_solid(Vector2i(x, z)):
+				return false
+	return true
+
+
 func to_cell(x: float, z: float) -> Vector2i:
 	return Vector2i(floori(x * resolution), floori(z * resolution))
 

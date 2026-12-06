@@ -54,6 +54,7 @@ var upgrade_window: UpgradeWindow
 var dungeon_window: DungeonWindow
 var dialogue_window: DialogueWindow
 var cutscene_overlay: CutsceneOverlay
+var to_be_continued: ToBeContinuedOverlay
 var quest_journal: QuestJournal
 var quest_tracker: QuestTracker
 var quest_notice: QuestNotice
@@ -275,10 +276,15 @@ func _ready() -> void:
 	reset_window.reset_requested.connect(func(what: String) -> void: game.client.reset_progress(what))
 	_ui.add_child(reset_window)
 
+	to_be_continued = ToBeContinuedOverlay.new()
+	to_be_continued.theme = menu_theme
+	to_be_continued.closed.connect(_on_to_be_continued_closed)
+
 	cutscene_overlay = CutsceneOverlay.new()
 	cutscene_overlay.theme = menu_theme
 	cutscene_overlay.skip_requested.connect(_on_scene_skip)
 	_ui.add_child(cutscene_overlay)
+	_ui.add_child(to_be_continued) # above the scenes' bars
 
 	pause_menu = PauseMenu.new()
 	pause_menu.theme = theme
@@ -1271,6 +1277,7 @@ func _start_game() -> void:
 	add_child(game)
 	game.set_graphics_quality(settings.quality)
 	game.session_ended.connect(_on_session_ended)
+	game.story_ended.connect(_on_story_ended)
 	if _playing != null:
 		game.character_bar = _playing.bar.duplicate()
 		game.character_inventory = _playing.inventory.to_dict()
@@ -1386,6 +1393,17 @@ func _quit_game() -> void:
 		_leave_game()
 	store.flush()
 	get_tree().quit()
+
+
+## Plan HD-0: «Continuará…» when the eve ends (then the title) or over a finished save.
+func _on_story_ended(kind: String) -> void:
+	to_be_continued.show_end(kind == "continuara")
+
+
+func _on_to_be_continued_closed(leaving: bool) -> void:
+	if leaving:
+		_leave_game()
+		_show_title()
 
 
 func _leave_game() -> void:

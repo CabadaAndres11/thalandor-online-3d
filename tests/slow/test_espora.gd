@@ -13,7 +13,7 @@ var c: MemoryTransport
 
 
 func before_each() -> void:
-	QuestDB._default = QuestDB.load_dir(QuestDB.DIR)
+	QuestDB._default = QuestDB.load_dir(QuestDB.DIR, false)
 	net = MemoryNetwork.new(7)
 	host_t = net.create_host()
 	host = HostSession.new(Balance.load_from(), ZoneLayout.load_id("bosque").collision(), VERSION)

@@ -11,7 +11,7 @@ func _fixture() -> CombatFixture:
 
 func test_given_quest_items_leave_with_the_quest() -> void:
 	var f := _fixture()
-	var q := QuestDB.load_dir(QuestDB.DIR).quest("prologo_3")
+	var q := QuestDB.load_dir(QuestDB.DIR, false).quest("prologo_3")
 	assert_true("q_mascara_culto" in QuestRules.quest_item_bases(f.world, q))
 	var p := f.player(1, Vector3(5, 0, 5))
 	p.inventory.add(ItemRoll.new_item("q_mascara_culto", 1), f.world.items)

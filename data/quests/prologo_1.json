@@ -48,6 +48,6 @@
 		},
 		{"text": "QUEST_P1_S11", "objectives": [{"type": "scene", "scene": "prologo_fiesta"}]}
 	],
-	"on_done": {"scene": "prologo_alarma"},
+	"on_done": {"end": "continuara"},
 	"rewards": {}
 }

@@ -71,7 +71,7 @@ func test_scene_monsters_animate_on_their_own() -> void:
 func test_turn_in_dialogues_hand_the_quest_in() -> void:
 	# A quest's "turn_in" dialogue must end in a choice with the turn_in action, or the
 	# player talks and nothing is handed in (Plan 9.2 playtest).
-	var db := QuestDB.load_dir(QuestDB.DIR)
+	var db := QuestDB.load_dir(QuestDB.DIR, false)
 	for id: String in db.ids():
 		var dlg := str((db.quest(id).get("dialogues", {}) as Dictionary).get("turn_in", ""))
 		if dlg == "":

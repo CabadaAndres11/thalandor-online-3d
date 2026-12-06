@@ -34,3 +34,12 @@ func test_normalized_objectives() -> void:
 	assert_eq(db.by_giver("nadie"), ["q_broken"])
 	assert_eq(db.ids(), ["q_broken"])
 	assert_true(db.quest("nope").is_empty())
+
+
+## Plan HD-0: only the quests in data/quests/active.json are loaded (the rest wait for their stretch).
+func test_only_active_quests_load() -> void:
+	var db := QuestDB.load_dir(QuestDB.DIR)
+	assert_eq(db.active_ids(), ["prologo_1"])
+	assert_false(db.quest("prologo_1").is_empty())
+	assert_true(db.quest("prologo_2").is_empty())
+	assert_true(db.quest("cripta_1").is_empty())

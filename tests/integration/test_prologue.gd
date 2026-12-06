@@ -1,7 +1,7 @@
 extends GutTest
-## The prologue (Plan 8.3a) played through the host with the requests a client would send:
-## the eve alone in the festive village, the assault alone at night (the class is chosen
-## there), and "Llegan tarde" in the shared ruins and the forest.
+## The prologue (Plan 8.3a) played through the host with the requests a client would send.
+## Plan HD-0: only the eve is in the 3D village; it ends in "to be continued" (the assault and
+## "Llegan tarde" come back with HD-2).
 
 const VERSION := "0.1.0"
 
@@ -73,8 +73,7 @@ func _point(name: String) -> Vector2i:
 
 
 func _reach(name: String) -> void:
-	var at := _point(name)
-	_at(at.x, at.y)
+	_p().position = host.world_of(1).map.cell_center(_point(name))
 	_ticks(1.5)
 
 
@@ -105,7 +104,7 @@ func test_the_prologue() -> void:
 	assert_true(_p().quests.is_active("prologo_1"), "a new character starts the prologue")
 	host.tick()
 	assert_eq(_key(), "aldea~vispera#p1", "alone in the festive village")
-	assert_eq(host.world_of(1).map.respawn_cell, Vector2i(31, 35))
+	assert_eq(host.world_of(1).map.resolution, 4, "the 3D village")
 	_reach("mira_casa")
 	assert_eq(_step("prologo_1"), 1)
 	_talk("mira", "prologo_mira_despierta")
@@ -130,89 +129,25 @@ func test_the_prologue() -> void:
 	_watch("prologo_colina")
 	_reach("plaza")
 	_watch("prologo_fiesta")
-	# 2. The assault.
+	# Plan HD-0: the eve ends here, "to be continued".
 	assert_true(_p().quests.is_done("prologo_1"))
-	assert_true(_p().quests.is_active("prologo_2"))
+	assert_false(_p().quests.is_active("prologo_2"), "the assault comes with HD-2")
+	assert_has(host.world_of(1).events, ["quest_end", 1, "continuara"])
+
+
+## A save with the eve finished lands in the eve's plaza, free to walk (Plan HD-0).
+func test_finished_save_lands_on_the_plaza() -> void:
+	var log := QuestLog.new()
+	log.done.append("prologo_1")
+	var t := net.connect_client(host_t)
+	t.send(Transport.HOST_PEER, Protocol.hello(VERSION, Protocol.VERSION, "Ciro", "villager", {}, [], {"level": 1}, {}, {}, log.to_dict()), true)
 	host.tick()
-	assert_eq(_key(), "aldea~asalto#p1", "alone in the burning village")
-	_watch("prologo_alarma")
-	_reach("alarma")
-	assert_eq(_step("prologo_2"), 1)
-	w = host.world_of(1)
-	_ticks(3.0)
-	assert_eq(w.monsters.values().filter(func(m: MonsterState) -> bool: return m.is_alive()).size(), 0, "no foes before the awakening (Plan 8.3d)")
-	_watch("prologo_secuestro")
-	_reach("tras_mira")
-	_watch("prologo_despertar")
-	assert_true(QuestRules.allows_class_choice(w, _p()), "the class is chosen here, with no trainer")
-	c.send(Transport.HOST_PEER, Protocol.choose_class("warrior"), true)
 	host.tick()
-	assert_eq(_p().class_id, "warrior")
-	assert_true(_p().quests.has_flag("despertar"))
-	assert_eq(_step("prologo_2"), 3)
-	_ticks(2.0)
-	assert_gt(w.monsters.values().filter(func(m: MonsterState) -> bool: return m.type_id == "cultist").size(), 0, "now they come")
-	_clear_monsters()
-	for i in 6:
-		_kill("cultist")
-	assert_eq(_step("prologo_2"), 4, "the first fight, with a class")
-	host._follow_story_moments() # kills made outside a host tick: pick up their events
-	_clear_monsters()
-	_watch("prologo_alba")
-	for i in 4:
-		_kill("marked_hound")
-	_clear_monsters()
-	var acolyte := MonsterDB.load_default().make("acolito_asalto", w.next_monster_id(), _p().position + Vector3(1, 0, 0), w, 2)
-	w.add_entity(acolyte)
-	w.current_source = _p().id
-	Damage.apply(acolyte, {"amount": acolyte.hp, "crit": false, "dodged": false, "absorbed": 0.0}, w)
-	assert_true(acolyte.fled, "the assault acolyte flees")
-	assert_eq(_step("prologo_2"), 5, "and that counts as his defeat")
-	host._follow_story_moments()
-	_watch("prologo_huida")
-	_reach("puerta")
-	var level := _p().progress.level
-	_watch("prologo_brann")
-	host.tick()
-	assert_true(_p().quests.is_done("prologo_2"))
-	assert_true("tutorial_done" in _p().quests.marks)
-	assert_eq(_key(), "aldea", "back in the shared village, now in ruins")
-	assert_eq(_p().progress.level, level + 2, "two levels")
-	# 3. Late.
-	assert_true(_p().quests.is_active("prologo_3"))
-	for pt: String in ["herido_1", "herido_2", "escombros_1"]:
-		var at := _point(pt)
-		_at(at.x, at.y)
-		_act("interact", [pt])
-	_talk("panadero", "prologo_panadero_despues")
-	_talk("cazador", "prologo_cazador_despues")
-	_watch("prologo_ejercito")
-	_talk("verrin", "prologo_verrin_explica")
-	assert_eq(_step("prologo_3"), 2)
-	host.send_to_zone(1, host.zones.open("bosque"), Vector3(12, 0, 64))
-	host.tick()
-	_clear_monsters()
-	_reach("campamento")
-	var mask := _point("mascara")
-	_at(mask.x, mask.y)
-	_act("interact", ["mascara"])
-	assert_eq(_p().inventory.count_of("q_mascara_culto"), 1, "the mask goes in the bag")
-	var tracks := _point("huellas_carro")
-	_at(tracks.x, tracks.y)
-	_act("interact", ["huellas_carro"])
-	_reach("rio")
-	_watch("prologo_rio")
-	host.send_to_zone(1, host.zones.open("aldea"), Vector3(40, 0, 48))
-	host.tick()
-	_talk("anciana_cantora", "prologo_anciana_nombre")
-	assert_true(_p().quests.has_flag("apodo"), "Thal An Dor")
-	_watch("prologo_nombre")
-	level = _p().progress.level
-	_talk("verrin", "prologo_verrin_capital")
-	assert_true(_p().quests.is_done("prologo_3"))
-	assert_true(_p().quests.has_flag("prologo_3_hecho"))
-	assert_eq(_p().progress.level, level + 1)
-	assert_eq(_p().inventory.count_of("q_mascara_culto"), 1, "the mask stays until the capital")
+	var id := 2
+	assert_eq(str(host._players[id].zone_key), "aldea~vispera#p%d" % id)
+	var plaza := host.world_of(id).map.cell_center(host.world_of(id).map.quest_points["plaza"].at)
+	assert_lt(host.state_of(id).position.distance_to(plaza), 4.0)
+	assert_false(host.state_of(id).quests.is_active("prologo_1"), "the eve is not played again")
 
 
 ## A friend who joins while the host is in a story moment lands in the shared village.
@@ -234,15 +169,16 @@ func test_the_prologue_data_is_valid() -> void:
 	var errors := QuestDB.load_default().validate(NpcDB.load_default(), MonsterDB.load_default(), ItemDB.load_default(),
 		ZoneLayout.DIR, DialogueRunner.DIR, CutsceneData.DIR)
 	assert_eq(errors, [])
-	for id: String in CutsceneData.ids():
+	for id: String in QuestDB.load_default().scene_ids():
 		assert_eq(CutsceneData.validate(id), [], id)
-	assert_eq(DialogueRunner.validate_dir(DialogueRunner.DIR), [])
-	assert_eq(QuestDB.load_default().ids(), ["aldea_goblin", "cripta_1", "espora_1", "espora_10", "espora_2", "espora_3", "espora_4", "espora_5", "espora_6", "espora_7", "espora_8", "espora_9", "hilo_de_arana", "mansion_zombie", "prologo_1", "prologo_2", "prologo_3", "prologo_4"])
+	assert_eq(QuestDB.load_default().ids(), ["prologo_1"], "Plan HD-0: only the eve is active")
 
 
 ## Review point 1: leaving in the middle of the awakening and coming back puts the player in
 ## the assault again, and the scene plays again (its step waits for it), then the class.
 func test_coming_back_in_the_awakening() -> void:
+	pending("Plan HD-0: prologo_2 (the assault) is inactive until HD-2")
+	return
 	var log := QuestLog.new()
 	log.done.append("prologo_1")
 	log.active["prologo_2"] = {"step": 2, "counts": [0, 0]}

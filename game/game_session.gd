@@ -57,6 +57,9 @@ var _cam_y: float = -1000.0 # the camera's smoothed ground height
 var _scene_labels: Array = []
 ## The white flash of a scene goes to the overlay (Main connects it).
 signal scene_flash()
+## Plan HD-0: the local player's story stops here for now: "continuara" (the eve just ended: back
+## to the title) or "finished" (a finished save, walking the eve).
+signal story_ended(kind: String)
 ## Glows on the quest points the local player has an objective for (Plan 8.2).
 var _point_marks: Dictionary = {} # point id -> Node3D
 var _cut_fov: float = 40.0
@@ -857,6 +860,12 @@ func update_talk_prompts(pos: Vector3) -> void:
 		a.set_prompt_visible(not scene and str(w.id) != "" and Vector2(pos.x - a.position.x, pos.z - a.position.z).length() <= NpcDB.TALK_RANGE)
 
 
+## A "quest_end" event of the local player (`my_id`) tells that the story ended.
+func on_story_event(ev: Array, my_id: int) -> void:
+	if ev.size() >= 3 and str(ev[0]) == "quest_end" and int(ev[1]) == my_id:
+		story_ended.emit(str(ev[2]))
+
+
 ## The walker in talking reach of a point, or "" (it greets in the chat, Plan 8.3a).
 func walker_near(pos: Vector3) -> String:
 	for w: Dictionary in _walkers:
@@ -1012,6 +1021,7 @@ func _on_combat_event(raw: Array) -> void:
 		client.chat_received.emit("", tr("ITEM_BAG_FULL"), true)
 	if str(ev[0]) == "exit_locked" and ev.size() > 1 and int(ev[1]) == client.my_id:
 		client.chat_received.emit("", tr("UI_EXIT_LOCKED"), true)
+	on_story_event(ev, client.my_id)
 	if str(ev[0]) == "dungeon_cleared":
 		client.chat_received.emit("", tr("UI_DUNGEON_CLEARED"), true)
 	if str(ev[0]) == "trade_refused" and ev.size() > 2 and int(ev[1]) == client.my_id:

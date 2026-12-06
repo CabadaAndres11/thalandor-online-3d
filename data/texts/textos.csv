@@ -1003,6 +1003,7 @@ UI_QUEST_CONFIRM,"Aceptar recompensa"
 UI_QUEST_NEW,"Misión nueva: %s"
 UI_QUEST_STEP,"Objetivo cumplido"
 UI_QUEST_DONE_NOTICE,"Misión completada: %s"
+UI_TO_BE_CONTINUED,Continuará…
 UI_QUEST_BAG_FULL,"Bolsa llena"
 UI_QUEST_EXAMINE_PROMPT,"[E] Investigar"
 MAP_LEGEND_QUEST,"Objetivo"

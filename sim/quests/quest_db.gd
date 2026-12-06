@@ -5,6 +5,7 @@ extends RefCounted
 ## (count defaults to 1) so the rules never guess. validate() names every broken reference.
 
 const DIR := "res://data/quests/"
+const ACTIVE_FILE := "active.json"
 const TYPES := ["talk", "deliver", "kill", "collect", "reach", "interact", "scene", "choice", "hit", "hit_secondary", "dodge", "class"]
 
 ## Where load_default() reads (the test suite points it at an empty folder).
@@ -12,6 +13,10 @@ static var dir: String = DIR
 static var _default: QuestDB
 var _by_id: Dictionary = {}
 var _order: Array = []
+## Plan HD-0: the quests playable now (<dir>/active.json "quests"; empty: every quest in the folder)
+## and where a player who finished them all stands ("end_place": {zone, variant, point}).
+var _active: Array = []
+var _end_place: Dictionary = {}
 
 
 static func load_default() -> QuestDB:
@@ -20,17 +25,28 @@ static func load_default() -> QuestDB:
 	return _default
 
 
-static func load_dir(dir: String) -> QuestDB:
+## only_active false: every quest in the folder, active or not (tests of content that waits for its stretch).
+static func load_dir(dir: String, only_active: bool = true) -> QuestDB:
 	var db := QuestDB.new()
 	if not DirAccess.dir_exists_absolute(dir):
 		return db
+	var active_path := dir.path_join(ACTIVE_FILE)
+	if FileAccess.file_exists(active_path):
+		var a: Variant = JSON.parse_string(FileAccess.get_file_as_string(active_path))
+		if a is Dictionary:
+			for id: Variant in (a as Dictionary).get("quests", []):
+				db._active.append(str(id))
+			if (a as Dictionary).get("end_place") is Dictionary:
+				db._end_place = (a as Dictionary).end_place
 	var files := Array(DirAccess.get_files_at(dir))
 	files.sort()
 	for f: String in files:
-		if not f.ends_with(".json"):
+		if not f.ends_with(".json") or f == ACTIVE_FILE:
 			continue
 		var d: Variant = JSON.parse_string(FileAccess.get_file_as_string(dir.path_join(f)))
 		if d is Dictionary and str((d as Dictionary).get("id", "")) != "":
+			if only_active and not db._active.is_empty() and not str((d as Dictionary).id) in db._active:
+				continue # waits for its stretch of the world
 			db._add(_normalize(d))
 	return db
 
@@ -78,6 +94,35 @@ static func _normalize(d: Dictionary) -> Dictionary:
 
 func quest(id: String) -> Dictionary:
 	return _by_id.get(id, {})
+
+
+## The quests listed as active (Plan HD-0); empty when the folder has no active.json.
+func active_ids() -> Array[String]:
+	var out: Array[String] = []
+	out.assign(_active)
+	return out
+
+
+## Where a player who finished every active quest stands: {zone, variant, point} ({} if nowhere).
+func end_place() -> Dictionary:
+	return _end_place
+
+
+## The scenes the loaded quests play (objectives and on_done).
+func scene_ids() -> Array[String]:
+	var out: Array[String] = []
+	for id: String in _order:
+		var q: Dictionary = _by_id[id]
+		var ods: Array = [q.get("on_done", {})]
+		for st: Dictionary in q.steps:
+			ods.append(st.get("on_done", {}))
+			for o: Dictionary in st.get("objectives", []):
+				if str(o.get("scene", "")) != "" and not str(o.scene) in out:
+					out.append(str(o.scene))
+		for od: Variant in ods:
+			if od is Dictionary and str((od as Dictionary).get("scene", "")) not in ["", "<null>"] and not str(od.scene) in out:
+				out.append(str(od.scene))
+	return out
 
 
 func ids() -> Array:

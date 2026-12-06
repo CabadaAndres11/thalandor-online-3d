@@ -152,6 +152,11 @@ static func current_moment(world: SimWorld, p: PlayerState) -> Dictionary:
 			var od: Dictionary = q.steps[i].on_done
 			if od.has("moment"):
 				out = od.moment if od.moment is Dictionary else {}
+	if out.is_empty() and p.quests.active.is_empty(): # Plan HD-0: every active quest done
+		var db := _db(world)
+		var ids := db.active_ids()
+		if not ids.is_empty() and ids.all(func(q: String) -> bool: return p.quests.is_done(q)):
+			out = db.end_place()
 	return out
 
 
@@ -239,6 +244,8 @@ static func _apply(world: SimWorld, p: PlayerState, od: Dictionary) -> void:
 			world.emit(["quest_moment", p.id, str(m.get("zone", "")), str(m.get("variant", ""))])
 		else:
 			world.emit(["quest_moment", p.id, "", ""])
+	if str(od.get("end", "")) != "": # Plan HD-0: the story stops here for now ("continuara")
+		world.emit(["quest_end", p.id, str(od.end)])
 	_give(world, p, od)
 	p.quests_dirty = true
 	if str(od.get("next", "")) != "":

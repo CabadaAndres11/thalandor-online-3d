@@ -8,9 +8,11 @@ signal player_left(id: int)
 const NAME_MIN := 2
 const NAME_MAX := 16
 const SPAWN_SPACING := 1.5
+## A player's body radius when placing it on free ground.
+const PLACE_RADIUS := 0.4
 ## Events that only their owner (ev[1]) receives: personal loot and gold.
 const OWNER_EVENTS := ["gold", "loot", "loot_gone", "bag_full", "trade_refused", "zone_blocked",
-	"quest_started", "quest_step", "quest_ready", "quest_done", "quest_scene", "quest_moment", "quest_bag_full"]
+	"quest_started", "quest_step", "quest_ready", "quest_done", "quest_scene", "quest_moment", "quest_bag_full", "quest_end"]
 ## No changing zone within this long of being hurt (Plan 8.1).
 const EXIT_COMBAT_S := 5.0
 ## How often a player blocked at an exit is told why.
@@ -355,7 +357,8 @@ func _start_pending_scenes() -> void:
 
 ## Sends a player into its own copy of a zone variant; zone "" brings it back to the shared
 ## zone it stood in (its entry).
-func send_to_moment(id: int, zone: String, variant: String) -> void:
+## point: a quest point of the variant to stand at (Plan HD-0: the plaza when the story is over).
+func send_to_moment(id: int, zone: String, variant: String, point: String = "") -> void:
 	if not _players.has(id):
 		return
 	if zone == "":
@@ -370,8 +373,12 @@ func send_to_moment(id: int, zone: String, variant: String) -> void:
 	if key == "":
 		push_warning("HostSession: no story moment %s/%s" % [zone, variant])
 		return
-	if key != _players[id].zone_key:
-		send_to_zone(id, key, zones.layout(key).entry("default"))
+	var layout := zones.layout(key)
+	if point != "" and layout.quest_points.has(point):
+		var at := zones.world(key).map.free_near(layout.cell_center(layout.quest_points[point].at), PLACE_RADIUS)
+		send_to_zone(id, key, at)
+	elif key != _players[id].zone_key:
+		send_to_zone(id, key, layout.entry("default"))
 
 
 ## Hurt within EXIT_COMBAT_S: no leaving the zone.
@@ -564,7 +571,9 @@ func _on_hello(index: int, peer: int, key: String, msg: Dictionary) -> void:
 	# Back inside the story moment it left (Plan 8.2), made anew.
 	var moment := QuestRules.current_moment(zones.world(start.key), player)
 	if not moment.is_empty():
-		send_to_moment(id, str(moment.zone), str(moment.variant))
+		send_to_moment(id, str(moment.zone), str(moment.variant), str(moment.get("point", "")))
+		if moment.has("point"): # the story is over for now: walking the eve, "to be continued"
+			_send_to(id, Protocol.events(world_of(id).tick, [["quest_end", id, "finished"]]), true)
 	var owed := QuestRules.owed_scene(world_of(id), player)
 	if owed != "":
 		_players[id].pending_scene = owed # it left in the middle of it: it plays again

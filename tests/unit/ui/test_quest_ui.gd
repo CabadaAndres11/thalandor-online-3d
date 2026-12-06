@@ -93,7 +93,7 @@ func test_tracker_shows_up_to_three_tracked_first() -> void:
 
 
 func test_story_on_top_of_side() -> void:
-	var db := QuestDB.load_dir(QuestDB.DIR) # the real quests (other tests swap the default)
+	var db := QuestDB.load_dir(QuestDB.DIR, false) # the real quests (other tests swap the default)
 	var log := QuestLog.new()
 	log.active["mansion_zombie"] = {"step": 0, "counts": [0]}
 	var story := ""

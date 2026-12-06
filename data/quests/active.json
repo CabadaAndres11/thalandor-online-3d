@@ -1,0 +1,4 @@
+{
+	"quests": ["prologo_1"],
+	"end_place": {"zone": "aldea", "variant": "vispera", "point": "plaza"}
+}

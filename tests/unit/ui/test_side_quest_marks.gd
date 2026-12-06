@@ -4,7 +4,7 @@ extends GutTest
 
 
 func before_each() -> void:
-	QuestDB._default = QuestDB.load_dir(QuestDB.DIR)
+	QuestDB._default = QuestDB.load_dir(QuestDB.DIR, false)
 
 
 func after_each() -> void:

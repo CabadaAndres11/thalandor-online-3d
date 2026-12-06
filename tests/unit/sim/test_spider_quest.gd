@@ -16,7 +16,7 @@ func test_workshop_and_weaver() -> void:
 
 
 func test_quest_is_side_with_turn_in() -> void:
-	var db := QuestDB.load_dir(QuestDB.DIR)
+	var db := QuestDB.load_dir(QuestDB.DIR, false)
 	var q := db.quest("hilo_de_arana")
 	assert_true(QuestText.is_side(db, "hilo_de_arana"))
 	assert_eq(str(q.turn_in), "tejedora_ilsa")
