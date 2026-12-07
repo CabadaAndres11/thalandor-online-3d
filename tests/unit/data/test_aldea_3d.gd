@@ -107,7 +107,7 @@ func test_cows_in_the_paddock() -> void:
 
 
 ## Playtest HD-0: a dense band of trees and bushes closes the map inside its edge,
-## every 3 m of every edge has a plant within 3 m of it.
+## every 3 m of the north, west and east edges (the south stays open: the camera stops there) has a plant within 3 m of it.
 func test_a_forest_band_closes_the_edges() -> void:
 	var size := Vector2(layout.data3d.size[0], layout.data3d.size[1])
 	var near := (layout.data3d.plants as Array).filter(func(p: Dictionary) -> bool: return p.has("collide"))
@@ -115,8 +115,7 @@ func test_a_forest_band_closes_the_edges() -> void:
 	var probes := []
 	for x in range(1, int(size.x) - 1, 3):
 		probes.append([Vector2(x, 0), Vector2(x + 3, 3)])
-		probes.append([Vector2(x, size.y - 3), Vector2(x + 3, size.y)]) # the river is gone: forest there too
-	for z in range(1, int(size.y) - 1, 3):
+	for z in range(1, int(size.y - Village3D.SOUTH_CLEAR) - 3, 3):
 		probes.append([Vector2(0, z), Vector2(3, z + 3)])
 		probes.append([Vector2(size.x - 3, z), Vector2(size.x, z + 3)])
 	for pr: Array in probes:
@@ -157,12 +156,15 @@ func test_well_holds_water() -> void:
 		assert_between(water.position.y, 0.65, 0.81)
 
 
-## Playtest HD-0: the camera looks from the south, so the outer forest there starts as low bushes.
-func test_south_outer_ring_is_low_near_the_edge() -> void:
+## Playtest HD-0: nothing grows by the south edge, where it would hide the hero from the camera
+## (the camera stops before showing past that edge).
+func test_nothing_grows_by_the_south_edge() -> void:
+	var size := Vector2(layout.data3d.size[0], layout.data3d.size[1])
+	for p: Dictionary in layout.data3d.plants:
+		assert_lt(float(p.at[1]), size.y - 4.0, "plant at %s" % [p.at])
 	var root := Node3D.new()
 	add_child_autofree(root)
 	PlantBuilder.build({"size": [40, 30], "plants": []}, root, VillageArt.new(), [])
 	for n: Node in root.get_children():
 		var p: Vector3 = (n as Node3D).position
-		if p.z > 30.0 and p.z < 40.0 and p.x > 0.0 and p.x < 40.0:
-			assert_true(str(n.get_meta("kind", "")).begins_with("Bush"), "%s at %s" % [n.get_meta("kind", ""), p])
+		assert_lte(p.z, 30.0, "nothing south of the edge (%s)" % p)

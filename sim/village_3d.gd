@@ -204,6 +204,10 @@ static func _blocked_for_border(d: Dictionary, x: float, z: float, obstacles: Ar
 	return false
 
 
+## Metres along the south edge (the camera's side) where nothing grows.
+const SOUTH_CLEAR := 4.0
+
+
 ## Trees, bushes and rocks of the "scatter" areas, each area with its own seed (the generator of
 ## the prototype). Run once by tools/freeze_plants.gd: the result is kept in the zone's "plants".
 ## [{kind, at: [x, z], scale, rot (radians), collide: [w, d] or absent}]
@@ -227,6 +231,8 @@ static func scatter_plants(d: Dictionary) -> Array:
 				break
 			var x := snappedf(rng.randf_range(float(r[0]), float(r[0]) + float(r[2])), 0.01)
 			var z := snappedf(rng.randf_range(float(r[1]), float(r[1]) + float(r[3])), 0.01)
+			if z > float(d.size[1]) - SOUTH_CLEAR:
+				continue # playtest HD-0: the camera side stays clear (it would hide the hero)
 			if border > 0.0:
 				var inside := minf(minf(x - float(r[0]), float(r[0]) + float(r[2]) - x), minf(z - float(r[1]), float(r[1]) + float(r[3]) - z))
 				if inside > border or _blocked_for_border(d, x, z, obstacles):

@@ -65,8 +65,22 @@ func follow(target: Vector3) -> void:
 	if bounds.has_area():
 		var inner := bounds.grow(-inset)
 		_target.x = clampf(target.x, inner.position.x, inner.end.x)
-		_target.z = clampf(target.z, inner.position.y, inner.end.y)
+		var south := inner.end.y
+		if style_3d and mode == Mode.ISOMETRIC: # playtest HD-0: the screen's bottom stops at the edge
+			south = maxf(inner.position.y, bounds.end.y - south_reach() - SOUTH_MARGIN)
+		_target.z = clampf(target.z, inner.position.y, south)
 	_apply()
+
+
+## Metres kept between the bottom of the screen and the south edge (the ground there is not flat).
+const SOUTH_MARGIN := 1.0
+
+
+## How far south of the followed point the bottom of the screen meets the ground (3D view).
+func south_reach() -> float:
+	var d := distance * focus_factor
+	var p := deg_to_rad(pitch_deg)
+	return d * cos(p) - d * sin(p) / tan(p + deg_to_rad(fov) / 2.0)
 
 
 ## The point the camera looks at (after the bounds).

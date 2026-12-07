@@ -79,3 +79,19 @@ func test_isometric_is_fixed_after_third_person() -> void:
 	cam.toggle_mode()
 	assert_eq(cam.mode, IsoCamera.Mode.ISOMETRIC)
 	assert_true(cam.global_transform.is_equal_approx(fresh.global_transform), "%s vs %s" % [cam.global_transform, fresh.global_transform])
+
+
+## Playtest HD-0: in the 3D zones the camera stops before the bottom of the screen shows what
+## lies past the south edge (no forest there to hide it), at any zoom.
+func test_3d_view_never_shows_past_the_south_edge() -> void:
+	var c: IsoCamera = add_child_autofree(IsoCamera.new())
+	c.set_style_3d(true)
+	c.bounds = Rect2(0, 0, 88, 58)
+	for steps: int in [0, 5, -5]:
+		c.zoom(steps)
+		c.follow(Vector3(40, 0, 57))
+		var eye := c.global_position
+		var bottom := deg_to_rad(c.pitch_deg + c.fov / 2.0)
+		var seen_z := eye.z - eye.y / tan(bottom)
+		assert_lte(seen_z, 58.0 + 0.01, "zoom %d" % steps)
+		assert_gt(seen_z, 56.0, "it still goes as far as it can")
