@@ -38,6 +38,7 @@ func test_play_starts_solo_game() -> void:
 	assert_eq(main.game.client.status, ClientSession.Status.IN_GAME)
 	await wait_until(func() -> bool: return main.game.avatar_count() == 1, 3.0)
 	assert_eq(main.game.avatar_count(), 1)
+	assert_false(main.game.player_avatar(main.game.client.my_id).overhead_shown(), "playtest HD-0: no name nor bar over the protagonist")
 
 
 func test_typing_blocks_movement() -> void:

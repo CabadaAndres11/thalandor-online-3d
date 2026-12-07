@@ -168,3 +168,14 @@ func test_falling_mid_song_brings_the_body_down() -> void:
 	for i in 90:
 		avatar.apply_state({}, 1.0 / 60.0)
 	assert_lt(avatar.rig.position.y, 0.05, "the body lies on the ground")
+
+
+## Playtest HD-0: the protagonist hides its floating name and bar; partners keep theirs.
+func test_overhead_can_be_hidden() -> void:
+	assert_true(avatar.overhead_shown())
+	avatar.show_overhead(false)
+	assert_false(avatar.overhead_shown())
+	assert_false(avatar.bar.visible)
+	avatar.set_level(5)
+	avatar.show_overhead(true)
+	assert_true(avatar.overhead_shown())

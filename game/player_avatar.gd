@@ -162,6 +162,16 @@ func stop_long_cast() -> void:
 
 
 ## "Nv N name" above the character.
+## The floating name and bar (playtest HD-0: hidden over the protagonist, the HUD shows them).
+func show_overhead(on: bool) -> void:
+	_label.visible = on
+	bar.visible = on
+
+
+func overhead_shown() -> bool:
+	return _label.visible
+
+
 func set_level(level: int) -> void:
 	if level == _level or _label == null:
 		return

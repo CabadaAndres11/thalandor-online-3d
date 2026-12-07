@@ -518,6 +518,7 @@ func _sync_avatars(delta: float) -> void:
 			avatar.move_speed = balance.move_speed
 			avatar.setup(entry.name, entry.slot, entry.get("class_id", CharacterCatalog.DEFAULT_CLASS), entry.get("appearance", {}),
 				str(entry.get("upgrade", "")), entry.get("gear", []), three_d)
+			avatar.show_overhead(id != client.my_id) # playtest HD-0: nothing floats over you
 			_avatar_root.add_child(avatar)
 			_avatars[id] = avatar
 		var avatar_node := _avatars[id] as PlayerAvatar

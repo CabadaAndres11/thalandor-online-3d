@@ -281,10 +281,8 @@ func test_dummy_is_drawn_from_its_piece() -> void:
 	assert_eq(a.display_name(), "Muñeco de práctica")
 
 
-## Playtest HD-0: the dummy shows its life bar even untouched, with its name right over its head.
-func test_dummy_bar_always_shown_over_its_head() -> void:
+## Playtest HD-0: the dummy floats neither a life bar nor its name, hit or not.
+func test_dummy_has_no_overhead() -> void:
 	var a := _avatar("training_dummy")
-	a.apply_state({"position": Vector3.ZERO, "facing": 0.0}, {"hp": 500.0, "max_hp": 500.0, "status_bits": 0}, DT)
-	assert_true(a.bar.bar_visible(), "bar shown at full health")
-	assert_lt(a.bar.position.y, 2.0, "bar close over the 1.8 m dummy")
-	assert_gt(a.bar.position.y, 1.8)
+	a.apply_state({"position": Vector3.ZERO, "facing": 0.0}, {"hp": 100.0, "max_hp": 500.0, "status_bits": 0}, DT)
+	assert_false(a.bar.visible, "no bar nor name over the dummy")
