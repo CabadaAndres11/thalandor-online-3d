@@ -517,7 +517,7 @@
 		{"at": [85.69, 18.13], "rot": 3.6, "kind": "CommonTree_1", "scale": 0.91, "collide": [0.8, 0.6]}
 	],
 	"npcs": [
-		{"id": "brann", "model": "brann", "at": [28.5, 31.3], "facing": 3.14159},
+		{"id": "brann", "model": "brann", "at": [28.57, 31.07], "facing": 3.14159},
 		{"id": "mira", "model": "mira", "at": [52.5, 27.2], "facing": 0},
 		{"id": "panadero", "model": "villager_m", "at": [54.6, 42.6], "facing": 0},
 		{"id": "cazador", "model": "villager_m", "at": [65.6, 20.6], "facing": 0},

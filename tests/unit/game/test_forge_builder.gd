@@ -71,3 +71,18 @@ func test_cut_covers_both_roofs_and_south() -> void:
 
 func test_inner_spans_the_room() -> void:
 	assert_true((houses[0].inner as Rect2).has_point(Vector2(18.2, 14.0)))
+
+
+## Playtest HD-0b: the tall body's wall over the low roof vanishes with the roofs when inside.
+func test_cut_hides_the_gable_between_bodies() -> void:
+	var low_x := 10.0 + float(FORGE_TYPE.low.w)
+	var gable := (houses[0].nodes as Array).filter(func(n: Node3D) -> bool:
+		return absf(n.position.x - low_x) < 0.01 and n.position.y > float(FORGE_TYPE.low.wall_h))
+	assert_eq(gable.size(), 1)
+
+
+## Playtest HD-0b: a fire, not a glowing square: flames and embers in a dark mouth.
+func test_mouth_burns_with_flames() -> void:
+	assert_gte(fx.flames.size(), 3)
+	var mouth := _named("ForgeMouth")
+	assert_lt((mouth as MeshInstance3D).get_aabb().size.y, 0.25, "a low bed of coals")

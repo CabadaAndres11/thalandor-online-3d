@@ -39,7 +39,7 @@ static func build(b: Dictionary, d: Dictionary, root: Node3D, art: VillageArt, f
 			var south := s.position.y > z + dd - WALL - 0.01
 			_wall(s, hh, south, center, m, root, nodes, art)
 	# the tall body's west gable over the low roof
-	BuildingBuilder._box(Vector3(WALL, h - float(low.wall_h), dd), Vector3(low_x, (h + float(low.wall_h)) / 2.0, center.z), m.upper, root)
+	nodes.append(BuildingBuilder._box(Vector3(WALL, h - float(low.wall_h), dd), Vector3(low_x, (h + float(low.wall_h)) / 2.0, center.z), m.cut_upper, root))
 	# the house door
 	var dr := Vector3(center.x, 0, z + dd - WALL / 2.0)
 	nodes.append(BuildingBuilder._box(Vector3(Village3D.DOOR, h - BuildingBuilder.DOOR_H, WALL),
@@ -161,12 +161,40 @@ static func _chimney(b: Dictionary, m: Dictionary, root: Node3D, fx: Dictionary,
 	BuildingBuilder._box(Vector3(flue.x, ch - base_h, flue.y), c + Vector3(0, (ch + base_h) / 2.0, -r.size.y * 0.15), m.chimney, root)
 	BuildingBuilder._box(Vector3(flue.x + 0.25, 0.3, flue.y + 0.25), c + Vector3(0, ch + 0.15, -r.size.y * 0.15), m.chimney, root)
 	var face := r.end.y
-	BuildingBuilder._box(Vector3(1.3, 1.2, 0.06), Vector3(c.x, 0.6, face + 0.02), VillageArt.flat(Color(0.08, 0.06, 0.05)), root)
-	BuildingBuilder._box(Vector3(1.6, 0.25, 0.2), Vector3(c.x, 1.3, face + 0.08), m.chimney, root) # the mouth's lintel
-	var glow := VillageArt.flat(Color(1.0, 0.55, 0.2), 3.0)
-	glow.emission = Color(1.0, 0.45, 0.15)
-	var mouth := BuildingBuilder._box(Vector3(0.95, 0.6, 0.04), Vector3(c.x, 0.45, face + 0.05), glow, root)
+	# the mouth: a dark opening under a stone lintel, a bed of glowing coals and flames licking up
+	BuildingBuilder._box(Vector3(1.3, 1.15, 0.06), Vector3(c.x, 0.62, face + 0.02), VillageArt.flat(Color(0.05, 0.035, 0.03)), root)
+	BuildingBuilder._box(Vector3(1.6, 0.25, 0.22), Vector3(c.x, 1.3, face + 0.09), m.chimney, root)
+	BuildingBuilder._box(Vector3(1.5, 0.12, 0.45), Vector3(c.x, 0.06, face + 0.2), m.chimney, root) # the hearth stone
+	var coals := VillageArt.flat(Color(0.3, 0.07, 0.03), 1.0)
+	coals.emission = Color(0.45, 0.08, 0.02)
+	var mouth := BuildingBuilder._box(Vector3(1.0, 0.14, 0.22), Vector3(c.x, 0.19, face + 0.14), coals, root)
 	mouth.name = "ForgeMouth"
+	for i in 7: # lumps of coal, the hottest in the middle
+		var k := (i - 3) / 3.0
+		var ember := VillageArt.flat(Color(1.0, 0.45 - absf(k) * 0.25, 0.1), 3.5 - absf(k) * 1.5)
+		VillageArt.part(VillageArt.sp(0.08, 0.1), Vector3(c.x + k * 0.42, 0.28, face + 0.12 + 0.05 * sin(i * 2.1)), ember, root)
+	var flame_cols := [Color(1.0, 0.35, 0.08), Color(1.0, 0.6, 0.15), Color(1.0, 0.85, 0.4)]
+	for f in 4:
+		var col: Color = flame_cols[f % 3]
+		var fm := StandardMaterial3D.new()
+		fm.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+		fm.albedo_color = Color(col.r, col.g, col.b, 0.8)
+		fm.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+		fm.emission_enabled = true
+		fm.emission = col
+		fm.emission_energy_multiplier = 3.0
+		var cone := CylinderMesh.new()
+		cone.top_radius = 0.0
+		cone.bottom_radius = 0.14 if f < 2 else 0.09
+		cone.height = 0.55 if f < 2 else 0.35
+		cone.radial_segments = 8
+		var fl := MeshInstance3D.new()
+		fl.mesh = cone
+		fl.material_override = fm
+		fl.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		fl.position = Vector3(c.x + [-0.18, 0.16, -0.38, 0.36][f], 0.25 + cone.height / 2.0, face + 0.12)
+		root.add_child(fl)
+		fx.flames.append([fl, f * 1.7, 0.25, cone.height])
 	var l := OmniLight3D.new()
 	l.light_color = Color(1.0, 0.55, 0.22)
 	l.light_energy = 1.4

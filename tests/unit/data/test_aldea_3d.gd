@@ -245,3 +245,25 @@ func test_no_plant_on_porch_or_chimney() -> void:
 ## Playtest HD-0b: no awning on the porch (its posts and valance crossed the anvil).
 func test_porch_has_no_awning() -> void:
 	assert_false((_forge().porch as Dictionary).has("awning"))
+
+
+## Playtest HD-0b: the room's chest is a real chest (Quaternius Chest_Wood).
+func test_room_chest_is_a_chest() -> void:
+	assert_eq(str(layout.data3d.furniture.chest.get("model", "")), "Chest_Wood")
+
+
+## Playtest HD-0b: Brann's hammer lands on the anvil. Where the work swing strikes, measured on his rig
+## facing 0 (x to his side, z ahead): keep in step with brann_rigged.glb's TreeChopping.
+const STRIKE := Vector2(-0.23, 0.57)
+
+
+func test_brann_hammers_the_anvil() -> void:
+	var anvil := Vector2.ZERO
+	for f: Dictionary in _forge().exterior:
+		if str(f.item) == "anvil":
+			anvil = Vector2(float(_forge().at[0]) + float(f.at[0]), float(_forge().at[1]) + float(f.at[1]))
+	for n: Dictionary in layout.npcs:
+		if str(n.id) == "brann":
+			var yaw := float(n.facing)
+			var hit := Vector2(float(n.at[0]), float(n.at[1])) + Vector2(STRIKE.x * cos(yaw) + STRIKE.y * sin(yaw), -STRIKE.x * sin(yaw) + STRIKE.y * cos(yaw))
+			assert_lt(hit.distance_to(anvil), 0.15, "hammer at %s, anvil at %s" % [hit, anvil])
