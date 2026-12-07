@@ -14,6 +14,9 @@ const DOOR_MODEL := "Door_2_Flat"
 ## {rect, inner, body, cut, nodes, a, ca} and to `doors` [hinge, closed yaw, how open, centre].
 static func build(b: Dictionary, d: Dictionary, root: Node3D, art: VillageArt, fx: Dictionary, houses: Array, doors: Array) -> void:
 	var t: Dictionary = d.building_types[str(b.type)]
+	if str(t.get("builder", "")) == "forge": # Plan HD-0b: the forge has its own build
+		ForgeBuilder.build(b, d, root, art, fx, houses, doors)
+		return
 	var x := float(b.at[0])
 	var z := float(b.at[1])
 	var w := float(b.size[0])
