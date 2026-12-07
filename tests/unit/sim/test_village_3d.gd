@@ -66,3 +66,42 @@ func test_scatter_is_deterministic_and_off_roads() -> void:
 	assert_eq(a, b)
 	for p: Dictionary in a:
 		assert_true(absf(float(p.at[1]) - 10.0) >= 2.1, "plant on the road at %s" % [p.at])
+
+
+## Plan HD-0b: the forge's partition, chimney, porch and outdoor furniture.
+func _forge() -> Dictionary:
+	return {"id": "f", "type": "small", "at": [10, 10], "size": [10, 8], "door": "south", "interior": [],
+		"partitions": [{"x": 6.6, "door_z": 5.6}], "chimney": {"at": [-1.0, 6.6], "size": [2.0, 2.2], "h": 7.5},
+		"porch": {"depth": 2.2, "awning": [0.6, 5.0]}, "exterior": [{"item": "anvil", "at": [2.0, 9.0]}]}
+
+
+func test_partition_has_a_door_gap() -> void:
+	var b := _forge()
+	var rs := Village3D.partition_rects(b)
+	assert_eq(rs.size(), 2)
+	for r: Rect2 in rs:
+		assert_almost_eq(r.size.x, Village3D.WALL, 0.001)
+		assert_almost_eq(r.position.x, 16.6 - Village3D.WALL / 2.0, 0.001)
+	var gap_top := minf(rs[0].end.y, rs[1].end.y)
+	var gap_bottom := maxf(rs[0].position.y, rs[1].position.y)
+	assert_almost_eq(gap_bottom - gap_top, Village3D.DOOR, 0.001)
+	assert_almost_eq((gap_top + gap_bottom) / 2.0, 15.6, 0.001)
+	assert_eq(Village3D.partition_doors(b), [Vector3(16.6, 0, 15.6)])
+
+
+func test_chimney_and_exterior_collide() -> void:
+	var d := _zone([], {"size": [40, 40]})
+	d.buildings = [_forge()]
+	var cs := Village3D.colliders(d)
+	assert_has(cs, Rect2(8.0, 15.5, 2.0, 2.2))
+	var anvil := Village3D.furniture_rect({"item": "anvil", "at": [2.0, 9.0]}, _forge(), d)
+	assert_almost_eq(anvil.get_center(), Vector2(12, 19), Vector2(0.001, 0.001))
+	assert_has(cs, anvil)
+	for r: Rect2 in cs:
+		assert_false(r.has_point(Vector2(16.6, 15.6)), "partition gap free (%s)" % r)
+
+
+func test_porch_rect() -> void:
+	assert_eq(Village3D.porch_rect(_forge()), Rect2(10, 18, 10, 2.2))
+	assert_eq(Village3D.porch_rect(_house()), Rect2())
+	assert_eq(Village3D.chimney_rect(_house()), Rect2())

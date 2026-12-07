@@ -29,6 +29,16 @@ export function wallRects(b) {
   side("east", rect(x + w - WALL, z, WALL, d), "z");
   return out;
 }
+// Plan HD-0b: north-south partitions with a door gap, the big chimney and the porch (keep in sync with Village3D)
+export function partitionRects(b) {
+  const [x, z] = b.at, d = b.size[1], out = [];
+  for (const p of b.partitions ?? []) {
+    const px = x + p.x - WALL / 2, gz = z + p.door_z;
+    out.push(rect(px, z + WALL, WALL, gz - DOOR / 2 - z - WALL), rect(px, gz + DOOR / 2, WALL, z + d - WALL - gz - DOOR / 2));
+  }
+  return out;
+}
+const chimneyRect = (b) => b.chimney ? rect(b.at[0] + b.chimney.at[0] - b.chimney.size[0] / 2, b.at[1] + b.chimney.at[1] - b.chimney.size[1] / 2, ...b.chimney.size) : null;
 const doorPoint = (b, out) => {
   const [x, z] = b.at, [w, d] = b.size, o = out ? 0.6 : -0.6;
   return { north: [x + w / 2, z - o], south: [x + w / 2, z + d + o], west: [x - o, z + d / 2], east: [x + w + o, z + d / 2] }[b.door];
@@ -37,7 +47,16 @@ const doorPoint = (b, out) => {
 // obstacles
 const obs = [];
 for (const b of L.buildings) {
-  obs.push(...wallRects(b));
+  obs.push(...wallRects(b), ...partitionRects(b));
+  if (b.chimney) obs.push(chimneyRect(b));
+  for (const f of b.exterior ?? []) {
+    const def = L.furniture[f.item];
+    if (!def) { errors.push(`${b.id}: unknown furniture ${f.item}`); continue; }
+    const [fw, fd] = f.rot === 90 || f.rot === 270 ? [def.size[1], def.size[0]] : def.size;
+    const fr = rect(b.at[0] + f.at[0] - fw / 2, b.at[1] + f.at[1] - fd / 2, fw, fd);
+    if (overlap(fr, rect(b.at[0], b.at[1], b.size[0], b.size[1]))) errors.push(`${b.id}: ${f.item} inside the walls`);
+    if (!def.walk) obs.push(fr);
+  }
   for (const f of b.interior) {
     const def = L.furniture[f.item];
     if (!def) { errors.push(`${b.id}: unknown furniture ${f.item}`); continue; }
@@ -113,6 +132,11 @@ for (const w of Z.walkers ?? []) for (const pt of w.route) {
   else if (!reach(pt[0], pt[1], 0.5)) errors.push(`walker ${w.npc}: stop ${pt} unreachable`);
 }
 for (const b of L.buildings) if (!reach(...doorPoint(b, false), 0.5)) errors.push(`${b.id}: interior unreachable`);
+for (const b of L.buildings) for (const p of b.partitions ?? []) {
+  const [x, z] = [b.at[0] + p.x, b.at[1] + p.door_z];
+  if (blocked(x, z)) errors.push(`${b.id}: partition door blocked`);
+  else for (const dx of [-0.6, 0.6]) if (!reach(x + dx, z, 0.5)) errors.push(`${b.id}: partition door unreachable at ${(x + dx).toFixed(1)}`);
+}
 
 if (errors.length) { console.error("check_zone3d: FAIL\n- " + errors.join("\n- ")); process.exit(1); }
 console.log(`check_zone3d: OK (${L.buildings.length} buildings, ${obs.length} obstacles, ${L.npcs.length} npcs, ${L.points.length} points)`);

@@ -41,7 +41,7 @@ Coordenadas **locales a la esquina del edificio** (como `interior`), en metros:
 
 ---
 
-### Tarea 1: colisiones de tabiques, chimenea y muebles exteriores
+### Task 1 —: colisiones de tabiques, chimenea y muebles exteriores
 
 **Archivos:**
 - Modificar: `sim/village_3d.gd` (`colliders`, nuevas funciones)
@@ -61,7 +61,7 @@ Coordenadas **locales a la esquina del edificio** (como `interior`), en metros:
 - [ ] **Paso 5:** el mismo cálculo en `check_zone3d.mjs`: tabiques y chimenea como obstáculos; los muebles de `exterior` como obstáculos, y error `"<id>: <item> inside the walls"` si alguno cae dentro de la planta; error `"<id>: partition door blocked"` si el centro de un hueco está bloqueado. `node tools/check_zone3d.mjs` con la aldea actual (sin claves nuevas). Esperado: `check_zone3d: OK`.
 - [ ] **Paso 6:** commit `feat: partitions, chimney and porch furniture collide (HD-0b)`.
 
-### Tarea 2: textura de pizarra
+### Task 2 —: textura de pizarra
 
 **Archivos:**
 - Modificar: `prototypes/hd2d/tools/make_hd.mjs` (material `roof_slate`)
@@ -74,7 +74,7 @@ Coordenadas **locales a la esquina del edificio** (como `interior`), en metros:
 - [ ] **Paso 2:** ejecutar `node prototypes/hd2d/tools/make_hd.mjs` y copiar `roof_slate.png` y `roof_slate_n.png` de `prototypes/hd2d/art/hd/` a `assets/3d/textures/`. Después, `Godot_v4.7.2-stable_win64_console.exe --headless --path . --import`. Esperado: `.import` creados, sin errores.
 - [ ] **Paso 3:** commit `feat: slate roof texture (HD-0b)`.
 
-### Tarea 3: `ForgeBuilder`
+### Task 3 —: `ForgeBuilder`
 
 **Archivos:**
 - Crear: `game/village/forge_builder.gd` (`class_name ForgeBuilder`)
@@ -104,7 +104,7 @@ Coordenadas **locales a la esquina del edificio** (como `interior`), en metros:
 - [ ] **Paso 5:** mismo comando que el paso 2. Esperado: pasan.
 - [ ] **Paso 6:** commit `feat: ForgeBuilder, the forge's own two-body build (HD-0b)`.
 
-### Tarea 4: la herrería en la aldea
+### Task 4 —: la herrería en la aldea
 
 **Archivos:**
 - Modificar: `data/zones/pieces_3d.json` (tipo `forge` y muebles `chest`, `anvil`, `bucket`, `whetstone` y `barrels` si les falta algo para estar fuera)
@@ -152,7 +152,7 @@ Coordenadas **locales a la esquina del edificio** (como `interior`), en metros:
 - [ ] **Paso 7:** suite rápida (`./run_tests.sh`). Esperado: todo pasa.
 - [ ] **Paso 8:** commit `feat: the new forge in the village, with Brann outside and the hero's room (HD-0b)`.
 
-### Tarea 5: documentación
+### Task 5 —: documentación
 - [ ] **GDD:** en `docs/GDD/06 Mundo.md`, la línea de la Herrería de Aelhest describe la nueva: dos cuerpos con pizarra azul, fragua exterior con Brann en la tarima, cuarto del protagonista. Marcarla `[En curso]` y actualizar `actualizado`.
 - [ ] **Planes:** en `docs/Planes/Planes.md`, la fila de HD-0b pasa a «Implementado, pendiente de prueba de juego», con el enlace al plan.
 - [ ] **Decisiones abiertas:** en `docs/GDD/15 Decisiones abiertas.md`, una línea con lo aplazado: funciones de la cama (reaparecer y descansar) y del baúl (almacén), y empezar la víspera en el cuarto.

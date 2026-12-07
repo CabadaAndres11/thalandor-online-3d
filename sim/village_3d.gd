@@ -56,6 +56,46 @@ static func wall_rects(b: Dictionary) -> Array[Rect2]:
 	return out
 
 
+## Plan HD-0b: north-south partitions inside a building ({"x", "door_z"}, local metres), each split
+## by a door gap: the two stretches of wall, world metres.
+static func partition_rects(b: Dictionary) -> Array[Rect2]:
+	var x := float(b.at[0])
+	var z := float(b.at[1])
+	var d := float(b.size[1])
+	var out: Array[Rect2] = []
+	for p: Dictionary in b.get("partitions", []):
+		var px := x + float(p.x) - WALL / 2.0
+		var gz := z + float(p.door_z)
+		out.append(Rect2(px, z + WALL, WALL, gz - DOOR / 2.0 - z - WALL))
+		out.append(Rect2(px, gz + DOOR / 2.0, WALL, z + d - WALL - gz - DOOR / 2.0))
+	return out
+
+
+## The centre of each partition's door gap (world, ground level).
+static func partition_doors(b: Dictionary) -> Array[Vector3]:
+	var out: Array[Vector3] = []
+	for p: Dictionary in b.get("partitions", []):
+		out.append(Vector3(float(b.at[0]) + float(p.x), 0, float(b.at[1]) + float(p.door_z)))
+	return out
+
+
+## The footprint of a building's big chimney ({"at", "size"} local, may stand outside the walls).
+static func chimney_rect(b: Dictionary) -> Rect2:
+	if not b.has("chimney"):
+		return Rect2()
+	var c: Dictionary = b.chimney
+	var w := float(c.size[0])
+	var dd := float(c.size[1])
+	return Rect2(float(b.at[0]) + float(c.at[0]) - w / 2.0, float(b.at[1]) + float(c.at[1]) - dd / 2.0, w, dd)
+
+
+## The walkable deck along a building's south front ({"depth"}).
+static func porch_rect(b: Dictionary) -> Rect2:
+	if not b.has("porch"):
+		return Rect2()
+	return Rect2(float(b.at[0]), float(b.at[1]) + float(b.size[1]), float(b.size[0]), float(b.porch.depth))
+
+
 ## Footprint of a piece of furniture (world metres): its size turned with "rot" 90/270.
 static func furniture_rect(f: Dictionary, b: Dictionary, d: Dictionary) -> Rect2:
 	var def: Dictionary = d.furniture.get(str(f.item), {})
@@ -106,7 +146,10 @@ static func colliders(d: Dictionary) -> Array[Rect2]:
 			var tw: Array = t.tower
 			var tc := Vector2(float(b.at[0]) + float(tw[3]), float(b.at[1]) - float(tw[1]) / 2.0 + 0.01)
 			out.append(Rect2(tc.x - float(tw[0]) / 2.0, tc.y - float(tw[1]) / 2.0, float(tw[0]), float(tw[1])))
-		for f: Dictionary in b.get("interior", []):
+		out.append_array(partition_rects(b))
+		if b.has("chimney"):
+			out.append(chimney_rect(b))
+		for f: Dictionary in b.get("interior", []) + b.get("exterior", []):
 			if not bool((d.furniture.get(str(f.item), {}) as Dictionary).get("walk", false)):
 				out.append(furniture_rect(f, b, d))
 	for a: Dictionary in d.get("areas", []):
