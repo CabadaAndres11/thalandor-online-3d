@@ -184,3 +184,59 @@ func test_leaves_draw_opaque() -> void:
 					assert_eq(m.transparency, BaseMaterial3D.TRANSPARENCY_DISABLED, "%s %s" % [kind, m.resource_name])
 		assert_gt(leaves, 0, "%s has leaves" % kind)
 		n.free()
+
+
+# --- Plan HD-0b: the new forge ---
+
+func _forge() -> Dictionary:
+	for b: Dictionary in layout.data3d.buildings:
+		if str(b.id) == "forja":
+			return b
+	return {}
+
+
+func test_forge_has_the_protagonists_room() -> void:
+	var b := _forge()
+	assert_eq((b.get("partitions", []) as Array).size(), 1)
+	var px := float(b.partitions[0].x) + Village3D.WALL
+	var items := (b.interior as Array).filter(func(f: Dictionary) -> bool: return float(f.at[0]) > px).map(func(f: Dictionary) -> String: return str(f.item))
+	assert_has(items, "bed")
+	assert_has(items, "chest")
+
+
+func test_forge_works_outside() -> void:
+	var b := _forge()
+	assert_false((b.interior as Array).any(func(f: Dictionary) -> bool: return str(f.item) == "forge_hearth"))
+	assert_true((b.get("exterior", []) as Array).any(func(f: Dictionary) -> bool: return str(f.item) == "anvil"))
+
+
+func test_brann_on_the_porch() -> void:
+	var porch := Village3D.porch_rect(_forge())
+	for n: Dictionary in layout.npcs:
+		if str(n.id) == "brann":
+			assert_true(porch.has_point(Vector2(float(n.at[0]), float(n.at[1]))), "Brann at %s" % [n.at])
+			return
+	fail_test("no Brann")
+
+
+func test_walk_to_the_room() -> void:
+	var r := Balance.load_from().player_radius
+	var entry: Array = layout.data3d.entries.default
+	var gap: Vector3 = Village3D.partition_doors(_forge())[0]
+	var pos := Vector3(float(entry[0]), 0, float(entry[1]))
+	for goal: Vector3 in [Vector3(gap.x - 1.0, 0, pos.z), Vector3(gap.x - 1.0, 0, gap.z), gap + Vector3(1.5, 0, 0)]:
+		for i in 40:
+			var step := goal - pos
+			if step.length() < 0.01:
+				break
+			var s2 := Vector2(step.x, step.z).limit_length(0.25)
+			pos = Movement.move_circle(pos, s2, r, map)
+		assert_lt(Vector2(pos.x, pos.z).distance_to(Vector2(goal.x, goal.z)), 0.05, "reached %s (at %s)" % [goal, pos])
+
+
+func test_no_plant_on_porch_or_chimney() -> void:
+	var b := _forge()
+	for zone: Rect2 in [Village3D.porch_rect(b), Village3D.chimney_rect(b)]:
+		var grown := zone.grow(0.3)
+		for p: Dictionary in layout.data3d.plants:
+			assert_false(grown.has_point(Vector2(float(p.at[0]), float(p.at[1]))), "plant %s at %s" % [p.kind, p.at])

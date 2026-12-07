@@ -224,6 +224,8 @@ static func _blocked_for_plants(d: Dictionary, x: float, z: float, obstacles: Ar
 	for b: Dictionary in d.get("buildings", []):
 		if Rect2(float(b.at[0]) - 1.0, float(b.at[1]) - 3.0, float(b.size[0]) + 2.0, float(b.size[1]) + 4.0).has_point(at):
 			return true
+		if b.has("porch") and porch_rect(b).grow(0.6).has_point(at): # Plan HD-0b: nothing grows on the deck
+			return true
 	for c: Rect2 in obstacles:
 		if c.grow(0.6).has_point(at):
 			return true

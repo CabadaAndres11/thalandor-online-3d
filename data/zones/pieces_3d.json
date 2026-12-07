@@ -1,6 +1,15 @@
 {
 	"building_types": {
-		"forge": {"wall": "wall_stone", "roof": "roof_tiles", "floor": "cobble", "wall_h": 3, "chimney": true},
+		"forge": {
+			"builder": "forge",
+			"wall": "wall_stone",
+			"upper": "wall_plaster",
+			"roof": "roof_slate",
+			"floor": "cobble",
+			"wall_h": 3.4,
+			"roof_h": 4.2,
+			"low": {"w": 3.6, "wall_h": 2.6, "roof_h": 1.6}
+		},
 		"small": {"wall": "wall_plaster", "roof": "roof_thatch", "floor": "wood", "wall_h": 2.6},
 		"timber": {"wall": "wall_plaster", "roof": "roof_tiles", "floor": "wood", "wall_h": 2.8, "timber": true},
 		"bakery": {"wall": "wall_plaster", "roof": "roof_tiles", "floor": "cobble", "wall_h": 2.8, "chimney": true},
@@ -17,6 +26,7 @@
 		"fireplace": {"size": [1.4, 0.6], "h": 1.6, "tex": "wall_stone", "glow": true},
 		"oven": {"size": [1.8, 1.6], "h": 1.5, "tex": "wall_stone", "glow": true},
 		"forge_hearth": {"size": [2, 1.6], "h": 1, "tex": "forge_stone", "glow": true},
+		"chest": {"size": [1, 0.6], "h": 0.6, "tex": "wood", "top": "iron"},
 		"anvil": {"size": [0.8, 0.7], "h": 0.9, "model": "Anvil_Log", "scale": 0.85},
 		"workbench": {"size": [1.82, 0.92], "h": 0.8, "model": "Workbench", "scale": 0.9},
 		"weapon_stand": {"size": [1.1, 0.78], "h": 0.9, "model": "WeaponStand", "scale": 0.8},

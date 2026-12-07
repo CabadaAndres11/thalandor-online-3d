@@ -18,7 +18,11 @@ func _built() -> ZoneView3D:
 func test_builds_aldea_without_errors() -> void:
 	var view := _built()
 	assert_gt(view.find_children("*", "MeshInstance3D", true, false).size(), 100)
-	assert_eq(view.doors.size(), (layout.data3d.buildings as Array).size())
+	var partitions := 0
+	for b: Dictionary in layout.data3d.buildings:
+		partitions += (b.get("partitions", []) as Array).size()
+	assert_eq(partitions, 1, "the forge's room (Plan HD-0b)")
+	assert_eq(view.doors.size(), (layout.data3d.buildings as Array).size() + partitions)
 	assert_eq(view.houses.size(), (layout.data3d.buildings as Array).size())
 	assert_eq(get_tree().get_nodes_in_group("lamp_light").filter(func(n: Node) -> bool: return view.is_ancestor_of(n)).size(),
 		(layout.data3d.torches as Array).size())

@@ -25,7 +25,7 @@ static func build(b: Dictionary, d: Dictionary, root: Node3D, art: VillageArt, f
 	var m := {
 		"stone": art.mat(str(t.wall)), "upper": art.mat(str(t.upper)), "wood": art.mat("wood"),
 		"cut_stone": art.mat(str(t.wall)), "cut_upper": art.mat(str(t.upper)), "cut_wood": art.mat("wood"),
-		"roof": art.mat(str(t.roof), true, 0.7), "chimney": art.mat("forge_stone"),
+		"roof": art.mat(str(t.roof), true, 0.7), "chimney": art.mat("forge_stone", true, 1.3),
 	}
 	var body: Array = [m.stone, m.upper, m.wood, m.chimney]
 	var cut: Array = [m.cut_stone, m.cut_upper, m.cut_wood, m.roof]
@@ -153,12 +153,16 @@ static func _chimney(b: Dictionary, m: Dictionary, root: Node3D, fx: Dictionary,
 	var r := Village3D.chimney_rect(b)
 	var ch := float(b.chimney.h)
 	var c := Vector3(r.get_center().x, 0, r.get_center().y)
-	var stack := BuildingBuilder._box(Vector3(r.size.x, ch, r.size.y), c + Vector3(0, ch / 2.0, 0), m.chimney, root)
+	var base_h := ch * 0.5 # wide hearth below, a narrower flue above (the reference's tapering stack)
+	var stack := BuildingBuilder._box(Vector3(r.size.x, base_h, r.size.y), c + Vector3(0, base_h / 2.0, 0), m.chimney, root)
 	stack.name = "ForgeChimney"
-	BuildingBuilder._box(Vector3(r.size.x + 0.3, 0.35, r.size.y + 0.3), c + Vector3(0, ch * 0.55, 0), m.chimney, root)
-	BuildingBuilder._box(Vector3(r.size.x * 0.75, 0.5, r.size.y * 0.75), c + Vector3(0, ch + 0.25, 0), m.chimney, root)
+	BuildingBuilder._box(Vector3(r.size.x + 0.2, 0.3, r.size.y + 0.2), c + Vector3(0, base_h + 0.15, 0), m.chimney, root)
+	var flue := Vector2(r.size.x * 0.6, r.size.y * 0.6)
+	BuildingBuilder._box(Vector3(flue.x, ch - base_h, flue.y), c + Vector3(0, (ch + base_h) / 2.0, -r.size.y * 0.15), m.chimney, root)
+	BuildingBuilder._box(Vector3(flue.x + 0.25, 0.3, flue.y + 0.25), c + Vector3(0, ch + 0.15, -r.size.y * 0.15), m.chimney, root)
 	var face := r.end.y
 	BuildingBuilder._box(Vector3(1.3, 1.2, 0.06), Vector3(c.x, 0.6, face + 0.02), VillageArt.flat(Color(0.08, 0.06, 0.05)), root)
+	BuildingBuilder._box(Vector3(1.6, 0.25, 0.2), Vector3(c.x, 1.3, face + 0.08), m.chimney, root) # the mouth's lintel
 	var glow := VillageArt.flat(Color(1.0, 0.55, 0.2), 3.0)
 	glow.emission = Color(1.0, 0.45, 0.15)
 	var mouth := BuildingBuilder._box(Vector3(0.95, 0.6, 0.04), Vector3(c.x, 0.45, face + 0.05), glow, root)
@@ -223,10 +227,13 @@ static func _porch(b: Dictionary, h: float, low_x: float, m: Dictionary, root: N
 		awning.mesh = VillageArt.bx(Vector3(x1 - x0 + 0.3, 0.04, AWNING_DEPTH + 0.2))
 		awning.position = Vector3((x0 + x1) / 2.0, 2.4 + drop / 2.0, r.position.y + AWNING_DEPTH / 2.0)
 		awning.rotation.x = -atan2(drop, AWNING_DEPTH)
-		var cloth := VillageArt.flat(Color(0.62, 0.2, 0.16))
+		var cloth := VillageArt.flat(Color(0.25, 0.42, 0.62))
 		cloth.cull_mode = BaseMaterial3D.CULL_DISABLED
 		awning.material_override = cloth
 		root.add_child(awning)
+		VillageArt.part(VillageArt.bx(Vector3(x1 - x0 + 0.3, 0.32, 0.03)), Vector3((x0 + x1) / 2.0, 2.4 - 0.12, front + 0.1), cloth, root) # its front valance
+		for i in int((x1 - x0) / 0.6) + 1: # stripes
+			VillageArt.part(VillageArt.bx(Vector3(0.28, 0.33, 0.035)), Vector3(x0 + 0.15 + i * 0.6, 2.4 - 0.12, front + 0.1), VillageArt.flat(Color(0.9, 0.82, 0.62)), root)
 	var bunting := Node3D.new()
 	bunting.name = "ForgeBunting"
 	root.add_child(bunting)
