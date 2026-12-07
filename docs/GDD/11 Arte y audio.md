@@ -22,8 +22,8 @@ Sustituye al vóxel y al HD-2D: **todo es 3D**, también personajes y enemigos. 
     - **Aldeano genérico** (`villager_m_rigged.glb`, perfil `villager_m`): camisa, chaleco y fajín; mismas animaciones que la aldeana. Lo comparten los aldeanos con `"model": "villager_m"`.
     - **Soldado** (`soldier_rigged.glb`, perfil `soldier`): armadura completa y espada; guardia con espada, reposo, andar, correr, combo de tres golpes, bloqueo, golpe, muerte, hablar y asentir. Preparado para guardias y patrullas; aún no aparece en la aldea.
     - **Cultista** (`cultist_rigged.glb`, perfil `cultist`): túnica con capucha y daga; reposo, andar, correr, golpe, muerte, puñalada con daga y el ciclo de hechizo (preparar, mantener, lanzar, cerrar). Un solo modelo para las dos variantes de [[D-029 Cultistas solo con daga o fuego]]: el cultista de daga y el piromante, que usa las animaciones de hechizo y no muestra la daga.
+    - **Mira** (`mira_rigged.glb`, perfil `mira`, 2026-12-07): su propio modelo de Meshy, con trenza pelirroja, cuero oscuro y botas; reposo, andar, correr (para el asalto), hablar, asentir y entregar.
   - **Pendiente: modelos propios de los personajes con nombre.** Mientras no los tengan, usan el modelo genérico (`"model"` en `data/npcs/<id>.json`; cada uno usará `assets/3d/models/<id>_rigged.glb`). El usuario conseguirá los modelos más adelante.
-    - **Mira**: aldeana genérica.
     - **Edda**, la anciana cantora: aldeana genérica.
     - **Tobías**, el panadero: aldeano genérico.
     - **Garet**, el cazador: aldeano genérico.

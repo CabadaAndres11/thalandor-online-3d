@@ -128,3 +128,14 @@ func test_avatar_stops_walking_quickly() -> void:
 	for i in 6: # 0.2 s standing still
 		a.apply_state({"position": pos, "aim": pos, "facing": 0.0}, 1.0 / 30.0)
 	assert_ne(a.rig.current_action(), "Jog_Fwd")
+
+
+## Mira has her own model (Meshy, rigged with rig_character.py profile=mira), used in the village.
+func test_mira_has_her_own_model() -> void:
+	var rig := _rig("mira")
+	for a: String in ["Idle", "Walk", "Jog_Fwd", "Idle_Talking", "Yes", "Interact"]:
+		assert_true(rig.anim.has_animation(a), a)
+	for n: Dictionary in ZoneLayout.load_id("aldea").npcs:
+		if str(n.id) == "mira":
+			assert_eq(str(n.model), "mira")
+	assert_eq(str(JSON.parse_string(FileAccess.get_file_as_string("res://data/npcs/mira.json")).model), "mira")

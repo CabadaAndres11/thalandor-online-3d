@@ -1,6 +1,6 @@
 {
 	"id": "mira",
-	"model": "villager_f",
+	"model": "mira",
 	"name": "NPC_MIRA",
 	"role": "villager",
 	"lines": {"greet": "MIRA_GREET"},

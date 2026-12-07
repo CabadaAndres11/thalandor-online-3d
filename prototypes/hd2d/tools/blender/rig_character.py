@@ -73,6 +73,18 @@ PROFILES = {
         "arms": {"Idle_Talking_Loop": {"fwd": 12, "out": 14, "open": 25}},
         "depth": "mid",
     },
+    "mira": {  # Mira (Meshy, her own model): the hero's friend; talks, nods, hands over, walks and runs (the assault)
+        "height": 1.58, "prop": None,
+        "take": [["Idle_Loop", "Walk_Loop", "Jog_Fwd_Loop", "Idle_Talking_Loop", "Interact"], ["Yes"]],
+        "lean": {"Idle_Loop": STRAIGHT, "Idle_Talking_Loop": STRAIGHT,
+                 "Walk_Loop": {"pelvis": -4, "spine_01": -8, "spine_02": -10, "spine_03": -10, "neck_01": -6, "Head": -2},
+                 "Jog_Fwd_Loop": {"pelvis": -8, "spine_01": -16, "spine_02": -18, "spine_03": -18, "neck_01": -12, "Head": -5}},
+        "hips_fwd": {"Walk_Loop": 0.03, "Jog_Fwd_Loop": 0.06},
+        "hold": None,
+        "sheet": ["Idle_Loop", "Walk_Loop", "Jog_Fwd_Loop", "Idle_Talking_Loop"],
+        "arms": {"Idle_Talking_Loop": {"fwd": 12, "out": 14, "open": 25}},
+        "depth": "mid",
+    },
     "soldier": {  # armoured soldier (Meshy): guards and patrols; stands guard, walks, runs, fights with a sword
         "height": 1.7, "prop": "sword",
         "take": [["Sword_Idle", "Idle_Loop", "Walk_Loop", "Jog_Fwd_Loop", "Hit_Chest", "Death01", "Idle_Talking_Loop"],
