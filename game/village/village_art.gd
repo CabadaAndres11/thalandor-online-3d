@@ -142,3 +142,6 @@ func _tune_leaves(n: Node3D) -> void:
 			m.backlight_enabled = true
 			m.backlight = Color(0.45, 0.55, 0.2)
 			m.roughness = 1.0
+			# the leaves are cut in the mesh: an alpha test only stops the GPU from skipping hidden
+			# leaves (it doubled the frame by the forest edges)
+			m.transparency = BaseMaterial3D.TRANSPARENCY_DISABLED

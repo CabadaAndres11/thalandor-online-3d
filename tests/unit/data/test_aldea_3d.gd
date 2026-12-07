@@ -168,3 +168,19 @@ func test_nothing_grows_by_the_south_edge() -> void:
 	for n: Node in root.get_children():
 		var p: Vector3 = (n as Node3D).position
 		assert_lte(p.z, 30.0, "nothing south of the edge (%s)" % p)
+
+
+## Performance: the leaves are cut in the mesh, so they draw opaque (an alpha test let the GPU
+## skip no hidden leaf and halved the frame rate by the forest edges).
+func test_leaves_draw_opaque() -> void:
+	for kind: String in ["CommonTree_1", "Pine_1", "Bush_Common"]:
+		var n := VillageArt.new().nature(kind, Vector3.ZERO, 1.0, 0.0)
+		var leaves := 0
+		for mi: MeshInstance3D in n.find_children("*", "MeshInstance3D", true, false):
+			for i in mi.mesh.get_surface_count():
+				var m := mi.get_active_material(i) as BaseMaterial3D
+				if m != null and m.resource_name.begins_with("Lea"):
+					leaves += 1
+					assert_eq(m.transparency, BaseMaterial3D.TRANSPARENCY_DISABLED, "%s %s" % [kind, m.resource_name])
+		assert_gt(leaves, 0, "%s has leaves" % kind)
+		n.free()
