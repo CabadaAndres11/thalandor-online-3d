@@ -103,6 +103,15 @@ material('roof_tiles', (u, v) => {
   c = mixc(c, hex('#3a1a14'), clamp((fy - 0.82) * 6));
   return { c, h: round * 0.6 + (1 - fy) * 0.4 };
 }, 4);
+material('roof_slate', (u, v) => { // Plan HD-0b: the forge's flat blue slates
+  const rows = 12, cols = 7, ry = v * rows, row = Math.floor(ry), fy = ry - row;
+  const fx = (u * cols + (row % 2) * 0.5) % 1, col = Math.floor(u * cols + (row % 2) * 0.5);
+  const n = fbm(u, v, 8, 4, 50), tone = hash(col % cols, row, 51);
+  let c = mixc(hex('#34485f'), hex('#6f8cae'), tone * 0.6 + n * 0.3);
+  const joint = Math.max(clamp((fy - 0.86) * 7), clamp((Math.abs(fx - 0.5) - 0.46) * 25));
+  c = mixc(c, hex('#1c2633'), joint);
+  return { c, h: (1 - fy) * 0.5 + n * 0.2 + (1 - joint) * 0.3 };
+}, 3);
 material('roof_thatch', (u, v) => {
   const s = fbm(u, v * 0.1 + u * 0, 32, 3, 40), n = fbm(u, v, 6, 4, 41);
   const band = (v * 8) % 1;
