@@ -240,3 +240,8 @@ func test_no_plant_on_porch_or_chimney() -> void:
 		var grown := zone.grow(0.3)
 		for p: Dictionary in layout.data3d.plants:
 			assert_false(grown.has_point(Vector2(float(p.at[0]), float(p.at[1]))), "plant %s at %s" % [p.kind, p.at])
+
+
+## Playtest HD-0b: no awning on the porch (its posts and valance crossed the anvil).
+func test_porch_has_no_awning() -> void:
+	assert_false((_forge().porch as Dictionary).has("awning"))
