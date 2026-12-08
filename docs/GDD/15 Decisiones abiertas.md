@@ -15,7 +15,7 @@ actualizado: 2026-12-07
 - **Clases ocultas** (Plan 10): cuántas en la demo, cómo se descubren y si conviven con el cambio de clase.
 - **Clase oculta de «La mansión zombie»** (Plan 10): completar la misión es uno de sus requisitos, no la da por sí sola; faltan el resto de condiciones. La misión anota además un título («Azote de la Reina», plan 10) y un objeto del set de la Reina (plan 12) como recompensas pendientes.
 - **Oficios** (Plan 11): cuáles, cómo se obtienen los materiales y qué parte del equipo se fabrica en vez de caer.
-- **El cuarto del protagonista** (la 0.19.0 lo dejó como decoración): la cama como punto de reaparición y descanso, el baúl como almacén personal (sistema propio: ventana, guardado y red) y empezar la víspera levantándose de esa cama.
+- **El cuarto del protagonista** (la 0.19.1 lo dejó como decoración): la cama como punto de reaparición y descanso, el baúl como almacén personal (sistema propio: ventana, guardado y red) y empezar la víspera levantándose de esa cama.
 - Proyección de cámara: perspectiva u ortográfica ([[03 Cámara y controles|§3.1]]), a decidir viendo el resultado.
 
 ## Cerradas con el Plan 8.1

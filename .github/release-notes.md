@@ -7,7 +7,7 @@
 3. **Aviso de Windows (SmartScreen):** el juego no está firmado. Pulsa **Más información → Ejecutar de todas formas**.
 4. Pulsa **Jugar**. Se abre **Tus personajes**: crea uno con **Crear** (nombre, raza y aspecto). Empiezas como **aldeano** en el prólogo, que es el tutorial: la clase se elige durante el asalto a la aldea.
 
-### Novedades de la 0.19.0: la aldea en 3D
+### Novedades de la 0.19.1: la aldea en 3D
 - **El juego pasa a 3D.** La aldea de Aelhest está rehecha con modelos 3D, interiores en los que se entra, vegetación y relieve. Personajes rigueados y animados: el protagonista, Brann, Mira, los aldeanos y el muñeco de práctica.
 - **Protagonista único y partida única:** la pantalla de inicio tiene **Nueva partida**, **Continuar** y **Unirse a un grupo**; ya no hay creación de personaje. **Las partidas anteriores se borran.**
 - **De momento solo se juega la víspera y el comienzo del prólogo**; al terminar aparece «Continuará». El resto del mundo vuelve tramo a tramo en 3D.
