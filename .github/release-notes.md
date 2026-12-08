@@ -7,6 +7,15 @@
 3. **Aviso de Windows (SmartScreen):** el juego no está firmado. Pulsa **Más información → Ejecutar de todas formas**.
 4. Pulsa **Jugar**. Se abre **Tus personajes**: crea uno con **Crear** (nombre, raza y aspecto). Empiezas como **aldeano** en el prólogo, que es el tutorial: la clase se elige durante el asalto a la aldea.
 
+### Novedades de la 0.19.0: la aldea en 3D
+- **El juego pasa a 3D.** La aldea de Aelhest está rehecha con modelos 3D, interiores en los que se entra, vegetación y relieve. Personajes rigueados y animados: el protagonista, Brann, Mira, los aldeanos y el muñeco de práctica.
+- **Protagonista único y partida única:** la pantalla de inicio tiene **Nueva partida**, **Continuar** y **Unirse a un grupo**; ya no hay creación de personaje. **Las partidas anteriores se borran.**
+- **De momento solo se juega la víspera y el comienzo del prólogo**; al terminar aparece «Continuará». El resto del mundo vuelve tramo a tramo en 3D.
+- **La herrería nueva:** tejado de pizarra, chimenea con la fragua encendida y humo, y una tarima donde Brann forja a la vista. Dentro, tras un tabique, **el cuarto del protagonista**.
+- **Rendimiento:** casi el doble de FPS junto al bosque.
+- Sin nombre ni barra de vida flotando sobre tu personaje ni sobre el muñeco de práctica.
+- **Todo el grupo tiene que usar la misma versión.**
+
 ### Novedades de la 0.18.0: la mansión zombie, la aldea goblin y el Reino Bajo la Espora
 - **Arco «El Reino Bajo la Espora»** (diez misiones): la Aldea de Valdecampana y su campanero, los túneles ramificados de la Resistencia, el Bosque de los Susurros y la Madre Zarza, el Bastión de Vhalor, la Colonia, los Hijos del Micelio y la ciudad de Mycathra hasta el palacio de la Reina. Cautivos que salen de sus capullos, enemigos seta y jefes nuevos.
 - **Segunda misión secundaria, «La aldea goblin»**, y **«Hilo de araña»**: slime, cocodrilo y arañas, el taller de Ilsa y el nido del camino.

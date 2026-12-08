@@ -1,6 +1,6 @@
 ---
 tags: [plan, indice]
-actualizado: 2026-12-07
+actualizado: 2026-12-08
 ---
 
 # Planes de desarrollo
@@ -47,10 +47,10 @@ Cada plan de la [[14 Hoja de ruta]] tiene su **spec** (diseño acordado) y su **
 | 9.5 · El Reino Bajo la Espora: Bosque de los Susurros y Bastión de Vhalor (misiones 3–4) | Hecho (0.18.0) |
 | 9.6 · El Reino Bajo la Espora: la Colonia y los Hijos del Micelio (misiones 5–7) | Hecho (0.18.0) |
 | 9.7 · El Reino Bajo la Espora: Mycathra (misiones 8–10) | Hecho (0.18.0) |
-| HD-0 · La aldea 3D en el juego | En curso: implementado, pendiente de revisión final y prueba de juego ([[Plan HD-0 — La aldea 3D en el juego (spec)|spec]], [[Plan HD-0 — La aldea 3D en el juego (plan)|plan]]) |
-| HD-0b · La herrería nueva | Implementado (2026-12-07), pendiente de prueba de juego ([[Plan HD-0b — La herrería nueva (spec)|spec]], [[Plan HD-0b — La herrería nueva (plan)|plan]]) |
-| HD-A · Aldea HD-2D (en el prototipo) | Hecho y probado (2026-12-06), sin publicar: aldea con interiores, vegetación y relieve de Quaternius, muebles y puertas 3D, farolas repartidas. [[Plan HD-A — Aldea HD-2D (spec)|spec]] y [[Plan HD-A — Aldea HD-2D (plan)|plan]] |
-| HD-B · Personajes 3D por código (en el prototipo) | Hecho y probado (2026-12-06), sin publicar, reorientado ([[D-028 Todo en 3D con modelos de IA y assets libres|D-028]]): modelos de Meshy y Sketchfab rigueados con `rig_character.py` y animaciones de Quaternius (protagonista, Brann, aldeanos genéricos, soldado, cultista, lobo y goblin). Borrados los personajes por código. [[Plan HD-B — Personajes 3D por código (spec)|spec]] y [[Plan HD-B — Personajes 3D por código (plan)|plan]] |
+| HD-0 · La aldea 3D en el juego | Publicado (0.19.0) |
+| HD-0b · La herrería nueva | Publicado (0.19.0) |
+| HD-A · Aldea HD-2D (en el prototipo) | Publicado (0.19.0): aldea con interiores, vegetación y relieve de Quaternius, muebles y puertas 3D, farolas repartidas. |
+| HD-B · Personajes 3D por código (en el prototipo) | Publicado (0.19.0), reorientado ([[D-028 Todo en 3D con modelos de IA y assets libres|D-028]]): modelos de Meshy y Sketchfab rigueados con `rig_character.py` y animaciones de Quaternius (protagonista, Brann, aldeanos genéricos, soldado, cultista, lobo y goblin). Borrados los personajes por código. |
 | HD-1 · Héroes e interfaz | Pendiente |
 | HD-2 · Prólogo | Pendiente. Incluye: quitar de la aldea los enemigos que no son de ahí (lobo y goblin de muestra) y preparar sus dos versiones; el palacio pasa a 3D en el paso de la capital (HD-3) |
 | HD-3 · Capital | Pendiente |
