@@ -1,7 +1,7 @@
 ---
 tags: [gdd]
 estado: diseñado
-actualizado: 2026-11-26
+actualizado: 2026-12-31
 ---
 
 # 10. Guardado **[En curso]** (personajes, versiones y exportación hechos en la 0.2.0; falta el autoguardado del progreso)
@@ -10,6 +10,9 @@ actualizado: 2026-11-26
 - **Autoguardado:** la posición cada 30 s, al cambiar de zona y al salir; el progreso y el inventario cada vez que el host los cambia (en cola, sin escrituras simultáneas).
 - **Exportación e importación:** cada personaje se puede exportar e importar como archivo, como copia de seguridad o para jugar desde otro PC.
 - **Versiones del guardado:** cada guardado lleva un número de versión y se migra automáticamente al actualizar el juego. Ninguna actualización puede borrar personajes ni objetos (lo que no quepa va a casillas extra).
+
+## Beta vóxel y versión 3D en el mismo PC **[Implementado]**
+La versión 3D guarda en `user://saves/characters_3d/` y la beta vóxel en `user://saves/characters/`. El 3D nunca borra lo de la beta: al arrancar solo pasa a su carpeta las partidas 3D (versión 9) que dejó allí la 0.19.1. La 0.19.1 publicada no tiene este cambio y sí borra los personajes vóxel.
 
 ## Plan 4 (0.6.0) **[Implementado]**
 Personajes **versión 3**: el nivel suelto pasa a `progress` (nivel, experiencia, atributos, talentos, maestrías y mejora). Los personajes de la 0.5.0 (versión 2) entran a nivel 1 sin perder nada más. El anfitrión sanea cualquier progreso que llegue en el HELLO. Las escrituras se agrupan (como mucho una por personaje y fotograma) y se vuelcan al salir.

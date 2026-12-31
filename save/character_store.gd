@@ -4,7 +4,10 @@ extends RefCounted
 ## unknown files are skipped (and reported), never deleted.
 
 const MAX_CHARACTERS := 8
-const DEFAULT_DIR := "user://saves/characters"
+## The 3D game's own folder: the voxel beta keeps its characters in VOXEL_DIR on the same PC,
+## and purge_old() must never reach them.
+const DEFAULT_DIR := "user://saves/characters_3d"
+const VOXEL_DIR := "user://saves/characters"
 ## Where an older version set aside old characters (Plan 8.3a); purged since Plan HD-0.
 const OLD_DIR := "antiguos"
 
@@ -31,6 +34,8 @@ func _init(dir: String = DEFAULT_DIR, catalog: CharacterCatalog = null) -> void:
 
 func load_all() -> Array[CharacterData]:
 	skipped_files.clear()
+	if _dir == DEFAULT_DIR:
+		adopt_from(VOXEL_DIR)
 	purged = purge_old()
 	var list: Array[CharacterData] = []
 	var abs_dir := ProjectSettings.globalize_path(_dir)
@@ -113,6 +118,25 @@ func export_to(id: String, path: String) -> Error:
 	if c == null:
 		return ERR_DOES_NOT_EXIST
 	return _write(path, c)
+
+
+## Moves here the 3D saves (CharacterData.MIN_VERSION or newer) that 3D versions up to 0.19.1
+## left in `dir`, and returns how many. Voxel characters and anything else there stay untouched.
+func adopt_from(dir: String) -> int:
+	var from_abs := ProjectSettings.globalize_path(dir)
+	if not DirAccess.dir_exists_absolute(from_abs):
+		return 0
+	var to_abs := ProjectSettings.globalize_path(_dir)
+	var moved := 0
+	for file in DirAccess.get_files_at(from_abs):
+		if not file.ends_with(".json") or _version_of(dir.path_join(file)) < CharacterData.MIN_VERSION:
+			continue
+		if FileAccess.file_exists(_dir.path_join(file)):
+			continue
+		DirAccess.make_dir_recursive_absolute(to_abs)
+		if DirAccess.rename_absolute(from_abs.path_join(file), to_abs.path_join(file)) == OK:
+			moved += 1
+	return moved
 
 
 ## Deletes the saves older than CharacterData.MIN_VERSION and whatever an older version set

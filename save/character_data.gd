@@ -1,6 +1,6 @@
 class_name CharacterData
 extends RefCounted
-## One of the player's characters, as saved in user://saves/characters/<id>.json.
+## One of the player's characters, as saved in user://saves/characters_3d/<id>.json.
 ## Files are versioned; from_dict() migrates old versions and sanitizes everything
 ## (a file may be old, hand-edited or imported from elsewhere).
 

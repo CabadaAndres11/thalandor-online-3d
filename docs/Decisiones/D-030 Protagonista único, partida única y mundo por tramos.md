@@ -12,7 +12,7 @@ El plan HD-0 lleva al juego la aldea 3D del prototipo. Con un protagonista fijo 
 
 ## Decisión
 - **Protagonista único:** siempre el pelirrojo; no hay creación de personaje.
-- **Partida única:** la pantalla de inicio tiene *Nueva partida*, *Continuar* (si hay partida) y *Unirse a un grupo*. Nueva partida borra la partida que hubiera (pregunta antes). Los guardados anteriores (versión menor que 9) se borran sin migrar.
+- **Partida única:** la pantalla de inicio tiene *Nueva partida*, *Continuar* (si hay partida) y *Unirse a un grupo*. Nueva partida borra la partida que hubiera (pregunta antes). Los guardados anteriores (versión menor que 9) se borran sin migrar. Desde el 2026-12-31 el 3D usa su propia carpeta y no toca los personajes de la beta vóxel ([[10 Guardado]]).
 - **Mundo por tramos:** solo se juega lo que ya está en 3D. En HD-0, la aldea en la víspera y la misión `prologo_1` (`data/quests/active.json`). Al terminarla sale «Continuará…» y se vuelve al título; *Continuar* deja al jugador en la plaza de la víspera, libre para pasear.
 - El resto de zonas y misiones siguen en los datos, desactivadas, y vuelven cuando su tramo las pase a 3D (sus tests quedan como pendientes «HD-2»).
 - El multijugador no se prueba hasta que el mundo esté entero en 3D.
