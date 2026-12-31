@@ -7,6 +7,14 @@
 3. **Aviso de Windows (SmartScreen):** el juego no está firmado. Pulsa **Más información → Ejecutar de todas formas**.
 4. Pulsa **Jugar**. Se abre **Tus personajes**: crea uno con **Crear** (nombre, raza y aspecto). Empiezas como **aldeano** en el prólogo, que es el tutorial: la clase se elige durante el asalto a la aldea.
 
+### Novedades de la 0.20.0-beta: la primera beta, en vóxel
+- **Vuelve el juego completo en vóxel.** Mientras el mundo se rehace en 3D, la beta se juega con todo el contenido: el prólogo, el bosque, el camino, la capital y la cripta, las misiones secundarias y el arco «El Reino Bajo la Espora».
+- **Vuelve la creación de personaje** (nombre, raza y aspecto) y se pueden tener varios personajes.
+- **Personajes de la 0.17 y la 0.18:** aparecen y siguen donde estaban, salvo que hayas abierto la 0.19.1 en ese PC: aquella versión los borraba. Las partidas de la 0.19.1 (aldea en 3D) no se pueden cargar aquí.
+- **No abras la 0.19.1 después de la beta en el mismo PC:** borraría tus personajes.
+- **Es una beta:** puede haber fallos. Cuéntanos lo que encuentres.
+- **Todo el grupo tiene que usar la misma versión.**
+
 ### Novedades de la 0.18.0: la mansión zombie, la aldea goblin y el Reino Bajo la Espora
 - **Arco «El Reino Bajo la Espora»** (diez misiones): la Aldea de Valdecampana y su campanero, los túneles ramificados de la Resistencia, el Bosque de los Susurros y la Madre Zarza, el Bastión de Vhalor, la Colonia, los Hijos del Micelio y la ciudad de Mycathra hasta el palacio de la Reina. Cautivos que salen de sus capullos, enemigos seta y jefes nuevos.
 - **Segunda misión secundaria, «La aldea goblin»**, y **«Hilo de araña»**: slime, cocodrilo y arañas, el taller de Ilsa y el nido del camino.
